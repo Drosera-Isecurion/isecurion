@@ -225,139 +225,130 @@ const Steps = [
 ];
 
 const whatYouReceive = [
-  {
-    title: "Comprehensive Report",
-    description:
-      "Full DORA compliance assessment report covering gaps and recommendations.",
-  },
-  {
-    title: "ICT Risk Analysis",
-    description: "Detailed assessment of ICT risk and operational resilience.",
-  },
-  {
-    title: "Incident Management Review",
-    description:
-      "Evaluation of incident response and reporting frameworks against DORA standards.",
-  },
-  {
-    title: "Third-Party Assessment",
-    description:
-      "Assessment of third-party ICT providers and outsourcing risks.",
-  },
-  {
-    title: "Actionable Roadmap",
-    description:
-      "Step-by-step roadmap for full DORA regulatory compliance and operational resilience.",
-  },
-  {
-    title: "Testing Results",
-    description:
-      "Digital resilience testing results, including stress and penetration tests, with recommendations.",
-  },
+    {
+        title: "Comprehensive Report",
+        description:
+            "Full DORA compliance assessment report covering gaps and recommendations.",
+    },
+    {
+        title: "ICT Risk Analysis",
+        description:
+            "Detailed assessment of ICT risk and operational resilience.",
+    },
+    {
+        title: "Incident Management Review",
+        description:
+            "Evaluation of incident response and reporting frameworks against DORA standards.",
+    },
+    {
+        title: "Third-Party Assessment",
+        description:
+            "Assessment of third-party ICT providers and outsourcing risks.",
+    },
+    {
+        title: "Actionable Roadmap",
+        description:
+            "Step-by-step roadmap for full DORA regulatory compliance and operational resilience.",
+    },
+    {
+        title: "Testing Results",
+        description:
+            "Digital resilience testing results, including stress and penetration tests, with recommendations.",
+    },
 ];
 
 const doraFAQs = [
-  {
-    question: "What is DORA?",
-    answer:
-      "The Digital Operational Resilience Act (DORA) is a European Union regulation designed to strengthen the digital operational resilience of financial entities across the EU. It ensures firms can withstand, respond to, and recover from all types of ICT-related disruptions and threats.",
-  },
-  {
-    question: "What is the purpose of DORA?",
-    answer:
-      "DORA aims to harmonize ICT risk management, incident reporting, and resilience standards for financial entities in the EU, ensuring continuity of critical operations and reducing cyber and operational risks.",
-  },
-  {
-    question: "Who does DORA apply to?",
-    answer:
-      "DORA applies to financial institutions, payment service providers, crypto-asset service providers, investment firms, and third-party ICT service providers supporting financial services in the EU.",
-  },
-  {
-    question: "What is the scope of DORA?",
-    answer:
-      "The scope includes ICT risk management and governance, incident reporting, digital operational resilience testing, and third-party risk management. DORA covers both internal ICT operations and external service providers.",
-  },
-  {
-    question: "What is DORA's current status?",
-    answer:
-      "DORA was adopted in 2022 by the European Parliament and is currently in the implementation phase, with enforcement expected by 2025. EU member states must align national regulations with DORA.",
-  },
-  {
-    question: "When will DORA enforcement begin?",
-    answer:
-      "DORA enforcement deadlines vary for different requirements, with full compliance generally required by January 2025. Specific timelines are detailed in the DORA regulatory technical standards.",
-  },
-  {
-    question: "What are the key requirements of DORA?",
-    answer:
-      "Key requirements include: ICT risk management and governance,Incident response and reporting,Digital operational resilience testing,Third-party risk management,Compliance with DORA regulatory technical standards",
-  },
-  {
-    question: "What is ICT risk management under DORA?",
-    answer:
-      "ICT risk management involves identifying, assessing, and mitigating risks in digital systems, networks, and third-party ICT services to ensure continuity of financial operations.",
-  },
-  {
-    question: "What does incident response and reporting mean in DORA?",
-    answer:
-      "Financial entities must report major ICT incidents to competent authorities within the timelines set by DORA and maintain an effective incident response and recovery process.",
-  },
-  {
-    question: "What is digital operational resilience testing?",
-    answer:
-      "DORA mandates regular testing of digital systems to ensure resilience against cyberattacks, operational disruptions, and ICT failures. Stress tests and advanced penetration testing are recommended.",
-  },
-  {
-    question: "How does DORA handle third-party risk management?",
-    answer:
-      "DORA requires financial institutions to monitor and manage ICT risks arising from outsourcing, especially critical third-party providers, ensuring contracts and SLAs comply with resilience standards.",
-  },
-  {
-    question: "What is ISECURION’s scope of work for DORA?",
-    answer:
-      "ISECURION provides end-to-end DORA compliance support, including:ICT risk assessment,Gap analysis against DORA requirements,Incident reporting framework setup,Operational resilience testing,Third-party vendor assessment",
-  },
-  {
-    question: "What methodology does ISECURION follow?",
-    answer:
-      "ISECURION follows a structured methodology:Assessment & Gap Analysis,Risk Management Implementation,Incident Response & Reporting Framework,Digital Operational Resilience Testing,Third-Party Risk Management & Compliance Certification",
-  },
-  {
-    question: "What sets ISECURION apart in DORA compliance?",
-    answer:
-      "Our value-add includes:Expert guidance from cybersecurity and regulatory specialists,Customized solutions for EU financial entities,Hands-on operational resilience testing,End-to-end compliance with DORA directives",
-  },
-  {
-    question: "What deliverables will I receive?",
-    answer:
-      "Comprehensive DORA gap analysis report,ICT risk management framework,Incident response plan,Operational resilience testing report,Third-party vendor compliance checklist",
-  },
-  {
-    question:
-      "How often should organizations test digital operational resilience?",
-    answer:
-      "DORA requires regular testing, at least annually, or more frequently based on risk exposure. This includes simulations, penetration testing, and scenario-based stress tests.",
-  },
-  {
-    question: "Why choose ISECURION for DORA compliance?",
-    answer:
-      "As trusted security experts, ISECURION ensures compliance with DORA regulations, minimizes ICT risks, and provides actionable insights to strengthen digital resilience for financial organizations.",
-  },
-  {
-    question: "How does DORA improve cyber resilience?",
-    answer:
-      "By enforcing standardized ICT risk management, incident reporting, and operational testing, DORA ensures financial entities are better prepared for cyber threats and operational disruptions.",
-  },
-  {
-    question: "Is DORA applicable outside the EU?",
-    answer:
-      "While DORA is an EU regulation, financial entities outside the EU providing services to EU clients or relying on EU third-party ICT providers may also need to comply.",
-  },
-  {
-    question: "What happens if a company is non-compliant with DORA?",
-    answer:
-      "Non-compliance can result in regulatory penalties, reputational damage, operational disruptions, and potential restrictions on EU market operations. ISECURION helps organizations achieve timely compliance to avoid these risks.",
-  },
+    {
+        question: "What is DORA?",
+        answer:
+            "The Digital Operational Resilience Act (DORA) is a European Union regulation designed to strengthen the digital operational resilience of financial entities across the EU. It ensures firms can withstand, respond to, and recover from all types of ICT-related disruptions and threats.",
+    },
+    {
+        question: "What is the purpose of DORA?",
+        answer:
+            "DORA aims to harmonize ICT risk management, incident reporting, and resilience standards for financial entities in the EU, ensuring continuity of critical operations and reducing cyber and operational risks.",
+    },
+    {
+        question: "Who does DORA apply to?",
+        answer:
+            "DORA applies to financial institutions, payment service providers, crypto-asset service providers, investment firms, and third-party ICT service providers supporting financial services in the EU.",
+    },
+    {
+        question: "What is the scope of DORA?",
+        answer:
+            "The scope includes ICT risk management and governance, incident reporting, digital operational resilience testing, and third-party risk management. DORA covers both internal ICT operations and external service providers.",
+    },
+    {
+        question: "What is DORA's current status?",
+        answer:
+            "DORA was adopted in 2022 by the European Parliament and is currently in the implementation phase, with enforcement expected by 2025. EU member states must align national regulations with DORA.",
+    },
+    {
+        question: "When will DORA enforcement begin?",
+        answer:
+            "DORA enforcement deadlines vary for different requirements, with full compliance generally required by January 2025. Specific timelines are detailed in the DORA regulatory technical standards.",
+    },
+    {
+        question: "What are the key requirements of DORA?",
+        answer:
+            "Key requirements include: ICT risk management and governance,Incident response and reporting,Digital operational resilience testing,Third-party risk management,Compliance with DORA regulatory technical standards",
+    },
+    {
+        question: "What is ICT risk management under DORA?",
+        answer:
+            "ICT risk management involves identifying, assessing, and mitigating risks in digital systems, networks, and third-party ICT services to ensure continuity of financial operations.",
+    },
+    {
+        question: "What does incident response and reporting mean in DORA?",
+        answer:
+            "Financial entities must report major ICT incidents to competent authorities within the timelines set by DORA and maintain an effective incident response and recovery process.",
+    },
+    {
+        question: "What is digital operational resilience testing?",
+        answer:
+            "DORA mandates regular testing of digital systems to ensure resilience against cyberattacks, operational disruptions, and ICT failures. Stress tests and advanced penetration testing are recommended.",
+    },
+    {
+        question: "How does DORA handle third-party risk management?",
+        answer: "DORA requires financial institutions to monitor and manage ICT risks arising from outsourcing, especially critical third-party providers, ensuring contracts and SLAs comply with resilience standards."
+    },
+    {
+        question: "What is ISECURION’s scope of work for DORA?",
+        answer: "ISECURION provides end-to-end DORA compliance support, including:ICT risk assessment,Gap analysis against DORA requirements,Incident reporting framework setup,Operational resilience testing,Third-party vendor assessment"
+    },
+    {
+        question: "What methodology does ISECURION follow?",
+        answer: "ISECURION follows a structured methodology:Assessment & Gap Analysis,Risk Management Implementation,Incident Response & Reporting Framework,Digital Operational Resilience Testing,Third-Party Risk Management & Compliance Certification"
+    },
+    {
+        question: "What sets ISECURION apart in DORA compliance?",
+        answer: "Our value-add includes:Expert guidance from cybersecurity and regulatory specialists,Customized solutions for EU financial entities,Hands-on operational resilience testing,End-to-end compliance with DORA directives"
+    },
+    {
+        question: "What deliverables will I receive?",
+        answer: "Comprehensive DORA gap analysis report,ICT risk management framework,Incident response plan,Operational resilience testing report,Third-party vendor compliance checklist"
+    },
+    {
+        question: "How often should organizations test digital operational resilience?",
+        answer: "DORA requires regular testing, at least annually, or more frequently based on risk exposure. This includes simulations, penetration testing, and scenario-based stress tests."
+    },
+    {
+        question: "Why choose ISECURION for DORA compliance?",
+        answer: "As trusted security experts, ISECURION ensures compliance with DORA regulations, minimizes ICT risks, and provides actionable insights to strengthen digital resilience for financial organizations."
+    },
+    {
+        question: "How does DORA improve cyber resilience?",
+        answer: "By enforcing standardized ICT risk management, incident reporting, and operational testing, DORA ensures financial entities are better prepared for cyber threats and operational disruptions."
+    },
+    {
+        question: "Is DORA applicable outside the EU?",
+        answer: "While DORA is an EU regulation, financial entities outside the EU providing services to EU clients or relying on EU third-party ICT providers may also need to comply."
+    },
+    {
+        question: "What happens if a company is non-compliant with DORA?",
+        answer: "Non-compliance can result in regulatory penalties, reputational damage, operational disruptions, and potential restrictions on EU market operations. ISECURION helps organizations achieve timely compliance to avoid these risks."
+    }
+
 ];
 
 function page() {
@@ -398,14 +389,15 @@ function page() {
       setLoading(false);
     }
   };
+   
 
-  return (
-    <div>
-      <section className="relative isolate overflow-hidden bg-black py-10 sm:py-12 lg:py-[55px]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-[100px] top-[100px] z-0 h-[550px] w-[560px] rounded-full bg-[#3B9E6A]/28 blur-[140px] lg:left-[100px]"
-        />
+    return (
+        <div>
+            <section className="relative isolate overflow-hidden bg-black py-10 sm:py-12 lg:py-[55px]">
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -left-[100px] top-[100px] z-0 h-[550px] w-[560px] rounded-full bg-[#3B9E6A]/28 blur-[140px] lg:left-[100px]"
+                />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl mx-auto px-6 sm:px-10">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.9fr_1.25fr] lg:gap-5 xl:gap-8">
@@ -416,155 +408,145 @@ function page() {
                   DORA Compliance
                 </p>
 
-                {/* Heading */}
-                <h1
-                  className="mt-5 lg:max-w-[450px] font-semibold leading-[1.4] tracking-[-0.02em] text-white text-center lg:text-left animate-hero-reveal"
-                  style={{ animationDelay: "700ms" }}
-                >
-                  DORA Compliance & Digital Operational Resilience Services for
-                  Financial Institutions
-                </h1>
+                                {/* Heading */}
+                                <h1 className="mt-5 lg:max-w-[450px] font-semibold leading-[1.4] tracking-[-0.02em] text-white text-center lg:text-left animate-hero-reveal" style={{ animationDelay: "700ms" }}>
+                                    DORA Compliance & Digital Operational Resilience Services for Financial Institutions
+                                </h1>
 
-                {/* Description */}
-                <p
-                  className="mt-4 lg:max-w-[430px] text-[15px] leading-[1.8] text-[#D9D9D9] sm:text-[16px] text-center lg:text-left animate-hero-reveal"
-                  style={{ animationDelay: "1000ms" }}
-                >
-                  ISECURION helps banks, fintechs, and financial organizations
-                  achieve full DORA Compliance, ensuring operational continuity,
-                  ICT resilience, and regulatory alignment under the Digital
-                  Operational Resilience Act (DORA) of the EU.
-                </p>
+                                {/* Description */}
+                                <p className="mt-4 lg:max-w-[430px] text-[15px] leading-[1.8] text-[#D9D9D9] sm:text-[16px] text-center lg:text-left animate-hero-reveal" style={{ animationDelay: "1000ms" }}>
+                                    ISECURION helps banks, fintechs, and financial organizations achieve full DORA Compliance,
+                                    ensuring operational continuity, ICT resilience, and regulatory alignment under the Digital
+                                    Operational Resilience Act (DORA) of the EU.
+                                </p>
 
-                {/* CTA */}
-                <div className="mt-10 text-center lg:text-left">
-                  <Link href="/company/contact">
-                    <button
-                      type="button"
-                      className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3]"
-                    >
-                      Request a Consultation{""}
-                      <span className="ml-1.5 text-[17px] leading-none text-[#31435C]">
-                        <Icon icon="mdi:arrow-right"></Icon>
-                      </span>
-                    </button>
-                  </Link>
+                                {/* CTA */}
+                                <div className="mt-10 text-center lg:text-left">
+                                    <Link href="/company/contact">
+                                        <button
+                                            type="button"
+                                            className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3]"
+                                        >
+                                            Request a Consultation{""}
+                                            <span className="ml-1.5 text-[17px] leading-none text-[#31435C]">
+                                                <Icon icon="mdi:arrow-right"></Icon>
+                                            </span>
+                                        </button>
+                                    </Link>
+                                </div>
+                            </div>
+                        </Animation>
+
+                        <div className="w-full rounded-[20px] bg-[#202123] p-[30px] shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:p-[32px] lg:p-[30px] xl:p-[40px]">
+                            <div>
+                                <h2 className="text-[18px] font-medium leading-[1.3] text-white sm:text-[19px]">
+                                    Get Your DORA Assessment
+                                </h2>
+
+                                <p className="mt-3 text-[14px] leading-[1.5] text-[#D9D9D9]">
+                                    Assess your readiness and identify gaps against DORA requirements.
+                                </p>
+                            </div>
+
+                            {/* Form*/}
+                            <form className="mt-8" onSubmit={handleSubmit(submit)}>
+                                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                                    <div>
+                                        <label
+                                            htmlFor="workEmail"
+                                            className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
+                                        >
+                                            Work Email <span className="text-[#E42F23]">*</span>
+                                        </label>
+
+                                        <input
+                                            id="workEmail"
+                                            name="workEmail"
+                                            type="email"
+                                            placeholder="youremail@gmail.com"
+                                            className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : ""}`}
+                                            {...register("email", {
+                                                required: "Email is required",
+                                            })}
+                                        />
+                                        {errors.email && (
+                                            <p className="text-sm font-normal text-red-500">
+                                                {errors.email.message}
+                                            </p>
+                                        )}
+                                    </div>
+
+                                    <div>
+                                        <label
+                                            htmlFor="companyName"
+                                            className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
+                                        >
+                                            Company Name
+                                        </label>
+
+                                        <input
+                                            id="companyName"
+                                            name="companyName"
+                                            type="text"
+                                            placeholder="Company name"
+                                            className="h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] "
+                                            {...register("companyName")}
+                                        />
+                                    </div>
+                                </div>
+
+                                {/* CAPTCHA */}
+                                <div className="flex min-h-[65px] items-center gap-3 mt-7">
+
+                                    <div className="min-h-[65px] flex items-center">
+                                        <Turnstile
+                                            siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+                                            onSuccess={(token) => {
+                                                setTurnstileToken(token);
+                                            }}
+                                            onExpire={() => setTurnstileToken("")}
+                                            onError={() => setTurnstileToken("")}
+                                        />
+                                    </div>
+                                </div>
+
+                                {/* Consent */}
+                                <div className="mt-5 flex items-start gap-2.5">
+                                    <input
+                                        id="consent"
+                                        name="consent"
+                                        type="checkbox"
+                                        required
+                                        className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
+                                    />
+
+                                    <label
+                                        htmlFor="consent"
+                                        className="text-[10px] leading-[1.7] text-[#BDBDBD] sm:text-[11px]"
+                                    >
+                                        By clicking submit below, you agree to our Terms of Use
+                                        and Privacy Policy. Additionally, you consent to allow
+                                        ISECURION Technology & Consulting Pvt. Ltd. to store and
+                                        process the personal information submitted above to
+                                        provide you the content requested.
+                                    </label>
+                                </div>
+
+                                {/* Submit */}
+                                <button
+                                    type="submit"
+                                    className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+                                >
+                                    Get Assessment{""}
+                                    <span className="ml-1.5 text-[18px] leading-none">
+                                        <Icon icon="mdi:arrow-right" />
+                                    </span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
                 </div>
-              </div>
-            </Animation>
-
-            <div className="w-full rounded-[20px] bg-[#202123] p-[30px] shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:p-[32px] lg:p-[30px] xl:p-[40px]">
-              <div>
-                <h2 className="text-[18px] font-medium leading-[1.3] text-white sm:text-[19px]">
-                  Get Your DORA Assessment
-                </h2>
-
-                <p className="mt-3 text-[14px] leading-[1.5] text-[#D9D9D9]">
-                  Assess your readiness and identify gaps against DORA
-                  requirements.
-                </p>
-              </div>
-
-              {/* Form*/}
-              <form className="mt-8" onSubmit={handleSubmit(submit)}>
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="workEmail"
-                      className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
-                    >
-                      Work Email <span className="text-[#E42F23]">*</span>
-                    </label>
-
-                    <input
-                      id="workEmail"
-                      name="workEmail"
-                      type="email"
-                      placeholder="youremail@gmail.com"
-                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : ""}`}
-                      {...register("email", {
-                        required: "Email is required",
-                      })}
-                    />
-                    {errors.email && (
-                      <p className="text-sm font-normal text-red-500">
-                        {errors.email.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="companyName"
-                      className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
-                    >
-                      Company Name
-                    </label>
-
-                    <input
-                      id="companyName"
-                      name="companyName"
-                      type="text"
-                      placeholder="Company name"
-                      className="h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] "
-                      {...register("companyName")}
-                    />
-                  </div>
-                </div>
-
-                {/* CAPTCHA */}
-                <div className="flex min-h-[65px] items-center gap-3 mt-7">
-                  <p className="shrink-0 text-sm font-medium text-white">
-                    Captcha
-                  </p>
-
-                  <div className="min-h-[65px] flex items-center">
-                    <Turnstile
-                      siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
-                      onSuccess={(token) => setTurnstileToken(token)}
-                      onExpire={() => setTurnstileToken("")}
-                      onError={() => setTurnstileToken("")}
-                    />
-                  </div>
-                </div>
-
-                {/* Consent */}
-                <div className="mt-5 flex items-start gap-2.5">
-                  <input
-                    id="consent"
-                    name="consent"
-                    type="checkbox"
-                    required
-                    className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
-                  />
-
-                  <label
-                    htmlFor="consent"
-                    className="text-[10px] leading-[1.7] text-[#BDBDBD] sm:text-[11px]"
-                  >
-                    By clicking submit below, you agree to our Terms of Use and
-                    Privacy Policy. Additionally, you consent to allow ISECURION
-                    Technology & Consulting Pvt. Ltd. to store and process the
-                    personal information submitted above to provide you the
-                    content requested.
-                  </label>
-                </div>
-
-                {/* Submit */}
-                <button
-                  type="submit"
-                  className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
-                >
-                  Get Assessment{""}
-                  <span className="ml-1.5 text-[18px] leading-none">
-                    <Icon icon="mdi:arrow-right" />
-                  </span>
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
+            </section>
 
       <section className="relative border-t border-white/5 bg-[#07101D] pt-16 text-white sm:pt-18 lg:py-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -1022,6 +1004,53 @@ function page() {
           </div>
         </div>
       </section>
+            <section className="w-full py-14 bg-[#060D1B]">
+                <div className="max-w-7xl mx-auto flex flex-col lg:flex-row px-6 sm:px-10 gap-8 lg:gap-15">
+                    <div className="w-full space-y-4 text-center lg:sticky lg:top-24 lg:h-fit lg:w-1/2 lg:self-start lg:text-left">
+                        <LeftAnimation>
+                            <p className="mt-10 text-sm sm:text-base font-semibold text-[#3B9E6A]">
+                                WHAT YOU RECEIVE
+                            </p>
+                            <h2 className="mt-2 font-medium leading-[40px] md:leading-[55px] text-[#FFFFFF] lg:max-w-[430px]">
+                                Findings That Move You Forward.
+                            </h2>
+                            <p className="mt-4 text-base sm:text-lg font-normal leading-[25px] md:leading-[31px] text-[#D1D1D1] lg:max-w-[480px]">
+                                Clear assessment outputs to help your teams understand gaps, prioritise remediation and strengthen operational resilience.
+                            </p>
+                        </LeftAnimation>
+                    </div>
+
+                    <div className="flex-1">
+                        <div className="relative mt-8">
+                            <div className="absolute top-0 bottom-0 border-l-[2px] border-[#B1B1B114] shadow-[inset_3px_0_4px_0_#FFFFFFCF]"></div>
+                            <div className="space-y-8 ">
+                                {whatYouReceive.map((item, index) => (
+                                    <AnimatedCard
+                                        key={index}
+                                        delay={index * 0.15}
+                                        className="flex gap-10"
+                                    >
+                                        <div className="relative w-0"></div>
+                                        <div className="flex gap-10 items-start">
+                                            <div>
+                                                <p className="text-base font-semibold text-[#3B9E6A] tracking-[2px]">
+                                                    {String(index + 1).padStart(2, "0")}
+                                                </p>
+                                            </div>
+                                            <div className="space-y-1">
+                                                <h3 className="text-lg text-[#FEFEFE]">{item.title}</h3>
+                                                <p className="text-sm leading-[23px] text-[#D1D1D1] max-w-[380px]">
+                                                    {item.description}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </AnimatedCard>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
       <FAQSection
         title={
@@ -1036,6 +1065,19 @@ function page() {
       />
     </div>
   );
+            <FAQSection
+                title={
+                    <>
+                        Frequently Asked Questions -
+                        <br className="hidden sm:block" />
+                        DORA Compliance
+                    </>
+                }
+                description="Find answers to common questions about DORA requirements, compliance expectations and digital operational resilience."
+                faqs={doraFAQs}
+            />
+        </div>
+    )
 }
 
 export default page;

@@ -2,7 +2,7 @@
 /* @import url('https://fonts.googleapis.com/css2?family=Montserrat&family=Inter&family=Lato&display=swap'); */
 
 @import "tailwindcss";
-
+@custom-variant hover (&:hover);
 @layer base {
     html {
         font-family: 'Inter';
@@ -157,4 +157,7 @@ svg[style*="--icon-stroke"] {
   --font-consolas: "Consolas", "Courier New", monospace;
   --font-cantata-one: var(--font-cantata-one);
   --font-manrope: var(--font-manrope);
+  --font-roboto-serif: var(--font-roboto-serif);
 }
+
+/* @custom-variant touch (@media (hover: none)); */

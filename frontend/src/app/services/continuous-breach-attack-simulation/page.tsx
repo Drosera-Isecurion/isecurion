@@ -12,7 +12,7 @@ import FAQSection from "../../../components/sections/FAQSection";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import {
-  aiAugamented,
+  aiaugmented,
   breachAttackSimulation,
 } from "../../../services/api/contact";
 import { toast } from "react-toastify";
@@ -301,7 +301,6 @@ function ContinuousBreachAttackSimulation() {
                   {/* Captcha */}
                   <div className="mt-7">
                     <div className="flex items-center gap-3">
-                      <p className="text-sm font-medium text-white">Captcha</p>
 
                       <Turnstile
                         ref={turnstileRef}

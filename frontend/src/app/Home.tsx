@@ -7,6 +7,25 @@ import indegene from "../assets/home/client/indegene.png";
 import allianz from "../assets/home/client/allianz.png";
 import shellinfo from "../assets/home/client/shellinfo.png";
 import bosch from "../assets/home/client/Bosch_logo.png";
+import capital108 from "../assets/home/client/capital108.png";
+import eficyent from "../assets/home/client/eficyent.png";
+import ashokaBuildcon from "../assets/home/client/ashoka-buildcon-limited-logo.png";
+import ascenthr from "../assets/home/client/ascenthr.png";
+import avantiFinance from "../assets/home/client/avanti-logo.png";
+import beltechAi from "../assets/home/client/BeltechAI.png";
+import bluekaktus from "../assets/home/client/Bluekaktus.png";
+import bugsmirror from "../assets/home/client/bugsmirror-logo.png";
+import campaignHq from "../assets/home/client/campaignHq.png";
+import codemonk from "../assets/home/client/Codemonk.png";
+import cognida from "../assets/home/client/Cognida Pvt Limited.svg";
+import cohsem from "../assets/home/client/COHSEM.png";
+import dista from "../assets/home/client/DistaPvt. Ltd.png";
+import driffle from "../assets/home/client/driffle.svg";
+import envision from "../assets/home/client/Envision.png";
+import indgrowth from "../assets/home/client/Indgrowth.png";
+import kiocl from "../assets/home/client/KIOCL.png";
+import taghash from "../assets/home/client/Taghash.svg";
+import zirka from "../assets/home/client/zrika.svg";
 import Link from "next/link";
 import React from "react";
 import FAQSection from "../components/sections/FAQSection";
@@ -16,7 +35,7 @@ import continuousvalidation from "../assets/home/continuousvalidattion.png";
 import defence from "../assets/home/defence.png";
 import buildtrust from "../assets/home/buildtrust.png";
 
-import vulnytics from "../assets/home/vulnytics.svg";
+import vulnytics from "../assets/home/vulnytics1.png";
 import lms from "../assets/home/lms.svg";
 import drosera from "../assets/home/droseradashboard.svg";
 
@@ -125,7 +144,7 @@ const ourExpertise = [
     descriptionColor: "text-[#D1D1D1]",
     headingColor: "text-[#E24B4A]",
     listColor: "text-[#A8A8A8]",
-    link: "services/vulnerability-assessment-penetration-testing",
+    link: "/services/vulnerability-assessment-penetration-testing",
   },
   {
     Icon: "lucide:monitor-cog",
@@ -148,7 +167,7 @@ const ourExpertise = [
     descriptionColor: "text-[#D1D1D1]",
     headingColor: "text-[#0F66EA]",
     listColor: "text-[#A8A8A8]",
-    link: "services/managed-security-services",
+    link: "/services/managed-security-services",
   },
   {
     Icon: "gridicons:cloud-outline",
@@ -180,7 +199,7 @@ const ourExpertise = [
     descriptionColor: "text-[#D1D1D1]",
     headingColor: "text-[#0F66EA]",
     listColor: "text-[#A8A8A8]",
-    link: "services/cloud-security-assessment",
+    link: "/services/cloud-security-assessment",
   },
   {
     Icon: "charm:notes-tick",
@@ -204,7 +223,7 @@ const ourExpertise = [
     descriptionColor: "text-[#D1D1D1]",
     headingColor: "text-[#0F66EA]",
     listColor: "text-[#A8A8A8]",
-    link: "services/iso-27001",
+    link: "/services/iso-27001",
   },
   {
     Icon: "lucide:users-round",
@@ -224,7 +243,7 @@ const ourExpertise = [
     descriptionColor: "text-[#D1D1D1]",
     headingColor: "text-[#0F66EA]",
     listColor: "text-[#A8A8A8]",
-    link: "services/vciso",
+    link: "/services/vciso",
   },
   {
     Icon: "material-symbols:warning-outline-rounded",
@@ -250,19 +269,18 @@ const ourExpertise = [
     descriptionColor: "text-[#D1D1D1]",
     headingColor: "text-[#E24B4A]",
     listColor: "text-[#A8A8A8]",
-    link: "services/phishing-simulation",
+    link: "/services/phishing-simulation",
   },
 ];
 
 const mapMarkers = [
-  { id: 1, x: "18.4%", y: "38.6%", type: "red" },
-  { id: 2, x: "49.3%", y: "31%", type: "red" },
-  { id: 3, x: "54%", y: "51%", type: "blue" },
-  { id: 4, x: "63.9%", y: "49%", type: "red" },
-  { id: 5, x: "65.8%", y: "49%", type: "red" },
-  { id: 6, x: "72.5%", y: "51.7%", type: "red" },
-  { id: 7, x: "80.1%", y: "59.1%", type: "red" },
-  { id: 8, x: "93.7%", y: "77.9%", type: "red" },
+  { id: 1, x: "18.4%", y: "38.6%", type: "red", country: "USA" },
+  { id: 2, x: "49.3%", y: "31%", type: "red", country: "UK" },
+  { id: 3, x: "73%", y: "51%", type: "blue", country: "India" },
+  { id: 4, x: "63.9%", y: "49%", type: "red", country: "Qatar" },
+  { id: 5, x: "65.8%", y: "49%", type: "red", country: "UAE" },
+  { id: 6, x: "80.5%", y: "56.7%", type: "red", country: "Singapore" },
+  { id: 7, x: "90.1%", y: "75.1%", type: "red", country: "Australia" },
 ];
 
 const auditorCertificates = [
@@ -318,6 +336,81 @@ const trustedCompanies = [
   {
     src: shellinfo.src,
     alt: "ShellInfo",
+    className: "h-10 w-35",
+  },
+  {
+    src: eficyent.src,
+    alt: "Eficyent",
+    className: "h-10 w-35",
+  },
+  {
+    src: cohsem.src,
+    alt: "Cohsem",
+    className: "h-10 w-35",
+  },
+  {
+    src: ashokaBuildcon.src,
+    alt: "Ashoka-Buildcon Limited",
+    className: "h-10 w-35",
+  },
+  {
+    src: ascenthr.src,
+    alt: "Ascent HR Technologies",
+    className: "h-50 w-35",
+  },
+  {
+    src: avantiFinance.src,
+    alt: "Avanti Finance",
+    className: "h-12 w-35",
+  },
+  {
+    src: cognida.src,
+    alt: "Cognida",
+    className: "h-8 w-35",
+  },
+  {
+    src: dista.src,
+    alt: "Dista Technology Pvt.Ltd",
+    className: "h-8 w-35",
+  },
+  {
+    src: codemonk.src,
+    alt: "Codemonk",
+    className: "h-15 w-35",
+  },
+  {
+    src: bluekaktus.src,
+    alt: "BlueKaktus",
+    className: "h-10 w-35",
+  },
+  {
+    src: driffle.src,
+    alt: "Driffle Inc",
+    className: "h-8 w-35",
+  },
+  {
+    src: envision.src,
+    alt: "Envision",
+    className: "h-6 w-30",
+  },
+  {
+    src: indgrowth.src,
+    alt: "Indgrowth",
+    className: "h-20 w-35",
+  },
+  {
+    src: kiocl.src,
+    alt: "KIOCL Limited",
+    className: "h-10 w-35",
+  },
+  {
+    src: taghash.src,
+    alt: "#taghash",
+    className: "h-10 w-35",
+  },
+  {
+    src: zirka.src,
+    alt: "Zrika",
     className: "h-10 w-35",
   },
 ];
@@ -498,11 +591,11 @@ export default function Home() {
     <div className="w-full bg-[#060D1B]">
       {/* this is the hero section  */}
       <section
-        className="w-full  flex items-center py-14 bg-cover bg-center"
+        className="w-full xl:h-[70vh] 2xl:h-[80vh] flex items-center py-14 bg-cover bg-center"
         style={{ backgroundImage: `url(${herobackground.src})` }}
       >
         <div className="max-w-7xl w-full mx-auto px-6 sm:px-10">
-          <div className="space-y-4 text-center lg:text-left">
+          <div className="space-y-5 text-center lg:text-left">
             <p
               className="text-sm sm:text-base font-semibold text-[#0F66EA] sectionheading animate-hero-reveal uppercase"
               style={{ animationDelay: "150ms" }}
@@ -511,24 +604,24 @@ export default function Home() {
             </p>
 
             <WordReveal
-              text="CREST MEMBER & CERT-IN EMPANELLED VAPT COMPANY IN INDIA"
-              className="text-transparent font-bold bg-clip-text bg-linear-to-r from-[#E5ECF7] via-[#8FB1F4] to-[#86D7E2] max-w-[840px]"
+              text="CREST Member & CERT-In Empanelled VAPT Company - ISECURION"
+              className="mx-auto max-w-[840px] bg-linear-to-r from-[#E5ECF7] via-[#8FB1F4] to-[#86D7E2] bg-clip-text font-bold text-transparent lg:mx-0"
             ></WordReveal>
 
             <p
-              className="text-sm sm:text-base lg:text-[17px] font-medium  lg:max-w-xl leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#ACAFEE] animate-hero-reveal"
+              className="mx-auto max-w-2xl text-sm sm:text-base lg:mx-0 lg:text-[17px] font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#ACAFEE] animate-hero-reveal"
               style={{ animationDelay: "650ms" }}
             >
-              ISECURION is a CERT-In empanelled, ISO 27001:2022 certified
-              cybersecurity company and a CREST Member, accredited for
-              Penetration Testing. We help organizations anticipate threats,
-              reduce cyber risk, and build lasting resilience through VAPT,
-              cloud security, SOC 2 compliance, phishing simulation and
-              intelligent security platforms.
+              ISECURION is a CERT-In empanelled and ISO 27001:2022 certified
+              information security consulting company and a CREST Member,
+              accredited for Penetration Testing. We are fully compliant with
+              India's Digital Personal Data Protection (DPDP) Act, 2023,
+              providing outstanding service quality, innovation and research in
+              the field of Information Security and Consultancy.
             </p>
           </div>
           <div
-            className="flex flex-col justify-center lg:justify-start sm:flex-row gap-3 py-4 opacity-0 animate-hero-reveal mt-4"
+            className="flex flex-col justify-center lg:justify-start sm:flex-row gap-3 py-4 opacity-0 animate-hero-reveal mt-5"
             style={{ animationDelay: "600ms" }}
           >
             <Animation>
@@ -570,7 +663,7 @@ export default function Home() {
                 <div className="relative px-0 py-6 sm:px-6 xl:px-8 xl:py-0">
                   <div className="flex flex-col gap-1">
                     <p className="text-lg sm:text-xl lg:text-2xl font-semibold text-[#0F66EA]">
-                      50+
+                      150+
                     </p>
 
                     <p className="mt-1 lg:min-h-[56px] text-base sm:text-lg font-medium leading-7 text-[#8E8E8E]">
@@ -592,7 +685,7 @@ export default function Home() {
 
                   <div className="flex flex-col gap-1">
                     <p className="text-lg sm:text-xl lg:text-2xl font-semibold text-[#0F66EA]">
-                      1K+
+                      3K+
                     </p>
 
                     <p className="mt-1 lg:min-h-[56px] text-base sm:text-lg font-medium leading-7 text-[#999999]">
@@ -614,7 +707,7 @@ export default function Home() {
 
                   <div className="flex flex-col gap-1">
                     <p className="text-lg sm:text-xl lg:text-2xl font-semibold text-[#0F66EA]">
-                      15+
+                      10+
                     </p>
 
                     <p className="mt-1 lg:min-h-[56px] text-base sm:text-lg font-medium leading-7 text-[#999999]">
@@ -669,7 +762,10 @@ export default function Home() {
         </div>
         {/*logos */}
         <div className="pb-10 overflow-hidden">
-          <div className="flex  animate-tcar03-scroll">
+          <div
+            className="flex w-max animate-tcar03-scroll"
+            style={{ animationDuration: `${trustedCompanies.length * 3}s` }}
+          >
             {/* First set */}
             <div className="flex shrink-0 items-center gap-16 pr-16">
               {trustedCompanies.map((company, index) => (
@@ -750,24 +846,18 @@ export default function Home() {
                       className="h-full w-full object-cover transition-transform duration-800 ease-in-out group-hover:scale-115 "
                     />
                   </div>
-                  <div className="relative z-10 flex max-w-[360px] rounded-[5px] bg-linear-to-r from-[#002A69] to-[#000000] px-4 py-8">
+                  <div className="relative z-10 flex max-w-[360px] rounded-[5px] bg-linear-to-r from-[#002A69] to-[#000000] px-4 py-10 lg:py-8">
                     <div className="w-full">
-                      <h3 className="mb-3 text-base font-medium h-[20px] text-white">
+                      <h3 className="mb-3 text-base font-medium leading-5 text-white">
                         Identify Risk
                       </h3>
 
-                      <div className="flex items-center gap-3 h-[70px] ">
-                        <p className="mt-3 transition-all duration-300 group-hover:hidden text-[11px] sm:text-sm font-medium text-[#ACACAC] max-w-[252px] ">
-                          Uncover exploitable vulnerabilities through
-                          vulnerability assessment and penetration testing
-                          (VAPT) before they become business disruptions.
-                        </p>
-
+                      <div className="relative min-h-[40px]">
                         <Link
-                          href="services/vulnerability-assessment-penetration-testing"
-                          className="ml-auto flex w-[40px] shrink-0 lg:shrink items-center justify-center rounded-lg bg-[#0F66EA] px-3 py-3 text-white overflow-hidden transition-[width] duration-1000 ease-in-out group-hover:w-full group-hover:justify-between"
+                          href="/services/vulnerability-assessment-penetration-testing"
+                          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F66EA] px-3 text-white overflow-hidden transition-[width] duration-500 ease-in-out group-hover:w-full group-hover:justify-between group-focus-within:w-full group-focus-within:justify-between"
                         >
-                          <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 text-[12px] transition-all duration-200 ease-out group-hover:max-w-[250px] group-hover:opacity-100">
+                          <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 text-[12px] transition-all duration-300 group-hover:max-w-[250px] group-hover:opacity-100 group-hover:delay-150 group-focus-within:max-w-[250px] group-focus-within:opacity-100">
                             Explore VAPT & Penetration Testing
                           </span>
 
@@ -776,6 +866,12 @@ export default function Home() {
                             className="shrink-0"
                           />
                         </Link>
+
+                        <p className="relative break-words pr-14 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0 pointer-events-none text-[11px] sm:text-sm font-medium text-[#ACACAC] lg:leading-[21px]">
+                          Uncover exploitable vulnerabilities through
+                          vulnerability assessment and penetration testing
+                          (VAPT) before they become business disruptions.
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -788,24 +884,18 @@ export default function Home() {
                       className="h-full w-full object-cover group-hover:scale-115 transition-all duration-500 ease-in-out"
                     />
                   </div>
-                  <div className="relative z-10 flex max-w-md rounded-[5px] bg-linear-to-r from-[#002A69] to-[#000000] px-4 py-8">
+                  <div className="relative z-10 flex max-w-xl rounded-[5px] bg-linear-to-r from-[#002A69] to-[#000000] px-4 py-8">
                     <div className="w-full">
-                      <h3 className="mb-3 text-base font-medium h-[20px] text-white">
+                      <h3 className="mb-3 text-base font-medium leading-5 text-white">
                         Validate Continuously
                       </h3>
 
-                      <div className="flex items-center gap-3 h-[70px]">
-                        <p className="mt-3 transition-all duration-300 group-hover:hidden text-[11px] sm:text-sm font-medium max-w-[282px] text-[#ACACAC] lg:leading-[21px]">
-                          Continuously test security across web applications,
-                          mobile apps, APIs, cloud (AWS, Azure and GCP),
-                          identities and infrastructure.
-                        </p>
-
+                      <div className="relative min-h-[40px]">
                         <Link
-                          href="services/web-application-security-assessment"
-                          className="ml-auto flex w-[40px] shrink-0 lg:shrink  items-center justify-center rounded-lg bg-[#0F66EA] px-3 py-3 text-white overflow-hidden transition-[width] duration-1000 ease-in-out group-hover:w-full group-hover:justify-between"
+                          href="/services/web-application-security-assessment"
+                          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F66EA] px-3 text-white overflow-hidden transition-[width] duration-500 ease-in-out group-hover:w-full group-hover:justify-between group-focus-within:w-full group-focus-within:justify-between"
                         >
-                          <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 text-[12px] transition-all duration-200 ease-out group-hover:max-w-[250px] group-hover:opacity-100">
+                          <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 text-[12px] transition-all duration-300 group-hover:max-w-[250px] group-hover:opacity-100 group-hover:delay-150 group-focus-within:max-w-[250px] group-focus-within:opacity-100">
                             Explore Continuous Validation
                           </span>
 
@@ -814,6 +904,12 @@ export default function Home() {
                             className="shrink-0"
                           />
                         </Link>
+
+                        <p className="relative break-words pr-14 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0 pointer-events-none text-[11px] sm:text-sm font-medium text-[#ACACAC] lg:leading-[21px]">
+                          Continuously test security across web applications,
+                          mobile apps, APIs, cloud (AWS, Azure and GCP),
+                          identities and infrastructure.
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -832,21 +928,16 @@ export default function Home() {
                   </div>
                   <div className="relative z-10 flex max-w-md rounded-md bg-linear-to-r from-[#002A69] to-[#000000] px-4 py-8">
                     <div className="w-full">
-                      <h3 className="mb-4 text-base font-medium h-[20px] text-white">
+                      <h3 className="mb-3 text-base font-medium leading-5 text-white">
                         Strengthen Defenses
                       </h3>
 
-                      <div className="flex items-center gap-3 h-[60px]">
-                        <p className="mt-3 transition-all duration-300 group-hover:hidden text-[11px] sm:text-sm max-w-[235px] font-medium text-[#ACACAC] lg:leading-[21px]">
-                          Red team assessment and AI-augmented red teaming that
-                          transform findings into measurable resilience.
-                        </p>
-
+                      <div className="relative min-h-[40px]">
                         <Link
-                          href="services/red-team-assessment"
-                          className="ml-auto flex w-[40px] items-center justify-center rounded-lg bg-[#0F66EA] px-3 py-3 text-white overflow-hidden transition-[width] duration-1000 ease-in-out group-hover:w-full group-hover:justify-between"
+                          href="/services/red-team-assessment"
+                          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F66EA] px-3 text-white overflow-hidden transition-[width] duration-500 ease-in-out group-hover:w-full group-hover:justify-between group-focus-within:w-full group-focus-within:justify-between"
                         >
-                          <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 text-[12px] transition-all duration-200 ease-out group-hover:max-w-[250px] group-hover:opacity-100">
+                          <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 text-[12px] transition-all duration-300 group-hover:max-w-[250px] group-hover:opacity-100 group-hover:delay-150 group-focus-within:max-w-[250px] group-focus-within:opacity-100">
                             Explore Offensive Security
                           </span>
 
@@ -855,11 +946,16 @@ export default function Home() {
                             className="shrink-0"
                           />
                         </Link>
+
+                        <p className="relative break-words pr-14 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0 pointer-events-none text-[11px] sm:text-sm font-medium text-[#ACACAC] lg:leading-[21px]">
+                          Red team assessment and AI-augmented red teaming that
+                          transform findings into measurable resilience.
+                        </p>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div className="relative group bg-cover bg-center flex-2 min-h-[350px] flex flex-col justify-end rounded-xl p-4 cursor-pointer group overflow-hidden">
+                <div className="relative group bg-cover bg-center flex-2 min-h-[350px] flex flex-col justify-end rounded-xl p-4  cursor-pointer group overflow-hidden">
                   <div className="absolute inset-0">
                     <Image
                       src={buildtrust}
@@ -867,23 +963,18 @@ export default function Home() {
                       className="h-full w-full object-cover group-hover:scale-115 transition-all duration-500 ease-in-out"
                     />
                   </div>
-                  <div className="relative z-10 flex max-w-[370px] rounded-md bg-linear-to-l to-[#002A69] from-[#000000] px-4 py-8">
+                  <div className="relative z-10 flex max-w-[370px] rounded-md bg-linear-to-l to-[#002A69] from-[#000000] px-4 py-10 lg:py-8">
                     <div className="w-full">
-                      <h3 className="mb-3 text-base font-medium h-[20px] text-white">
+                      <h3 className="mb-3 text-base font-medium leading-5 text-white">
                         Build Trust
                       </h3>
 
-                      <div className="flex items-center gap-3 h-[60px]">
-                        <p className="mt-4 transition-all duration-300 group-hover:hidden text-[11px] sm:text-sm  font-medium text-[#ACACAC] lg:leading-[21px] max-w-[282px]">
-                          SOC 2, ISO 27001 and DPDP Act compliance that protects
-                          business continuity and strengthens customer trust.
-                        </p>
-
+                      <div className="relative min-h-[40px]">
                         <Link
-                          href="services/soc-2-compliance"
-                          className="ml-auto flex w-[40px] shrink-0 lg:shrink items-center justify-center rounded-lg bg-[#0F66EA] px-3 py-3 text-white overflow-hidden transition-[width] duration-1000 ease-in-out group-hover:w-full group-hover:justify-between"
+                          href="/services/soc-2-compliance"
+                          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F66EA] px-3 text-white overflow-hidden transition-[width] duration-500 ease-in-out group-hover:w-full group-hover:justify-between group-focus-within:w-full group-focus-within:justify-between"
                         >
-                          <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 text-[12px] transition-all duration-200 ease-out group-hover:max-w-[250px] group-hover:opacity-100">
+                          <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 text-[12px] transition-all duration-300 group-hover:max-w-[250px] group-hover:opacity-100 group-hover:delay-150 group-focus-within:max-w-[250px] group-focus-within:opacity-100">
                             Explore Compliance & Trust
                           </span>
 
@@ -892,6 +983,11 @@ export default function Home() {
                             className="shrink-0"
                           />
                         </Link>
+
+                        <p className="relative break-words pr-14 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0 pointer-events-none text-[11px] sm:text-sm font-medium text-[#ACACAC] lg:leading-[21px]">
+                          SOC 2, ISO 27001 and DPDP Act compliance that protects
+                          business continuity and strengthens customer trust.
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -1291,11 +1387,11 @@ export default function Home() {
           <Animation>
             <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
               {[
-                { value: "50+", label: "Enterprise Customers" },
-                { value: "1K+", label: "Projects Completed" },
+                { value: "150+", label: "Enterprise Customers" },
+                { value: "3K+", label: "Projects Completed" },
                 { value: "500+", label: "Start Up Companies" },
                 { value: "5", label: "of the Top 10 Global Tech Companies" },
-                { value: "40+", label: "Fintech & Healthcare Companies" },
+                { value: "75+", label: "Fintech & Healthcare Companies" },
               ].map((item, index) => (
                 <AnimatedCard
                   key={index}
@@ -1392,16 +1488,21 @@ export default function Home() {
             {mapMarkers.map((marker) => (
               <div
                 key={marker.id}
-                className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+                className="group absolute z-10 -translate-x-1/2 -translate-y-1/2"
                 style={{ left: marker.x, top: marker.y }}
               >
                 <span
-                  className={`block rounded-full ${
+                  className={`block cursor-pointer rounded-full ${
                     marker.type === "blue"
                       ? "h-3.5 w-3.5 bg-[#2563EB] shadow-[0_0_12px_5px_#2563EB80]"
                       : "h-2.5 w-2.5 bg-[#EF5350] shadow-[0_0_8px_3px_#EF535080]"
                   }`}
                 />
+
+                {/* Tooltip */}
+                <div className="pointer-events-none invisible absolute bottom-full left-1/2 z-30 mb-3 -translate-x-1/2 whitespace-nowrap rounded-md border border-[#FFFFFF1F] bg-[#121828] px-4 py-2 text-sm font-medium text-white opacity-0 shadow-lg transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                  {marker.country}
+                </div>
               </div>
             ))}
           </div>
@@ -1421,7 +1522,7 @@ export default function Home() {
               <div className="mx-auto flex w-full max-w-[550px] items-center gap-4 px-3 py-1">
                 <span className="h-px flex-1 bg-linear-to-r to-[#FFFFFFE3] from-[#DADADA0A]" />
 
-                <p className=" text-base sm:text-lg font-medium text-[#D9D9D9] uppercase">
+                <p className="whitespace-nowrap text-base sm:text-lg font-medium text-[#D9D9D9] uppercase">
                   Recognition and Certifications
                 </p>
 
@@ -1485,10 +1586,10 @@ export default function Home() {
                   className="relative z-10 w-[120px] sm:w-[150px]"
                 />
 
-                <Icon
+                {/* <Icon
                   icon="line-md:star-twotone"
                   className="absolute left-1/2 top-1/2 z-20 h-[100px] w-[100px] -translate-x-1/2 -translate-y-1/2 text-[#0F66EA33] sm:h-[150px] sm:w-[150px]"
-                />
+                /> */}
 
                 <img
                   src={iso90001.src}

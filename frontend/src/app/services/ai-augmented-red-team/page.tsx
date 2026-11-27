@@ -13,7 +13,7 @@ import airedteaming from "../../../assets/services/ai-redteaming.png";
 import Image from "next/image";
 import FAQSection from "../../../components/sections/FAQSection";
 
-import { aiAugamented } from "../../../services/api/contact";
+import { aiaugmented } from "../../../services/api/contact";
 import { toast } from "react-toastify";
 import { useRef, useState } from "react";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
@@ -369,7 +369,7 @@ const aiRedTeamAssessmentFAQs = [
   },
 ];
 
-function AiAugamentedRedTeam() {
+function AiaugmentedRedTeam() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [loading, setLoading] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
@@ -385,7 +385,7 @@ function AiAugamentedRedTeam() {
   const submit = async (data: ContactFormData) => {
     setLoading(true);
     try {
-      const response = await aiAugamented({ ...data, turnstileToken });
+      const response = await aiaugmented({ ...data, turnstileToken });
       if (response.status === 200) {
         toast.success(response.message);
         reset();
@@ -428,7 +428,7 @@ function AiAugamentedRedTeam() {
                 style={{ animationDelay: "750ms" }}
               >
                 ISECURION's AI-Augmented Red Team goes beyond traditional network and human-focused red teaming to test the attack paths that matter now: AI supply chain compromise, LLM and agent exploitation, deepfake-driven social engineering, and AI-accelerated reconnaissance. Delivered by CERT-In empanelled red team specialists with dedicated AI/ML security expertise to enterprises across the United States, United Kingdom, Europe, the GCC, Singapore, Australia, and India,
-                remotely or on-site. Available as a standalone engagement or as an add-on module to your existing VAPT/RTaaS retainer..
+                remotely or on-site. Available as a standalone engagement or as an add-on module to your existing VAPT/RTaaS retainer.
               </p>
               <p
                 className="text-base sm:text-lg leading-7.5 md:leading-8 text-[#D1D1D1] animate-hero-reveal"
@@ -640,7 +640,6 @@ function AiAugamentedRedTeam() {
                 {/* Captcha */}
                 <div className="mt-7">
                   <div className="flex items-center gap-3">
-                    <p className="text-sm font-medium text-white">Captcha</p>
 
                     <Turnstile
                       ref={turnstileRef}
@@ -1130,4 +1129,4 @@ function AiAugamentedRedTeam() {
   );
 }
 
-export default AiAugamentedRedTeam;
+export default AiaugmentedRedTeam;
