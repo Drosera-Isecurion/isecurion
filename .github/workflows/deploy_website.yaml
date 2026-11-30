@@ -77,10 +77,8 @@ jobs:
 
           echo "GitHub SSH known_hosts configured"
 
-      # ================================================
       # Run Deployment
-      # ================================================
-      #fixing issue with deployment script execution
+
       - name: Deploy ISECURION Production Website
         run: |
           set -e
