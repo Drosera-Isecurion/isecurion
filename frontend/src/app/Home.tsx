@@ -591,7 +591,7 @@ export default function Home() {
     <div className="w-full bg-[#060D1B]">
       {/* this is the hero section  */}
       <section
-        className="w-full xl:h-[70vh] 2xl:h-[80vh] flex items-center py-14 bg-cover bg-center"
+        className="w-full  flex items-center py-14 bg-cover bg-center"
         style={{ backgroundImage: `url(${herobackground.src})` }}
       >
         <div className="max-w-7xl w-full mx-auto px-6 sm:px-10">
