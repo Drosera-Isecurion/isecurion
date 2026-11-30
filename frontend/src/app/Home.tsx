@@ -35,7 +35,7 @@ import continuousvalidation from "../assets/home/continuousvalidattion.png";
 import defence from "../assets/home/defence.png";
 import buildtrust from "../assets/home/buildtrust.png";
 
-import vulnytics from "../assets/home/vulnytics1.png";
+import vulnytics from "../assets/home/vulnyticsone.png";
 import lms from "../assets/home/lms.svg";
 import drosera from "../assets/home/droseradashboard.svg";
 
@@ -589,9 +589,8 @@ const homeFAQs = [
 export default function Home() {
   return (
     <div className="w-full bg-[#060D1B]">
-      {/* this is the hero section  */}
       <section
-        className="w-full  flex items-center py-14 bg-cover bg-center"
+        className="flex w-full items-center bg-cover bg-center bg-no-repeat py-12 sm:py-14 lg:py-16 xl:min-h-[70vh] 2xl:min-h-[80vh]"
         style={{ backgroundImage: `url(${herobackground.src})` }}
       >
         <div className="max-w-7xl w-full mx-auto px-6 sm:px-10">
@@ -617,38 +616,51 @@ export default function Home() {
               accredited for Penetration Testing. We are fully compliant with
               India's Digital Personal Data Protection (DPDP) Act, 2023,
               providing outstanding service quality, innovation and research in
-              the field of Information Security and Consultancy.
+              the field of Information Security and Consultancy. ISECURION is a
+              CERT-In empanelled and ISO 27001:2022 certified information
+              security consulting company and a CREST Member, accredited for
+              Penetration Testing. We are fully compliant with India's Digital
+              Personal Data Protection (DPDP) Act, 2023, providing outstanding
+              service quality, innovation and research in the field of
+              Information Security and Consultancy.
             </p>
           </div>
-          <div
-            className="flex flex-col justify-center lg:justify-start sm:flex-row gap-3 py-4 opacity-0 animate-hero-reveal mt-5"
-            style={{ animationDelay: "600ms" }}
-          >
-            <Animation>
-              <button
-                className="flex items-center justify-center gap-3 py-3 px-5 text-base font-medium cursor-pointer rounded-[10px] text-[#FFFFFF] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] border-2 border-[#3263B1] animate-hero-reveal"
-                style={{ animationDelay: "1200ms" }}
+
+          {/* Buttons */}
+          <div className="mx-auto mt-5 flex w-full max-w-[360px] flex-col gap-3 py-4 sm:mx-0 sm:max-w-none sm:flex-row sm:justify-center lg:justify-start ">
+            {/* <Link
+              href="/company/contact"
+              className="animate-hero-reveal flex cursor-pointer items-center justify-center gap-3 rounded-[10px] border-2 border-[#3263B1] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] px-5 py-3 text-base font-medium text-white transition-all duration-200 hover:brightness-110"
+              style={{ animationDelay: "1200ms" }}
+            >
+              Schedule a Consultation
+              <Icon icon="mdi:arrow-right" width={20} />
+            </Link> */}
+            <div
+              className="animate-hero-reveal"
+              style={{ animationDelay: "1200ms" }}
+            >
+              <Link
+                href="/company/contact"
+                className="flex items-center justify-center gap-3 rounded-[10px] border-2 border-[#3263B1] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] px-5 py-3 text-base font-medium text-white transition-all duration-200 hover:brightness-120"
               >
-                <Link href="/company/contact">Schedule a Consultation </Link>
-                <span>
-                  <Icon icon="mdi:arrow-right" width={20} />
-                </span>
-              </button>
-            </Animation>
-            <Animation>
-              <button
-                onClick={() =>
-                  document
-                    .getElementById("services")
-                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
-                }
-                className="flex items-center justify-center gap-3 py-3 px-5 text-base font-medium cursor-pointer text-white rounded-lg border border-[#FFFFFF29] animate-hero-reveal"
-                style={{ animationDelay: "1800ms" }}
-              >
-                <span></span>
-                Explore services ›
-              </button>
-            </Animation>
+                Schedule a Consultation
+                <Icon icon="mdi:arrow-right" width={20} />
+              </Link>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                document
+                  .getElementById("services")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }
+              className="animate-hero-reveal flex cursor-pointer items-center justify-center gap-3 rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white shadow-[0_6px_20px_rgba(45,100,180,0.25)] transition-all duration-200 hover:brightness-110"
+              style={{ animationDelay: "1800ms" }}
+            >
+              Explore services ›
+            </button>
           </div>
         </div>
       </section>
@@ -1197,7 +1209,7 @@ export default function Home() {
                     <img
                       src={vulnytics.src}
                       alt="vulnytics"
-                      className="w-full translate-x-[8%] translate-y-[8%] rounded-none transition-all duration-700 ease-in-out group-hover:translate-x-[3%] group-hover:translate-y-[2%] group-hover:rounded-4xl"
+                      className="w-full translate-x-[8%] translate-y-[8%] rounded-none transition-all duration-700 ease-in-out group-hover:translate-x-[3%] group-hover:translate-y-[4%] group-hover:rounded-4xl"
                     />
                   </div>
                 </div>
@@ -1267,7 +1279,7 @@ export default function Home() {
                     <img
                       src={drosera.src}
                       alt="Drosera"
-                      className="w-full translate-x-[8%] translate-y-[8%] rounded-none transition-all duration-700 ease-in-out group-hover:translate-x-[3%] group-hover:translate-y-[2%] group-hover:rounded-4xl"
+                      className="w-full translate-x-[8%] translate-y-[8%] rounded-none transition-all duration-700 ease-in-out group-hover:translate-x-[3%] group-hover:translate-y-[3%] group-hover:rounded-4xl"
                     />
                   </div>
                 </div>
@@ -1335,7 +1347,7 @@ export default function Home() {
                     <img
                       src={lms.src}
                       alt="LMS (Learning Management Sysytem)"
-                      className="w-full translate-x-[8%] translate-y-[8%] rounded-none transition-all duration-700 ease-in-out group-hover:translate-x-[3%] group-hover:translate-y-[2%] group-hover:rounded-4xl"
+                      className="w-full translate-x-[8%] translate-y-[8%] rounded-none transition-all duration-700 ease-in-out group-hover:translate-x-[3%] group-hover:translate-y-[3%] group-hover:rounded-4xl"
                     />
                   </div>
                 </div>
@@ -1439,7 +1451,7 @@ export default function Home() {
             </p>
 
             {/* Country Tabs */}
-            <div className="mt-6 flex w-full min-w-0 items-center gap-2 overflow-x-auto whitespace-nowrap pb-2 scrollbar-hide sm:gap-3 lg:max-w-full lg:gap-2">
+            <div className="mt-6 flex w-full flex-wrap items-center gap-x-2 gap-y-3 sm:gap-x-3 lg:max-w-full lg:gap-x-2">
               {/* India - Active Country */}
               <div className="flex shrink-0 items-center gap-2 rounded-full bg-[#F1F5FF] px-3 py-2 text-sm font-medium text-[#111827]">
                 <span className="relative flex h-3 w-3 items-center justify-center">
@@ -1451,7 +1463,6 @@ export default function Home() {
 
               <span className="h-6 w-px shrink-0 bg-[#88888880]" />
 
-              {/* Other Countries */}
               {[
                 "USA",
                 "UK",
@@ -1467,7 +1478,7 @@ export default function Home() {
                   </span>
 
                   {index !== 6 && (
-                    <span className="h-6 w-px shrink-0 bg-[#787891]" />
+                    <span className="hidden h-6 w-px shrink-0 bg-[#787891] sm:block" />
                   )}
                 </React.Fragment>
               ))}
