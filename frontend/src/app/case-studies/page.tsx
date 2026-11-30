@@ -8,6 +8,7 @@ import hero from "../../assets/casestudies/Hero.svg";
 import client1 from "../../assets/casestudies/client1.png";
 import client2 from "../../assets/casestudies/client2.png";
 import client3 from "../../assets/casestudies/client3.png";
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 const filters = [
   "All",
@@ -22,7 +23,7 @@ const filters = [
 
 function CaseStudies() {
   const [selectedCategory, setSelectedCategory] = useState("All");
-
+  const [isLoading, setIsLoading] = useState(true);
   const [caseStudies, setCaseStudies] = useState<any[]>([]);
 
   const filteredCaseStudies =
@@ -44,6 +45,8 @@ function CaseStudies() {
       }
     } catch (error) {
       console.error("Error fetching case studies:", error);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -124,16 +127,28 @@ function CaseStudies() {
           </div>
           {/* cards  */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mt-10">
-            {filteredCaseStudies.map((item, index) => (
+            {isLoading ? (
+              <div
+                className="col-span-full flex flex-col items-center justify-center gap-4 py-16 text-[#D1D1D1]"
+                role="status"
+              >
+                <span
+                  className="h-10 w-10 animate-spin rounded-full border-4 border-[#D1D1D1]/20 border-t-[#0F66EA]"
+                  aria-hidden="true"
+                />
+                <p>Loading case studies...</p>
+              </div>
+            ) : (
+              filteredCaseStudies.map((item, index) => (
               <div
                 key={item.id || index}
                 className="relative flex flex-col overflow-hidden rounded-xl"
               >
                 {/* Featured Image */}
                 <div className="relative w-full h-[250px] overflow-hidden">
-                  {item.featuredImage?.imageData && (
+                  {item.featuredImage?.url && (
                     <Image
-                      src={item.featuredImage.imageData}
+                      src={`${API_URL}${item.featuredImage.url}`}
                       width={500}
                       height={300}
                       alt={item.featuredImage.alt || item.title}
@@ -191,7 +206,8 @@ function CaseStudies() {
                   </div>
                 </div>
               </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       </section>
