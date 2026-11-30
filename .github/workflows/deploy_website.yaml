@@ -1,0 +1,113 @@
+name: CI/CD Deployment for ISECURION Production Website
+
+on:
+  push:
+    branches:
+      - Production
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy Production Website
+    runs-on: self-hosted
+
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+      CONTACT_RECEIVER_EMAIL: ${{ secrets.CONTACT_RECEIVER_EMAIL }}
+      TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+      NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+      
+
+    steps:
+
+      # ================================================
+      # Checkout Repository
+      # ================================================
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          ref: Production
+          token: ${{ secrets.PHISHING_PERSONAL_GITHUB_TOKEN }}
+
+
+      # ================================================
+      # Verify Repository
+      # ================================================
+      - name: Verify Repository
+        run: |
+          set -e
+
+          echo "=========================================="
+          echo " Repository Checkout Verification"
+          echo "=========================================="
+
+          echo "Working directory:"
+          pwd
+
+          echo ""
+          echo "Current branch:"
+          git branch --show-current
+
+          echo ""
+          echo "Latest commit:"
+          git log -1 --oneline
+
+          echo ""
+          echo "Repository checkout successful"
+
+      # ================================================
+      # Configure SSH
+      # ================================================
+      - name: Configure GitHub SSH
+        run: |
+          set -e
+
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          ssh-keyscan -H github.com >> ~/.ssh/known_hosts
+
+          chmod 644 ~/.ssh/known_hosts
+
+          echo "GitHub SSH known_hosts configured"
+
+      # ================================================
+      # Run Deployment
+      # ================================================
+      #fixing issue with deployment script execution
+      - name: Deploy ISECURION Production Website
+        run: |
+          set -e
+
+          echo "=========================================="
+          echo " Starting Website Deployment"
+          echo "=========================================="
+
+          DEPLOY_SCRIPT="/home/devops/deploy_website.sh"
+
+          if [ ! -f "$DEPLOY_SCRIPT" ]; then
+            echo "Deployment script not found:"
+            echo "$DEPLOY_SCRIPT"
+            exit 1
+          fi
+
+          if [ ! -x "$DEPLOY_SCRIPT" ]; then
+            echo "Deployment script is not executable."
+            echo "Adding execute permission..."
+            chmod +x "$DEPLOY_SCRIPT"
+          fi
+
+          echo "Deployment script found"
+          echo "Executing deployment..."
+
+          bash "$DEPLOY_SCRIPT"
+
+          echo "=========================================="
+          echo " Deployment Completed Successfully"
+          echo "=========================================="
