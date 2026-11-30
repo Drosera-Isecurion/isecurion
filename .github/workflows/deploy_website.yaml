@@ -61,9 +61,9 @@ jobs:
           echo ""
           echo "Repository checkout successful"
 
-      # ================================================
+
       # Configure SSH
-      # ================================================
+
       - name: Configure GitHub SSH
         run: |
           set -e
