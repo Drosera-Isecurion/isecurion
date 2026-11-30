@@ -1,3 +1,4 @@
+
 import type { PayloadHandler } from 'payload'
 
 export const getAllCaseStudies: PayloadHandler = async (req) => {
@@ -18,12 +19,25 @@ export const getAllCaseStudies: PayloadHandler = async (req) => {
       result.docs.map(async (item) => {
         const relationship = item.featuredImage
 
-        const imageId =
-          typeof relationship === 'string'
-            ? relationship
-            : relationship && typeof relationship === 'object'
-              ? relationship.id
-              : null
+        let imageId: string | null = null
+
+        if (typeof relationship === 'string') {
+          imageId = relationship
+        } else if (relationship && typeof relationship === 'object') {
+          const rel = relationship as {
+            id?: string
+            _id?: string | { toString(): string }
+            toHexString?: () => string
+          }
+
+          if (rel.id) {
+            imageId = String(rel.id)
+          } else if (rel.toHexString) {
+            imageId = rel.toHexString()
+          } else if (rel._id) {
+            imageId = String(rel._id)
+          }
+        }
 
         let featuredImage = null
 
@@ -44,8 +58,17 @@ export const getAllCaseStudies: PayloadHandler = async (req) => {
               imageData: media.imageData,
             }
           } catch (error) {
-            console.error(`Media not found for case study: ${item.title}`, error)
+            console.error(
+              `Media not found for case study: ${item.title}`,
+              'Media ID:',
+              imageId,
+              error,
+            )
           }
+        } else {
+          console.warn(
+            `No featured image ID found for case study: ${item.title}`,
+          )
         }
 
         return {
