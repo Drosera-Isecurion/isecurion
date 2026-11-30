@@ -89,7 +89,7 @@ jobs:
           echo " Starting Website Deployment"
           echo "=========================================="
 
-          DEPLOY_SCRIPT="/home/devops/deploy_website.sh"
+          DEPLOY_SCRIPT="/home/isecurionusr/deploy_website.sh"
 
           if [ ! -f "$DEPLOY_SCRIPT" ]; then
             echo "Deployment script not found:"
