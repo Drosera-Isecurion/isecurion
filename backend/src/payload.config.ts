@@ -26,6 +26,7 @@ import {
   ciraAuditEndpoint,
   soc2ComplianceEndpoint,
   doraComplianceEndpoint,
+  mcpEndpoint,
 } from './app/api/contact/contact.endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -56,6 +57,7 @@ export default buildConfig({
     ciraAuditEndpoint,
     soc2ComplianceEndpoint,
     doraComplianceEndpoint,
+    mcpEndpoint,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

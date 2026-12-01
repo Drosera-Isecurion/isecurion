@@ -1,4 +1,3 @@
-
 "use client";
 
 import { ReactNode, useState } from "react";
@@ -35,10 +34,9 @@ export default function FAQSection({
   return (
     <section className="bg-[#050B18]">
       <div
-        className={`mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 ${isInsight
-            ? "py-12 sm:py-16 lg:py-20"
-            : "py-16 lg:py-20"
-          }`}
+        className={`mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 ${
+          isInsight ? "py-12 sm:py-16 lg:py-20" : "py-16 lg:py-20"
+        }`}
       >
         {/* FAQ HEADER */}
         <Animation>
@@ -67,10 +65,11 @@ export default function FAQSection({
 
             {description && (
               <p
-                className={`sectionDescription mt-3 text-[#D1D1D1] ${isInsight
+                className={`sectionDescription mt-3 text-[#D1D1D1] ${
+                  isInsight
                     ? "max-w-[670px] text-left"
                     : "mx-auto max-w-[670px]"
-                  }`}
+                }`}
               >
                 {description}
               </p>
@@ -81,10 +80,11 @@ export default function FAQSection({
         {/* FAQ LIST */}
         <Animation>
           <div
-            className={`mx-auto ${isInsight
+            className={`mx-auto ${
+              isInsight
                 ? "mt-8 w-full space-y-3 sm:mt-10 lg:mt-12"
                 : "mt-12 max-w-[1020px] space-y-4"
-              }`}
+            }`}
           >
             {faqs.map((faq, index) => {
               const isOpen = openFaq === index;
@@ -100,13 +100,13 @@ export default function FAQSection({
                     onClick={() => toggleFaq(index)}
                     aria-expanded={isOpen}
                     aria-controls={`faq-answer-${index}`}
-                    className="flex min-h-[50px] w-full cursor-pointer items-stretch justify-between text-left"
+                    className="flex  w-full cursor-pointer items-stretch justify-between text-left"
                   >
                     <span className="flex flex-1 items-center px-4 py-3 text-[13px] leading-relaxed text-white sm:px-4 sm:text-sm">
                       {faq.question}
                     </span>
 
-                    <span className="flex h-[50px] w-[46px] shrink-0 items-center justify-center bg-[#171E2A] text-xl font-light text-white sm:w-[54px]">
+                    <span className="flex sm:h-[50px] w-[46px] shrink-0 items-center justify-center bg-[#171E2A] text-xl font-light text-white sm:w-[54px]">
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>

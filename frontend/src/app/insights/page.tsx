@@ -18,24 +18,24 @@ const insights = [
       "A practical guide for engineering, security and compliance teams on securing Model Context Protocol (MCP) servers, the privileged interfaces that let AI assistants and agents read files, query databases, call APIs and trigger workflows. Covers the main MCP risks, how an MCP server penetration test works, what Indian regulations and global standards expect, and how to prepare, from ISECURION, a CREST-accredited and CERT-In empanelled team.",
     url: "mcp-server-penetration-testing-india",
   },
-  // {
-  //   img: penetrationtestingusa,
-  //   datePublished: "November 12, 2026",
-  //   title:
-  //     "Penetration Testing Services in the USA: CREST-Accredited, Human-Led and Audit-Ready",
-  //   description:
-  //     "CREST-accredited testing for US companies that must hand an auditor, a regulator or a customer a dated, credible report. ISECURION tests web apps, APIs, mobile apps, cloud accounts and networks, then writes findings your engineers can act on and your SOC 2 auditors, bank partners and enterprise buyers can accept.",
-  //   url: "penetration-testing-vapt-services-usa",
-  // },
-  // {
-  //   img: penetrationtestinguk,
-  //   datePublished: "November 12, 2026",
-  //   title:
-  //     "Penetration Testing Services in the UK: CREST-Accredited, Human-Led and AI-Assisted",
-  //   description:
-  //     "CREST-accredited penetration testing for UK firms that must satisfy regulators, auditors and enterprise customers. ISECURION tests web applications, APIs, mobile apps, cloud estates and networks, with hands-on testers supported by tooling and AI, and gives engineers findings they can reproduce and fix.",
-  //   url: "/penetration-testing-vapt-services-uk",
-  // },
+  {
+    img: penetrationtestingusa,
+    datePublished: "November 12, 2026",
+    title:
+      "Penetration Testing Services in the USA: CREST-Accredited, Human-Led and Audit-Ready",
+    description:
+      "CREST-accredited testing for US companies that must hand an auditor, a regulator or a customer a dated, credible report. ISECURION tests web apps, APIs, mobile apps, cloud accounts and networks, then writes findings your engineers can act on and your SOC 2 auditors, bank partners and enterprise buyers can accept.",
+    url: "penetration-testing-vapt-services-usa",
+  },
+  {
+    img: penetrationtestinguk,
+    datePublished: "November 12, 2026",
+    title:
+      "Penetration Testing Services in the UK: CREST-Accredited, Human-Led and AI-Assisted",
+    description:
+      "CREST-accredited penetration testing for UK firms that must satisfy regulators, auditors and enterprise customers. ISECURION tests web applications, APIs, mobile apps, cloud estates and networks, with hands-on testers supported by tooling and AI, and gives engineers findings they can reproduce and fix.",
+    url: "/penetration-testing-vapt-services-uk",
+  },
   // {
   //   img: penetrationtestinggcc,
   //   datePublished: "November 11, 2026",

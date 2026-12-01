@@ -15,7 +15,7 @@ import SOC2_CTA from "../../../components/sections/SOC2_CTA";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import { socCompliance } from "../../../services/api/contact";
+import { mcpCompliance } from "../../../services/api/contact";
 import { desc, div } from "framer-motion/m";
 import { motion } from "framer-motion";
 
@@ -264,29 +264,26 @@ const versus = [
   {
     when: "Core question",
     case: "Can an attacker break the application or infrastructure?",
-    happened:
-      "Can an attacker make the model misbehave?",
+    happened: "Can an attacker make the model misbehave?",
     lesson: "Can an attacker make the model's tools do harm?",
   },
   {
     when: "Typical targets",
     case: "Web apps, APIs, networks, cloud",
-    happened:
-      "Chatbots, prompts, guardrails",
+    happened: "Chatbots, prompts, guardrails",
     lesson: "MCP servers, clients, tool schemas, OAuth flows, agent workflows",
   },
   {
     when: "Typical findings",
     case: "Injection, broken access control, misconfiguration",
-    happened:
-      "Jailbreaks, data leakage, unsafe outputs",
-    lesson: "Tool abuse, token misuse, poisoned tools, cross-tenant exposure, agent-driven privilege escalation",
+    happened: "Jailbreaks, data leakage, unsafe outputs",
+    lesson:
+      "Tool abuse, token misuse, poisoned tools, cross-tenant exposure, agent-driven privilege escalation",
   },
   {
     when: "Use it when",
     case: "Always, for the surrounding stack",
-    happened:
-      "You care about model behaviour and safety",
+    happened: "You care about model behaviour and safety",
     lesson: "An AI can call tools or reach your data",
   },
 ];
@@ -467,7 +464,6 @@ const globalMarkets = [
   },
 ];
 
-
 const faqs = [
   {
     question: "What is MCP server penetration testing?",
@@ -475,7 +471,8 @@ const faqs = [
       "MCP server penetration testing is a hands-on security assessment of Model Context Protocol servers, the clients that connect to them and the AI workflows around them. Testers try to abuse authentication, authorisation, tool inputs, tool descriptions and agent behaviour to show how an attacker could reach data or systems the AI is allowed to touch.",
   },
   {
-    question: "How is an MCP pentest different from normal VAPT or LLM red teaming?",
+    question:
+      "How is an MCP pentest different from normal VAPT or LLM red teaming?",
     answer:
       "Traditional VAPT tests the application and infrastructure around a system. LLM red teaming tests model behaviour such as jailbreaks. An MCP pentest sits between them: it tests the tool layer that turns model output into real actions, including OAuth flows, tool permissions, injection in tool code, tool poisoning and cross-server trust. Most programmes need all three.",
   },
@@ -496,7 +493,8 @@ const faqs = [
   },
   {
     question: "What does the MCP specification say about security?",
-    answer: "The MCP specification defines an authorisation model for HTTP transports based on OAuth 2.1 and treats MCP servers as OAuth resource servers. Its security best practices page covers confused deputy attacks, token passthrough, which it forbids, session hijacking and related risks. Authorisation is optional in the specification, so many servers ship without it, and the spec cannot guarantee that a particular server implements its controls correctly. That is what a pentest verifies.",
+    answer:
+      "The MCP specification defines an authorisation model for HTTP transports based on OAuth 2.1 and treats MCP servers as OAuth resource servers. Its security best practices page covers confused deputy attacks, token passthrough, which it forbids, session hijacking and related risks. Authorisation is optional in the specification, so many servers ship without it, and the spec cannot guarantee that a particular server implements its controls correctly. That is what a pentest verifies.",
   },
   {
     question: "What are the most common MCP vulnerabilities?",
@@ -505,7 +503,8 @@ const faqs = [
   },
   {
     question: "What is the OWASP MCP Top 10?",
-    answer: "The OWASP MCP Top 10 is OWASP's first dedicated list of risks for Model Context Protocol implementations. It is still a beta project, so it works best as a reference alongside the OWASP Top 10 for LLM Applications and the OWASP Top 10 for Agentic Applications, not as a final standard.",
+    answer:
+      "The OWASP MCP Top 10 is OWASP's first dedicated list of risks for Model Context Protocol implementations. It is still a beta project, so it works best as a reference alongside the OWASP Top 10 for LLM Applications and the OWASP Top 10 for Agentic Applications, not as a final standard.",
   },
   {
     question: "How long does an MCP server pentest take and what do I receive?",
@@ -517,7 +516,6 @@ const faqs = [
     answer:
       "Yes, with agreed rules of engagement. We normally test against a staging environment with realistic data and permissions, and use carefully controlled, read-only or sandboxed actions when production testing is unavoidable, because an agent with live tool access can change real data.",
   },
-
 ];
 
 const ourServices = [
@@ -553,7 +551,6 @@ const ourServices = [
       "Keep an inventory of approved servers, and block unknown ones",
     ],
   },
-
 ];
 
 const businessImpact = [
@@ -561,37 +558,31 @@ const businessImpact = [
     title: "Independent accreditation",
     description:
       "Is the provider CREST accredited for penetration testing, and CERT-In empanelled for audit work?",
-    background: "bg-[#080D1B]",
   },
   {
     title: "MCP-specific method",
     description:
       "Can they show how they test OAuth flows, tool poisoning and cross-server risk, not only a generic web test?",
-    background: "bg-[#08142D]",
   },
   {
     title: "Manual depth",
     description:
       "Are findings human-validated with proof-of-concept evidence, rather than scanner output?",
-    background: "bg-gradient-to-b from-[#0FEADB] to-[#000000A6]",
   },
   {
     title: "Safe execution",
     description:
       "Will they agree rules of engagement for agents that have live tool access?",
-    background: "bg-gradient-to-b from-[#0FEADB] to-[#000000A6]",
   },
   {
     title: "Useful output",
     description:
       "Are fixes developer-friendly, is a retest included, and are findings mapped to the frameworks you report against?",
-    background: "bg-[#071126]",
   },
   {
     title: "Data handling",
     description:
       "Where are your data and test evidence stored, and who can access them?",
-    background: "bg-[#080D1B]",
   },
 ];
 
@@ -677,7 +668,6 @@ function CheckIcon() {
 }
 
 export default function McpPentestHero() {
-
   const [turnstileToken, setTurnstileToken] = useState("");
   const [loading, setLoading] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
@@ -693,7 +683,7 @@ export default function McpPentestHero() {
   const submit = async (data: ContactFormData) => {
     setLoading(true);
     try {
-      const response = await socCompliance({ ...data, turnstileToken });
+      const response = await mcpCompliance({ ...data, turnstileToken });
       if (response.status === 200) {
         toast.success(response.message);
         reset();
@@ -705,7 +695,7 @@ export default function McpPentestHero() {
     } catch (error) {
       toast.error(
         error.response?.data?.message ||
-        "Something went wrong. Please try again.",
+          "Something went wrong. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -737,7 +727,9 @@ export default function McpPentestHero() {
               Insights
             </a>
             <span className="text-[#8fa6d1]">&gt;</span>
-            <span className="text-white">MCP Server Penetration Testing in India</span>
+            <span className="text-white">
+              MCP Server Penetration Testing in India
+            </span>
           </nav>
 
           <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)] lg:gap-14 xl:gap-20">
@@ -754,18 +746,21 @@ export default function McpPentestHero() {
               </h1>
 
               <p className="mb-5 text-sm leading-[1.6] text-[#D1D1D1] lg:text-lg lg:max-w-[445px]">
-                Securing Model Context Protocol servers that connect AI assistants
-                and agents to files, databases, APIs and workflows.
+                Securing Model Context Protocol servers that connect AI
+                assistants and agents to files, databases, APIs and workflows.
               </p>
 
               <p className="mb-6 text-[14px] leading-[1.6] text-[#D1D1D1] lg:text-lg lg:max-w-[445px]">
-                The Model Context Protocol (MCP) lets AI assistants and agents read
-                files, query databases, call APIs and trigger workflows. Every MCP
-                server is therefore a privileged interface that an AI model, and
-                anyone who can influence what that model reads, can drive.
+                The Model Context Protocol (MCP) lets AI assistants and agents
+                read files, query databases, call APIs and trigger workflows.
+                Every MCP server is therefore a privileged interface that an AI
+                model, and anyone who can influence what that model reads, can
+                drive.
               </p>
 
-              <p className="mb-3 text-[13px] sm:text-[15px] font-bold text-white">In this guide:</p>
+              <p className="mb-3 text-[13px] sm:text-[15px] font-bold text-white">
+                In this guide:
+              </p>
               <ul className="mb-7 space-y-[9px]">
                 {GUIDE_ITEMS.map((item) => (
                   <li
@@ -783,12 +778,15 @@ export default function McpPentestHero() {
                 <strong className="font-bold text-white">
                   Building or buying MCP servers right now?
                 </strong>{" "}
-                Tell us which servers, tools and data sources are in scope. We will
-                propose a plan you can act on.
+                Tell us which servers, tools and data sources are in scope. We
+                will propose a plan you can act on.
               </div>
 
               {/* CTA */}
-              <div className="mt-6 text-center lg:text-left animate-hero-reveal" style={{ animationDelay: "780ms" }}>
+              <div
+                className="mt-6 text-center lg:text-left animate-hero-reveal"
+                style={{ animationDelay: "780ms" }}
+              >
                 <Link href="tel:+918861201570" target="_blank">
                   <button
                     type="button"
@@ -803,7 +801,9 @@ export default function McpPentestHero() {
               </div>
 
               <div className="mt-9 flex flex-wrap items-center gap-2">
-                <span className="mr-1 text-[13px] font-bold text-[#D1D1D1]">Built for:</span>
+                <span className="mr-1 text-[13px] font-bold text-[#D1D1D1]">
+                  Built for:
+                </span>
                 {BUILT_FOR.map((tag) => (
                   <span
                     key={tag}
@@ -882,7 +882,8 @@ export default function McpPentestHero() {
                       htmlFor="phone"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      Phone/WhatsApp Number <span className="text-[#E42F23]">*</span>
+                      Phone/WhatsApp Number{" "}
+                      <span className="text-[#E42F23]">*</span>
                     </label>
 
                     <input
@@ -912,7 +913,8 @@ export default function McpPentestHero() {
                       htmlFor="country"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      Type of Organisation <span className="text-[#F04444]">*</span>
+                      Type of Organisation{" "}
+                      <span className="text-[#F04444]">*</span>
                     </label>
 
                     <div className="relative">
@@ -926,15 +928,21 @@ export default function McpPentestHero() {
                           required: "Organization is required",
                         })}
                       >
-                        <option value="">
-                          Type of Organisation
-                        </option>
+                        <option value="">Type of Organisation</option>
                         <option value="Fintech / BFSI">Fintech / BFSI</option>
-                        <option value="SaaS / product company">SaaS / product company</option>
+                        <option value="SaaS / product company">
+                          SaaS / product company
+                        </option>
                         <option value="AI startup">AI startup</option>
-                        <option value="Healthtech / healthcare">Healthtech / healthcare</option>
-                        <option value="Global capability centre / enterprise IT">Global capability centre / enterprise IT</option>
-                        <option value="IT services provider">IT services provider</option>
+                        <option value="Healthtech / healthcare">
+                          Healthtech / healthcare
+                        </option>
+                        <option value="Global capability centre / enterprise IT">
+                          Global capability centre / enterprise IT
+                        </option>
+                        <option value="IT services provider">
+                          IT services provider
+                        </option>
                         <option value="Other">Other</option>
                       </select>
 
@@ -982,25 +990,28 @@ export default function McpPentestHero() {
                         required: "Your need is required",
                       })}
                     >
-                      <option value="">
-                        What do you need?
-                      </option>
+                      <option value="">What do you need?</option>
 
-                      <option value="MCP server penetration test">MCP server penetration test</option>
-                      <option value="MCP + AI agent / LLM security assessment">MCP + AI agent / LLM security assessment</option>
-                      <option value="MCP security architecture review">MCP security architecture review</option>
-                      <option value="AI-assisted penetration test">AI-assisted penetration test</option>
-                      <option value="Retest of earlier findings">Retest of earlier findings</option>
+                      <option value="MCP server penetration test">
+                        MCP server penetration test
+                      </option>
+                      <option value="MCP + AI agent / LLM security assessment">
+                        MCP + AI agent / LLM security assessment
+                      </option>
+                      <option value="MCP security architecture review">
+                        MCP security architecture review
+                      </option>
+                      <option value="AI-assisted penetration test">
+                        AI-assisted penetration test
+                      </option>
+                      <option value="Retest of earlier findings">
+                        Retest of earlier findings
+                      </option>
                       <option value="Not sure yet">Not sure yet</option>
                     </select>
 
                     <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#777]">
-                      <svg
-                        width="14"
-                        height="8"
-                        viewBox="0 0 14 8"
-                        fill="none"
-                      >
+                      <svg width="14" height="8" viewBox="0 0 14 8" fill="none">
                         <path
                           d="M1 1L7 7L13 1"
                           stroke="currentColor"
@@ -1021,7 +1032,6 @@ export default function McpPentestHero() {
                 {/* Captcha */}
                 <div className="mt-7">
                   <div className="flex items-center gap-3">
-
                     <Turnstile
                       ref={turnstileRef}
                       siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
@@ -1046,20 +1056,20 @@ export default function McpPentestHero() {
                     htmlFor="consent"
                     className="text-[10px] leading-[1.7] text-[#BDBDBD] sm:text-[11px]"
                   >
-                    By clicking submit below, you agree to our Terms of Use
-                    and Privacy Policy. Additionally, you consent to allow
-                    ISECURION Technology & Consulting Pvt. Ltd. to store and
-                    process the personal information submitted above to
-                    provide you the content requested.
+                    By clicking submit below, you agree to our Terms of Use and
+                    Privacy Policy. Additionally, you consent to allow ISECURION
+                    Technology & Consulting Pvt. Ltd. to store and process the
+                    personal information submitted above to provide you the
+                    content requested.
                   </label>
                 </div>
 
                 {/* Submit */}
                 <button
                   type="submit"
-                  className="mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0"
+                  className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed" : "cursor-pointer"}`}
                 >
-                  Get My Free Gap Snapshot {""}
+                  {loading ? "Submitting..." : "Get My Free Gap Snapshot"} {""}
                   <span className="ml-1.5 text-[18px] leading-none">
                     <Icon icon="mdi:arrow-right" />
                   </span>
@@ -1070,9 +1080,7 @@ export default function McpPentestHero() {
         </div>
       </section>
 
-      <section
-        className={`w-full bg-[#07101D] py-12 sm:py-16 lg:py-[63px]`}
-      >
+      <section className={`w-full bg-[#07101D] py-12 sm:py-16 lg:py-[63px]`}>
         <div className="w-full border-y border-[#13304F] bg-[#081528]/60">
           <div className="mx-auto max-w-[1240px] px-5 py-8 sm:px-8 lg:px-6 lg:py-[28px]">
             <dl className="grid grid-cols-1 gap-x-6 gap-y-8 min-[480px]:grid-cols-2 lg:grid-cols-4 lg:gap-x-14">
@@ -1103,18 +1111,26 @@ export default function McpPentestHero() {
                   UNDERSTANDING MCP
                 </p>
 
-                <WordReveal text="Understanding the Model Context Protocol (MCP)" className="mt-4 max-w-[570px]  text-[28px] font-medium leading-[1.3] tracking-[-0.02em] text-white sm:text-[34px] lg:mx-0 lg:text-[36px] xl:text-[40px]">
-
-                </WordReveal>
+                <WordReveal
+                  text="Understanding the Model Context Protocol (MCP)"
+                  className="mt-4 max-w-[570px]  text-[28px] font-medium leading-[1.3] tracking-[-0.02em] text-white sm:text-[34px] lg:mx-0 lg:text-[36px] xl:text-[40px]"
+                ></WordReveal>
 
                 <div className="mt-[22px] max-w-[510px] space-y-5 text-[15px] font-normal leading-[1.72] text-[#D1D1D1] sm:text-[16px] lg:mx-0 lg:text-[16px] xl:text-[17px]">
                   <Animation>
-                    <p className="animate-hero-reveal" style={{ animationDelay: "700ms" }}>
-                      The Model Context Protocol is an open standard that lets AI applications connect to external tools and data in a consistent way. A host such as an AI assistant, IDE or agent runs an MCP client, which talks to one or more MCP servers. Each server
-                      exposes tools the model can call, resources it can read and prompts it can reuse. Servers run either locally over stdio or remotely over HTTP.
+                    <p
+                      className="animate-hero-reveal"
+                      style={{ animationDelay: "700ms" }}
+                    >
+                      The Model Context Protocol is an open standard that lets
+                      AI applications connect to external tools and data in a
+                      consistent way. A host such as an AI assistant, IDE or
+                      agent runs an MCP client, which talks to one or more MCP
+                      servers. Each server exposes tools the model can call,
+                      resources it can read and prompts it can reuse. Servers
+                      run either locally over stdio or remotely over HTTP.
                     </p>
                   </Animation>
-
                 </div>
               </div>
 
@@ -1152,21 +1168,16 @@ export default function McpPentestHero() {
                     </AnimatedCard>
                   ))}
                 </div>
-
-
               </div>
-
-
             </div>
-
           </Animation>
 
           <div className="mt-14 rounded-[12px] border-l-[4px] border-l-[#22D3EE] bg-[#22D3EE12] px-6.5 py-5 text-[14px] sm:text-base leading-[1.6] text-[#FFFFFF] max-w-full">
-            Think of an MCP server as an API gateway whose caller can be talked into things. Authentication tells you who is calling. It does not tell you whether the caller is being manipulated.
+            Think of an MCP server as an API gateway whose caller can be talked
+            into things. Authentication tells you who is calling. It does not
+            tell you whether the caller is being manipulated.
           </div>
-
         </div>
-
       </section>
 
       <section className="w-full bg-[#050a14] py-14 sm:py-16 lg:py-[72px]">
@@ -1179,8 +1190,8 @@ export default function McpPentestHero() {
             India has one of the world&apos;s largest developer populations, a
             fast-growing base of AI-first startups and thousands of global
             capability centres building internal AI tooling for parent companies
-            abroad. MCP makes it cheap to connect all of that to real systems. It
-            also makes it cheap to connect them badly.
+            abroad. MCP makes it cheap to connect all of that to real systems.
+            It also makes it cheap to connect them badly.
           </p>
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-[22px]">
@@ -1210,10 +1221,7 @@ export default function McpPentestHero() {
 
           <div className="mt-10 rounded-[12px] border-l-[3px] border-l-[#22D3EE] bg-[#0a1a26] px-4 py-5 text-[14px] leading-[1.6] text-white sm:px-[17px] sm:text-[15px] lg:mt-[60px]">
             Want the service view instead of the guide? See{" "}
-            <a
-              href=""
-              className="text-[#0F66EA] hover:underline"
-            >
+            <a href="" className="text-[#0F66EA] hover:underline">
               ISECURION&apos;s MCP server pentesting and AI security services
             </a>{" "}
             for scope, deliverables and FAQs.
@@ -1233,9 +1241,10 @@ export default function McpPentestHero() {
           </h2>
 
           <p className="text-[14.5px] leading-[1.75] text-[#D1D1D1] sm:text-[17px] max-w-[1024px]">
-            MCP follows a client-server model, where AI applications connect to MCP
-            servers to access tools, resources and prompts. This architecture
-            enables flexibility, but also creates new trust boundaries.
+            MCP follows a client-server model, where AI applications connect to
+            MCP servers to access tools, resources and prompts. This
+            architecture enables flexibility, but also creates new trust
+            boundaries.
           </p>
 
           {/* host */}
@@ -1248,8 +1257,8 @@ export default function McpPentestHero() {
             </p>
             <p className="mx-auto max-w-[690px] text-[14px] leading-[1.75] text-[#D1D1D1] sm:text-[15px]">
               The AI application serves as the central interface where users
-              interact with AI models and MCP clients coordinate access to external
-              tools and resources.
+              interact with AI models and MCP clients coordinate access to
+              external tools and resources.
             </p>
           </div>
 
@@ -1291,10 +1300,12 @@ export default function McpPentestHero() {
           </h2>
 
           <p className="mb-12 max-w-[1030px] text-[15px] sm:text-lg leading-[1.7] text-[#D1D1D1] sm:text-[16px] lg:mb-[62px]">
-            MCP servers sit at the intersection of AI models, external tools, sensitive data and business systems.
-            Their ability to execute actions, retrieve information and
-            interact with connected services makes them an attractive target for attackers seeking to exploit
-            trust relationships and gain access beyond the AI application itself.
+            MCP servers sit at the intersection of AI models, external tools,
+            sensitive data and business systems. Their ability to execute
+            actions, retrieve information and interact with connected services
+            makes them an attractive target for attackers seeking to exploit
+            trust relationships and gain access beyond the AI application
+            itself.
           </p>
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-[22px]">
@@ -1335,10 +1346,12 @@ export default function McpPentestHero() {
           </h2>
 
           <p className="mb-12 max-w-[1030px] text-[15px] sm:text-lg leading-[1.7] text-[#D1D1D1] sm:text-[16px] lg:mb-[62px]">
-            MCP implementations can introduce security weaknesses across tool execution, authentication, data handling and
-            integrations with external systems. When these weaknesses combine with excessive permissions, untrusted inputs
-            or inadequate security controls, attackers may exploit MCP-enabled workflows to access sensitive data, manipulate
-            operations or compromise connected environments.
+            MCP implementations can introduce security weaknesses across tool
+            execution, authentication, data handling and integrations with
+            external systems. When these weaknesses combine with excessive
+            permissions, untrusted inputs or inadequate security controls,
+            attackers may exploit MCP-enabled workflows to access sensitive
+            data, manipulate operations or compromise connected environments.
           </p>
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-[22px]">
@@ -1365,7 +1378,6 @@ export default function McpPentestHero() {
               </article>
             ))}
           </div>
-
         </div>
       </section>
 
@@ -1376,9 +1388,9 @@ export default function McpPentestHero() {
           </h2>
 
           <p className="mb-10 max-w-[1100px] text:sm sm:text-[17px] leading-[1.7] text-[#D1D1D1] lg:mb-[48px]">
-            MCP is young, yet public disclosures already show how these risks play
-            out. Each case below led to a concrete lesson for how servers should be
-            built and tested.
+            MCP is young, yet public disclosures already show how these risks
+            play out. Each case below led to a concrete lesson for how servers
+            should be built and tested.
           </p>
 
           {/* table */}
@@ -1434,10 +1446,10 @@ export default function McpPentestHero() {
 
           {/* note */}
           <div className="mt-9 rounded-[10px] border-l-[3px] border-l-[#C8912A] bg-[#22D3EE12] px-4.5 py-5 text-sm sm:text-base leading-[1.65] text-white lg:mt-[34px]">
-            Disclosures move fast. Check current advisories for every MCP package,
-            client and tool you run, and pin versions so a silent change cannot
-            reach production. Details of the cases above are in public sources
-            such as the NVD entry for CVE-2025-6514.
+            Disclosures move fast. Check current advisories for every MCP
+            package, client and tool you run, and pin versions so a silent
+            change cannot reach production. Details of the cases above are in
+            public sources such as the NVD entry for CVE-2025-6514.
           </div>
         </div>
       </section>
@@ -1449,8 +1461,9 @@ export default function McpPentestHero() {
           </h2>
 
           <p className="mb-10 max-w-[1100px] text-sm leading-[1.7] text-[#D1D1D1] sm:text-[17px] lg:mb-[48px]">
-            These three disciplines overlap, and each answers a different question.
-            Knowing which one you need avoids paying for the wrong test.
+            These three disciplines overlap, and each answers a different
+            question. Knowing which one you need avoids paying for the wrong
+            test.
           </p>
 
           {/* table */}
@@ -1477,7 +1490,10 @@ export default function McpPentestHero() {
                 className="grid grid-cols-1 gap-4 border-b border-[#171d30] px-5 py-5 last:border-b-0 md:grid-cols-3 md:gap-x-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,2fr)_minmax(0,2.5fr)] lg:items-start lg:gap-x-6 lg:gap-y-0 xl:gap-x-10"
               >
                 {/* row label: full width on tablet, first column on laptop */}
-                <div role="cell" className="min-w-0 md:col-span-3 lg:col-span-1">
+                <div
+                  role="cell"
+                  className="min-w-0 md:col-span-3 lg:col-span-1"
+                >
                   <span className="block break-words text-base font-semibold leading-[1.65] text-white">
                     {r.when}
                   </span>
@@ -1515,9 +1531,10 @@ export default function McpPentestHero() {
 
           {/* note */}
           <div className="mt-9 rounded-[10px] border-l-[3px] border-l-[#0FEADB] bg-[#22D3EE12] px-[18px] py-5 text-sm leading-[1.65] text-white sm:text-base lg:mt-[34px]">
-            Most production AI systems need all three. We scope them together through
-            our MCP and AI security service, and bring in our AI-augmented red team and
-            VAPT capabilities for the stack around the agent.
+            Most production AI systems need all three. We scope them together
+            through our MCP and AI security service, and bring in our
+            AI-augmented red team and VAPT capabilities for the stack around the
+            agent.
           </div>
         </div>
       </section>
@@ -1581,10 +1598,10 @@ export default function McpPentestHero() {
 
           {/* note */}
           <div className="mt-9 rounded-[10px] border-l-[3px] border-l-[#0FEADB] bg-[#22D3EE12] px-4 py-5 text-sm sm:text-base leading-[1.65] text-white lg:mt-[32px]">
-            Feed one test into several audits. ISECURION supports these programmes
-            through RBI compliance audits, SEBI CSCRF audits, IRDAI security
-            audits, DPDP compliance and data localisation audits, so MCP testing
-            evidence can support work you already do.
+            Feed one test into several audits. ISECURION supports these
+            programmes through RBI compliance audits, SEBI CSCRF audits, IRDAI
+            security audits, DPDP compliance and data localisation audits, so
+            MCP testing evidence can support work you already do.
           </div>
         </div>
       </section>
@@ -1599,8 +1616,12 @@ export default function McpPentestHero() {
             <h2 className="text-[#FFFFFF] max-w-[700px]">
               How an MCP Server Penetration Test Works
             </h2>
-            <p className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] opacity-0 animate-hero-reveal" style={{ animationDelay: "650ms" }}>
-              A clear sequence keeps the work fast and the outputs usable. Each stage produces something your team can act on.
+            <p
+              className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] opacity-0 animate-hero-reveal"
+              style={{ animationDelay: "650ms" }}
+            >
+              A clear sequence keeps the work fast and the outputs usable. Each
+              stage produces something your team can act on.
             </p>
           </div>
 
@@ -1619,10 +1640,11 @@ export default function McpPentestHero() {
                   {/* Left content */}
 
                   <div
-                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${item.side === "left"
-                      ? "sm:pr-7 sm:text-right lg:pr-8"
-                      : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
-                      }`}
+                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${
+                      item.side === "left"
+                        ? "sm:pr-7 sm:text-right lg:pr-8"
+                        : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
+                    }`}
                   >
                     {item.side === "left" && (
                       <>
@@ -1647,10 +1669,11 @@ export default function McpPentestHero() {
                   {/* Right content */}
 
                   <div
-                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${item.side === "right"
-                      ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
-                      : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
-                      }`}
+                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${
+                      item.side === "right"
+                        ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
+                        : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
+                    }`}
                   >
                     {item.side === "right" && (
                       <>
@@ -1672,11 +1695,18 @@ export default function McpPentestHero() {
           </div>
 
           <div className="flex gap-3 mt-9 rounded-[10px] border-l-[3px] border-l-[#22D3EE] bg-[#22D3EE12] px-4 py-5 text-sm sm:text-base leading-[1.65] text-white lg:mt-18">
-            <span><Icon icon="bi-person-check-fill" className="text-[#22D3EE] mt-1 w-5 h-5" /></span>
-            Human-led, AI-assisted. We use AI to speed up reconnaissance, payload generation and attack path analysis. Every finding is manually validated, because exploit chains and business impact need human judgement.
+            <span>
+              <Icon
+                icon="bi-person-check-fill"
+                className="text-[#22D3EE] mt-1 w-5 h-5"
+              />
+            </span>
+            Human-led, AI-assisted. We use AI to speed up reconnaissance,
+            payload generation and attack path analysis. Every finding is
+            manually validated, because exploit chains and business impact need
+            human judgement.
           </div>
         </div>
-
       </section>
 
       <section className="relative w-full py-14 overflow-hidden bg-[#060D1B]">
@@ -1686,14 +1716,15 @@ export default function McpPentestHero() {
               <p className="text-sm sm:text-base font-semibold text-[#0F66EA] ">
                 Where MCP Security Matters Most
               </p>
-              <h2
-                className="text-[#FFFFFF] max-w-[700px]"
-              >Built for Organisations Adopting Connected AI</h2>
+              <h2 className="text-[#FFFFFF] max-w-[700px]">
+                Built for Organisations Adopting Connected AI
+              </h2>
               <Animation>
                 <p className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] ">
-                  Organisations deploying MCP servers across enterprise applications,
-                  data platforms and business workflows need to validate how AI-driven
-                  integrations access, process and interact with critical systems.
+                  Organisations deploying MCP servers across enterprise
+                  applications, data platforms and business workflows need to
+                  validate how AI-driven integrations access, process and
+                  interact with critical systems.
                 </p>
               </Animation>
             </div>
@@ -1811,11 +1842,13 @@ export default function McpPentestHero() {
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           {/* heading  */}
           <div className=" lg:max-w-5xl space-y-4 text-center lg:text-left">
-            <h2
-              className="text-[#FFFFFF] max-w-[650px]"
-            >Twelve Controls to Put in Place Before the Pentest</h2>
+            <h2 className="text-[#FFFFFF] max-w-[650px]">
+              Twelve Controls to Put in Place Before the Pentest
+            </h2>
             <p className="sectionDescription text-[#D1D1D1]">
-              Fixing the basics first makes a pentest more valuable, because testers can spend their time on the subtle chains instead of the obvious gaps.
+              Fixing the basics first makes a pentest more valuable, because
+              testers can spend their time on the subtle chains instead of the
+              obvious gaps.
             </p>
           </div>
           <div className="mt-10">
@@ -1828,8 +1861,12 @@ export default function McpPentestHero() {
                 >
                   <div className="flex">
                     <div className="space-y-4">
-                      <h3 className={`text-sm font-semibold tracking-[2.5px] flex items-center  gap-2  uppercase ${index === 0 || index === 2 ? 'text-[#0FEADB]' : 'text-[#3B9E6A]'}`}>
-                        <span className={`inline-block w-[35px] h-[1px] ${index === 0 || index === 2 ? 'bg-[#0FEADB]' : 'bg-[#3B9E6A]'}`}></span>{" "}
+                      <h3
+                        className={`text-sm font-semibold tracking-[2.5px] flex items-center  gap-2  uppercase ${index === 0 || index === 2 ? "text-[#0FEADB]" : "text-[#3B9E6A]"}`}
+                      >
+                        <span
+                          className={`inline-block w-[35px] h-[1px] ${index === 0 || index === 2 ? "bg-[#0FEADB]" : "bg-[#3B9E6A]"}`}
+                        ></span>{" "}
                         {service.heading}
                       </h3>
                     </div>
@@ -1865,31 +1902,33 @@ export default function McpPentestHero() {
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
           {/* Section Heading */}
           <div className="max-w-5xl space-y-4 text-center lg:text-left">
-            <h2
-              className="text-[#FFFFFF] max-w-[700px]"
-            >How to Choose an MCP Pentest Provider</h2>
+            <h2 className="text-[#FFFFFF] max-w-[700px]">
+              How to Choose an MCP Pentest Provider
+            </h2>
             <Animation>
               <p className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] ">
-                MCP testing is new enough that credentials and method vary widely between vendors. Ask every provider the same six questions.
+                MCP testing is new enough that credentials and method vary
+                widely between vendors. Ask every provider the same six
+                questions.
               </p>
             </Animation>
           </div>
 
           {/* Security Domain Cards */}
-          <div className="mt-18 grid grid-cols-1 gap-px overflow-hidden sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-18 grid grid-cols-1 overflow-hidden sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {businessImpact.map((domain, i) => (
               <AnimatedCard
                 delay={i * 0.2}
                 key={domain.title}
-                className={`flex min-h-[220px] flex-col ${domain.background} p-5 transition-colors duration-300 sm:min-h-[230px] sm:p-6 lg:min-h-[234px] lg:px-[30px] lg:pb-14 lg:pt-12`}
+                className={` relative bg-[#66666614] flex  flex-col p-5 transition-colors duration-300 rounded-sm sm:p-6  `}
               >
-
-                <div className="pt-25">
+                <div className="absolute left-0 w-[2px] h-[23px] rounded-tr-2xl rounded-br-2xl bg-[#0FEADB]"></div>
+                <div className="space-y-4">
                   <h3 className="text-base font-medium leading-7 text-white sm:text-lg max-w-[230px]">
                     {domain.title}
                   </h3>
 
-                  <p className="mt-5 max-w-[330px] text-sm leading-[20px] text-[#D1D1D1] sm:text-base sm:leading-[25px]">
+                  <p className="max-w-[330px] text-sm  text-[#D1D1D1] sm:text-base">
                     {domain.description}
                   </p>
                 </div>
@@ -1902,7 +1941,6 @@ export default function McpPentestHero() {
       {/* RELATED ISECURION SERVICES */}
       <section className="w-full bg-[#050a14] py-14 sm:py-16 lg:py-[72px]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[31px]">
-
           {/* SECTION HEADER */}
           <div className="mb-10 space-y-4 sm:mb-12 lg:mb-[46px]">
             <h2 className="font-normal leading-[1.2] text-white ">
@@ -1910,14 +1948,13 @@ export default function McpPentestHero() {
             </h2>
 
             <p className="max-w-[900px] text-[15px] leading-[1.7] text-[#D1D1D1] sm:text-base lg:text-[18px]">
-              MCP testing usually sits alongside application, cloud, response and
-              compliance work.
+              MCP testing usually sits alongside application, cloud, response
+              and compliance work.
             </p>
           </div>
 
           {/* SERVICES GRID */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[25px]">
-
             {relatedServices.map((service) => (
               <article
                 key={service.title}
@@ -1945,7 +1982,6 @@ export default function McpPentestHero() {
                 </p>
               </article>
             ))}
-
           </div>
         </div>
       </section>
@@ -1957,20 +1993,26 @@ export default function McpPentestHero() {
           </p>
 
           <p className="max-w-[1060px] text-[15px] sm:text-lg leading-[1.7] text-[#D1D1D1] sm:text-[16px]">
-            The adoption of Model Context Protocol is expanding how AI systems interact with enterprise applications, data,
-            tools and infrastructure. But every new connection introduces trust boundaries, permissions and potential
-            attack paths that must be carefully evaluated.
+            The adoption of Model Context Protocol is expanding how AI systems
+            interact with enterprise applications, data, tools and
+            infrastructure. But every new connection introduces trust
+            boundaries, permissions and potential attack paths that must be
+            carefully evaluated.
           </p>
 
           <p className="my-4 max-w-[1030px] text-[15px] sm:text-lg leading-[1.7] text-[#D1D1D1] sm:text-[16px] lg:mb-[62px]">
-            Securing MCP deployments requires a combination of structured security testing, least-privilege access, secure
-            authentication, input validation, monitoring and continuous assessment. By identifying weaknesses across
-            MCP servers and their connected ecosystems, organisations can reduce exposure, strengthen safeguards and
-            deploy AI-driven workflows with greater confidence.
+            Securing MCP deployments requires a combination of structured
+            security testing, least-privilege access, secure authentication,
+            input validation, monitoring and continuous assessment. By
+            identifying weaknesses across MCP servers and their connected
+            ecosystems, organisations can reduce exposure, strengthen safeguards
+            and deploy AI-driven workflows with greater confidence.
           </p>
 
           <div className="mt-10 rounded-[12px] border-l-[3px] border-l-[#22D3EE] bg-[#0a1a26] px-4 py-5 text-[14px] leading-[1.6] text-white sm:px-[17px] sm:text-[15px] lg:mt-[60px] max-w-[1050px]">
-            As AI becomes more deeply integrated into business operations, securing the systems it connects to becomes just as important as securing the AI itself.
+            As AI becomes more deeply integrated into business operations,
+            securing the systems it connects to becomes just as important as
+            securing the AI itself.
           </div>
         </div>
       </section>
@@ -1984,23 +2026,26 @@ export default function McpPentestHero() {
 
       <section className="bg-[#000000] rounded-tr-[42px] rounded-tl-[42px]">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
-
           <div className="relative overflow-hidden rounded-t-[42px] pt-10">
-
             <div className="relative z-10 space-y-5">
               <h3 className="max-w-[500px] font-semibold text-white lg:leading-[45px] sm:text-[32px]">
                 Ready to Test Your MCP Servers Like an Attacker Would?
               </h3>
 
               <p className="max-w-[1040px] text-[16px] font-medium leading-7 text-[#D1D1D1] sm:text-[18px]">
-                CREST accredited for penetration testing. CERT-In empanelled. Talk to us about scoping an MCP server pentest or a full AI security assessment, with evidence built for Indian and global audits.
+                CREST accredited for penetration testing. CERT-In empanelled.
+                Talk to us about scoping an MCP server pentest or a full AI
+                security assessment, with evidence built for Indian and global
+                audits.
               </p>
 
               <div className="flex flex-col gap-4 py-3 sm:flex-row">
                 <Link href="/company/contact">
                   <button className="flex gap-2 cursor-pointer items-center justify-center rounded-lg bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] px-5 py-3 text-base font-medium text-white shadow-[0_6px_20px_rgba(45,100,180,0.25)] transition-all duration-200 hover:brightness-110">
                     Request an MCP Pentest Quote
-                    <span><Icon icon="ep:right" width={20} /> </span>
+                    <span>
+                      <Icon icon="ep:right" width={20} />{" "}
+                    </span>
                   </button>
                 </Link>
 
@@ -2009,16 +2054,11 @@ export default function McpPentestHero() {
                     View MCP Pentesting Service
                   </button>
                 </Link>
-
               </div>
             </div>
-
           </div>
         </div>
       </section>
-
     </div>
-
-
   );
 }

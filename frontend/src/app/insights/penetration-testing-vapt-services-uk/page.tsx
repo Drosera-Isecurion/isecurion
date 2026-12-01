@@ -100,7 +100,96 @@ const whatWeTest = [
     description:
       "Authentication, access control, business logic and injection across REST, GraphQL and SOAP services.",
     Icon: "fontisto:world-o",
-    bgColor: "",
+    bgColor: "bg-gradient-to-r from-[#2F7BFF] to-[#7C5CFF]",
+  },
+  {
+    heading: "Mobile apps",
+    description:
+      "iOS and Android apps measured against OWASP MASVS, including local storage, transport and backend calls.",
+    Icon: "fontisto:world-o",
+    bgColor: "bg-gradient-to-r from-[#2F7BFF] to-[#7C5CFF]",
+  },
+  {
+    heading: "Networks and wireless",
+    description:
+      "Internet-facing hosts, internal networks, Active Directory and Wi-Fi tested for a way in and a way across.",
+    Icon: "fontisto:world-o",
+    bgColor: "bg-gradient-to-r from-[#2F7BFF] to-[#7C5CFF]",
+  },
+  {
+    heading: "Cloud environments",
+    description:
+      "Identity, storage, network exposure and misconfiguration across AWS, Azure and Google Cloud.",
+    Icon: "fontisto:world-o",
+    bgColor: "bg-gradient-to-r from-[#2F7BFF] to-[#7C5CFF]",
+  },
+  {
+    heading: "Cloud environments",
+    description:
+      "Identity, storage, network exposure and misconfiguration across AWS, Azure and Google Cloud.",
+    Icon: "fontisto:world-o",
+    bgColor: "bg-gradient-to-r from-[#2F7BFF] to-[#7C5CFF]",
+  },
+  {
+    heading: "Thick clients",
+    description:
+      "Identity, storage, network exposure and misconfiguration across AWS, Azure and Google Cloud.",
+    Icon: "fontisto:world-o",
+    bgColor: "bg-gradient-to-r from-[#F472B6] to-[#7C5CFF]",
+  },
+  {
+    heading: "Source code",
+    description:
+      "Secure code review for design and logic flaws that black-box testing can miss.",
+    Icon: "fontisto:world-o",
+    bgColor: "bg-gradient-to-r from-[#7C5CFF] to-[#2F7BFF]",
+  },
+  {
+    heading: "People",
+    description:
+      "Phishing, phone and physical scenarios that show how staff react under pressure.",
+    Icon: "fontisto:world-o",
+    bgColor: "bg-gradient-to-r from-[#2F7BFF] to-[#22D3EE]",
+  },
+  {
+    heading: "Adversary simulation",
+    description:
+      "Goal-led red team exercises that test detection and response across people, process and technology.",
+    Icon: "fontisto:world-o",
+    bgColor: "bg-gradient-to-r from-[#7CB342] to-[#A4C75F]",
+  },
+];
+const approaches = [
+  {
+    approach: "Black box",
+    provide: "Nothing beyond the target",
+    usedFor: "Seeing what an anonymous outsider can reach",
+  },
+  {
+    approach: "Grey box",
+    provide: "Test accounts and API documentation",
+    usedFor:
+      "Most applications, because time goes on real flaws, not guesswork",
+  },
+  {
+    approach: "White box",
+    provide: "Architecture detail and source code",
+    usedFor: "Critical financial systems and product security sign-off",
+  },
+];
+
+const questionstoAsk = [
+  {
+    q: "Which accreditation do you hold, and what is its exact scope",
+    a: "Then check it with the issuing body.",
+  },
+  {
+    q: "Who will actually test my systems?",
+    a: "Ask about qualifications and how much of the work is manual.",
+  },
+  {
+    q: "Can I see a sanitised report?",
+    a: "Ask about qualifications and how much of the work is manual.",
   },
 ];
 
@@ -376,7 +465,7 @@ function PenetrationTestingUK() {
       </section>
 
       {/* statistics  */}
-      <section className="py-8 bg-[#08152899] border-t border-b border-[#13304F]">
+      <section className="py-8 mt-20 bg-[#08152899] border-t border-b border-[#13304F]">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
             {statistics.map((item, index) => (
@@ -518,10 +607,70 @@ function PenetrationTestingUK() {
             </table>
           </div>
           <div>
-            <h3 className="text-2xl font-semibold text-center text-[#FFFFFF]">
+            <h3 className="text-lg md:text-xl font-semibold text-center text-[#FFFFFF]">
               What We Test
             </h3>
-            <div></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+              {whatWeTest.map((item, index) => (
+                <div
+                  key={index}
+                  className="space-y-2 px-6 py-4 rounded-2xl border border-[#96A5FF29]"
+                >
+                  <div
+                    className={`w-[48px] h-[48px] flex items-center justify-center rounded-2xl ${item.bgColor}`}
+                  >
+                    <Icon
+                      icon={item.Icon}
+                      className="w-[20px] h-[20px] text-[#FFFFFF]"
+                    />
+                  </div>
+                  <h3 className="text-base sm:text-lg font-semibold text-[#FFFFFF]">
+                    {item.heading}
+                  </h3>
+                  <p className="text-sm sm:text-base font-normal text-[#9AA6CB]">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+          {/* How Much Do You Tell Us Up Front?  */}
+          <div className="mt-10">
+            <h3 className="text-lg md:text-xl font-semibold text-center text-[#FFFFFF]">
+              How Much Do You Tell Us Up Front?
+            </h3>
+            <div className="overflow-x-auto mt-8">
+              <table className="w-full min-w-[640px] border-collapse text-left">
+                <thead>
+                  <tr className="bg-[#1A1545] text-sm font-semibold text-white">
+                    <th className="w-[20%] px-6 py-4">Approach</th>
+                    <th className="w-[30%] px-6 py-4">What you provide</th>
+                    <th className="w-[50%] px-6 py-4">Best used for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {approaches.map((row) => (
+                    <tr key={row.approach} className="border-t border-white/10">
+                      <td className="px-6 py-5 text-sm font-semibold text-white">
+                        {row.approach}
+                      </td>
+                      <td className="px-6 py-5 text-sm text-[#9AA3C0]">
+                        {row.provide}
+                      </td>
+                      <td className="px-6 py-5 text-sm text-[#9AA3C0]">
+                        {row.usedFor}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          {/* Questions to Ask Any UK Penetration Testing Supplier  */}
+          <div className="mt-10">
+            <h3>
+              <span className="w-[35px] h-[1px] bg-[#0FEADB]"></span>
+            </h3>
           </div>
         </div>
       </section>

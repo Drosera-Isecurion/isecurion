@@ -16,6 +16,7 @@ import {
   iso27001,
   soc2Compliance,
   doraCompliance,
+  mcp,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -112,4 +113,10 @@ export const doraComplianceEndpoint: Endpoint = {
   path: '/dora-compliance',
   method: 'post',
   handler: doraCompliance,
+}
+
+export const mcpEndpoint: Endpoint = {
+  path: '/mcp-compliance',
+  method: 'post',
+  handler: mcp,
 }

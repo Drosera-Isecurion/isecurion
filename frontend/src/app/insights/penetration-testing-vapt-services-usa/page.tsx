@@ -401,12 +401,12 @@ function Page() {
               Test Once, Answer Every Reviewer
             </h2>
             <p className="mt-1 text-[13px] leading-[1.7] text-[#B9C3D2] sm:text-[15px] 2xl:text-[18px] lg:max-w-[440px]">
-              In the US, a penetration test is rarely bought for its own sake.
-              A SOC 2 auditor, a bank partner, a state regulator or an
-              enterprise buyer asks for a report with a date on it, and your
-              team needs one that stands up to scrutiny. ISECURION tests web
-              apps, APIs, mobile apps, cloud accounts and networks, then writes
-              findings your engineers can act on and your reviewers can accept.
+              In the US, a penetration test is rarely bought for its own sake. A
+              SOC 2 auditor, a bank partner, a state regulator or an enterprise
+              buyer asks for a report with a date on it, and your team needs one
+              that stands up to scrutiny. ISECURION tests web apps, APIs, mobile
+              apps, cloud accounts and networks, then writes findings your
+              engineers can act on and your reviewers can accept.
             </p>
 
             <h3 className="mt-5 text-[14px] font-bold text-white sm:text-[17px] 2xl:text-[20px]">
@@ -645,78 +645,103 @@ function Page() {
         </div>
       </section>
 
-<div className="bg-[#060D1B] ">
-      <section className="border-y border-white/5 bg-[#091222]">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-white/10 px-4 py-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-          {[
-            ["Annual", "Testing Cadence in GLBA Safeguards, NYDFS and PCI DSS"],
-            ["6 Months", "GLBA Vulnerability Assessment Interval"],
-            ["72 Hrs", "NYDFS Cybersecurity Incident Notice"],
-            ["4 Days", "SEC Form 8-K After a Materiality Decision"],
-          ].map(([value, label], index) => (
-            <div
-              key={label}
-              className={`px-3 py-2 text-center sm:px-5 ${
-                index > 1 ? "border-t border-white/10 lg:border-t-0" : ""
-              }`}
-            >
-              <p
-                className={`text-[24px] text-left font-medium sm:text-[30px] 2xl:text-[42px] ${
-                  ["text-[#0F66EA]", "text-[#C8912A]", "text-[#3B9E6A]", "text-[#E24B4A]"][index]
+      <div className="bg-[#060D1B] ">
+        <section className="border-y border-white/5 bg-[#091222]">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-white/10 px-4 py-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+            {[
+              [
+                "Annual",
+                "Testing Cadence in GLBA Safeguards, NYDFS and PCI DSS",
+              ],
+              ["6 Months", "GLBA Vulnerability Assessment Interval"],
+              ["72 Hrs", "NYDFS Cybersecurity Incident Notice"],
+              ["4 Days", "SEC Form 8-K After a Materiality Decision"],
+            ].map(([value, label], index) => (
+              <div
+                key={label}
+                className={`px-3 py-2 text-center sm:px-5 ${
+                  index > 1 ? "border-t border-white/10 lg:border-t-0" : ""
                 }`}
               >
-                {value}
-              </p>
-              <p className="mt-1 text-[11px] text-left text-[#B1B2B4] leading-[1.5] sm:text-[12px]">
-                {label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+                <p
+                  className={`text-[24px] text-left font-medium sm:text-[30px] 2xl:text-[42px] ${
+                    [
+                      "text-[#0F66EA]",
+                      "text-[#C8912A]",
+                      "text-[#3B9E6A]",
+                      "text-[#E24B4A]",
+                    ][index]
+                  }`}
+                >
+                  {value}
+                </p>
+                <p className="mt-1 text-[11px] text-left text-[#B1B2B4] leading-[1.5] sm:text-[12px]">
+                  {label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-        <h2 className="max-w-[520px] text-[24px] font-medium leading-[1.2] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
-          Why US Companies Buy
-          <br />
-          Penetration Tests
-        </h2>
-        <div className="mt-6 space-y-5 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] sm:leading-[1.75] 2xl:text-[18px]">
-          <p>
-            A penetration test is a sanctioned attack on your own systems, carried out by people who think like intruders. They try to get in through your applications, APIs, cloud configuration and networks, and they record what worked, what it exposed and how to close it.
-          </p>
-          <p>
-            The United States does not have one national security law that covers everyone. Instead the pressure arrives in layers. Federal and state financial rules call for annual testing. Health data rules are tightening. Card brands require regular tests. Public companies must describe how they manage cyber risk, and private ones face the same questions from auditors and customers through SOC 2 reports and security questionnaires.
-          </p>
-          <p>
-            Whichever layer reaches you first, the reviewer wants the same thing: independent evidence, a clear list of what was found, and proof that the serious issues were fixed. A scan export seldom delivers that. A well-scoped, human-led penetration test with a retest does.
-          </p>
-        </div>
-        <div className="mt-8 flex items-start gap-3 rounded-md border-l-2 border-[#D9A441] bg-[#17191F] px-4 py-4 text-[12px] leading-[1.7] text-[#D7DCE5] sm:text-[14px] 2xl:text-[16px]">
-          <span aria-hidden="true" className="mt-0.5 text-[18px] leading-none text-[#D9A441]">
-            &#9888;
-          </span>
-          <p>
-            <strong className="font-semibold text-white">Written permission comes first.</strong>{" "}
-            Accessing systems without authorisation can violate the Computer Fraud
-            and Abuse Act and state law. We begin every engagement with signed
-            scope and rules of engagement, and we check your cloud provider&apos;s
-            current testing policy.
-          </p>
-        </div>
-      </section>
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
+          <h2 className="max-w-[520px] text-[24px] font-medium leading-[1.2] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
+            Why US Companies Buy
+            <br />
+            Penetration Tests
+          </h2>
+          <div className="mt-6 space-y-5 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] sm:leading-[1.75] 2xl:text-[18px]">
+            <p>
+              A penetration test is a sanctioned attack on your own systems,
+              carried out by people who think like intruders. They try to get in
+              through your applications, APIs, cloud configuration and networks,
+              and they record what worked, what it exposed and how to close it.
+            </p>
+            <p>
+              The United States does not have one national security law that
+              covers everyone. Instead the pressure arrives in layers. Federal
+              and state financial rules call for annual testing. Health data
+              rules are tightening. Card brands require regular tests. Public
+              companies must describe how they manage cyber risk, and private
+              ones face the same questions from auditors and customers through
+              SOC 2 reports and security questionnaires.
+            </p>
+            <p>
+              Whichever layer reaches you first, the reviewer wants the same
+              thing: independent evidence, a clear list of what was found, and
+              proof that the serious issues were fixed. A scan export seldom
+              delivers that. A well-scoped, human-led penetration test with a
+              retest does.
+            </p>
+          </div>
+          <div className="mt-8 flex items-start gap-3 rounded-md border-l-2 border-[#D9A441] bg-[#17191F] px-4 py-4 text-[12px] leading-[1.7] text-[#D7DCE5] sm:text-[14px] 2xl:text-[16px]">
+            <span
+              aria-hidden="true"
+              className="mt-0.5 text-[18px] leading-none text-[#D9A441]"
+            >
+              &#9888;
+            </span>
+            <p>
+              <strong className="font-semibold text-white">
+                Written permission comes first.
+              </strong>{" "}
+              Accessing systems without authorisation can violate the Computer
+              Fraud and Abuse Act and state law. We begin every engagement with
+              signed scope and rules of engagement, and we check your cloud
+              provider&apos;s current testing policy.
+            </p>
+          </div>
+        </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-        
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
           <h2 className="max-w-[520px] text-[24px] font-medium leading-[1.2] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
             What CREST Accreditation
             <br />
             Adds for US Buyers
           </h2>
           <p className="mt-6 space-y-5 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] sm:leading-[1.75] 2xl:text-[18px]">
-            CREST is an international, not-for-profit body founded in the UK.
-            It assesses testing companies on how they work, how they protect
-            client data and how they develop their testers. ISECURION is
+            CREST is an international, not-for-profit body founded in the UK. It
+            assesses testing companies on how they work, how they protect client
+            data and how they develop their testers. ISECURION is
             CREST-accredited for penetration testing, and you can confirm it
             with CREST rather than take our word.
           </p>
@@ -730,16 +755,33 @@ function Page() {
             </div>
             <ul className="space-y-[8px] text-[12px] leading-[1.6] text-[#AEB8C8] sm:text-[14px] sm:leading-[1.6] 2xl:text-[15px]">
               {[
-                ["A second opinion on our process", "an outside assessor has examined how we plan, execute and report"],
-                ["An easy line in a vendor file", "risk and procurement teams can cite a verifiable credential"],
-                ["Clear scope", "the accreditation is for penetration testing, and we describe it exactly as granted"],
-                ["Disciplined reporting", "every report is peer reviewed before release"],
-                ["Evidence on request", "ask for a sanitised sample report before you decide"],
+                [
+                  "A second opinion on our process",
+                  "an outside assessor has examined how we plan, execute and report",
+                ],
+                [
+                  "An easy line in a vendor file",
+                  "risk and procurement teams can cite a verifiable credential",
+                ],
+                [
+                  "Clear scope",
+                  "the accreditation is for penetration testing, and we describe it exactly as granted",
+                ],
+                [
+                  "Disciplined reporting",
+                  "every report is peer reviewed before release",
+                ],
+                [
+                  "Evidence on request",
+                  "ask for a sanitised sample report before you decide",
+                ],
               ].map(([title, text]) => (
                 <li key={title} className="flex items-center gap-[10px]">
                   <span className="h-1 w-1 shrink-0 rounded-full bg-white" />
                   <p>
-                    <strong className="font-semibold text-white">{title}</strong>{" "}
+                    <strong className="font-semibold text-white">
+                      {title}
+                    </strong>{" "}
                     <span>- {text}</span>
                   </p>
                 </li>
@@ -748,88 +790,99 @@ function Page() {
           </div>
 
           <div className="mt-[38px] rounded-md border-l-[3px] border-[#32C7D0] bg-[#0A191F] px-[14px] py-[13px] text-[12px] leading-[1.7] text-[#C8D1E0] sm:text-[13px] 2xl:text-[14px]">
-            <strong className="font-semibold text-white">Check your own paperwork.</strong>{" "}
+            <strong className="font-semibold text-white">
+              Check your own paperwork.
+            </strong>{" "}
             Some US customers and contracts name a specific scheme or assessor
             type, and many name none. Federal programmes such as FedRAMP rely on
             accredited third-party assessors. Tell us what your contract
             requires, and we will say plainly what we can and cannot cover.
           </div>
-      </section>
+        </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-        <h2 className="max-w-[620px] text-[24px] font-medium leading-[1.2] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
-          What US Rules and Standards
-          <br />
-          Actually Say About Testing
-        </h2>
-        <p className="mt-6 space-y-5 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] sm:leading-[1.75] 2xl:text-[18px]">
-          The wording matters, because a test that satisfies one framework may
-          not satisfy another. This summary shows the testing language in the
-          frameworks US teams meet most. Confirm how each applies to you with
-          your counsel or assessor.
-        </p>
-        <div className="mt-8 overflow-x-auto rounded-md border border-[#172333]">
-          <table className="w-full min-w-[690px] border-collapse text-left">
-            <thead className="bg-[#7C5CFF29] text-[#ECE8FF]">
-              <tr>
-                <th className="w-[18%] px-3 py-3 text-[11px] font-semibold sm:px-4 sm:py-[14px] sm:text-[14px] 2xl:px-[24px] 2xl:text-[17px]">Framework</th>
-                <th className="w-[58%] px-3 py-3 text-[11px] font-semibold sm:px-3 sm:py-[14px] sm:text-[14px] 2xl:px-[13px] 2xl:text-[17px]">What it says about testing</th>
-                <th className="w-[24%] px-3 py-3 text-[11px] font-semibold sm:px-3 sm:py-[14px] sm:text-[14px] 2xl:px-[13px] 2xl:text-[17px]">Who it reaches</th>
-              </tr>
-            </thead>
-            <tbody>
-              {standardsRows.map((row) => (
-                <tr
-                  key={row.name}
-                  className="border-t border-[#192536] bg-[#090B21] align-top even:bg-[#090B21]"
-                >
-                  <th className="px-3 py-3 text-[12px] font-semibold leading-[1.5] text-white sm:px-5 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[24px] 2xl:py-[18px] 2xl:text-[19px] 2xl:leading-[31px]">
-                    {row.name}
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
+          <h2 className="max-w-[620px] text-[24px] font-medium leading-[1.2] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
+            What US Rules and Standards
+            <br />
+            Actually Say About Testing
+          </h2>
+          <p className="mt-6 space-y-5 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] sm:leading-[1.75] 2xl:text-[18px]">
+            The wording matters, because a test that satisfies one framework may
+            not satisfy another. This summary shows the testing language in the
+            frameworks US teams meet most. Confirm how each applies to you with
+            your counsel or assessor.
+          </p>
+          <div className="mt-8 overflow-x-auto rounded-md border border-[#172333]">
+            <table className="w-full min-w-[690px] border-collapse text-left">
+              <thead className="bg-[#7C5CFF29] text-[#ECE8FF]">
+                <tr>
+                  <th className="w-[18%] px-3 py-3 text-[11px] font-semibold sm:px-4 sm:py-[14px] sm:text-[14px] 2xl:px-[24px] 2xl:text-[17px]">
+                    Framework
                   </th>
-                  <td className="px-3 py-3 text-[12px] leading-[1.5] text-[#9AA6CB] sm:px-3 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[13px] 2xl:py-[14px] 2xl:text-[19px] 2xl:leading-[31px]">
-                    {row.expectation}
-                  </td>
-                  <td className="px-3 py-3 text-[12px] leading-[1.5] text-[#9AA6CB] sm:px-3 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[13px] 2xl:py-[14px] 2xl:text-[19px] 2xl:leading-[31px]">
-                    {row.reaches}
-                  </td>
+                  <th className="w-[58%] px-3 py-3 text-[11px] font-semibold sm:px-3 sm:py-[14px] sm:text-[14px] 2xl:px-[13px] 2xl:text-[17px]">
+                    What it says about testing
+                  </th>
+                  <th className="w-[24%] px-3 py-3 text-[11px] font-semibold sm:px-3 sm:py-[14px] sm:text-[14px] 2xl:px-[13px] 2xl:text-[17px]">
+                    Who it reaches
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {standardsRows.map((row) => (
+                  <tr
+                    key={row.name}
+                    className="border-t border-[#192536] bg-[#090B21] align-top even:bg-[#090B21]"
+                  >
+                    <th className="px-3 py-3 text-[12px] font-semibold leading-[1.5] text-white sm:px-5 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[24px] 2xl:py-[18px] 2xl:text-[19px] 2xl:leading-[31px]">
+                      {row.name}
+                    </th>
+                    <td className="px-3 py-3 text-[12px] leading-[1.5] text-[#9AA6CB] sm:px-3 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[13px] 2xl:py-[14px] 2xl:text-[19px] 2xl:leading-[31px]">
+                      {row.expectation}
+                    </td>
+                    <td className="px-3 py-3 text-[12px] leading-[1.5] text-[#9AA6CB] sm:px-3 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[13px] 2xl:py-[14px] 2xl:text-[19px] 2xl:leading-[31px]">
+                      {row.reaches}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-        <div className="mt-8 flex items-start gap-3 rounded-md border-l-[3px] border-[#32C7D0] bg-[#0A191F] px-[14px] py-[13px] text-[12px] leading-[1.7] text-[#C8D1E0] sm:text-[13px] 2xl:text-[14px]">
-          <Icon
-            icon="bi:lightbulb-fill"
-            aria-hidden="true"
-            className="mt-0.5 h-[14px] w-[14px] shrink-0 text-[#32C7D0]"
-          />
-          <p>
-            <strong className="font-semibold text-white">Practical tip:</strong>{" "}
-            scope one annual test to satisfy the strictest framework you face,
-            then reuse the report for the others. We help you write the scope so
-            a single engagement answers your auditor, your bank partner and your
-            largest customer.
-          </p>
-        </div>
+          <div className="mt-8 flex items-start gap-3 rounded-md border-l-[3px] border-[#32C7D0] bg-[#0A191F] px-[14px] py-[13px] text-[12px] leading-[1.7] text-[#C8D1E0] sm:text-[13px] 2xl:text-[14px]">
+            <Icon
+              icon="bi:lightbulb-fill"
+              aria-hidden="true"
+              className="mt-0.5 h-[14px] w-[14px] shrink-0 text-[#32C7D0]"
+            />
+            <p>
+              <strong className="font-semibold text-white">
+                Practical tip:
+              </strong>{" "}
+              scope one annual test to satisfy the strictest framework you face,
+              then reuse the report for the others. We help you write the scope
+              so a single engagement answers your auditor, your bank partner and
+              your largest customer.
+            </p>
+          </div>
 
-        <div className="mt-8 flex items-start gap-3 rounded-md border-l-[3px] border-[#D9A441] bg-[#191716] px-[14px] py-[13px] text-[12px] leading-[1.7] text-[#C8D1E0] sm:text-[13px] 2xl:text-[14px]">
-          <Icon
-            icon="bi:exclamation-triangle-fill"
-            aria-hidden="true"
-            className="mt-0.5 h-[14px] w-[14px] shrink-0 text-[#D9A441]"
-          />
-          <p>
-            <strong className="font-semibold text-white">Federal programmes:</strong>{" "}
-            FedRAMP and similar assessments are carried out by accredited
-            third-party assessors. If you are heading there, tell us what
-            readiness testing we can and cannot cover.
-          </p>
-        </div>
-      </section>
+          <div className="mt-8 flex items-start gap-3 rounded-md border-l-[3px] border-[#D9A441] bg-[#191716] px-[14px] py-[13px] text-[12px] leading-[1.7] text-[#C8D1E0] sm:text-[13px] 2xl:text-[14px]">
+            <Icon
+              icon="bi:exclamation-triangle-fill"
+              aria-hidden="true"
+              className="mt-0.5 h-[14px] w-[14px] shrink-0 text-[#D9A441]"
+            />
+            <p>
+              <strong className="font-semibold text-white">
+                Federal programmes:
+              </strong>{" "}
+              FedRAMP and similar assessments are carried out by accredited
+              third-party assessors. If you are heading there, tell us what
+              readiness testing we can and cannot cover.
+            </p>
+          </div>
+        </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-       
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
           <h2 className="text-[24px] font-normal leading-[1.2] text-white text-center sm:text-[32px] 2xl:text-[36px]">
             What We Can Test
           </h2>
@@ -855,82 +908,98 @@ function Page() {
             ))}
           </div>
           <p className="mx-auto mt-10 text-[12px] leading-[1.7] text-[#D1D1D1] text-center sm:text-[15px] 2xl:text-[18px]">
-            Unsure how much to tell us up front? Black box simulates an outsider,
-            grey box (test accounts and documentation) is the best value for
-            most applications, and white box (architecture and source) gives the
-            deepest coverage for critical systems.
+            Unsure how much to tell us up front? Black box simulates an
+            outsider, grey box (test accounts and documentation) is the best
+            value for most applications, and white box (architecture and source)
+            gives the deepest coverage for critical systems.
           </p>
-      </section>
+        </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-        <h2 className="text-[24px] font-medium leading-[1.2] text-white sm:text-[32px] 2xl:text-[38px]">
-          Three Ways to Engage
-        </h2>
-        <p className="mt-8 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
-          Pick the model that matches how often you need evidence.
-        </p>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {engagementWays.map((item, index) => (
-            <article
-              key={item.title}
-              className="min-h-[230px] rounded-[19px] border border-[#182636] bg-[#0B1422] p-4 sm:p-5 lg:min-h-[270px] lg:p-[20px]"
-            >
-              <span
-                className={`flex h-[44px] w-[44px] items-center justify-center rounded-[8px] text-[20px] ${
-                  index === 0
-                    ? "bg-[#2D56C7] text-white"
-                    : index === 1
-                      ? "bg-[#39A7F5] text-white"
-                      : "bg-[#A6CA38] text-[#08111F]"
-                }`}
-                aria-hidden="true"
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
+          <h2 className="text-[24px] font-medium leading-[1.2] text-white sm:text-[32px] 2xl:text-[38px]">
+            Three Ways to Engage
+          </h2>
+          <p className="mt-8 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
+            Pick the model that matches how often you need evidence.
+          </p>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {engagementWays.map((item, index) => (
+              <article
+                key={item.title}
+                className="min-h-[230px] rounded-[19px] border border-[#182636] bg-[#0B1422] p-4 sm:p-5 lg:min-h-[270px] lg:p-[20px]"
               >
-                {index === 0 ? "◎" : index === 1 ? "♧" : "➤"}
-              </span>
-              <p className="mt-[16px] text-[11px] font-semibold uppercase tracking-[0.8px] leading-[17px] text-[#48C7D3] sm:text-[12px] 2xl:text-[13px]">
-                {item.label}
-              </p>
-              <h3 className="mt-[8px] text-[15px] font-semibold leading-[1.35] text-white sm:text-[16px] 2xl:text-[19px]">
-                {item.title}
-              </h3>
-              <p className="mt-[10px] text-[12px] leading-[1.65] text-[#AEB8C8] sm:text-[14px] 2xl:text-[16px]">
-                {item.text}
-              </p>
-              <p className="mt-[12px] text-[12px] leading-[1.6] text-[#7F8DA2] sm:text-[13px] 2xl:text-[15px]">
-                {item.detail}
-              </p>
-            </article>
-          ))}
-        </div>
-        <div className="mt-[22px] rounded-[9px] border border-[#182636] bg-[#0B1422] px-4 py-5 sm:px-6 sm:py-6 lg:px-[30px] lg:py-[25px]">
-
-          <div className="mb-8 flex items-center gap-3">
+                <span
+                  className={`flex h-[44px] w-[44px] items-center justify-center rounded-[8px] text-[20px] ${
+                    index === 0
+                      ? "bg-[#2D56C7] text-white"
+                      : index === 1
+                        ? "bg-[#39A7F5] text-white"
+                        : "bg-[#A6CA38] text-[#08111F]"
+                  }`}
+                  aria-hidden="true"
+                >
+                  {index === 0 ? "◎" : index === 1 ? "♧" : "➤"}
+                </span>
+                <p className="mt-[16px] text-[11px] font-semibold uppercase tracking-[0.8px] leading-[17px] text-[#48C7D3] sm:text-[12px] 2xl:text-[13px]">
+                  {item.label}
+                </p>
+                <h3 className="mt-[8px] text-[15px] font-semibold leading-[1.35] text-white sm:text-[16px] 2xl:text-[19px]">
+                  {item.title}
+                </h3>
+                <p className="mt-[10px] text-[12px] leading-[1.65] text-[#AEB8C8] sm:text-[14px] 2xl:text-[16px]">
+                  {item.text}
+                </p>
+                <p className="mt-[12px] text-[12px] leading-[1.6] text-[#7F8DA2] sm:text-[13px] 2xl:text-[15px]">
+                  {item.detail}
+                </p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-[22px] rounded-[9px] border border-[#182636] bg-[#0B1422] px-4 py-5 sm:px-6 sm:py-6 lg:px-[30px] lg:py-[25px]">
+            <div className="mb-8 flex items-center gap-3">
               <span className="h-px w-[35px] shrink-0 bg-[#0FEADB]" />
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] leading-[1.4] text-[#0FEADB] sm:text-[12px] 2xl:text-[14px]">
                 What the Final Package Contains
               </p>
             </div>
-          <ul className="mt-[12px] space-y-[8px] text-[12px] leading-[1.6] text-[#AEB8C8] sm:text-[13px]">
-            {[
-              ["Leadership summary", "overall risk and what to do first, in plain language"],
-              ["Technical findings", "evidence, reproduction steps, CVSS-based ratings and fix guidance"],
-              ["Retest report", "each issue marked open or closed, ready to hand to an auditor"],
-              ["Findings walkthrough", "a live session so engineers can ask questions"],
-            ].map(([title, text]) => (
-              <li key={title} className="flex gap-[8px] text-[13px] leading-[1.6] sm:text-[14px] 2xl:text-[15px]">
-                <span className="mt-[9px] h-[4px] w-[4px] shrink-0 rounded-full bg-white" />
-                <p className="text-[#D1D1D1]">
-                  <strong className="font-semibold text-white">{title}</strong>
-                  {" - "}
-                  {text}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+            <ul className="mt-[12px] space-y-[8px] text-[12px] leading-[1.6] text-[#AEB8C8] sm:text-[13px]">
+              {[
+                [
+                  "Leadership summary",
+                  "overall risk and what to do first, in plain language",
+                ],
+                [
+                  "Technical findings",
+                  "evidence, reproduction steps, CVSS-based ratings and fix guidance",
+                ],
+                [
+                  "Retest report",
+                  "each issue marked open or closed, ready to hand to an auditor",
+                ],
+                [
+                  "Findings walkthrough",
+                  "a live session so engineers can ask questions",
+                ],
+              ].map(([title, text]) => (
+                <li
+                  key={title}
+                  className="flex gap-[8px] text-[13px] leading-[1.6] sm:text-[14px] 2xl:text-[15px]"
+                >
+                  <span className="mt-[9px] h-[4px] w-[4px] shrink-0 rounded-full bg-white" />
+                  <p className="text-[#D1D1D1]">
+                    <strong className="font-semibold text-white">
+                      {title}
+                    </strong>
+                    {" - "}
+                    {text}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
           <h2 className="text-[24px] font-medium leading-[1.2] text-[#FEFEFE] text-center sm:text-[32px] 2xl:text-[38px]">
             AI in Penetration Testing: Two Sides of the
             <br />
@@ -950,10 +1019,14 @@ function Page() {
                 </h3>
               </div>
               <p className="mt-[24px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[14px] sm:leading-[1.75] 2xl:text-[16px]">
-               We use AI to speed up the repetitive parts: mapping large applications, sorting scanner output and drafting write-ups. Testers verify every finding by hand, nothing is reported on AI output alone, and AI activity stays within the agreed scope.
+                We use AI to speed up the repetitive parts: mapping large
+                applications, sorting scanner output and drafting write-ups.
+                Testers verify every finding by hand, nothing is reported on AI
+                output alone, and AI activity stays within the agreed scope.
               </p>
               <p className="mt-[24px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[14px] sm:leading-[1.75] 2xl:text-[16px]">
-               How AI tooling may handle your data is written into the rules of engagement before work starts.
+                How AI tooling may handle your data is written into the rules of
+                engagement before work starts.
               </p>
             </article>
 
@@ -965,77 +1038,91 @@ function Page() {
                 </h3>
               </div>
               <p className="mt-[24px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[14px] sm:leading-[1.75] 2xl:text-[16px]">
-               LLM features, retrieval pipelines, agents and MCP servers are tested for prompt injection, unsafe tool calls, data leakage and excessive permissions, using the OWASP Top 10 for LLM Applications as a reference point.
+                LLM features, retrieval pipelines, agents and MCP servers are
+                tested for prompt injection, unsafe tool calls, data leakage and
+                excessive permissions, using the OWASP Top 10 for LLM
+                Applications as a reference point.
               </p>
               <p className="mt-[24px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[14px] sm:leading-[1.75] 2xl:text-[16px]">
-               Findings arrive with fixes your product team can apply before launch.
+                Findings arrive with fixes your product team can apply before
+                launch.
               </p>
             </article>
           </div>
-       
-      </section>
+        </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-        <h2 className="text-[24px] font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
-          Reporting Clocks US Companies
-          <br />
-          Should Know
-        </h2>
-        <p className="mt-6 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
-          After a serious incident, several deadlines can run at once, and each
-          starts from a different trigger. Use this as a planning aid and
-          confirm the current rule for your situation with counsel.
-        </p>
-        <div className="mt-8 overflow-x-auto rounded-[22px] border border-[#182636]">
-          <table className="w-full min-w-[650px] border-collapse text-left">
-            <thead className="h-[56px] bg-[#7C5CFF29] text-[#ECE8FF] sm:h-[70px]">
-              <tr>
-                <th className="w-[18%] px-3 py-3 text-[11px] font-semibold sm:px-4 sm:py-[14px] sm:text-[14px] 2xl:px-[24px] 2xl:text-[17px]">Rule</th>
-                <th className="w-[24%] px-3 py-3 text-[11px] font-semibold sm:px-3 sm:py-[14px] sm:text-[14px] 2xl:px-[13px] 2xl:text-[17px]">Deadline</th>
-                <th className="w-[58%] px-3 py-3 text-[11px] font-semibold sm:px-3 sm:py-[14px] sm:text-[14px] 2xl:px-[13px] 2xl:text-[17px]">Trigger</th>
-              </tr>
-            </thead>
-            <tbody>
-              {reportRows.map((row) => (
-                <tr
-                  key={row.name}
-                  className="border-t border-[#192536] bg-[#0C1422] align-top even:bg-[#0A111E]"
-                >
-                  <th className="px-3 py-3 text-[12px] font-semibold leading-[1.5] text-white sm:px-5 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[24px] 2xl:py-[18px] 2xl:text-[19px] 2xl:leading-[31px]">
-                    {row.name}
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
+          <h2 className="text-[24px] font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
+            Reporting Clocks US Companies
+            <br />
+            Should Know
+          </h2>
+          <p className="mt-6 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
+            After a serious incident, several deadlines can run at once, and
+            each starts from a different trigger. Use this as a planning aid and
+            confirm the current rule for your situation with counsel.
+          </p>
+          <div className="mt-8 overflow-x-auto rounded-[22px] border border-[#182636]">
+            <table className="w-full min-w-[650px] border-collapse text-left">
+              <thead className="h-[56px] bg-[#7C5CFF29] text-[#ECE8FF] sm:h-[70px]">
+                <tr>
+                  <th className="w-[18%] px-3 py-3 text-[11px] font-semibold sm:px-4 sm:py-[14px] sm:text-[14px] 2xl:px-[24px] 2xl:text-[17px]">
+                    Rule
                   </th>
-                  <td className="px-3 py-3 text-[12px] leading-[1.5] text-[#9AA8BA] sm:px-3 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[13px] 2xl:py-[14px] 2xl:text-[19px] 2xl:leading-[31px]">
-                    {row.deadline}
-                  </td>
-                  <td className="px-3 py-3 text-[12px] leading-[1.5] text-[#9AA8BA] sm:px-3 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[13px] 2xl:py-[14px] 2xl:text-[19px] 2xl:leading-[31px]">
-                    {row.trigger}
-                  </td>
+                  <th className="w-[24%] px-3 py-3 text-[11px] font-semibold sm:px-3 sm:py-[14px] sm:text-[14px] 2xl:px-[13px] 2xl:text-[17px]">
+                    Deadline
+                  </th>
+                  <th className="w-[58%] px-3 py-3 text-[11px] font-semibold sm:px-3 sm:py-[14px] sm:text-[14px] 2xl:px-[13px] 2xl:text-[17px]">
+                    Trigger
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div className="mt-8 flex items-start gap-3 rounded-md border-l-[3px] border-[#C8912A] bg-[#FBBF2412] px-[14px] py-[13px] text-[12px] leading-[1.7] text-[#C8D1E0] sm:text-[14px] 2xl:text-[16px]">
-          <span aria-hidden="true" className="mt-0.5 text-[14px] leading-none text-[#D9A441]">&#9888;</span>
-          <p>
-            <strong className="font-semibold text-white">Watch CIRCIA.</strong>{" "}
-            CISA&apos;s incident reporting rule for critical infrastructure had
-            been expected to be finalised in autumn 2026. Check its current
-            status before you plan around it, because scope and dates depend on
-            the final text.
-          </p>
-        </div>
-        <div className="mt-6 flex items-start gap-3 rounded-md border-l-[3px] border-[#0FEADB] bg-[#22D3EE12] px-[14px] py-[13px] text-[12px] leading-[1.7] text-[#C8D1E0] sm:text-[14px] 2xl:text-[16px]">
-          <p>
-          Need help in a live incident?
-          Our incident response and DFIR service and managed security
-            monitoring can support your team.
-          </p>
-        </div>
-      </section>
+              </thead>
+              <tbody>
+                {reportRows.map((row) => (
+                  <tr
+                    key={row.name}
+                    className="border-t border-[#192536] bg-[#0C1422] align-top even:bg-[#0A111E]"
+                  >
+                    <th className="px-3 py-3 text-[12px] font-semibold leading-[1.5] text-white sm:px-5 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[24px] 2xl:py-[18px] 2xl:text-[19px] 2xl:leading-[31px]">
+                      {row.name}
+                    </th>
+                    <td className="px-3 py-3 text-[12px] leading-[1.5] text-[#9AA8BA] sm:px-3 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[13px] 2xl:py-[14px] 2xl:text-[19px] 2xl:leading-[31px]">
+                      {row.deadline}
+                    </td>
+                    <td className="px-3 py-3 text-[12px] leading-[1.5] text-[#9AA8BA] sm:px-3 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[13px] 2xl:py-[14px] 2xl:text-[19px] 2xl:leading-[31px]">
+                      {row.trigger}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-8 flex items-start gap-3 rounded-md border-l-[3px] border-[#C8912A] bg-[#FBBF2412] px-[14px] py-[13px] text-[12px] leading-[1.7] text-[#C8D1E0] sm:text-[14px] 2xl:text-[16px]">
+            <span
+              aria-hidden="true"
+              className="mt-0.5 text-[14px] leading-none text-[#D9A441]"
+            >
+              &#9888;
+            </span>
+            <p>
+              <strong className="font-semibold text-white">
+                Watch CIRCIA.
+              </strong>{" "}
+              CISA&apos;s incident reporting rule for critical infrastructure
+              had been expected to be finalised in autumn 2026. Check its
+              current status before you plan around it, because scope and dates
+              depend on the final text.
+            </p>
+          </div>
+          <div className="mt-6 flex items-start gap-3 rounded-md border-l-[3px] border-[#0FEADB] bg-[#22D3EE12] px-[14px] py-[13px] text-[12px] leading-[1.7] text-[#C8D1E0] sm:text-[14px] 2xl:text-[16px]">
+            <p>
+              Need help in a live incident? Our incident response and DFIR
+              service and managed security monitoring can support your team.
+            </p>
+          </div>
+        </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-       
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
           <h2 className="text-[24px] font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
             Where We Test Most Often in the
             <br />
@@ -1066,17 +1153,17 @@ function Page() {
               </article>
             ))}
           </div>
-       
-      </section>
+        </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-            <h2 className="text-[24px] font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
-             Scoping Tips by Audit Type
-            </h2>
-            <p className="mt-[24px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
-              A short scoping conversation prevents the most common surprise: finishing a test that does not cover what the auditor wanted.
-            </p>
-         
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
+          <h2 className="text-[24px] font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
+            Scoping Tips by Audit Type
+          </h2>
+          <p className="mt-[24px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
+            A short scoping conversation prevents the most common surprise:
+            finishing a test that does not cover what the auditor wanted.
+          </p>
+
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
             {auditTips.map((tip) => (
               <article
@@ -1111,18 +1198,18 @@ function Page() {
               </article>
             ))}
           </div>
-      </section>
+        </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
           <h2 className="text-[24px] text-center font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
             Where We Work
           </h2>
           <p className="mx-auto mt-[24px] max-w-[997px] text-center text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
-            We support US companies nationwide, including teams in New York,
-            the San Francisco Bay Area, Austin, Dallas, Houston, Boston,
-            Chicago, Seattle, Atlanta, Washington DC, Los Angeles, Miami,
-            Denver and Charlotte. Testing is delivered remotely, and we join
-            kick-off calls, readouts and tabletop exercises by video.
+            We support US companies nationwide, including teams in New York, the
+            San Francisco Bay Area, Austin, Dallas, Houston, Boston, Chicago,
+            Seattle, Atlanta, Washington DC, Los Angeles, Miami, Denver and
+            Charlotte. Testing is delivered remotely, and we join kick-off
+            calls, readouts and tabletop exercises by video.
           </p>
           <div className="mx-auto mt-10 flex max-w-full flex-wrap justify-center gap-2">
             {serviceAreas.map((area) => (
@@ -1134,10 +1221,12 @@ function Page() {
               </span>
             ))}
           </div>
-      </section>
+        </section>
 
-      <section id="related-services" className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-      
+        <section
+          id="related-services"
+          className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8"
+        >
           <h2 className="text-[24px] font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
             Related ISECURION Services
           </h2>
@@ -1169,33 +1258,31 @@ function Page() {
               </article>
             ))}
           </div>
- 
-      </section>
+        </section>
 
-      <section className="bg-[#070D1A] px-0 pb-16 pt-16 text-center sm:pb-24 sm:pt-20 2xl:pb-[118px] 2xl:pt-[92px]">
-        <h2 className="mb-[52px] text-[24px] font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
-          For US Service Providers
-        </h2>
-        <div className="w-full rounded-[16px] bg-black px-4 py-6 sm:px-6 sm:py-8 2xl:px-8">
-          <h3 className="text-[16px] font-semibold leading-6 text-white sm:text-[17px] 2xl:text-[19px]">
-            Short on testers or need a specialist?
-          </h3>
-          <p className="mx-auto mt-4 max-w-[880px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:mt-5 sm:text-[14px] 2xl:text-[15px]">
-            Our Bengaluru team can take overflow or specialist engagements and
-            report to your template under your brand, where your customer
-            agreements allow.
-          </p>
-          <a
-            href="#quote-form"
-            className="mt-6 inline-flex min-h-[44px] items-center rounded-[10px] bg-white px-5 text-[14px] font-medium text-[#31435C] transition-colors hover:bg-[#DCE8F7] sm:mt-8 sm:px-6 2xl:text-[15px]"
-          >
-            Start a Conversation <span className="ml-1">→</span>
-          </a>
-        </div>
-      </section>
+        <section className="bg-[#070D1A] px-0 pb-16 pt-16 text-center sm:pb-24 sm:pt-20 2xl:pb-[118px] 2xl:pt-[92px]">
+          <h2 className="mb-[52px] text-[24px] font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
+            For US Service Providers
+          </h2>
+          <div className="w-full rounded-[16px] bg-black px-4 py-6 sm:px-6 sm:py-8 2xl:px-8">
+            <h3 className="text-[16px] font-semibold leading-6 text-white sm:text-[17px] 2xl:text-[19px]">
+              Short on testers or need a specialist?
+            </h3>
+            <p className="mx-auto mt-4 max-w-[880px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:mt-5 sm:text-[14px] 2xl:text-[15px]">
+              Our Bengaluru team can take overflow or specialist engagements and
+              report to your template under your brand, where your customer
+              agreements allow.
+            </p>
+            <a
+              href="#quote-form"
+              className="mt-6 inline-flex min-h-[44px] items-center rounded-[10px] bg-white px-5 text-[14px] font-medium text-[#31435C] transition-colors hover:bg-[#DCE8F7] sm:mt-8 sm:px-6 2xl:text-[15px]"
+            >
+              Start a Conversation <span className="ml-1">→</span>
+            </a>
+          </div>
+        </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-       
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
           <h2 className="text-[22px] font-medium leading-[1.25] text-[#FEFEFE] sm:text-[30px] 2xl:text-[38px]">
             Frequently Asked Questions:
             <br />
@@ -1223,11 +1310,8 @@ function Page() {
               </details>
             ))}
           </div>
-       
-      </section>
-
-     
-</div>
+        </section>
+      </div>
     </main>
   );
 }
