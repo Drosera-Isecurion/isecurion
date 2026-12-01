@@ -4,7 +4,7 @@ export const Media: CollectionConfig = {
   slug: 'media',
 
   admin: {
-    useAsTitle: 'alt',
+    useAsTitle: 'filename',
     defaultColumns: ['alt', 'filename', 'mimeType'],
   },
 
@@ -15,53 +15,48 @@ export const Media: CollectionConfig = {
     delete: ({ req }) => Boolean(req.user),
   },
 
-  fields: [
+  upload: {
+    staticDir: 'media',
+    mimeTypes: ['image/*'],
+    
+  },
+
+    hooks: {
+    beforeValidate: [
+      async ({ data, req, originalDoc }) => {
+        if (!data?.filename) return data
+
+        const existingMedia = await req.payload.find({
+          collection: 'media',
+          where: {
+            filename: {
+              equals: data.filename,
+            },
+          },
+          limit: 1,
+          depth: 0,
+          overrideAccess: true,
+        })
+
+        const duplicate = existingMedia.docs.find(
+          (media) => media.id !== originalDoc?.id,
+        )
+
+        if (duplicate) {
+          throw new Error(
+            `An image with filename "${data.filename}" already exists.`,
+          )
+        }
+
+        return data
+      },
+    ],
+  },
+
+  fields : [
     {
       name: 'alt',
       type: 'text',
-      required: true,
-    },
-    {
-      name: 'filename',
-      type: 'text',
-      required: true,
-    },
-    {
-      name: 'mimeType',
-      type: 'text',
-      required: true,
-    },
-
-    {
-      name: 'imageData',
-      label: 'Image Data',
-      type: 'textarea',
-      required: true,
-      validate: (value) => {
-        if (typeof value !== 'string' || value.trim().length === 0) {
-          return 'Please upload an image.'
-        }
-
-        const validPrefix = [
-          'data:image/jpeg;base64,',
-          'data:image/png;base64,',
-          'data:image/webp;base64,',
-          'data:image/gif;base64,',
-        ]
-
-        const hasValidPrefix = validPrefix.some((prefix) => value.startsWith(prefix))
-
-        if (!hasValidPrefix) {
-          return 'Please upload a valid JPG, PNG, WEBP or GIF image.'
-        }
-
-        return true
-      },
-      admin: {
-        components: {
-          Field: '/components/MediaBase64Field#MediaBase64Field',
-        },
-      },
-    },
-  ],
+    }
+  ]
 }

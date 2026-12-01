@@ -71,8 +71,8 @@ export default buildConfig({
   cors: [
     'http://localhost:3000',
     'http://localhost:3001',
-    'https://rom-holland-cheque-stones.trycloudflare.com',
   ],
+  
   upload: {
     requestSizeLimit: 10 * 1024 * 1024,
     limits: {
