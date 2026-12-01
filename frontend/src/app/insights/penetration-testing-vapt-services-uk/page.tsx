@@ -191,6 +191,10 @@ const questionstoAsk = [
     q: "Can I see a sanitised report?",
     a: "Ask about qualifications and how much of the work is manual.",
   },
+  {
+    q: "Can I see a sanitised report?",
+    a: "Ask about qualifications and how much of the work is manual.",
+  },
 ];
 
 function PenetrationTestingUK() {
