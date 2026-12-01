@@ -24,7 +24,6 @@ const navItems = [
 ];
 
 const serviceDetails = {
-
   application: {
     mainHeading: "Secure the technologies your business runs on.",
     sections: [
@@ -223,14 +222,14 @@ const serviceDetails = {
       {
         heading: "Regulatory & Industry",
         links: [
-          // {
-          //   label: "CSCRF Audit",
-          //   href: "/services/csrf-audit",
-          // },
-          // {
-          //   label: "Market SOC Audit (MSOC)",
-          //   href: "/services/market-soc-audit",
-          // },
+          {
+            label: "CSCRF Audit",
+            href: "/services/cscrf-audit",
+          },
+          {
+            label: "Market SOC Audit (MSOC)",
+            href: "/services/market-soc-sebi",
+          },
           {
             label: "DORA Compliance",
             href: "/services/dora-compliance",
@@ -320,7 +319,8 @@ const productGroups: ProductGroup[] = [
       },
       {
         name: "Drosera Security\nAwareness Suite",
-        description: "Security Awareness Training\nContent for your existing LMS.",
+        description:
+          "Security Awareness Training\nContent for your existing LMS.",
         href: "https://drosera.ai/security-awareness",
       },
     ],
@@ -346,6 +346,11 @@ const company = [
   {
     mainHeading: "RESOURCES",
     list: [
+      {
+        name: "Insights",
+        description: "Cybersecurity insights and research",
+        link: "/insights",
+      },
       {
         name: "Case Studies",
         description: "Real-world security challenges and outcomes",
@@ -398,10 +403,11 @@ function ProductsPanel({
                 onMouseEnter={() => onSelect(group.id)}
                 onFocus={() => onSelect(group.id)}
                 onClick={() => onSelect(group.id)}
-                className={`flex h-12 w-full cursor-pointer items-center justify-between rounded-[10px] border-[1.5px] px-4 text-left text-[15px] font-semibold transition-colors duration-200 ${isActive
-                  ? "border-[#EBECF7] bg-[#E8F3FF] text-[#1558D6]"
-                  : "border-[#E4E2FA] bg-white text-[#6E6C8E]"
-                  }`}
+                className={`flex h-12 w-full cursor-pointer items-center justify-between rounded-[10px] border-[1.5px] px-4 text-left text-[15px] font-semibold transition-colors duration-200 ${
+                  isActive
+                    ? "border-[#EBECF7] bg-[#E8F3FF] text-[#1558D6]"
+                    : "border-[#E4E2FA] bg-white text-[#6E6C8E]"
+                }`}
               >
                 <span>{group.name}</span>
                 {isActive && (
@@ -486,11 +492,12 @@ function Navbar() {
     setDesktopMenu(null); // closes desktop dropdowns too
   };
 
-  const currentCategory = (Object.keys(serviceDetails) as ServiceId[]).find((id) =>
-  serviceDetails[id].sections.some((section) =>
-    section.links.some((link) => isActive(link.href)),
-  ),
-);
+  const currentCategory = (Object.keys(serviceDetails) as ServiceId[]).find(
+    (id) =>
+      serviceDetails[id].sections.some((section) =>
+        section.links.some((link) => isActive(link.href)),
+      ),
+  );
 
   const headerRef = useRef<HTMLElement>(null);
 
@@ -545,7 +552,10 @@ function Navbar() {
           <nav className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
             <ul className="flex items-center gap-13 ">
               <li className="relative flex items-center justify-center group">
-                <Link href="/" className="font-manrope text-base font-normal text-white">
+                <Link
+                  href="/"
+                  className="font-manrope text-base font-normal text-white"
+                >
                   Home
                 </Link>
                 <span className="invisible group-hover:visible absolute left-0 top-[30px] w-[45px] h-[3px] rounded-xl transition-all duration-200 bg-[#0F66EA] "></span>
@@ -580,9 +590,9 @@ function Navbar() {
               <li
                 className="relative group"
                 onMouseEnter={() => {
-    setActiveService(currentCategory ?? "application");
-    setDesktopMenu("services");
-  }}
+                  setActiveService(currentCategory ?? "application");
+                  setDesktopMenu("services");
+                }}
                 onMouseLeave={() => setDesktopMenu(null)}
               >
                 <Link
@@ -596,17 +606,16 @@ function Navbar() {
                       className="h-[14px] w-[14px]"
                     />
                   </span>
-
                 </Link>
                 <span className="invisible group-hover:visible absolute left-0 top-[30px] w-[70px] h-[3px] rounded-xl transition-all duration-200 bg-[#0F66EA] "></span>
 
                 <div
-                  className={`flex flex-col fixed top-full z-50 mt-5 w-[calc(100vw-2rem)] max-w-6xl -translate-x-1/2 rounded-xl bg-gradient-to-b from-[#F5F9FD] to-[#FFFFFF] shadow-xl transition-all duration-200 ${desktopMenu === "services"
-                    ? "visible translate-y-0 opacity-100"
-                    : "invisible translate-y-2 opacity-0"
-                    }`}
+                  className={`flex flex-col fixed top-full z-50 mt-5 w-[calc(100vw-2rem)] max-w-6xl -translate-x-1/2 rounded-xl bg-gradient-to-b from-[#F5F9FD] to-[#FFFFFF] shadow-xl transition-all duration-200 ${
+                    desktopMenu === "services"
+                      ? "visible translate-y-0 opacity-100"
+                      : "invisible translate-y-2 opacity-0"
+                  }`}
                 >
-
                   <div className="flex gap-5">
                     {/* LEFT */}
                     <div className="flex-1 space-y-2 border-r border-[#E0E8F1] py-6 pr-4">
@@ -616,10 +625,11 @@ function Navbar() {
                           type="button"
                           onMouseEnter={() => setActiveService(service.id)}
                           onFocus={() => setActiveService(service.id)}
-                          className={`flex w-full cursor-pointer items-center gap-3 rounded-br-2xl rounded-tr-2xl border-l-4 border-transparent p-3 text-left transition-all duration-200 ${activeService === service.id
-                            ? "border-l-[#05B9EE] bg-[#E8F3FF]"
-                            : "hover:border-l-[#05B9EE] hover:bg-[#E8F3FF]"
-                            }`}
+                          className={`flex w-full cursor-pointer items-center gap-3 rounded-br-2xl rounded-tr-2xl border-l-4 border-transparent p-3 text-left transition-all duration-200 ${
+                            activeService === service.id
+                              ? "border-l-[#05B9EE] bg-[#E8F3FF]"
+                              : "hover:border-l-[#05B9EE] hover:bg-[#E8F3FF]"
+                          }`}
                         >
                           <span className="flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-[#DCE9FA]">
                             <Icon
@@ -672,8 +682,11 @@ function Navbar() {
                                         <Link
                                           href={service.href}
                                           onClick={closeMenu}
-                                          className={`-mx-2 flex items-start justify-between gap-2 rounded-md px-2 py-2 text-sm text-[#415675] ${isActive(service.href) ? activeLink : ""
-                                            }`}
+                                          className={`-mx-2 flex items-start justify-between gap-2 rounded-md px-2 py-2 text-sm text-[#415675] ${
+                                            isActive(service.href)
+                                              ? activeLink
+                                              : ""
+                                          }`}
                                         >
                                           <span>{service.label}</span>
                                           <Icon
@@ -694,7 +707,7 @@ function Navbar() {
                               .filter(
                                 (section) =>
                                   section.heading ===
-                                  "CLOUD & INFRASTRUCTURE" ||
+                                    "CLOUD & INFRASTRUCTURE" ||
                                   section.heading === "CONNECTED & INDUSTRIAL",
                               )
                               .map((section) => (
@@ -713,8 +726,11 @@ function Navbar() {
                                         <Link
                                           href={service.href}
                                           onClick={closeMenu}
-                                          className={`-mx-2 flex items-start justify-between gap-2 rounded-md px-2 py-2 text-sm text-[#415675] ${isActive(service.href) ? activeLink : ""
-                                            }`}
+                                          className={`-mx-2 flex items-start justify-between gap-2 rounded-md px-2 py-2 text-sm text-[#415675] ${
+                                            isActive(service.href)
+                                              ? activeLink
+                                              : ""
+                                          }`}
                                         >
                                           <span>{service.label}</span>
                                           <Icon
@@ -749,8 +765,11 @@ function Navbar() {
                                         <Link
                                           href={service.href}
                                           onClick={closeMenu}
-                                          className={`-mx-2 flex items-start justify-between gap-2 rounded-md px-2 py-2 text-sm text-[#415675] ${isActive(service.href) ? activeLink : ""
-                                            }`}
+                                          className={`-mx-2 flex items-start justify-between gap-2 rounded-md px-2 py-2 text-sm text-[#415675] ${
+                                            isActive(service.href)
+                                              ? activeLink
+                                              : ""
+                                          }`}
                                         >
                                           <span>{service.label}</span>
                                           <Icon
@@ -785,8 +804,11 @@ function Navbar() {
                                       <Link
                                         href={service.href}
                                         onClick={closeMenu}
-                                        className={`-mx-2 flex items-start justify-between gap-2 rounded-md px-2 py-2 text-sm text-[#415675] ${isActive(service.href) ? activeLink : ""
-                                          }`}
+                                        className={`-mx-2 flex items-start justify-between gap-2 rounded-md px-2 py-2 text-sm text-[#415675] ${
+                                          isActive(service.href)
+                                            ? activeLink
+                                            : ""
+                                        }`}
                                       >
                                         <span>{service.label}</span>
                                         <Icon
@@ -826,12 +848,12 @@ function Navbar() {
                 </Link>
                 <span className="invisible group-hover:visible absolute left-0 top-[30px] w-[75px] h-[3px] rounded-xl transition-all duration-200 bg-[#0F66EA] "></span>
                 <div
-                  className={`flex flex-col items-center absolute left-1/2 top-full z-50 mt-5 px-6 py-6 w-xl -translate-x-1/2 rounded-xl bg-gradient-to-b from-[#F5F9FD] to-[#FFFFFF] transition-all duration-200 ${desktopMenu === "company"
-                    ? "visible translate-y-0 opacity-100"
-                    : "invisible translate-y-2 opacity-0"
-                    }`}
+                  className={`flex flex-col items-center absolute left-1/2 top-full z-50 mt-5 px-6 py-6 w-xl -translate-x-1/2 rounded-xl bg-gradient-to-b from-[#F5F9FD] to-[#FFFFFF] transition-all duration-200 ${
+                    desktopMenu === "company"
+                      ? "visible translate-y-0 opacity-100"
+                      : "invisible translate-y-2 opacity-0"
+                  }`}
                 >
-
                   <div>
                     <div className="grid grid-cols-2 gap-5">
                       {company.map((item, index) => (
@@ -846,8 +868,9 @@ function Navbar() {
                                 key={listIndex}
                                 onClick={closeMenu}
                                 href={listItem.link}
-                                className={`-mx-2 block space-y-1 rounded-md px-2 py-2 group/item ${isActive(listItem.link) ? "bg-[#E8F3FF]" : ""
-                                  }`}
+                                className={`-mx-2 block space-y-1 rounded-md px-2 py-2 group/item ${
+                                  isActive(listItem.link) ? "bg-[#E8F3FF]" : ""
+                                }`}
                               >
                                 <h5 className="text-sm font-semibold text-[#090B21] transition-colors group-hover/item:text-[#0F66EA]">
                                   {listItem.name}
@@ -897,10 +920,11 @@ function Navbar() {
 
         {/* Mobile Navigation */}
         <div
-          className={`absolute left-0 right-0 top-[65px] z-50 overflow-y-auto overscroll-contain bg-[#020E1C] transition-all duration-300 lg:hidden ${isOpen
-            ? "max-h-[calc(100dvh-65px)] opacity-100"
-            : "pointer-events-none max-h-0 opacity-0"
-            }`}
+          className={`absolute left-0 right-0 top-[65px] z-50 overflow-y-auto overscroll-contain bg-[#020E1C] transition-all duration-300 lg:hidden ${
+            isOpen
+              ? "max-h-[calc(100dvh-65px)] opacity-100"
+              : "pointer-events-none max-h-0 opacity-0"
+          }`}
         >
           <nav className="border-t border-white/10 px-6 py-6 sm:px-8">
             <ul className="flex flex-col gap-5 text-[15px] font-medium text-white">
@@ -925,16 +949,18 @@ function Navbar() {
                   Products
                   <Icon
                     icon="ant-design:caret-down-filled"
-                    className={`h-[14px] w-[14px] transition-transform duration-300 ${openDropdown === "product" ? "rotate-180" : ""
-                      }`}
+                    className={`h-[14px] w-[14px] transition-transform duration-300 ${
+                      openDropdown === "product" ? "rotate-180" : ""
+                    }`}
                   />
                 </button>
 
                 <div
-                  className={`grid transition-all duration-300 ${openDropdown === "product"
-                    ? "grid-rows-[1fr] opacity-100"
-                    : "grid-rows-[0fr] opacity-0"
-                    }`}
+                  className={`grid transition-all duration-300 ${
+                    openDropdown === "product"
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
                 >
                   <div className="overflow-hidden">
                     <div className="flex flex-col gap-3 py-4 pl-4">
@@ -944,10 +970,11 @@ function Navbar() {
                           <button
                             type="button"
                             onClick={() => setActiveProduct(group.id)}
-                            className={`flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors ${activeProduct === group.id
-                              ? "bg-[#102C49]"
-                              : "hover:bg-[#102C49]"
-                              }`}
+                            className={`flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors ${
+                              activeProduct === group.id
+                                ? "bg-[#102C49]"
+                                : "hover:bg-[#102C49]"
+                            }`}
                           >
                             <Icon
                               icon={group.icon}
@@ -1017,16 +1044,18 @@ function Navbar() {
                   Services
                   <Icon
                     icon="ant-design:caret-down-filled"
-                    className={`h-[14px] w-[14px] transition-transform duration-300 ${openDropdown === "services" ? "rotate-180" : ""
-                      }`}
+                    className={`h-[14px] w-[14px] transition-transform duration-300 ${
+                      openDropdown === "services" ? "rotate-180" : ""
+                    }`}
                   />
                 </button>
 
                 <div
-                  className={`grid transition-all duration-300 ${openDropdown === "services"
-                    ? "grid-rows-[1fr] opacity-100"
-                    : "grid-rows-[0fr] opacity-0"
-                    }`}
+                  className={`grid transition-all duration-300 ${
+                    openDropdown === "services"
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
                 >
                   <div className="overflow-hidden">
                     <div className="flex flex-col gap-3 py-4 pl-4">
@@ -1036,10 +1065,11 @@ function Navbar() {
                           <button
                             type="button"
                             onClick={() => setActiveService(item.id)}
-                            className={`flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors ${activeService === item.id
-                              ? "bg-[#102C49]"
-                              : "hover:bg-[#102C49]"
-                              }`}
+                            className={`flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors ${
+                              activeService === item.id
+                                ? "bg-[#102C49]"
+                                : "hover:bg-[#102C49]"
+                            }`}
                           >
                             <Icon
                               icon={item.icon}
@@ -1082,10 +1112,11 @@ function Navbar() {
                                       key={service.href}
                                       href={service.href}
                                       onClick={closeMenu}
-                                      className={`flex items-center justify-between gap-2 rounded-md px-2 py-1 text-[13px] font-normal transition-colors hover:text-[#05B9EE] ${isActive(service.href)
+                                      className={`flex items-center justify-between gap-2 rounded-md px-2 py-1 text-[13px] font-normal transition-colors hover:text-[#05B9EE] ${
+                                        isActive(service.href)
                                           ? "bg-[#102C49] text-[#05B9EE]"
                                           : "text-gray-300"
-                                        }`}
+                                      }`}
                                     >
                                       <span>{service.label}</span>
                                       <Icon
@@ -1119,16 +1150,18 @@ function Navbar() {
                   Company
                   <Icon
                     icon="ant-design:caret-down-filled"
-                    className={`h-[14px] w-[14px] transition-transform duration-300 ${openDropdown === "company" ? "rotate-180" : ""
-                      }`}
+                    className={`h-[14px] w-[14px] transition-transform duration-300 ${
+                      openDropdown === "company" ? "rotate-180" : ""
+                    }`}
                   />
                 </button>
 
                 <div
-                  className={`grid transition-all duration-300 ${openDropdown === "company"
-                    ? "grid-rows-[1fr] opacity-100"
-                    : "grid-rows-[0fr] opacity-0"
-                    }`}
+                  className={`grid transition-all duration-300 ${
+                    openDropdown === "company"
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
                 >
                   <div className="overflow-hidden">
                     <div className="grid grid-cols-2 gap-5 py-4 pl-4">
