@@ -1533,7 +1533,7 @@ export default function Home() {
               <div className="mx-auto flex w-full max-w-[550px] items-center gap-4 px-3 py-1">
                 <span className="h-px flex-1 bg-linear-to-r to-[#FFFFFFE3] from-[#DADADA0A]" />
 
-                <p className="whitespace-nowrap text-base sm:text-lg font-medium text-[#D9D9D9] uppercase">
+                <p className="text-base sm:text-lg font-medium text-[#D9D9D9] uppercase">
                   Recognition and Certifications
                 </p>
 
