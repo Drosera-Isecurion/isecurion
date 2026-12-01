@@ -1416,7 +1416,7 @@ export default function Home() {
                     {item.value}
                   </h3>
 
-                  <p className="mt-3 max-w-[130px] text-[14px] font-medium leading-6 text-[#C5C5C5]">
+                  <p className="lg:mt-3 lg:max-w-[130px] text-[14px] font-medium leading-6 text-[#C5C5C5]">
                     {item.label}
                   </p>
                 </AnimatedCard>
