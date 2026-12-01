@@ -30,6 +30,7 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  assetPrefix: '/website',
   experimental: {
     serverActions: {
       bodySizeLimit: '10mb',

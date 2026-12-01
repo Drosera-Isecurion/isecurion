@@ -7,25 +7,25 @@ import indegene from "../assets/home/client/indegene.png";
 import allianz from "../assets/home/client/allianz.png";
 import shellinfo from "../assets/home/client/shellinfo.png";
 import bosch from "../assets/home/client/Bosch_logo.png";
-import capital108 from "../assets/home/client/capital108.png"
-import eficyent from "../assets/home/client/eficyent.png"
-import ashokaBuildcon from "../assets/home/client/ashoka-buildcon-limited-logo.png"
-import ascenthr from "../assets/home/client/ascenthr.png"
-import avantiFinance from "../assets/home/client/avanti-logo.png"
-import beltechAi from "../assets/home/client/BeltechAI.png"
-import bluekaktus from "../assets/home/client/Bluekaktus.png"
-import bugsmirror from "../assets/home/client/bugsmirror-logo.png"
-import campaignHq from "../assets/home/client/campaignHq.png"
-import codemonk from "../assets/home/client/Codemonk.png"
-import cognida from "../assets/home/client/Cognida Pvt Limited.svg"
-import cohsem from "../assets/home/client/COHSEM.png"
-import dista from "../assets/home/client/DistaPvt. Ltd.png"
-import driffle from "../assets/home/client/driffle.svg"
-import envision from "../assets/home/client/Envision.png"
-import indgrowth from "../assets/home/client/Indgrowth.png"
-import kiocl from "../assets/home/client/KIOCL.png"
-import taghash from "../assets/home/client/Taghash.svg"
-import zirka from "../assets/home/client/zrika.svg"
+import capital108 from "../assets/home/client/capital108.png";
+import eficyent from "../assets/home/client/eficyent.png";
+import ashokaBuildcon from "../assets/home/client/ashoka-buildcon-limited-logo.png";
+import ascenthr from "../assets/home/client/ascenthr.png";
+import avantiFinance from "../assets/home/client/avanti-logo.png";
+import beltechAi from "../assets/home/client/BeltechAI.png";
+import bluekaktus from "../assets/home/client/Bluekaktus.png";
+import bugsmirror from "../assets/home/client/bugsmirror-logo.png";
+import campaignHq from "../assets/home/client/campaignHq.png";
+import codemonk from "../assets/home/client/Codemonk.png";
+import cognida from "../assets/home/client/Cognida Pvt Limited.svg";
+import cohsem from "../assets/home/client/COHSEM.png";
+import dista from "../assets/home/client/DistaPvt. Ltd.png";
+import driffle from "../assets/home/client/driffle.svg";
+import envision from "../assets/home/client/Envision.png";
+import indgrowth from "../assets/home/client/Indgrowth.png";
+import kiocl from "../assets/home/client/KIOCL.png";
+import taghash from "../assets/home/client/Taghash.svg";
+import zirka from "../assets/home/client/zrika.svg";
 import Link from "next/link";
 import React from "react";
 import FAQSection from "../components/sections/FAQSection";
@@ -413,8 +413,6 @@ const trustedCompanies = [
     alt: "Zrika",
     className: "h-10 w-35",
   },
-
-
 ];
 
 const impactCards = [
@@ -595,7 +593,7 @@ export default function Home() {
         className="flex w-full items-center bg-cover bg-center bg-no-repeat py-12 sm:py-14 lg:py-16 xl:min-h-[70vh] 2xl:min-h-[80vh]"
         style={{ backgroundImage: `url(${herobackground.src})` }}
       >
-        <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
+        <div className="max-w-7xl w-full mx-auto px-6 sm:px-10">
           <div className="space-y-5 text-center lg:text-left">
             <p
               className="text-sm sm:text-base font-semibold text-[#0F66EA] sectionheading animate-hero-reveal uppercase"
@@ -609,15 +607,22 @@ export default function Home() {
               className="mx-auto max-w-[840px] bg-linear-to-r from-[#E5ECF7] via-[#8FB1F4] to-[#86D7E2] bg-clip-text font-bold text-transparent lg:mx-0"
             ></WordReveal>
 
-
             <p
               className="mx-auto max-w-2xl text-sm sm:text-base lg:mx-0 lg:text-[17px] font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#ACAFEE] animate-hero-reveal"
               style={{ animationDelay: "650ms" }}
             >
-              ISECURION is a CERT-In empanelled and ISO 27001:2022 certified information security consulting company and a CREST Member,
-              accredited for Penetration Testing. We are fully compliant with India's Digital Personal Data Protection (DPDP) Act, 2023,
-              providing outstanding service quality, innovation and research in the field
-              of Information Security and Consultancy.
+              ISECURION is a CERT-In empanelled and ISO 27001:2022 certified
+              information security consulting company and a CREST Member,
+              accredited for Penetration Testing. We are fully compliant with
+              India's Digital Personal Data Protection (DPDP) Act, 2023,
+              providing outstanding service quality, innovation and research in
+              the field of Information Security and Consultancy. ISECURION is a
+              CERT-In empanelled and ISO 27001:2022 certified information
+              security consulting company and a CREST Member, accredited for
+              Penetration Testing. We are fully compliant with India's Digital
+              Personal Data Protection (DPDP) Act, 2023, providing outstanding
+              service quality, innovation and research in the field of
+              Information Security and Consultancy.
             </p>
           </div>
 
@@ -631,7 +636,10 @@ export default function Home() {
               Schedule a Consultation
               <Icon icon="mdi:arrow-right" width={20} />
             </Link> */}
-            <div className="animate-hero-reveal" style={{ animationDelay: "1200ms" }}>
+            <div
+              className="animate-hero-reveal"
+              style={{ animationDelay: "1200ms" }}
+            >
               <Link
                 href="/company/contact"
                 className="flex items-center justify-center gap-3 rounded-[10px] border-2 border-[#3263B1] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] px-5 py-3 text-base font-medium text-white transition-all duration-200 hover:brightness-120"
@@ -640,7 +648,6 @@ export default function Home() {
                 <Icon icon="mdi:arrow-right" width={20} />
               </Link>
             </div>
-
 
             <button
               type="button"
@@ -767,7 +774,10 @@ export default function Home() {
         </div>
         {/*logos */}
         <div className="pb-10 overflow-hidden">
-          <div className="flex w-max animate-tcar03-scroll" style={{ animationDuration: `${trustedCompanies.length * 3}s` }}>
+          <div
+            className="flex w-max animate-tcar03-scroll"
+            style={{ animationDuration: `${trustedCompanies.length * 3}s` }}
+          >
             {/* First set */}
             <div className="flex shrink-0 items-center gap-16 pr-16">
               {trustedCompanies.map((company, index) => (
@@ -999,7 +1009,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-
 
       {/* Capabilities  */}
       <div className="bg-[#070D1A] overflow-hidden" id="services">
@@ -1399,8 +1408,9 @@ export default function Home() {
                 <AnimatedCard
                   key={index}
                   delay={index * 0.1}
-                  className={`mx-auto px-14 text-center ${index !== 4 ? "lg:border-r lg:border-[#888888]" : ""
-                    }`}
+                  className={`mx-auto px-14 text-center ${
+                    index !== 4 ? "lg:border-r lg:border-[#888888]" : ""
+                  }`}
                 >
                   <h3 className="text-[16px] font-normal text-white sm:text-3xl">
                     {item.value}
@@ -1420,7 +1430,7 @@ export default function Home() {
       <IndustriesWeSecure />
 
       <section className="relative w-full overflow-hidden bg-[#060D1B]">
-        <div className="relative mx-auto flex min-h-[550px] max-w-7xl flex-col justify-center px-6 py-10 sm:px-10 lg:min-h-[600px] lg:py-20 xl:px-2">
+        <div className="relative mx-auto flex min-h-[550px] max-w-7xl flex-col justify-center px-6 py-10 sm:px-10 lg:min-h-[600px] lg:py-20 overflow-hidden">
           {/* Left Content */}
           <div className="relative z-20 w-full lg:w-[45%] xl:w-[43%]">
             <p className="text-sm font-semibold text-[#0F66EA] sm:text-base">
@@ -1451,21 +1461,27 @@ export default function Home() {
                 India
               </div>
 
-
               <span className="h-6 w-px shrink-0 bg-[#88888880]" />
 
-              {["USA", "UK", "UAE", "Qatar", "Singapore", "Australia", "GCC"].map(
-                (country, index) => (
-                  <React.Fragment key={country}>
-                    <span className="shrink-0 text-sm font-medium text-[#D1D1D1] sm:text-base">
-                      {country}
-                    </span>
+              {[
+                "USA",
+                "UK",
+                "UAE",
+                "Qatar",
+                "Singapore",
+                "Australia",
+                "GCC",
+              ].map((country, index) => (
+                <React.Fragment key={country}>
+                  <span className="shrink-0 text-sm font-medium text-[#D1D1D1] sm:text-base">
+                    {country}
+                  </span>
 
-                    {index !== 6 && <span className="hidden h-6 w-px shrink-0 bg-[#787891] sm:block" />
-                    }
-                  </React.Fragment>
-                ),
-              )}
+                  {index !== 6 && (
+                    <span className="hidden h-6 w-px shrink-0 bg-[#787891] sm:block" />
+                  )}
+                </React.Fragment>
+              ))}
             </div>
           </div>
 
@@ -1487,10 +1503,11 @@ export default function Home() {
                 style={{ left: marker.x, top: marker.y }}
               >
                 <span
-                  className={`block cursor-pointer rounded-full ${marker.type === "blue"
-                    ? "h-3.5 w-3.5 bg-[#2563EB] shadow-[0_0_12px_5px_#2563EB80]"
-                    : "h-2.5 w-2.5 bg-[#EF5350] shadow-[0_0_8px_3px_#EF535080]"
-                    }`}
+                  className={`block cursor-pointer rounded-full ${
+                    marker.type === "blue"
+                      ? "h-3.5 w-3.5 bg-[#2563EB] shadow-[0_0_12px_5px_#2563EB80]"
+                      : "h-2.5 w-2.5 bg-[#EF5350] shadow-[0_0_8px_3px_#EF535080]"
+                  }`}
                 />
 
                 {/* Tooltip */}
