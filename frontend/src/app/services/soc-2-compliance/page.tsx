@@ -987,7 +987,7 @@ function SocCompliance() {
                   governance, and align security with key compliance frameworks.
                 </p>
 
-                <Link href="/services/iso27001">
+                <Link href="">
                   <p className="cursor-pointer mt-8 inline-flex items-center gap-1 text-sm font-medium text-[#0F66EA] underline underline-offset-4">
                     Explore ISO 27001 + SOC 2 bundle
                     <Icon icon="mdi:arrow-right" className="text-lg" />

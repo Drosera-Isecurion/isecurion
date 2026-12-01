@@ -608,7 +608,7 @@ export default function Home() {
               text="CREST Member & CERT-In Empanelled VAPT Company - ISECURION"
               className="mx-auto max-w-[840px] bg-linear-to-r from-[#E5ECF7] via-[#8FB1F4] to-[#86D7E2] bg-clip-text font-bold text-transparent lg:mx-0"
             ></WordReveal>
-            
+
 
             <p
               className="mx-auto max-w-2xl text-sm sm:text-base lg:mx-0 lg:text-[17px] font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#ACAFEE] animate-hero-reveal"
@@ -1406,7 +1406,7 @@ export default function Home() {
                     {item.value}
                   </h3>
 
-                  <p className="mt-3 max-w-[130px] text-[14px] font-medium leading-6 text-[#C5C5C5]">
+                  <p className="lg:mt-3 lg:max-w-[130px] text-[14px] font-medium leading-6 text-[#C5C5C5]">
                     {item.label}
                   </p>
                 </AnimatedCard>

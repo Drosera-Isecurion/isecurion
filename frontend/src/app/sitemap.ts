@@ -40,6 +40,15 @@ const serviceFolders = [
 
 const companyPages = ["/company/about", "/company/contact"];
 
+const caseStudyPages = [
+  "/case-studies/active-directory-penetration-test-domain-admin-case-study",
+  "/case-studies/cert-in-rbi-cybersecurity-framework-audit-case-study",
+  "/case-studies/red-team-cloud-compromise-case-study",
+  "/case-studies/architectural-limits-kernel-edr",
+  "/case-studies/microsoft-365-account-takeover-bec-investigation",
+  "/case-studies/ai-voice-rekyc-red-team-case-study",
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
   // Pages already in services.ts and the folder list above are merged, with no duplicates
   const servicePaths = Array.from(
@@ -57,6 +66,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(path),
       changeFrequency: "yearly" as const,
       priority: 0.6,
+    })),
+    ...caseStudyPages.map((path) => ({
+      url: absoluteUrl(path),
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
     })),
   ];
 }
