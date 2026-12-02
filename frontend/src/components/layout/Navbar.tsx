@@ -356,11 +356,7 @@ const company = [
         description: "Real-world security challenges and outcomes",
         link: "/case-studies",
       },
-      // {
-      //   name: "Insights",
-      //   description: "Cybersecurity insights and research",
-      //   link: "/insights",
-      // },
+
       {
         name: "Contact Us",
         description: "Connect with our cybersecurity experts",
@@ -561,10 +557,14 @@ function Navbar() {
                 <span className="invisible group-hover:visible absolute left-0 top-[30px] w-[45px] h-[3px] rounded-xl transition-all duration-200 bg-[#0F66EA] "></span>
               </li>
               {/* this is the product link  */}
-              <li className="relative group">
+              <li
+                className="relative group"
+                onMouseEnter={() => setDesktopMenu("products")}
+                onMouseLeave={() => setDesktopMenu(null)}
+              >
                 <Link
                   href=""
-                  onClick={closeMenu}
+                  // onClick={closeMenu}
                   className="font-manrope text-base font-normal flex items-center gap-1 text-white"
                 >
                   Products{" "}
@@ -578,7 +578,7 @@ function Navbar() {
                 <span className="invisible group-hover:visible absolute left-0 top-[30px] w-[70px] h-[3px] rounded-xl transition-all duration-200 bg-[#0F66EA] "></span>
 
                 {/* pt-5 keeps hover alive while moving from the link to the panel */}
-                <div className="invisible absolute left-1/2 top-full z-50 w-[600px] max-w-[calc(100vw-2rem)] -translate-x-1/2 translate-y-2 pt-5 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="invisible absolute left-1/2 top-full z-50 w-[600px] max-w-[calc(100vw-2rem)] -translate-x-1/2 translate-y-2 pt-5 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                   <ProductsPanel
                     activeProduct={activeProduct}
                     onSelect={setActiveProduct}
@@ -610,13 +610,13 @@ function Navbar() {
                 <span className="invisible group-hover:visible absolute left-0 top-[30px] w-[70px] h-[3px] rounded-xl transition-all duration-200 bg-[#0F66EA] "></span>
 
                 <div
-                  className={`flex flex-col fixed top-full z-50 mt-5 w-[calc(100vw-2rem)] max-w-6xl -translate-x-1/2 rounded-xl bg-gradient-to-b from-[#F5F9FD] to-[#FFFFFF] shadow-xl transition-all duration-200 ${
+                  className={`flex flex-col fixed top-full z-50 pt-5 w-[calc(100vw-2rem)] max-w-6xl -translate-x-1/2 rounded-xl  transition-all duration-200 ${
                     desktopMenu === "services"
                       ? "visible translate-y-0 opacity-100"
                       : "invisible translate-y-2 opacity-0"
                   }`}
                 >
-                  <div className="flex gap-5">
+                  <div className="flex gap-5 rounded-xl bg-gradient-to-b from-[#F5F9FD] to-[#FFFFFF] shadow-xl">
                     {/* LEFT */}
                     <div className="flex-1 space-y-2 border-r border-[#E0E8F1] py-6 pr-4">
                       {serviceCategories.map((service) => (
@@ -848,13 +848,13 @@ function Navbar() {
                 </Link>
                 <span className="invisible group-hover:visible absolute left-0 top-[30px] w-[75px] h-[3px] rounded-xl transition-all duration-200 bg-[#0F66EA] "></span>
                 <div
-                  className={`flex flex-col items-center absolute left-1/2 top-full z-50 mt-5 px-6 py-6 w-xl -translate-x-1/2 rounded-xl bg-gradient-to-b from-[#F5F9FD] to-[#FFFFFF] transition-all duration-200 ${
+                  className={`invisible absolute left-1/2 top-full z-50 w-xl -translate-x-1/2 pt-5 transition-all duration-200 ${
                     desktopMenu === "company"
                       ? "visible translate-y-0 opacity-100"
                       : "invisible translate-y-2 opacity-0"
                   }`}
                 >
-                  <div>
+                  <div className="flex flex-col items-center rounded-xl bg-gradient-to-b from-[#F5F9FD] to-[#FFFFFF] px-6 py-6 shadow-xl">
                     <div className="grid grid-cols-2 gap-5">
                       {company.map((item, index) => (
                         <div key={index}>

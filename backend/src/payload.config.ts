@@ -27,6 +27,9 @@ import {
   soc2ComplianceEndpoint,
   doraComplianceEndpoint,
   mcpEndpoint,
+  usaPenetrationTestingEndpoint,
+  ukPenetrationTestingEndpoint,
+  marketSocSebiEndpoint,
 } from './app/api/contact/contact.endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -58,6 +61,9 @@ export default buildConfig({
     soc2ComplianceEndpoint,
     doraComplianceEndpoint,
     mcpEndpoint,
+    usaPenetrationTestingEndpoint,
+    ukPenetrationTestingEndpoint,
+    marketSocSebiEndpoint,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
@@ -70,11 +76,8 @@ export default buildConfig({
   sharp,
   plugins: [],
 
-  cors: [
-    'http://localhost:3000',
-    'http://localhost:3001',
-  ],
-  
+  cors: ['http://localhost:3000', 'http://localhost:3001'],
+
   upload: {
     requestSizeLimit: 10 * 1024 * 1024,
     limits: {

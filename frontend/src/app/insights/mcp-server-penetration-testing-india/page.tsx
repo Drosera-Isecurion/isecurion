@@ -18,7 +18,7 @@ import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { mcpCompliance } from "../../../services/api/contact";
-import { desc, div } from "framer-motion/m";
+
 import { motion } from "framer-motion";
 
 interface ContactFormData {
@@ -1055,7 +1055,7 @@ export default function McpPentestHero() {
                 {/* Submit */}
                 <button
                   type="submit"
-                  className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed" : "cursor-pointer"}`}
+                  className={`mt-8 flex px-10 py-4 w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed" : "cursor-pointer"}`}
                 >
                   {loading ? "Submitting..." : "Get My Free Gap Snapshot"} {""}
                   <span className="ml-1.5 text-[18px] leading-none">
@@ -1903,12 +1903,12 @@ export default function McpPentestHero() {
           </div>
 
           {/* Security Domain Cards */}
-          <div className="mt-18 grid grid-cols-1 overflow-hidden sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {businessImpact.map((domain, i) => (
+          <div className="mt-18 grid grid-cols-1  sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {businessImpact.map((domain, index) => (
               <AnimatedCard
-                delay={i * 0.2}
-                key={domain.title}
-                className={` relative bg-[#66666614] flex  flex-col p-5 transition-colors duration-300 rounded-sm sm:p-6  `}
+                delay={index * 0.15}
+                key={index}
+                className={` relative bg-[#66666614] flex  flex-col p-5 transition-colors rounded-sm sm:p-6  `}
               >
                 <div className="absolute left-0 w-[2px] h-[23px] rounded-tr-2xl rounded-br-2xl bg-[#0FEADB]"></div>
                 <div className="space-y-4">

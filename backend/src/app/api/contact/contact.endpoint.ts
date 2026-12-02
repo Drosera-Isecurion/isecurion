@@ -17,6 +17,9 @@ import {
   soc2Compliance,
   doraCompliance,
   mcp,
+  usaPenetrationTesting,
+  ukPenetrationTesting,
+  marketScoSebi,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -114,9 +117,26 @@ export const doraComplianceEndpoint: Endpoint = {
   method: 'post',
   handler: doraCompliance,
 }
+export const marketSocSebiEndpoint: Endpoint = {
+  path: '/market-soc-sebi',
+  method: 'post',
+  handler: marketScoSebi,
+}
+
+// insights
 
 export const mcpEndpoint: Endpoint = {
   path: '/mcp-compliance',
   method: 'post',
   handler: mcp,
+}
+export const usaPenetrationTestingEndpoint: Endpoint = {
+  path: '/penetration-testing-vapt-services-usa',
+  method: 'post',
+  handler: usaPenetrationTesting,
+}
+export const ukPenetrationTestingEndpoint: Endpoint = {
+  path: '/penetration-testing-vapt-services-uk',
+  method: 'post',
+  handler: ukPenetrationTesting,
 }
