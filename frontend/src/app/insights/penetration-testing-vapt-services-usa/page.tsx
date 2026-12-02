@@ -1,10 +1,8 @@
 "use client";
 import { useRef, useState, type ReactNode } from "react";
 import { Icon } from "@iconify/react";
-import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
-import { usa } from "../../../services/api/contact";
-import { toast } from "react-toastify";
-import { useForm } from "react-hook-form";
+import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
+import InsightCTA from "../../../components/ui/InsightCTA";
 
 const reasons = [
   "What MCP is and why it changes your attack surface",
@@ -119,18 +117,21 @@ const engagementWays = [
   {
     label: "Project",
     title: "One-off test",
+    icon: "bi-bullseye",
     text: "A defined scope, a fixed window and a final report with a retest. Suits a launch, an audit, a customer deadline or an acquisition.",
     detail: "Best when you need one report by a set date.",
   },
   {
     label: "Programme",
     title: "Annual programme",
+    icon: "bi-arrow-repeat",
     text: "A yearly test plus scheduled retests and quick checks after major changes, with one team that already knows your environment.",
     detail: "Best for frameworks that expect annual or change-driven testing.",
   },
   {
     label: "Per release",
     title: "Release-based testing",
+    icon: "bi-rocket-takeoff",
     text: "Targeted tests tied to your release calendar, so risky features are examined before customers see them.",
     detail: "Best for fast-shipping SaaS and fintech teams.",
   },
@@ -373,26 +374,6 @@ function SectionHeading({
   );
 }
 
-function Note({
-  children,
-  warning = false,
-}: {
-  children: ReactNode;
-  warning?: boolean;
-}) {
-  return (
-    <div
-      className={`mt-5 rounded-lg border-l-2 px-4 py-3 text-[12px] leading-[1.6] text-[#C8D1E0] sm:text-[13px] 2xl:text-[14px] ${
-        warning
-          ? "border-[#D9A441] bg-[#191716]"
-          : "border-[#32C7D0] bg-[#0A191F]"
-      }`}
-    >
-      {children}
-    </div>
-  );
-}
-
 function Page() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [loading, setLoading] = useState(false);
@@ -435,6 +416,9 @@ function Page() {
           className="pointer-events-none absolute -left-24 top-16 h-80 w-80 rounded-full bg-[#12467A]/20 blur-[100px]"
         />
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-9 sm:px-6 sm:py-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:px-8 lg:py-14">
+          <div className="col-span-full">
+            <InsightBreadcrumb currentPage="Penetration Testing Services in the United States" />
+          </div>
           <div className="flex flex-col">
             <h1 className="text-[28px] font-semibold leading-[1.2] text-white sm:text-[34px] 2xl:text-[40px] lg:max-w-[440px]">
               Penetration Testing Services in the United States
@@ -616,34 +600,44 @@ function Page() {
                     htmlFor="test-driver"
                     className="mb-1.5 block text-[12px] text-[#E1E4EA] sm:text-[13px] 2xl:text-[15px]"
                   >
-                    What is driving the test?{" "}
+                    What is driving the test ?{" "}
                     <span className="text-[#EF5555]">*</span>
                   </label>
-                  <select
-                    id="test-driver"
-                    defaultValue=""
-                    {...register("need", {
-                      required: "Please select a reason",
-                    })}
-                    className={`${fieldClassName} appearance-none ${
-                      errors.need
-                        ? "border border-[#EF5555] focus:border-[#EF5555]"
-                        : ""
-                    }`}
-                  >
-                    <option value="" disabled>
-                      Select a reason
-                    </option>
-                    <option value="audit">Audit / compliance</option>
-                    <option value="customer">Customer requirement</option>
-                    <option value="release">Product release</option>
-                    <option value="other">Other</option>
-                  </select>
-                  {errors.need && (
-                    <p className="mt-1 text-[11px] text-[#EF5555]">
-                      {errors.need.message}
-                    </p>
-                  )}
+                  <div className="relative">
+                    <select
+                      id="test-driver"
+                      name="testDriver"
+                      defaultValue=""
+                      required
+                      className={`${fieldClassName} appearance-none pr-10`}
+                    >
+                      <option value="">What is driving the test</option>
+                      <option value="soc-2">SOC 2</option>
+                      <option value="hipaa-healthcare">
+                        HIPAA / healthcare
+                      </option>
+                      <option value="pci-dss">PCI DSS</option>
+                      <option value="glba-ftc-safeguards-rule">
+                        GLBA / FTC Safeguards Rule
+                      </option>
+                      <option value="nydfs-part-500">NYDFS Part 500</option>
+                      <option value="fedramp-federal-contract">
+                        FedRAMP / federal contract
+                      </option>
+                      <option value="customer-partner-request">
+                        Customer or partner request
+                      </option>
+                      <option value="pre-launch-general-security">
+                        Pre-launch / general security
+                      </option>
+                    </select>
+                    <Icon
+                      icon="mdi:chevron-down"
+                      width={20}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#E1E4EA]"
+                    />
+                  </div>
                 </div>
 
                 <div>
@@ -654,33 +648,39 @@ function Page() {
                     Type of testing required{" "}
                     <span className="text-[#EF5555]">*</span>
                   </label>
-                  <select
-                    id="testing-type"
-                    defaultValue=""
-                    {...register("testingType", {
-                      required: "Please select testing type",
-                    })}
-                    className={`${fieldClassName} appearance-none ${
-                      errors.testingType
-                        ? "border border-[#EF5555] focus:border-[#EF5555]"
-                        : ""
-                    }`}
-                  >
-                    <option value="" disabled>
-                      Select testing type
-                    </option>
-                    <option value="web-app">Web application</option>
-                    <option value="api">API</option>
-                    <option value="mobile">Mobile application</option>
-                    <option value="cloud">Cloud environment</option>
-                    <option value="network">Network</option>
-                    <option value="multiple">Multiple environments</option>
-                  </select>
-                  {errors.testingType && (
-                    <p className="mt-1 text-[11px] text-[#EF5555]">
-                      {errors.testingType.message}
-                    </p>
-                  )}
+                  <div className="relative">
+                    <select
+                      id="testing-type"
+                      name="testingType"
+                      defaultValue=""
+                      required
+                      className={`${fieldClassName} appearance-none pr-10`}
+                    >
+                      <option value="">Type of testing required</option>
+                      <option value="web-application">Web application</option>
+                      <option value="api">API</option>
+                      <option value="mobile-application">
+                        Mobile application
+                      </option>
+                      <option value="internal-external-infrastructure">
+                        Internal / external infrastructure
+                      </option>
+                      <option value="cloud">Cloud</option>
+                      <option value="red-team">Red team</option>
+                      <option value="ai-application-mcp-server">
+                        AI application or MCP server
+                      </option>
+                      <option value="multiple-services-not-sure">
+                        Multiple services / not sure yet
+                      </option>
+                    </select>
+                    <Icon
+                      icon="mdi:chevron-down"
+                      width={20}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#E1E4EA]"
+                    />
+                  </div>
                 </div>
 
                 <div>
@@ -743,9 +743,9 @@ function Page() {
         </div>
       </section>
 
-      <div className="bg-[#060D1B] ">
+      <div className="bg-[#060D1B]">
         <section className="border-y border-white/5 bg-[#091222]">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-white/10 px-4 py-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 px-4 py-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
             {[
               [
                 "Annual",
@@ -782,12 +782,10 @@ function Page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="max-w-[520px] text-[24px] font-medium leading-[1.2] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
-            Why US Companies Buy
-            <br />
-            Penetration Tests
+          <h2 className="max-w-[520px] text-[20px] font-medium sm:leading-[57px] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
+            Why US Companies Buy Penetration Tests
           </h2>
-          <div className="mt-6 space-y-5 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] sm:leading-[1.75] 2xl:text-[18px]">
+          <div className="mt-2 space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             <p>
               A penetration test is a sanctioned attack on your own systems,
               carried out by people who think like intruders. They try to get in
@@ -812,12 +810,12 @@ function Page() {
             </p>
           </div>
           <div className="mt-8 flex items-start gap-3 rounded-md border-l-2 border-[#D9A441] bg-[#17191F] px-4 py-4 text-[12px] leading-[1.7] text-[#D7DCE5] sm:text-[14px] 2xl:text-[16px]">
-            <span
+            <Icon
+              icon="bi:exclamation-triangle-fill"
+              width={18}
               aria-hidden="true"
-              className="mt-0.5 text-[18px] leading-none text-[#D9A441]"
-            >
-              &#9888;
-            </span>
+              className="mt-0.5 shrink-0 text-[#D9A441]"
+            />
             <p>
               <strong className="font-semibold text-white">
                 Written permission comes first.
@@ -831,12 +829,12 @@ function Page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="max-w-[520px] text-[24px] font-medium leading-[1.2] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
+          <h2 className="max-w-[520px] text-[20px] font-medium sm:leading-[57px] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
             What CREST Accreditation
             <br />
             Adds for US Buyers
           </h2>
-          <p className="mt-6 space-y-5 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] sm:leading-[1.75] 2xl:text-[18px]">
+          <p className="mt-2 space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             CREST is an international, not-for-profit body founded in the UK. It
             assesses testing companies on how they work, how they protect client
             data and how they develop their testers. ISECURION is
@@ -899,18 +897,49 @@ function Page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="max-w-[620px] text-[24px] font-medium leading-[1.2] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
+          <h2 className="max-w-[620px] text-[20px] font-medium sm:leading-[57px] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
             What US Rules and Standards
             <br />
             Actually Say About Testing
           </h2>
-          <p className="mt-6 space-y-5 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] sm:leading-[1.75] 2xl:text-[18px]">
+          <p className="mt-2 space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             The wording matters, because a test that satisfies one framework may
             not satisfy another. This summary shows the testing language in the
             frameworks US teams meet most. Confirm how each applies to you with
             your counsel or assessor.
           </p>
-          <div className="mt-8 overflow-x-auto rounded-md border border-[#172333]">
+          <div className="mt-8 space-y-3 lg:hidden">
+            {standardsRows.map((row) => (
+              <article
+                key={row.name}
+                className="rounded-md border border-[#172333] bg-[#090B21] p-4"
+              >
+                <h3 className="text-[14px] font-semibold leading-[1.4] text-white">
+                  {row.name}
+                </h3>
+                <div className="mt-3 space-y-3">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AEB8D0]">
+                      What it says about testing
+                    </p>
+                    <p className="mt-1 text-[12px] leading-[1.6] text-[#9AA6CB]">
+                      {row.expectation}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AEB8D0]">
+                      Who it reaches
+                    </p>
+                    <p className="mt-1 text-[12px] leading-[1.6] text-[#9AA6CB]">
+                      {row.reaches}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8 hidden overflow-x-auto rounded-md border border-[#172333] lg:block">
             <table className="w-full min-w-[690px] border-collapse text-left">
               <thead className="bg-[#7C5CFF29] text-[#ECE8FF]">
                 <tr>
@@ -981,10 +1010,10 @@ function Page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[24px] font-normal leading-[1.2] text-white text-center sm:text-[32px] 2xl:text-[36px]">
+          <h2 className="text-[20px] font-normal sm:leading-[57px] text-white text-center sm:text-[32px] 2xl:text-[36px]">
             What We Can Test
           </h2>
-          <p className="mt-[18px] text-[12px] leading-[1.6] text-[#D1D1D1] text-center sm:text-[13px] 2xl:text-[14px]">
+          <p className="mt-2 text-[12px] text-[#D1D1D1] text-center  sm:text-[13px] sm:leading-[31px] 2xl:text-[14px]">
             Open any item to see what the work covers and what usually turns up.
           </p>
           <div className="mx-auto mt-10 max-w-[970px] space-y-[20px] text-left">
@@ -1014,10 +1043,10 @@ function Page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[24px] font-medium leading-[1.2] text-white sm:text-[32px] 2xl:text-[38px]">
+          <h2 className="text-[20px] font-medium sm:leading-[57px] text-white sm:text-[32px] 2xl:text-[38px]">
             Three Ways to Engage
           </h2>
-          <p className="mt-8 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
+          <p className="mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             Pick the model that matches how often you need evidence.
           </p>
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -1027,7 +1056,7 @@ function Page() {
                 className="min-h-[230px] rounded-[19px] border border-[#182636] bg-[#0B1422] p-4 sm:p-5 lg:min-h-[270px] lg:p-[20px]"
               >
                 <span
-                  className={`flex h-[44px] w-[44px] items-center justify-center rounded-[8px] text-[20px] ${
+                  className={`flex h-[44px] w-[44px] items-center justify-center rounded-[8px] ${
                     index === 0
                       ? "bg-[#2D56C7] text-white"
                       : index === 1
@@ -1036,7 +1065,7 @@ function Page() {
                   }`}
                   aria-hidden="true"
                 >
-                  {index === 0 ? "◎" : index === 1 ? "♧" : "➤"}
+                  <Icon icon={item.icon} width={22} height={22} />
                 </span>
                 <p className="mt-[16px] text-[11px] font-semibold uppercase tracking-[0.8px] leading-[17px] text-[#48C7D3] sm:text-[12px] 2xl:text-[13px]">
                   {item.label}
@@ -1098,12 +1127,12 @@ function Page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[24px] font-medium leading-[1.2] text-[#FEFEFE] text-center sm:text-[32px] 2xl:text-[38px]">
-            AI in Penetration Testing: Two Sides of the
-            <br />
+          <h2 className="text-[20px] font-medium text-[#FEFEFE] text-center sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
+            AI in Penetration Testing: Two Sides of the{" "}
+            <br className="hidden sm:block" />
             Same Work
           </h2>
-          <p className="mx-auto mt-[24px] max-w-[911px] text-center text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
+          <p className="mx-auto mt-2 max-w-[911px] text-center text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             US teams ask us about AI in two ways. They want to know whether we
             use it, and they want us to test the AI they are shipping.
           </p>
@@ -1150,17 +1179,45 @@ function Page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[24px] font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
-            Reporting Clocks US Companies
-            <br />
+          <h2 className="text-[20px] font-medium text-[#FEFEFE] sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
+            Reporting Clocks US Companies <br className="hidden sm:block" />
             Should Know
           </h2>
-          <p className="mt-6 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
+          <p className="mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             After a serious incident, several deadlines can run at once, and
             each starts from a different trigger. Use this as a planning aid and
             confirm the current rule for your situation with counsel.
           </p>
-          <div className="mt-8 overflow-x-auto rounded-[22px] border border-[#182636]">
+          <div className="mt-8 space-y-3 lg:hidden">
+            {reportRows.map((row) => (
+              <article
+                key={row.name}
+                className="rounded-[12px] border border-[#182636] bg-[#0C1422] p-4"
+              >
+                <h3 className="text-[14px] font-semibold leading-[1.4] text-white">
+                  {row.name}
+                </h3>
+                <div className="mt-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AEB8D0]">
+                    Deadline
+                  </p>
+                  <p className="mt-1 text-[12px] leading-[1.6] text-[#9AA8BA]">
+                    {row.deadline}
+                  </p>
+                </div>
+                <div className="mt-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AEB8D0]">
+                    Trigger
+                  </p>
+                  <p className="mt-1 text-[12px] leading-[1.6] text-[#9AA8BA]">
+                    {row.trigger}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8 hidden overflow-x-auto rounded-[22px] border border-[#182636] lg:block">
             <table className="w-full min-w-[650px] border-collapse text-left">
               <thead className="h-[56px] bg-[#7C5CFF29] text-[#ECE8FF] sm:h-[70px]">
                 <tr>
@@ -1221,12 +1278,11 @@ function Page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[24px] font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
-            Where We Test Most Often in the
-            <br />
+          <h2 className="text-[20px] font-medium text-[#FEFEFE] sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
+            Where We Test Most Often in the <br className="hidden sm:block" />
             US
           </h2>
-          <p className="mt-[24px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
+          <p className="mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             Six kinds of organisation account for most of our US conversations.
             Each tends to arrive with a different trigger.
           </p>
@@ -1254,10 +1310,10 @@ function Page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[24px] font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
+          <h2 className="text-[20px] font-medium text-[#FEFEFE] sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
             Scoping Tips by Audit Type
           </h2>
-          <p className="mt-[24px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
+          <p className="mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             A short scoping conversation prevents the most common surprise:
             finishing a test that does not cover what the auditor wanted.
           </p>
@@ -1299,10 +1355,10 @@ function Page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[24px] text-center font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
+          <h2 className="text-[20px] text-center font-medium text-[#FEFEFE] sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
             Where We Work
           </h2>
-          <p className="mx-auto mt-[24px] max-w-[997px] text-center text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
+          <p className="mx-auto mt-2 max-w-[997px] text-center text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             We support US companies nationwide, including teams in New York, the
             San Francisco Bay Area, Austin, Dallas, Houston, Boston, Chicago,
             Seattle, Atlanta, Washington DC, Los Angeles, Miami, Denver and
@@ -1325,10 +1381,10 @@ function Page() {
           id="related-services"
           className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8"
         >
-          <h2 className="text-[24px] font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
+          <h2 className="text-[20px] font-medium text-[#FEFEFE] sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
             Related ISECURION Services
           </h2>
-          <p className="mx-auto mt-[24px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
+          <p className="mx-auto mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             Testing sits alongside monitoring, response and compliance work.
             These are the services US clients most often add.
           </p>
@@ -1358,22 +1414,22 @@ function Page() {
           </div>
         </section>
 
-        <section className="bg-[#070D1A] px-0 pb-16 pt-16 text-center sm:pb-24 sm:pt-20 2xl:pb-[118px] 2xl:pt-[92px]">
-          <h2 className="mb-[52px] text-[24px] font-medium leading-[1.2] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
+        <section className="mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 sm:pb-[116px] sm:pt-20 lg:px-8">
+          <h2 className="text-center text-[20px] font-medium tracking-[-0.02em] text-[#FEFEFE] sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
             For US Service Providers
           </h2>
-          <div className="w-full rounded-[16px] bg-black px-4 py-6 sm:px-6 sm:py-8 2xl:px-8">
+          <div className="mt-9 rounded-[16px] bg-black px-4 py-7 text-center sm:mt-[52px] sm:px-6 sm:py-8 lg:px-8">
             <h3 className="text-[16px] font-semibold leading-6 text-white sm:text-[17px] 2xl:text-[19px]">
               Short on testers or need a specialist?
             </h3>
-            <p className="mx-auto mt-4 max-w-[880px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:mt-5 sm:text-[14px] 2xl:text-[15px]">
+            <p className="mx-auto mt-4 max-w-[1000px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:mt-5 sm:text-[15px] 2xl:text-[15px]">
               Our Bengaluru team can take overflow or specialist engagements and
               report to your template under your brand, where your customer
               agreements allow.
             </p>
             <a
               href="#quote-form"
-              className="mt-6 inline-flex min-h-[44px] items-center rounded-[10px] bg-white px-5 text-[14px] font-medium text-[#31435C] transition-colors hover:bg-[#DCE8F7] sm:mt-8 sm:px-6 2xl:text-[15px]"
+              className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-white px-5 text-[14px] font-medium text-[#31435C] transition-colors hover:bg-[#DCE8F7] sm:mt-8 sm:px-6 2xl:text-[15px]"
             >
               Start a Conversation <span className="ml-1">→</span>
             </a>
@@ -1381,7 +1437,7 @@ function Page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[22px] font-medium leading-[1.25] text-[#FEFEFE] sm:text-[30px] 2xl:text-[38px]">
+          <h2 className="text-[20px] font-medium sm:leading-[57px] text-[#FEFEFE] sm:text-[30px] 2xl:text-[38px]">
             Frequently Asked Questions:
             <br />
             Penetration Testing in the US
@@ -1410,6 +1466,34 @@ function Page() {
           </div>
         </section>
       </div>
+
+      <InsightCTA
+        heading="Book Your US Penetration Test Before the Audit Does It for You"
+        paragraph="CREST accredited for penetration testing, CERT-In empanelled and ISO 27001:2022 certified. Share your framework and deadline, and we will return a scope and a schedule."
+        buttons={[
+          {
+            href: "/company/contact",
+            content: (
+              <>
+                Request a Scoping Call
+                <Icon icon="ep:right" width={20} aria-hidden="true" />
+              </>
+            ),
+          },
+          {
+            href: "/services/vulnerability-assessment-penetration-testing",
+            content: "Explore VAPT services",
+            className:
+              "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
+          },
+          {
+            href: "/services/vulnerability-assessment-penetration-testing",
+            content: "Request a Sample Report",
+            className:
+              "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
+          },
+        ]}
+      ></InsightCTA>
     </main>
   );
 }

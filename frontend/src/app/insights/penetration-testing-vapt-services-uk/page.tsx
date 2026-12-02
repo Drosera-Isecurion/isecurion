@@ -3,6 +3,7 @@ import React, { useRef, useState } from "react";
 import hero from "../../../assets/casestudies/Hero.svg";
 import Link from "next/dist/client/link";
 import { Icon } from "@iconify/react";
+import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import { useForm } from "react-hook-form";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { AnimatedCard } from "../../../components/ui/Animation";
@@ -695,21 +696,8 @@ function PenetrationTestingUK() {
         <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col lg:flex-row items-start gap-10">
           {/* left side content  */}
           <div className="flex-1 space-y-4">
-            <div className="flex flex-wrap w-fit items-center gap-2 px-6 py-2.5 text-sm font-medium rounded-[10px] bg-[#0081F140]">
-              <Link href="/" className="text-[#A2BFFF] ">
-                Home
-              </Link>
-              <Icon
-                icon="mdi:chevron-right"
-                className="text-xl text-[#A2BFFF]"
-              />
-              <Link href="/insights" className="text-[#A2BFFF]">
-                Insights
-              </Link>
-              <Icon icon="mdi:chevron-right" className="text-xl text-white" />
-              <span className="text-[#FFFFFF]">UK Penetration Testing</span>
-            </div>
-            <h1 className="text-center lg:text-left text-[#FFFFFF]">
+            <InsightBreadcrumb currentPage="UK Penetration Testing" />
+            <h1 className="text-[#FFFFFF]">
               Penetration Testing Services in the UK
             </h1>
             <p className="text-center lg:text-left sectionDescription text-[#D1D1D1]">
