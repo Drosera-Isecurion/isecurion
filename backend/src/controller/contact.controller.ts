@@ -156,6 +156,17 @@ interface MarketScoSebi {
   turnstileToken: string
 }
 
+interface ContactFormData {
+  email: string
+  companyname?: string
+  phonenumber: string
+  testing: string
+  need: string
+  territory: string
+  turnstileToken: string
+  consent: boolean
+}
+
 function containsHTML(value: string): boolean {
   return /<[^>]*>/i.test(value)
 }
@@ -1939,6 +1950,104 @@ export async function usaPenetrationTesting(request: PayloadRequest) {
 }
 
 export async function ukPenetrationTesting(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object') {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, phonenumber, testing, country, turnstileToken } = body as Record<
+      string,
+      unknown
+    >
+
+    if (!email || !phonenumber || !testing) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof phonenumber !== 'string' ||
+      typeof testing !== 'string' ||
+      typeof country !== 'string' ||
+      typeof turnstileToken !== 'string'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(email)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (!turnstileToken.trim()) {
+      return Response.json(
+        { success: false, message: 'Please complete CAPTCHA verification.' },
+        { status: 400 },
+      )
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken)
+
+    if (!isVerified) {
+      return Response.json(
+        {
+          success: false,
+          message: 'CAPTCHA verification failed. Please try again.',
+        },
+        { status: 400 },
+      )
+    }
+
+    const validatedData: Ukpenetrationtesting = {
+      email,
+      companyname,
+      phonenumber,
+      testing,
+      country,
+      turnstileToken,
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'Penetration Testing Vapt services uk',
+      fields: {
+        Email: validatedData.email,
+        Company: validatedData.companyname,
+        PhoneNumber: validatedData.phonenumber,
+        'Type of Testing': validatedData.testing,
+        Country: validatedData.country || 'Not provided',
+      },
+    })
+
+    return Response.json(
+      {
+        success: true,
+        message: 'Your message has been sent successfully.',
+      },
+      { status: 200 },
+    )
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ success: false, message: 'Invalid request body.' }, { status: 400 })
+    }
+
+    console.error('Contact form submission failed:', error)
+
+    return Response.json(
+      {
+        success: false,
+        message: 'Unable to send your message. Please try again later.',
+      },
+      { status: 500 },
+    )
+  }
+}
+
+export async function penetrationTestingVaptServicesAustralia(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
 

@@ -883,7 +883,7 @@ function Navbar() {
                 </Link>
                 <span className="invisible group-hover:visible absolute left-0 top-[30px] w-[75px] h-[3px] rounded-xl transition-all duration-200 bg-[#0F66EA] "></span>
                 <div
-                  className={`flex flex-col items-center absolute left-1/2 top-full z-50 mt-5 px-6 py-6 w-xl -translate-x-1/2 rounded-xl bg-gradient-to-b from-[#F5F9FD] to-[#FFFFFF] transition-all duration-200 ${
+                  className={`flex flex-col items-center absolute left-1/2 top-full z-50 mt-5 px-6 py-6 w-xl -translate-x-1/2 rounded-xl  transition-all duration-200 ${
                     desktopMenu === "company"
                       ? "visible translate-y-0 opacity-100"
                       : "invisible translate-y-2 opacity-0"

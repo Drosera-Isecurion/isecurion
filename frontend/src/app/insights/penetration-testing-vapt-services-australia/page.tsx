@@ -1,8 +1,26 @@
-import React from "react";
+"use client";
+import React, { useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import InsightCTA from "../../../components/ui/InsightCTA";
+import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
+import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
+import {
+  penetrationTestingServiceUk,
+  penetrationTestingVaptServicesAustralia,
+} from "../../../services/api/contact";
 
+interface ContactFormData {
+  email: string;
+  companyname?: string;
+  phonenumber: string;
+  testing: string;
+  need: string;
+  territory: string;
+  turnstileToken: string;
+  consent: boolean;
+}
 const reasons = [
   "Banks, insurers and super funds answering to APRA",
   "Critical infrastructure operators and their suppliers",
@@ -344,11 +362,54 @@ const faqs = [
       "Typical application and API tests run two to three weeks from start to final report, with bigger estates taking longer. The price depends on the number of applications, user roles, APIs, hosts or cloud accounts, how deep you want to go and whether a retest is included. After a short scoping call we send a quote, and a yearly programme works out cheaper per test than separate projects.",
   },
 ];
-
+const getFieldClassName = (hasError: boolean) =>
+  `${fieldClassName} ${hasError ? "!border-red-500" : ""}`;
 const fieldClassName =
   "h-12 w-full rounded-[10px] border border-[#29292C] bg-[#090708] px-2.5 text-xs text-white outline-none placeholder:text-[#858585] focus:border-[#527FC5]";
 
 function page() {
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [loading, setLoading] = useState(false);
+  const turnstileRef = useRef<TurnstileInstance>(null);
+
+  const {
+    handleSubmit,
+    reset,
+    register,
+    formState: { errors },
+  } = useForm<ContactFormData>();
+
+  // this is the api calling
+  const submit = async (data: ContactFormData) => {
+    if (!turnstileToken) {
+      toast.error("Please complete CAPTCHA verification.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await penetrationTestingVaptServicesAustralia({
+        ...data,
+        turnstileToken,
+      });
+      if (response.status === 200) {
+        toast.success(response.message);
+        reset();
+        setTurnstileToken("");
+        turnstileRef.current?.reset();
+      } else {
+        toast.error(response.message);
+      }
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message ||
+          "Something went wrong. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <main className="min-h-screen overflow-hidden bg-[#050B16] text-white">
       <section className="relative bg-[#071120]">
@@ -458,8 +519,13 @@ function page() {
             <p className="mt-1 text-[12px] leading-5 text-[#BCC4D1] sm:text-[13px] 2xl:text-[15px]">
               Tell us what you need and when. We reply within one working day.
             </p>
-            <form className="mt-8 space-y-3">
+            <form
+              className="mt-8 space-y-3"
+              noValidate
+              onSubmit={handleSubmit(submit)}
+            >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+                {/* Work Email */}
                 <div>
                   <label
                     htmlFor="work-email"
@@ -467,16 +533,30 @@ function page() {
                   >
                     Work Email <span className="text-[#EF5555]">*</span>
                   </label>
+
                   <input
                     id="work-email"
-                    name="email"
                     type="email"
                     placeholder="youremail@gmail.com"
                     autoComplete="email"
-                    required
-                    className={fieldClassName}
+                    className={getFieldClassName(!!errors.email)}
+                    {...register("email", {
+                      required: "Work email is required",
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: "Please enter a valid email address",
+                      },
+                    })}
                   />
+
+                  {errors.email && (
+                    <p className="mt-1 text-xs text-red-500">
+                      {errors.email.message}
+                    </p>
+                  )}
                 </div>
+
+                {/* Company Name */}
                 <div>
                   <label
                     htmlFor="company-name"
@@ -484,15 +564,18 @@ function page() {
                   >
                     Company Name
                   </label>
+
                   <input
                     id="company-name"
-                    name="company"
                     type="text"
                     placeholder="Company name"
                     autoComplete="organization"
                     className={fieldClassName}
+                    {...register("companyname")}
                   />
                 </div>
+
+                {/* Phone / WhatsApp number */}
                 <div>
                   <label
                     htmlFor="phone-number"
@@ -501,16 +584,26 @@ function page() {
                     Phone / WhatsApp number{" "}
                     <span className="text-[#EF5555]">*</span>
                   </label>
+
                   <input
                     id="phone-number"
-                    name="phone"
                     type="tel"
                     placeholder="+91..."
                     autoComplete="tel"
-                    required
-                    className={fieldClassName}
+                    className={getFieldClassName(!!errors.phonenumber)}
+                    {...register("phonenumber", {
+                      required: "Phone number is required",
+                    })}
                   />
+
+                  {errors.phonenumber && (
+                    <p className="mt-1 text-xs text-red-500">
+                      {errors.phonenumber.message}
+                    </p>
+                  )}
                 </div>
+
+                {/* State or territory */}
                 <div>
                   <label
                     htmlFor="state-territory"
@@ -518,13 +611,15 @@ function page() {
                   >
                     State or territory
                   </label>
+
                   <div className="relative">
                     <select
                       id="state-territory"
-                      name="stateTerritory"
                       defaultValue=""
-                      required
-                      className={`${fieldClassName} appearance-none pr-10`}
+                      className={`${getFieldClassName(!!errors.territory)} appearance-none pr-10`}
+                      {...register("territory", {
+                        required: "Please select your state or territory",
+                      })}
                     >
                       <option value="" disabled>
                         State or territory
@@ -544,6 +639,7 @@ function page() {
                         Northern Territory
                       </option>
                     </select>
+
                     <Icon
                       icon="mdi:chevron-down"
                       width={20}
@@ -551,7 +647,15 @@ function page() {
                       className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#E1E4EA]"
                     />
                   </div>
+
+                  {errors.territory && (
+                    <p className="mt-1 text-xs text-red-500">
+                      {errors.territory.message}
+                    </p>
+                  )}
                 </div>
+
+                {/* What is driving the test? */}
                 <div>
                   <label
                     htmlFor="driving-test"
@@ -560,13 +664,15 @@ function page() {
                     What is driving the test ?{" "}
                     <span className="text-[#EF5555]">*</span>
                   </label>
+
                   <div className="relative">
                     <select
                       id="driving-test"
-                      name="drivingTest"
                       defaultValue=""
-                      required
-                      className={`${fieldClassName} appearance-none pr-10`}
+                      className={`${getFieldClassName(!!errors.need)} appearance-none pr-10`}
+                      {...register("need", {
+                        required: "Please select what is driving the test",
+                      })}
                     >
                       <option value="" disabled>
                         What is driving the test
@@ -596,6 +702,7 @@ function page() {
                         Pre-launch / general security
                       </option>
                     </select>
+
                     <Icon
                       icon="mdi:chevron-down"
                       width={20}
@@ -603,8 +710,15 @@ function page() {
                       className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#E1E4EA]"
                     />
                   </div>
+
+                  {errors.need && (
+                    <p className="mt-1 text-xs text-red-500">
+                      {errors.need.message}
+                    </p>
+                  )}
                 </div>
 
+                {/* Type of testing required */}
                 <div>
                   <label
                     htmlFor="type-test"
@@ -613,13 +727,15 @@ function page() {
                     Type of testing required{" "}
                     <span className="text-[#EF5555]">*</span>
                   </label>
+
                   <div className="relative">
                     <select
                       id="type-test"
-                      name="testingType"
                       defaultValue=""
-                      required
-                      className={`${fieldClassName} appearance-none pr-10`}
+                      className={`${getFieldClassName(!!errors.testing)} appearance-none pr-10`}
+                      {...register("testing", {
+                        required: "Please select the type of testing required",
+                      })}
                     >
                       <option value="">Type of testing required</option>
                       <option value="Web application">Web application</option>
@@ -639,6 +755,7 @@ function page() {
                         Multiple services / not sure yet
                       </option>
                     </select>
+
                     <Icon
                       icon="mdi:chevron-down"
                       width={20}
@@ -646,47 +763,61 @@ function page() {
                       className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#E1E4EA]"
                     />
                   </div>
+
+                  {errors.testing && (
+                    <p className="mt-1 text-xs text-red-500">
+                      {errors.testing.message}
+                    </p>
+                  )}
                 </div>
               </div>
-              <div>
-                <div className="mb-2 flex items-center gap-3">
-                  <span className="text-[10px] text-[#D7DCE5]">Captcha</span>
-                  <span className="rounded bg-[#318765] px-5 py-1.5 text-[10px] font-semibold tracking-wider text-white">
-                    ZRLD9Y
-                  </span>
-                </div>
-                <label className="sr-only" htmlFor="captcha">
-                  Enter the text shown above
-                </label>
-                <input
-                  id="captcha"
-                  name="captcha"
-                  type="text"
-                  placeholder="Enter the text shown above"
-                  className={fieldClassName}
+
+              {/* Cloudflare Turnstile */}
+              <div className="flex items-center gap-3">
+                <Turnstile
+                  ref={turnstileRef}
+                  siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+                  onSuccess={(token) => setTurnstileToken(token)}
+                  onExpire={() => setTurnstileToken("")}
+                  onError={() => setTurnstileToken("")}
                 />
               </div>
+
+              {/* Consent */}
               <div className="flex items-start gap-2 pt-2">
                 <input
                   id="consent"
-                  name="consent"
                   type="checkbox"
-                  required
                   className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#4D78C4]"
+                  {...register("consent", {
+                    required:
+                      "Please accept the Terms of Use and Privacy Policy",
+                  })}
                 />
-                <label
-                  htmlFor="consent"
-                  className="text-[10px] leading-[1.6] text-[#AEB7C7] sm:text-[11px] 2xl:text-[12px]"
-                >
-                  By clicking submit below, you agree to our Terms of Use and
-                  Privacy Policy. Additionally, you consent to allow ISECURION
-                  Technology & Consulting Pvt. Ltd. to store and process the
-                  personal information submitted above to provide you the
-                  content requested.
-                </label>
+
+                <div>
+                  <label
+                    htmlFor="consent"
+                    className="text-[10px] leading-[1.6] text-[#AEB7C7] sm:text-[11px] 2xl:text-[12px]"
+                  >
+                    By clicking submit below, you agree to our Terms of Use and
+                    Privacy Policy. Additionally, you consent to allow ISECURION
+                    Technology & Consulting Pvt. Ltd. to store and process the
+                    personal information submitted above to provide you the
+                    content requested.
+                  </label>
+
+                  {errors.consent && (
+                    <p className="mt-1 text-xs text-red-500">
+                      {errors.consent.message}
+                    </p>
+                  )}
+                </div>
               </div>
+
+              {/* Submit */}
               <button
-                type="button"
+                type="submit"
                 className="mt-8 flex h-14 w-full items-center justify-center rounded-md border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[13px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition hover:brightness-110 sm:text-[15px] 2xl:text-[18px]"
               >
                 Request a Scoping Call <span className="ml-1.5">→</span>
