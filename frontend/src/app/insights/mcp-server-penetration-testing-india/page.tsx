@@ -7,6 +7,8 @@ import WordReveal, {
   GradientIcon,
   RightAnimation,
 } from "../../../components/ui/Animation";
+import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
+import InsightCTA from "../../../components/ui/InsightCTA";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 import heroBackground from "../../../assets/services/backgroundPattern.png";
@@ -714,23 +716,9 @@ export default function McpPentestHero() {
         />
 
         <div className="mx-auto w-full max-w-[1240px] px-5 pb-14 pt-8 sm:px-8 md:pb-16 lg:px-6">
-          {/* breadcrumb */}
-          <nav
-            aria-label="Breadcrumb"
-            className="px-6 mb-10 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-[8px] bg-[#0081F140] px-3 py-[9px] text-sm text-[#A2BFFF] md:mb-12"
-          >
-            <a href="/" className="hover:text-white">
-              Home
-            </a>
-            <span className="text-[#8fa6d1]">&gt;</span>
-            <a href="/insights" className="hover:text-white">
-              Insights
-            </a>
-            <span className="text-[#8fa6d1]">&gt;</span>
-            <span className="text-white">
-              MCP Server Penetration Testing in India
-            </span>
-          </nav>
+          <div className="mb-10 md:mb-12">
+            <InsightBreadcrumb currentPage="MCP Server Penetration Testing in India" />
+          </div>
 
           <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)] lg:gap-14 xl:gap-20">
             {/* ---------------- LEFT ---------------- */}
@@ -2024,41 +2012,27 @@ export default function McpPentestHero() {
         faqs={faqs}
       />
 
-      <section className="bg-[#000000] rounded-tr-[42px] rounded-tl-[42px]">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
-          <div className="relative overflow-hidden rounded-t-[42px] pt-10">
-            <div className="relative z-10 space-y-5">
-              <h3 className="max-w-[500px] font-semibold text-white lg:leading-[45px] sm:text-[32px]">
-                Ready to Test Your MCP Servers Like an Attacker Would?
-              </h3>
-
-              <p className="max-w-[1040px] text-[16px] font-medium leading-7 text-[#D1D1D1] sm:text-[18px]">
-                CREST accredited for penetration testing. CERT-In empanelled.
-                Talk to us about scoping an MCP server pentest or a full AI
-                security assessment, with evidence built for Indian and global
-                audits.
-              </p>
-
-              <div className="flex flex-col gap-4 py-3 sm:flex-row">
-                <Link href="/company/contact">
-                  <button className="flex gap-2 cursor-pointer items-center justify-center rounded-lg bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] px-5 py-3 text-base font-medium text-white shadow-[0_6px_20px_rgba(45,100,180,0.25)] transition-all duration-200 hover:brightness-110">
-                    Request an MCP Pentest Quote
-                    <span>
-                      <Icon icon="ep:right" width={20} />{" "}
-                    </span>
-                  </button>
-                </Link>
-
-                <Link href="">
-                  <button className="flex flex-row gap-3 cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-[#FFFFFF]">
-                    View MCP Pentesting Service
-                  </button>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InsightCTA
+        heading="Ready to Test Your MCP Servers Like an Attacker Would?"
+        paragraph="CREST accredited for penetration testing. CERT-In empanelled. Talk to us about scoping an MCP server pentest or a full AI security assessment, with evidence built for Indian and global audits."
+        buttons={[
+          {
+            href: "/company/contact",
+            content: (
+              <>
+                Request an MCP Pentest Quote
+                <Icon icon="ep:right" width={20} aria-hidden="true" />
+              </>
+            ),
+          },
+          {
+            href: "/services/vulnerability-assessment-penetration-testing",
+            content: "View MCP Pentesting Service",
+            className:
+              "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
+          },
+        ]}
+      />
     </div>
   );
 }
