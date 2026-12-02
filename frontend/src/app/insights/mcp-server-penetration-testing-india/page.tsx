@@ -1071,7 +1071,7 @@ export default function McpPentestHero() {
       </section>
 
       <section
-        className={`w-full bg-[#07101D] py-12 sm:py-16 lg:py-[63px]`}
+        className={`w-full bg-[#050B18] py-12 sm:py-16 lg:py-[63px]`}
       >
         <div className="w-full border-y border-[#13304F] bg-[#081528]/60">
           <div className="mx-auto max-w-[1240px] px-5 py-8 sm:px-8 lg:px-6 lg:py-[28px]">
@@ -1093,7 +1093,7 @@ export default function McpPentestHero() {
         </div>
       </section>
 
-      <section className="relative bg-[#07101D] pt-16 text-white sm:pt-18 lg:py-20">
+      <section className="relative bg-[#050B18] pt-16 text-white sm:pt-18 lg:py-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
           <Animation>
             <div className="grid grid-cols-1 items-start gap-10 md:gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 xl:gap-16">
@@ -1169,7 +1169,7 @@ export default function McpPentestHero() {
 
       </section>
 
-      <section className="w-full bg-[#050a14] py-14 sm:py-16 lg:py-[72px]">
+      <section className="w-full bg-[#050B18] py-14 sm:py-16 lg:py-[72px]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[31px]">
           <p className="mb-5 text-sm sm:text-base font-medium uppercase tracking-[0.01em] text-[#0F66EA]">
             Why MCP security matters now
@@ -1221,7 +1221,7 @@ export default function McpPentestHero() {
         </div>
       </section>
 
-      <section className="w-full bg-[#060b17] py-12 sm:py-14 lg:py-[44px]">
+      <section className="w-full bg-[#050B18] py-12 sm:py-14 lg:py-[44px]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[33px]">
           {/* heading */}
           <p className="mb-5 text-[12.5px] sm:text-base font-medium uppercase tracking-[0.01em] text-[#0F66EA]">
@@ -1280,7 +1280,7 @@ export default function McpPentestHero() {
         </div>
       </section>
 
-      <section className="w-full bg-[#050a14] py-14 sm:py-16 lg:py-[72px]">
+      <section className="w-full bg-[#050B18] py-14 sm:py-16 lg:py-[72px]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[31px]">
           <p className="mb-5 text-sm sm:text-base font-medium uppercase tracking-[0.01em] text-[#0F66EA]">
             Why MCP Servers Are High-Value Targets
@@ -1324,7 +1324,7 @@ export default function McpPentestHero() {
         </div>
       </section>
 
-      <section className="w-full bg-[#050a14] py-14 sm:py-16 lg:py-[72px]">
+      <section className="w-full bg-[#050B18] py-14 sm:py-16 lg:py-[72px]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[31px]">
           <p className="mb-5 text-sm sm:text-base font-medium uppercase tracking-[0.01em] text-[#0F66EA]">
             Common MCP attack scenarios
@@ -1369,7 +1369,7 @@ export default function McpPentestHero() {
         </div>
       </section>
 
-      <section className="w-full bg-[#060b17] py-12 sm:py-14 lg:py-[44px]">
+      <section className="w-full bg-[#050B18] py-12 sm:py-14 lg:py-[44px]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[27px]">
           <h2 className="mb-5 max-w-[560px] text-[28px] font-normal leading-[1.5] text-white sm:text-[32px] lg:text-[28px] xl:text-[30px]">
             What Real-World MCP Incidents Teach Us
@@ -1442,7 +1442,7 @@ export default function McpPentestHero() {
         </div>
       </section>
 
-      <section className="w-full bg-[#060b17] py-12 sm:py-14 lg:py-[44px]">
+      <section className="w-full bg-[#050B18] py-12 sm:py-14 lg:py-[44px]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[27px]">
           <h2 className="mb-5 max-w-[560px] text-[28px] font-normal leading-[1.5] text-white sm:text-[32px] lg:text-[28px] xl:text-[30px]">
             MCP Pentest vs VAPT vs LLM Red Teaming
@@ -1522,7 +1522,7 @@ export default function McpPentestHero() {
         </div>
       </section>
 
-      <section className="w-full bg-[#060b17] py-12 sm:py-14 lg:py-[40px]">
+      <section className="w-full bg-[#050B18] py-12 sm:py-14 lg:py-[40px]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[27px]">
           <h2 className="mb-5 max-w-[540px] text-[28px] font-normal leading-[1.45] text-white sm:text-[30px] lg:text-[28px] xl:text-[30px]">
             Regulatory Context for MCP and AI Agents
@@ -1565,13 +1565,13 @@ export default function McpPentestHero() {
                 </div>
                 <div role="cell">
                   <MobileLabel>Why it matters for MCP</MobileLabel>
-                  <span className="text-sm sm:text-base leading-[1.6] text-[#a3a9c4]">
+                  <span className="text-sm sm:text-base leading-[1.6] text-[white]">
                     {r.why}
                   </span>
                 </div>
                 <div role="cell">
                   <MobileLabel>What to prepare</MobileLabel>
-                  <span className="text-sm sm:text-base leading-[1.6] text-[#a3a9c4]">
+                  <span className="text-sm sm:text-base leading-[1.6] text-[white]">
                     {r.prepare}
                   </span>
                 </div>
@@ -1589,7 +1589,7 @@ export default function McpPentestHero() {
         </div>
       </section>
 
-      <section className="relative w-full overflow-hidden bg-[#060D1B] py-14 sm:py-16 lg:py-20">
+      <section className="relative w-full overflow-hidden bg-[#050B18] py-14 sm:py-16 lg:py-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
           {/* Heading */}
           <div className="max-w-5xl space-y-4 text-center lg:text-left">
@@ -1679,7 +1679,7 @@ export default function McpPentestHero() {
 
       </section>
 
-      <section className="relative w-full py-14 overflow-hidden bg-[#060D1B]">
+      <section className="relative w-full py-14 overflow-hidden bg-[#050B18]">
         <Animation>
           <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10">
             <div className="max-w-6xl space-y-4 text-center lg:text-left">
@@ -1728,7 +1728,7 @@ export default function McpPentestHero() {
         </Animation>
       </section>
 
-      <section className="w-full bg-[#050a14] py-14 sm:py-16 lg:py-[72px]">
+      <section className="w-full bg-[#050B18] py-14 sm:py-16 lg:py-[72px]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[31px]">
           <p className="mb-5 text-sm sm:text-base font-medium uppercase tracking-[0.01em] text-[#0F66EA]">
             Global Standards & Regulatory Expectations
@@ -1807,7 +1807,7 @@ export default function McpPentestHero() {
         </div>
       </section>
 
-      <section className="w-full py-14 bg-[#050a14]">
+      <section className="w-full py-14 bg-[#050B18]">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           {/* heading  */}
           <div className=" lg:max-w-5xl space-y-4 text-center lg:text-left">
@@ -1861,7 +1861,7 @@ export default function McpPentestHero() {
         </div>
       </section>
 
-      <section className="bg-[#050a14] py-14 text-white sm:py-16 lg:py-20">
+      <section className="bg-[#050B18] py-14 text-white sm:py-16 lg:py-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
           {/* Section Heading */}
           <div className="max-w-5xl space-y-4 text-center lg:text-left">
@@ -1900,7 +1900,7 @@ export default function McpPentestHero() {
       </section>
 
       {/* RELATED ISECURION SERVICES */}
-      <section className="w-full bg-[#050a14] py-14 sm:py-16 lg:py-[72px]">
+      <section className="w-full bg-[#050B18] py-14 sm:py-16 lg:py-[72px]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[31px]">
 
           {/* SECTION HEADER */}
@@ -1925,11 +1925,11 @@ export default function McpPentestHero() {
               >
                 {/* ICON */}
                 <span
-                  className={`mb-5 flex h-[45px] w-[45px] lg:h-[55px] lg:w-[55px] shrink-0 items-center justify-center rounded-[14px] bg-gradient-to-br ${service.gradient}`}
+                  className={`mb-5 flex h-[45px] w-[45px] lg:h-[45px] lg:w-[45px] shrink-0 items-center justify-center rounded-[14px] bg-gradient-to-br ${service.gradient}`}
                 >
                   <Icon
                     icon={service.icon}
-                    className="h-[20px] w-[20px] lg:h-[26px] lg:w-[26px] text-white"
+                    className="h-[20px] w-[20px] lg:h-[22px] lg:w-[22px] text-white"
                     aria-hidden
                   />
                 </span>
@@ -1950,7 +1950,7 @@ export default function McpPentestHero() {
         </div>
       </section>
 
-      <section className="w-full bg-[#050a14] py-14 sm:py-16 lg:py-[72px]">
+      <section className="w-full bg-[#050B18] py-14 sm:py-16 lg:py-[72px]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[31px]">
           <p className="mb-5 text-sm sm:text-base font-medium uppercase tracking-[0.01em] text-[#0F66EA] uppercase">
             Conclusion

@@ -106,7 +106,7 @@ export default function FAQSection({
                       {faq.question}
                     </span>
 
-                    <span className="flex h-[50px] w-[46px] shrink-0 items-center justify-center bg-[#171E2A] text-xl font-light text-white sm:w-[54px]">
+                    <span className="flex min-h-[50px] w-[46px] shrink-0 items-center justify-center bg-[#171E2A] text-xl font-light text-white sm:w-[54px]">
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>

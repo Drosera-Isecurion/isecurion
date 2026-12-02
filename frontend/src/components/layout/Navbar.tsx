@@ -370,19 +370,36 @@ const company = [
   },
 ];
 
+/// Products dropdown styles (single-line strings, so server and client HTML match)
+const productButtonBase =
+  "group/btn relative flex h-12 w-full cursor-pointer items-center justify-between rounded-xl border px-4 text-left text-[15px] font-semibold transition-all duration-200 " +
+  
+  "hover:border-[#C9DEF7] hover:bg-[#E8F3FF] hover:text-[#0F66EA]";
+const productButtonActive =
+  "border-[#C9DEF7] bg-[#E8F3FF] text-[#0F66EA] ";
+
+const productButtonIdle =
+  "border-[#E4E2FA] bg-white text-[#6E6C8E] ";
+
+const productItemClass =
+  "group/item relative flex items-center justify-between gap-3 rounded-xl border border-[#ECEBF8] bg-white px-4 py-3 transition-all duration-200 " +
+  "hover:border-[#C9DEF7] hover:bg-[#E8F3FF]";
+
+
+
 // Products mega menu (shared by desktop dropdown + mobile accordion)
 function ProductsPanel({
   activeProduct,
   onSelect,
   onNavigate,
 }: {
-  activeProduct: ProductId;
+  activeProduct: ProductId | null;
   onSelect: (id: ProductId) => void;
   onNavigate: () => void;
 }) {
+  // Right panel falls back to Vulnytics (first group); left buttons stay unhighlighted until hovered
   const activeGroup =
-    productGroups.find((group) => group.id === activeProduct) ??
-    productGroups[0];
+    productGroups.find((g) => g.id === activeProduct) ?? productGroups[0];
 
   return (
     <div className="grid grid-cols-1 overflow-hidden rounded-xl border border-[#ECECF4] bg-white text-left shadow-xl lg:grid-cols-[230px_1fr]">
@@ -403,19 +420,15 @@ function ProductsPanel({
                 onMouseEnter={() => onSelect(group.id)}
                 onFocus={() => onSelect(group.id)}
                 onClick={() => onSelect(group.id)}
-                className={`flex h-12 w-full cursor-pointer items-center justify-between rounded-[10px] border-[1.5px] px-4 text-left text-[15px] font-semibold transition-colors duration-200 ${
-                  isActive
-                    ? "border-[#EBECF7] bg-[#E8F3FF] text-[#1558D6]"
-                    : "border-[#E4E2FA] bg-white text-[#6E6C8E]"
-                }`}
+                className={`${productButtonBase} ${isActive ? productButtonActive : productButtonIdle
+                  }`}
               >
                 <span>{group.name}</span>
-                {isActive && (
-                  <Icon
-                    icon="akar-icons:chevron-right-small"
-                    className="shrink-0 rotate-90 text-lg text-[#555770] lg:rotate-0"
-                  />
-                )}
+                <Icon
+                  icon="akar-icons:chevron-right-small"
+                  className={`shrink-0 rotate-90 text-lg transition-colors lg:rotate-0 group-hover/btn:text-[#0F66EA] ${isActive ? "text-[#0F66EA]" : "text-[#9A98B5]"
+                    }`}
+                />
               </button>
             );
           })}
@@ -432,10 +445,10 @@ function ProductsPanel({
               target="_blank"
               rel="noopener noreferrer"
               onClick={onNavigate}
-              className="flex items-center justify-between gap-3 rounded-[10px] border border-[#ECEBF8] bg-white px-4 py-3 transition-colors duration-200 hover:border-[#E9E9F8] hover:bg-[#E8F3FF]"
+              className={productItemClass}
             >
               <div className="min-w-0">
-                <h4 className="whitespace-pre-line text-sm font-semibold leading-5 text-[#1B1448]">
+                <h4 className="whitespace-pre-line text-sm font-semibold leading-5 text-[#1B1448] transition-colors group-hover/item:text-[#0F66EA]">
                   {item.name}
                 </h4>
                 <p className="mt-1 whitespace-pre-line text-[13px] font-medium leading-5 text-[#0F66EA]">
@@ -456,15 +469,13 @@ function ProductsPanel({
     </div>
   );
 }
-
 function Navbar() {
   const [activeService, setActiveService] =
     useState<keyof typeof serviceDetails>("application");
 
-  const [activeProduct, setActiveProduct] = useState<ProductId>("drosera");
+  const [activeProduct, setActiveProduct] = useState<ProductId | null>(null);
   const activeProductGroup =
-    productGroups.find((group) => group.id === activeProduct) ??
-    productGroups[0];
+  productGroups.find((g) => g.id === activeProduct) ?? productGroups[0];
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -610,11 +621,10 @@ function Navbar() {
                 <span className="invisible group-hover:visible absolute left-0 top-[30px] w-[70px] h-[3px] rounded-xl transition-all duration-200 bg-[#0F66EA] "></span>
 
                 <div
-                  className={`flex flex-col fixed top-full z-50 mt-5 w-[calc(100vw-2rem)] max-w-6xl -translate-x-1/2 rounded-xl bg-gradient-to-b from-[#F5F9FD] to-[#FFFFFF] shadow-xl transition-all duration-200 ${
-                    desktopMenu === "services"
-                      ? "visible translate-y-0 opacity-100"
-                      : "invisible translate-y-2 opacity-0"
-                  }`}
+                  className={`flex flex-col fixed top-full z-50 mt-5 w-[calc(100vw-2rem)] max-w-6xl -translate-x-1/2 rounded-xl bg-gradient-to-b from-[#F5F9FD] to-[#FFFFFF] shadow-xl transition-all duration-200 ${desktopMenu === "services"
+                    ? "visible translate-y-0 opacity-100"
+                    : "invisible translate-y-2 opacity-0"
+                    }`}
                 >
                   <div className="flex gap-5">
                     {/* LEFT */}
@@ -625,11 +635,10 @@ function Navbar() {
                           type="button"
                           onMouseEnter={() => setActiveService(service.id)}
                           onFocus={() => setActiveService(service.id)}
-                          className={`flex w-full cursor-pointer items-center gap-3 rounded-br-2xl rounded-tr-2xl border-l-4 border-transparent p-3 text-left transition-all duration-200 ${
-                            activeService === service.id
-                              ? "border-l-[#05B9EE] bg-[#E8F3FF]"
-                              : "hover:border-l-[#05B9EE] hover:bg-[#E8F3FF]"
-                          }`}
+                          className={`flex w-full cursor-pointer items-center gap-3 rounded-br-2xl rounded-tr-2xl border-l-4 border-transparent p-3 text-left transition-all duration-200 ${activeService === service.id
+                            ? "border-l-[#05B9EE] bg-[#E8F3FF]"
+                            : "hover:border-l-[#05B9EE] hover:bg-[#E8F3FF]"
+                            }`}
                         >
                           <span className="flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-[#DCE9FA]">
                             <Icon
@@ -675,28 +684,30 @@ function Navbar() {
 
                                   <ul className="space-y-2">
                                     {section.links.map((service) => (
-                                      <li
-                                        className="list-none"
-                                        key={service.href}
-                                      >
+                                      <li className="list-none" key={service.href}>
                                         <Link
                                           href={service.href}
                                           onClick={closeMenu}
-                                          className={`-mx-2 flex items-start justify-between gap-2 rounded-md px-2 py-2 text-sm text-[#415675] ${
-                                            isActive(service.href)
-                                              ? activeLink
-                                              : ""
-                                          }`}
+                                          className="block"
                                         >
-                                          <span>{service.label}</span>
-                                          <Icon
-                                            icon="akar-icons:chevron-right-small"
-                                            className="mt-0.5 shrink-0 text-xl text-[#7590B8]"
-                                          />
+                                          <span
+                                            className={`relative flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm text-[#415675] transition-all duration-200  hover:bg-[#E8F3FF] ${isActive(service.href) ? activeLink : ""
+                                              }`}
+                                          >
+                                            <span className="flex-1">
+                                              {service.label}
+                                            </span>
+
+                                            <Icon
+                                              icon="akar-icons:chevron-right-small"
+                                              className="mt-0.5 shrink-0 text-xl text-[#7590B8]"
+                                            />
+                                          </span>
                                         </Link>
                                       </li>
                                     ))}
                                   </ul>
+
                                 </div>
                               ))}
                           </div>
@@ -707,7 +718,7 @@ function Navbar() {
                               .filter(
                                 (section) =>
                                   section.heading ===
-                                    "CLOUD & INFRASTRUCTURE" ||
+                                  "CLOUD & INFRASTRUCTURE" ||
                                   section.heading === "CONNECTED & INDUSTRIAL",
                               )
                               .map((section) => (
@@ -726,17 +737,18 @@ function Navbar() {
                                         <Link
                                           href={service.href}
                                           onClick={closeMenu}
-                                          className={`-mx-2 flex items-start justify-between gap-2 rounded-md px-2 py-2 text-sm text-[#415675] ${
-                                            isActive(service.href)
-                                              ? activeLink
-                                              : ""
-                                          }`}
+                                          className="block"
                                         >
-                                          <span>{service.label}</span>
-                                          <Icon
-                                            icon="akar-icons:chevron-right-small"
-                                            className="mt-0.5 shrink-0 text-xl text-[#7590B8]"
-                                          />
+                                          <span
+                                            className={`relative flex items-center justify-between gap-1 rounded-lg px-1.5 py-2 text-sm text-[#415675] transition-all duration-200 hover:bg-[#E8F3FF] ${isActive(service.href) ? activeLink : ""
+                                              }`}
+                                          >
+                                            <span className="flex-1 min-w-0">{service.label}</span>
+                                            <Icon
+                                              icon="akar-icons:chevron-right-small"
+                                              className="mt-0.5 shrink-0 text-xl text-[#7590B8]"
+                                            />
+                                          </span>
                                         </Link>
                                       </li>
                                     ))}
@@ -759,27 +771,33 @@ function Navbar() {
                                     <span className="absolute bottom-0 left-0 h-[2px] w-10 bg-[#05B9EE]" />
                                   </h3>
 
+
                                   <ul className="space-y-2">
                                     {section.links.map((service) => (
                                       <li key={service.href}>
                                         <Link
                                           href={service.href}
                                           onClick={closeMenu}
-                                          className={`-mx-2 flex items-start justify-between gap-2 rounded-md px-2 py-2 text-sm text-[#415675] ${
-                                            isActive(service.href)
-                                              ? activeLink
-                                              : ""
-                                          }`}
+                                          className="block"
                                         >
-                                          <span>{service.label}</span>
-                                          <Icon
-                                            icon="akar-icons:chevron-right-small"
-                                            className="mt-0.5 shrink-0 text-xl text-[#7590B8]"
-                                          />
+                                          <span
+                                            className={`relative flex items-center justify-between gap-2 rounded-lg px-1 py-2 text-sm text-[#415675] transition-all duration-200 hover:bg-[#E8F3FF]  ${isActive(service.href) ? activeLink : ""
+                                              }`}
+                                          >
+                                            <span className="min-w-0 flex-1">
+                                              {service.label}
+                                            </span>
+
+                                            <Icon
+                                              icon="akar-icons:chevron-right-small"
+                                              className="mt-0.5 shrink-0 text-xl text-[#7590B8]"
+                                            />
+                                          </span>
                                         </Link>
                                       </li>
                                     ))}
                                   </ul>
+
                                 </div>
                               ))}
                           </div>
@@ -798,27 +816,33 @@ function Navbar() {
                                   <span className="absolute bottom-0 left-0 h-[2px] w-10 bg-[#05B9EE]" />
                                 </h3>
 
+
                                 <ul className="space-y-2">
                                   {section.links.map((service) => (
                                     <li key={service.href}>
                                       <Link
                                         href={service.href}
                                         onClick={closeMenu}
-                                        className={`-mx-2 flex items-start justify-between gap-2 rounded-md px-2 py-2 text-sm text-[#415675] ${
-                                          isActive(service.href)
-                                            ? activeLink
-                                            : ""
-                                        }`}
+                                        className="block"
                                       >
-                                        <span>{service.label}</span>
-                                        <Icon
-                                          icon="akar-icons:chevron-right-small"
-                                          className="shrink-0 text-[15px] font-semibold text-[#7590B8]"
-                                        />
+                                        <span
+                                          className={`relative flex items-center justify-between gap-2 rounded-lg px-1 py-2 text-sm text-[#415675] transition-all duration-200 hover:bg-[#E8F3FF]  ${isActive(service.href) ? activeLink : ""
+                                            }`}
+                                        >
+                                          <span className="min-w-0 flex-1">
+                                            {service.label}
+                                          </span>
+
+                                          <Icon
+                                            icon="akar-icons:chevron-right-small"
+                                            className="shrink-0 text-[15px] font-semibold text-[#7590B8]"
+                                          />
+                                        </span>
                                       </Link>
                                     </li>
                                   ))}
                                 </ul>
+
                               </div>
                             ),
                           )}
@@ -848,11 +872,10 @@ function Navbar() {
                 </Link>
                 <span className="invisible group-hover:visible absolute left-0 top-[30px] w-[75px] h-[3px] rounded-xl transition-all duration-200 bg-[#0F66EA] "></span>
                 <div
-                  className={`flex flex-col items-center absolute left-1/2 top-full z-50 mt-5 px-6 py-6 w-xl -translate-x-1/2 rounded-xl bg-gradient-to-b from-[#F5F9FD] to-[#FFFFFF] transition-all duration-200 ${
-                    desktopMenu === "company"
-                      ? "visible translate-y-0 opacity-100"
-                      : "invisible translate-y-2 opacity-0"
-                  }`}
+                  className={`flex flex-col items-center absolute left-1/2 top-full z-50 mt-5 px-6 py-6 w-xl -translate-x-1/2 rounded-xl bg-gradient-to-b from-[#F5F9FD] to-[#FFFFFF] transition-all duration-200 ${desktopMenu === "company"
+                    ? "visible translate-y-0 opacity-100"
+                    : "invisible translate-y-2 opacity-0"
+                    }`}
                 >
                   <div>
                     <div className="grid grid-cols-2 gap-5">
@@ -868,9 +891,8 @@ function Navbar() {
                                 key={listIndex}
                                 onClick={closeMenu}
                                 href={listItem.link}
-                                className={`-mx-2 block space-y-1 rounded-md px-2 py-2 group/item ${
-                                  isActive(listItem.link) ? "bg-[#E8F3FF]" : ""
-                                }`}
+                                className={`-mx-2 block space-y-1 rounded-md px-2 py-2 group/item ${isActive(listItem.link) ? "bg-[#E8F3FF]" : ""
+                                  }`}
                               >
                                 <h5 className="text-sm font-semibold text-[#090B21] transition-colors group-hover/item:text-[#0F66EA]">
                                   {listItem.name}
@@ -920,11 +942,10 @@ function Navbar() {
 
         {/* Mobile Navigation */}
         <div
-          className={`absolute left-0 right-0 top-[65px] z-50 overflow-y-auto overscroll-contain bg-[#020E1C] transition-all duration-300 lg:hidden ${
-            isOpen
-              ? "max-h-[calc(100dvh-65px)] opacity-100"
-              : "pointer-events-none max-h-0 opacity-0"
-          }`}
+          className={`absolute left-0 right-0 top-[65px] z-50 overflow-y-auto overscroll-contain bg-[#020E1C] transition-all duration-300 lg:hidden ${isOpen
+            ? "max-h-[calc(100dvh-65px)] opacity-100"
+            : "pointer-events-none max-h-0 opacity-0"
+            }`}
         >
           <nav className="border-t border-white/10 px-6 py-6 sm:px-8">
             <ul className="flex flex-col gap-5 text-[15px] font-medium text-white">
@@ -949,18 +970,16 @@ function Navbar() {
                   Products
                   <Icon
                     icon="ant-design:caret-down-filled"
-                    className={`h-[14px] w-[14px] transition-transform duration-300 ${
-                      openDropdown === "product" ? "rotate-180" : ""
-                    }`}
+                    className={`h-[14px] w-[14px] transition-transform duration-300 ${openDropdown === "product" ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 
                 <div
-                  className={`grid transition-all duration-300 ${
-                    openDropdown === "product"
-                      ? "grid-rows-[1fr] opacity-100"
-                      : "grid-rows-[0fr] opacity-0"
-                  }`}
+                  className={`grid transition-all duration-300 ${openDropdown === "product"
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0"
+                    }`}
                 >
                   <div className="overflow-hidden">
                     <div className="flex flex-col gap-3 py-4 pl-4">
@@ -970,11 +989,10 @@ function Navbar() {
                           <button
                             type="button"
                             onClick={() => setActiveProduct(group.id)}
-                            className={`flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors ${
-                              activeProduct === group.id
-                                ? "bg-[#102C49]"
-                                : "hover:bg-[#102C49]"
-                            }`}
+                            className={`flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors ${activeProduct === group.id
+                              ? "bg-[#102C49]"
+                              : "hover:bg-[#102C49]"
+                              }`}
                           >
                             <Icon
                               icon={group.icon}
@@ -993,38 +1011,40 @@ function Navbar() {
                         </div>
                       ))}
 
-                      {/* SELECTED PRODUCT LINKS */}
-                      <div className="mt-2 border-l border-[#05B9EE]/50 pl-4">
-                        <h4 className="mb-3 text-sm font-semibold text-[#05B9EE]">
-                          {activeProductGroup.name}
-                        </h4>
+                      {/* SELECTED PRODUCT LINKS (only when something is selected) */}
+                      {activeProductGroup && (
+                        <div className="mt-2 border-l border-[#05B9EE]/50 pl-4">
+                          <h4 className="mb-3 text-sm font-semibold text-[#05B9EE]">
+                            {activeProductGroup.name}
+                          </h4>
 
-                        <div className="flex flex-col gap-4">
-                          {activeProductGroup.items.map((item) => (
-                            <Link
-                              key={item.name}
-                              href={item.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={closeMenu}
-                              className="group flex items-center justify-between gap-2"
-                            >
-                              <span>
-                                <span className="block text-[13px] font-normal text-gray-300 transition-colors group-hover:text-[#05B9EE]">
-                                  {item.name.replace(/\n/g, " ")}
+                          <div className="flex flex-col gap-4">
+                            {activeProductGroup.items.map((item) => (
+                              <Link
+                                key={item.name}
+                                href={item.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={closeMenu}
+                                className="group flex items-center justify-between gap-2"
+                              >
+                                <span>
+                                  <span className="block text-[13px] font-normal text-gray-300 transition-colors group-hover:text-[#05B9EE]">
+                                    {item.name.replace(/\n/g, " ")}
+                                  </span>
+                                  <span className="block text-[11px] font-normal text-gray-400">
+                                    {item.description.replace(/\n/g, " ")}
+                                  </span>
                                 </span>
-                                <span className="block text-[11px] font-normal text-gray-400">
-                                  {item.description.replace(/\n/g, " ")}
-                                </span>
-                              </span>
-                              <Icon
-                                icon="akar-icons:chevron-right-small"
-                                className="shrink-0 text-lg text-[#7590B8]"
-                              />
-                            </Link>
-                          ))}
+                                <Icon
+                                  icon="akar-icons:chevron-right-small"
+                                  className="shrink-0 text-lg text-[#7590B8]"
+                                />
+                              </Link>
+                            ))}
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -1044,18 +1064,16 @@ function Navbar() {
                   Services
                   <Icon
                     icon="ant-design:caret-down-filled"
-                    className={`h-[14px] w-[14px] transition-transform duration-300 ${
-                      openDropdown === "services" ? "rotate-180" : ""
-                    }`}
+                    className={`h-[14px] w-[14px] transition-transform duration-300 ${openDropdown === "services" ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 
                 <div
-                  className={`grid transition-all duration-300 ${
-                    openDropdown === "services"
-                      ? "grid-rows-[1fr] opacity-100"
-                      : "grid-rows-[0fr] opacity-0"
-                  }`}
+                  className={`grid transition-all duration-300 ${openDropdown === "services"
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0"
+                    }`}
                 >
                   <div className="overflow-hidden">
                     <div className="flex flex-col gap-3 py-4 pl-4">
@@ -1065,11 +1083,10 @@ function Navbar() {
                           <button
                             type="button"
                             onClick={() => setActiveService(item.id)}
-                            className={`flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors ${
-                              activeService === item.id
-                                ? "bg-[#102C49]"
-                                : "hover:bg-[#102C49]"
-                            }`}
+                            className={`flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors ${activeService === item.id
+                              ? "bg-[#102C49]"
+                              : "hover:bg-[#102C49]"
+                              }`}
                           >
                             <Icon
                               icon={item.icon}
@@ -1112,11 +1129,10 @@ function Navbar() {
                                       key={service.href}
                                       href={service.href}
                                       onClick={closeMenu}
-                                      className={`flex items-center justify-between gap-2 rounded-md px-2 py-1 text-[13px] font-normal transition-colors hover:text-[#05B9EE] ${
-                                        isActive(service.href)
-                                          ? "bg-[#102C49] text-[#05B9EE]"
-                                          : "text-gray-300"
-                                      }`}
+                                      className={`flex items-center justify-between gap-2 rounded-md px-2 py-1 text-[13px] font-normal transition-colors hover:text-[#05B9EE] ${isActive(service.href)
+                                        ? "bg-[#102C49] text-[#05B9EE]"
+                                        : "text-gray-300"
+                                        }`}
                                     >
                                       <span>{service.label}</span>
                                       <Icon
@@ -1150,18 +1166,16 @@ function Navbar() {
                   Company
                   <Icon
                     icon="ant-design:caret-down-filled"
-                    className={`h-[14px] w-[14px] transition-transform duration-300 ${
-                      openDropdown === "company" ? "rotate-180" : ""
-                    }`}
+                    className={`h-[14px] w-[14px] transition-transform duration-300 ${openDropdown === "company" ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 
                 <div
-                  className={`grid transition-all duration-300 ${
-                    openDropdown === "company"
-                      ? "grid-rows-[1fr] opacity-100"
-                      : "grid-rows-[0fr] opacity-0"
-                  }`}
+                  className={`grid transition-all duration-300 ${openDropdown === "company"
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0"
+                    }`}
                 >
                   <div className="overflow-hidden">
                     <div className="grid grid-cols-2 gap-5 py-4 pl-4">
