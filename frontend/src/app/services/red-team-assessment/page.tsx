@@ -360,7 +360,6 @@ export default function RedTeamAssessmentPage() {
                     id="consent"
                     name="consent"
                     type="checkbox"
-                    required
                     className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
                   />
 

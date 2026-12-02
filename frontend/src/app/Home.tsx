@@ -27,7 +27,7 @@ import kiocl from "../assets/home/client/KIOCL.png";
 import taghash from "../assets/home/client/Taghash.svg";
 import zirka from "../assets/home/client/zrika.svg";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import FAQSection from "../components/sections/FAQSection";
 
 import indentifyrisk from "../assets/home/indentifyrisk.jpg";
@@ -72,6 +72,7 @@ import crestcertificate from "../assets/home/auditorcertifications/crestcertific
 import { title } from "node:process";
 import { link } from "node:fs";
 import mapBackground from "../assets/home/mapBackground.png";
+
 
 const containerVariants = {
   hidden: {},
@@ -277,7 +278,7 @@ const mapMarkers = [
   { id: 1, x: "18.4%", y: "38.6%", type: "red", country: "USA" },
   { id: 2, x: "49.3%", y: "31%", type: "red", country: "UK" },
   { id: 3, x: "73%", y: "51%", type: "blue", country: "India" },
-  { id: 4, x: "63.9%", y: "49%", type: "red", country: "Qatar" },
+  { id: 4, x: "60%", y: "49%", type: "red", country: "Qatar" },
   { id: 5, x: "65.8%", y: "49%", type: "red", country: "UAE" },
   { id: 6, x: "80.5%", y: "56.7%", type: "red", country: "Singapore" },
   { id: 7, x: "90.1%", y: "75.1%", type: "red", country: "Australia" },
@@ -587,6 +588,7 @@ const homeFAQs = [
 ];
 
 export default function Home() {
+  const [activeMarker, setActiveMarker] = useState<number | null>(null);
   return (
     <div className="w-full bg-[#060D1B]">
       <section
@@ -1408,9 +1410,8 @@ export default function Home() {
                 <AnimatedCard
                   key={index}
                   delay={index * 0.1}
-                  className={`mx-auto px-14 text-center ${
-                    index !== 4 ? "lg:border-r lg:border-[#888888]" : ""
-                  }`}
+                  className={`mx-auto px-14 text-center ${index !== 4 ? "lg:border-r lg:border-[#888888]" : ""
+                    }`}
                 >
                   <h3 className="text-[16px] font-normal text-white sm:text-3xl">
                     {item.value}
@@ -1485,8 +1486,9 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right Map + Markers */}
-          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:h-full lg:w-[62%] lg:aspect-auto xl:w-[68%]">
+
+          {/* Right Map + Always Visible Country Labels */}
+          <div className="relative mt-8 aspect-[16/9] w-full overflow-visible lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:h-full lg:w-[62%] lg:aspect-auto xl:w-[68%]">
             <Image
               src={mapBackground}
               alt="Global presence map"
@@ -1496,27 +1498,52 @@ export default function Home() {
               className="object-contain object-center"
             />
 
+
             {mapMarkers.map((marker) => (
               <div
                 key={marker.id}
                 className="group absolute z-10 -translate-x-1/2 -translate-y-1/2"
                 style={{ left: marker.x, top: marker.y }}
               >
-                <span
-                  className={`block cursor-pointer rounded-full ${
-                    marker.type === "blue"
-                      ? "h-3.5 w-3.5 bg-[#2563EB] shadow-[0_0_12px_5px_#2563EB80]"
-                      : "h-2.5 w-2.5 bg-[#EF5350] shadow-[0_0_8px_3px_#EF535080]"
-                  }`}
-                />
+                {/* Marker */}
+                <button
+                  type="button"
+                  aria-label={`${marker.country} location`}
+                  aria-expanded={activeMarker === marker.id}
+                  onClick={() =>
+                    setActiveMarker((prev) =>
+                      prev === marker.id ? null : marker.id
+                    )
+                  }
+                  className="relative grid place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <span
+                    className={`block rounded-full ${marker.type === "blue"
+                        ? "h-3.5 w-3.5 bg-[#2563EB] shadow-[0_0_12px_5px_#2563EB80]"
+                        : "h-2.5 w-2.5 bg-[#EF5350] shadow-[0_0_8px_3px_#EF535080]"
+                      }`}
+                  />
+                </button>
 
-                {/* Tooltip */}
-                <div className="pointer-events-none invisible absolute bottom-full left-1/2 z-30 mb-3 -translate-x-1/2 whitespace-nowrap rounded-md border border-[#FFFFFF1F] bg-[#121828] px-4 py-2 text-sm font-medium text-white opacity-0 shadow-lg transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                {/* Desktop: Always visible */}
+                <div className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-[#121828] px-3 py-1.5 text-xs font-medium text-white shadow-lg lg:block">
+                  {marker.country}
+                </div>
+
+                {/* Mobile + Tablet: Tap tooltip */}
+                <div
+                  className={`pointer-events-none absolute bottom-full left-1/2 z-30 mb-3 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-[#121828] px-3 py-2 text-xs font-medium text-white shadow-xl transition-all duration-200 lg:hidden ${activeMarker === marker.id
+                      ? "visible translate-y-0 opacity-100"
+                      : "invisible translate-y-1 opacity-0"
+                    }`}
+                >
                   {marker.country}
                 </div>
               </div>
             ))}
+
           </div>
+
         </div>
       </section>
 

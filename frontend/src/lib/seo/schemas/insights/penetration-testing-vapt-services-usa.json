@@ -1,0 +1,350 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://isecurion.com/#organization",
+    "name": "ISECURION",
+    "legalName": "ISECURION Technology & Consulting Pvt. Ltd.",
+    "url": "https://isecurion.com",
+    "logo": "https://isecurion.com/images/isecurion1.png",
+    "email": "info@isecurion.com",
+    "telephone": "+91-8861201570",
+    "description": "CREST accredited company for penetration testing, offering VAPT, product security, AI and MCP security testing, vCISO and compliance services to organisations in Singapore, India, Australia and the wider Asia-Pacific region.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd",
+      "addressLocality": "Thalaghattapura, Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560109",
+      "addressCountry": "IN"
+    },
+    "areaServed": [
+      {
+        "@type": "Country",
+        "name": "Singapore"
+      },
+      {
+        "@type": "Place",
+        "name": "Marina Bay"
+      },
+      {
+        "@type": "Place",
+        "name": "Raffles Place"
+      },
+      {
+        "@type": "Place",
+        "name": "Shenton Way"
+      },
+      {
+        "@type": "Place",
+        "name": "one-north"
+      },
+      {
+        "@type": "Place",
+        "name": "Jurong"
+      },
+      {
+        "@type": "Place",
+        "name": "Changi Business Park"
+      },
+      {
+        "@type": "Place",
+        "name": "Tampines"
+      }
+    ],
+    "knowsAbout": [
+      "Penetration Testing",
+      "VAPT",
+      "CREST Accredited Penetration Testing",
+      "MAS Technology Risk Management",
+      "Cybersecurity Act Singapore",
+      "PDPA",
+      "PCI DSS",
+      "API Security Testing",
+      "Cloud Security Assessment",
+      "AI Application Security",
+      "MCP Server Security",
+      "Product Security",
+      "ISO 27001",
+      "SOC 2",
+      "vCISO",
+      "OWASP Top 10",
+      "NIST SP 800-115",
+      "PTES",
+      "Active Directory Security",
+      "Kubernetes Security",
+      "Secure Code Review",
+      "Red Team Assessment"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/company/isecurion"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://isecurion.com/insights/penetration-testing-vapt-services-usa"
+    },
+    "headline": "Penetration Testing Services in the USA: CREST-Accredited, Human-Led and Audit-Ready",
+    "description": "Penetration testing services for US companies from ISECURION, a CREST-accredited company for penetration testing. Human-led, AI-assisted web, API, mobile, cloud and infrastructure testing that produces audit-ready evidence for SOC 2, HIPAA, PCI DSS, GLBA Safeguards, NYDFS Part 500 and enterprise customer reviews.",
+    "datePublished": "2026-11-11",
+    "dateModified": "2026-11-11",
+    "author": {
+      "@id": "https://isecurion.com/#organization"
+    },
+    "publisher": {
+      "@id": "https://isecurion.com/#organization"
+    },
+    "image": "https://isecurion.com/images/isecurion1.png",
+    "keywords": "penetration testing USA, penetration testing services United States, CREST accredited penetration testing USA, CREST accredited company United States, VAPT services USA, vulnerability assessment and penetration testing USA, pen testing company USA, pen test services for SaaS, web application penetration testing USA, API penetration testing USA, mobile app penetration testing USA, cloud penetration testing AWS Azure GCP, network penetration testing USA, internal penetration testing, external penetration testing, red team assessment USA, social engineering testing USA, AI penetration testing, AI assisted penetration testing, LLM application security testing, MCP server security testing, OWASP LLM Top 10 testing, SOC 2 penetration testing, SOC 2 pen test report, HIPAA penetration testing, HIPAA Security Rule penetration test, PCI DSS penetration testing requirement 11.4, GLBA Safeguards Rule penetration testing, FTC Safeguards Rule annual penetration test, NYDFS Part 500 penetration testing, 23 NYCRR 500 pen test, SEC cybersecurity disclosure testing, CIRCIA incident reporting preparation, FedRAMP readiness penetration testing, CMMC penetration testing support, penetration testing for fintech, penetration testing for healthcare, penetration testing for SaaS startups, penetration testing for banks and credit unions, penetration testing for ecommerce, penetration testing report for auditors, penetration test retest, white label penetration testing USA, penetration testing for MSPs and MSSPs, penetration testing New York, penetration testing San Francisco, penetration testing Austin, penetration testing Boston, penetration testing Chicago, penetration testing Seattle, penetration testing Washington DC, how much does a penetration test cost in the US, ISECURION USA, ISECURION penetration testing, CERT-In empanelled penetration testing, ISO 27001 certified penetration testing company",
+    "about": [
+      "Penetration testing",
+      "CREST accreditation",
+      "SOC 2",
+      "HIPAA",
+      "PCI DSS",
+      "GLBA Safeguards Rule",
+      "NYDFS Part 500"
+    ],
+    "inLanguage": "en-US"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://isecurion.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Insights",
+        "item": "https://isecurion.com/insights"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "USA Penetration Testing",
+        "item": "https://isecurion.com/insights/penetration-testing-vapt-services-usa"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Penetration Testing and VAPT Services in the United States",
+    "serviceType": "Penetration testing",
+    "provider": {
+      "@id": "https://isecurion.com/#organization"
+    },
+    "areaServed": [
+      {
+        "@type": "Country",
+        "name": "United States"
+      },
+      {
+        "@type": "City",
+        "name": "New York"
+      },
+      {
+        "@type": "City",
+        "name": "San Francisco Bay Area"
+      },
+      {
+        "@type": "City",
+        "name": "Austin"
+      },
+      {
+        "@type": "City",
+        "name": "Dallas"
+      },
+      {
+        "@type": "City",
+        "name": "Houston"
+      },
+      {
+        "@type": "City",
+        "name": "Boston"
+      },
+      {
+        "@type": "City",
+        "name": "Chicago"
+      },
+      {
+        "@type": "City",
+        "name": "Seattle"
+      },
+      {
+        "@type": "City",
+        "name": "Atlanta"
+      },
+      {
+        "@type": "City",
+        "name": "Washington DC"
+      },
+      {
+        "@type": "City",
+        "name": "Los Angeles"
+      },
+      {
+        "@type": "City",
+        "name": "Miami"
+      },
+      {
+        "@type": "City",
+        "name": "Denver"
+      },
+      {
+        "@type": "City",
+        "name": "Charlotte"
+      }
+    ],
+    "description": "Penetration testing services for US companies from ISECURION, a CREST-accredited company for penetration testing. Human-led, AI-assisted web, API, mobile, cloud and infrastructure testing that produces audit-ready evidence for SOC 2, HIPAA, PCI DSS, GLBA Safeguards, NYDFS Part 500 and enterprise customer reviews.",
+    "url": "https://isecurion.com/insights/penetration-testing-vapt-services-usa",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Penetration testing services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Web application and API penetration testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Mobile application penetration testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Cloud security testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Internal and external network penetration testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Red team assessment"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "AI and MCP security testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "SOC 2 and HIPAA evidence testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Retesting and remediation validation"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is penetration testing legally required in the United States?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There is no single federal law that requires every company to run penetration tests. The requirement comes from sector rules and contracts. The FTC Safeguards Rule calls for annual penetration testing, unless effective continuous monitoring is in place, and vulnerability assessments at least every six months for the non-bank financial institutions it covers. NYDFS Part 500 requires annual penetration testing for covered entities, and PCI DSS requires regular testing of card environments. Check with counsel which of these apply to you."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do SOC 2 auditors expect from a penetration test?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SOC 2 does not prescribe a penetration test by name. In practice auditors and enterprise customers commonly ask for a recent independent test as evidence that vulnerabilities are found and managed, along with proof that findings were fixed. A scoped test with a retest report is the cleanest way to answer that request."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does HIPAA require penetration testing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The current HIPAA Security Rule centres on risk analysis and technical evaluation rather than naming penetration tests. HHS proposed an update in January 2025 that would require penetration testing at least every 12 months and vulnerability scans at least every six months, and final action is currently projected for 2027. Many healthcare buyers already ask for test reports, so waiting for the final rule carries its own risk."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does CREST accreditation tell me about a testing company?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CREST is an international not-for-profit body, founded in the UK, whose accreditation shows that an independent assessor has reviewed how a company tests, protects client data and develops its people. ISECURION is CREST accredited for penetration testing. Verify the accredited scope on CREST's website and ask any provider to show theirs. Some US customers name a scheme in their contracts and many do not, so check your own requirements."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can an India-based team test systems that hold US data?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Often yes, but contracts, regulators and data classifications differ. Some federal, defence and regulated work restricts offshore access or requires specific personnel checks. ISECURION delivers from Bengaluru, and we agree data location, access method, personnel terms and retention in writing before testing begins. If a contract rules offshore delivery out, we will tell you plainly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you need written authorisation to test?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, always. Accessing systems without permission can violate the Computer Fraud and Abuse Act and state laws. Every engagement starts with signed scope and rules of engagement. If you host on a cloud platform, we also check that platform's current testing policy before we begin."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you test production, or only staging?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Either, depending on what you need to prove. Staging is safer for aggressive testing but may hide configuration issues that exist only in production. Many clients test staging in depth and run a lighter, carefully controlled pass on production. We agree testing windows, rate limits and stop conditions in the rules of engagement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does a test take and how is it priced?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A focused application and API test usually runs two to three weeks from kick-off to final report, and larger environments take longer. Price follows scope: the number of applications, roles, APIs, hosts or cloud accounts, the depth of testing and whether a retest is included. We quote after a short scoping call, and annual programmes cost less per test than one-off projects."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you work with US consultancies, MSPs and MSSPs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. US service providers can use ISECURION for overflow or specialist testing, with reports to your template and under your brand where agreed. Contracting, client contact and any customer-specific requirements are settled in writing before work starts. Use the partnership link on this page to begin."
+        }
+      }
+    ]
+  }
+]

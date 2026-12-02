@@ -1,0 +1,332 @@
+[
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://isecurion.com/#organization",
+        "name": "ISECURION",
+        "legalName": "ISECURION Technology & Consulting Pvt. Ltd.",
+        "url": "https://isecurion.com",
+        "logo": "https://isecurion.com/images/isecurion1.png",
+        "email": "info@isecurion.com",
+        "telephone": "+91-8861201570",
+        "description": "CREST accredited company for penetration testing, offering VAPT, product security, AI and MCP security testing, vCISO and compliance services to organisations in Singapore, India, Australia and the wider Asia-Pacific region.",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd",
+            "addressLocality": "Thalaghattapura, Bengaluru",
+            "addressRegion": "Karnataka",
+            "postalCode": "560109",
+            "addressCountry": "IN"
+        },
+        "areaServed": [
+            {
+                "@type": "Country",
+                "name": "Singapore"
+            },
+            {
+                "@type": "Place",
+                "name": "Marina Bay"
+            },
+            {
+                "@type": "Place",
+                "name": "Raffles Place"
+            },
+            {
+                "@type": "Place",
+                "name": "Shenton Way"
+            },
+            {
+                "@type": "Place",
+                "name": "one-north"
+            },
+            {
+                "@type": "Place",
+                "name": "Jurong"
+            },
+            {
+                "@type": "Place",
+                "name": "Changi Business Park"
+            },
+            {
+                "@type": "Place",
+                "name": "Tampines"
+            }
+        ],
+        "knowsAbout": [
+            "Penetration Testing",
+            "VAPT",
+            "CREST Accredited Penetration Testing",
+            "MAS Technology Risk Management",
+            "Cybersecurity Act Singapore",
+            "PDPA",
+            "PCI DSS",
+            "API Security Testing",
+            "Cloud Security Assessment",
+            "AI Application Security",
+            "MCP Server Security",
+            "Product Security",
+            "ISO 27001",
+            "SOC 2",
+            "vCISO",
+            "OWASP Top 10",
+            "NIST SP 800-115",
+            "PTES",
+            "Active Directory Security",
+            "Kubernetes Security",
+            "Secure Code Review",
+            "Red Team Assessment"
+        ],
+        "sameAs": [
+            "https://www.linkedin.com/company/isecurion"
+        ]
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://isecurion.com/penetration-testing-vapt-services-uk.html"
+        },
+        "headline": "Penetration Testing Services in the UK: CREST-Accredited, Human-Led and AI-Assisted",
+        "description": "Penetration testing services for UK organisations from ISECURION, a CREST-accredited company for penetration testing. Human-led, AI-assisted web, API, mobile, cloud and infrastructure testing aligned to UK GDPR, NIS, FCA and PRA operational resilience, PCI DSS and Cyber Essentials Plus expectations.",
+        "datePublished": "2026-11-06",
+        "dateModified": "2026-11-06",
+        "author": {
+            "@id": "https://isecurion.com/#organization"
+        },
+        "publisher": {
+            "@id": "https://isecurion.com/#organization"
+        },
+        "image": "https://isecurion.com/images/isecurion1.png",
+        "keywords": "penetration testing UK, penetration testing services UK, CREST accredited penetration testing UK, CREST accredited company UK, VAPT services UK, VAPT company UK, vulnerability assessment and penetration testing UK, pen testing UK, pen test London, penetration testing London, penetration testing Manchester, penetration testing Birmingham, penetration testing Edinburgh, web application penetration testing UK, API penetration testing UK, mobile application penetration testing UK, cloud penetration testing UK, AWS Azure penetration testing UK, network penetration testing UK, internal penetration testing UK, external penetration testing UK, red team assessment UK, social engineering assessment UK, wireless penetration testing UK, thick client penetration testing UK, secure code review UK, AI penetration testing UK, AI assisted penetration testing, LLM security testing UK, MCP server security testing, penetration testing UK GDPR, penetration testing ICO, penetration testing NIS Regulations, penetration testing FCA operational resilience, penetration testing PRA, CBEST penetration testing, penetration testing PCI DSS UK, Cyber Essentials Plus penetration testing, penetration testing for fintech UK, penetration testing for banks UK, penetration testing for SaaS UK, penetration testing for ecommerce UK, penetration testing for healthcare UK, CREST vs CHECK penetration testing, NCSC CHECK scheme explained, how to choose a penetration testing company UK, penetration testing cost UK, penetration testing report UK, penetration testing retest UK, white label penetration testing UK, penetration testing for MSPs UK, penetration testing partner UK, ISECURION UK, ISECURION penetration testing, CERT-In empanelled penetration testing, ISO 27001 certified penetration testing company",
+        "about": [
+            "Penetration testing",
+            "CREST accreditation",
+            "UK GDPR",
+            "NIS Regulations",
+            "FCA and PRA operational resilience"
+        ],
+        "inLanguage": "en-GB"
+    },
+    {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://isecurion.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Insights",
+      "item": "https://isecurion.com/insights.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "UK Penetration Testing",
+      "item": "https://isecurion.com/penetration-testing-vapt-services-uk.html"
+    }
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Penetration Testing and VAPT Services in the United Kingdom",
+  "serviceType": "Penetration testing",
+  "provider": {
+    "@id": "https://isecurion.com/#organization"
+  },
+  "areaServed": [
+    {
+      "@type": "Country",
+      "name": "United Kingdom"
+    },
+    {
+      "@type": "City",
+      "name": "London"
+    },
+    {
+      "@type": "City",
+      "name": "Manchester"
+    },
+    {
+      "@type": "City",
+      "name": "Birmingham"
+    },
+    {
+      "@type": "City",
+      "name": "Edinburgh"
+    },
+    {
+      "@type": "City",
+      "name": "Glasgow"
+    },
+    {
+      "@type": "City",
+      "name": "Leeds"
+    },
+    {
+      "@type": "City",
+      "name": "Bristol"
+    },
+    {
+      "@type": "City",
+      "name": "Cambridge"
+    },
+    {
+      "@type": "City",
+      "name": "Belfast"
+    },
+    {
+      "@type": "City",
+      "name": "Cardiff"
+    }
+  ],
+  "description": "Penetration testing services for UK organisations from ISECURION, a CREST-accredited company for penetration testing. Human-led, AI-assisted web, API, mobile, cloud and infrastructure testing aligned to UK GDPR, NIS, FCA and PRA operational resilience, PCI DSS and Cyber Essentials Plus expectations.",
+  "url": "https://isecurion.com/penetration-testing-vapt-services-uk.html",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Penetration testing services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Web application penetration testing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "API penetration testing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Mobile application penetration testing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Cloud security testing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Internal and external network penetration testing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Red team assessment"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "AI and MCP security testing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Secure code review"
+        }
+      }
+    ]
+  }
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does CREST accreditation tell me about a UK penetration testing provider?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CREST was founded in the UK as a not-for-profit body, and its accreditation shows that an independent assessor has examined how a company tests, handles data and develops its people. UK buyers and several schemes recognise it. ISECURION is CREST accredited for penetration testing. Check the accredited scope on CREST's website, and ask any supplier to show theirs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is penetration testing a legal requirement in the UK?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no single law that says every organisation must run penetration tests. The obligation usually comes from elsewhere: UK GDPR expects appropriate technical and organisational security measures, regulated firms face FCA and PRA expectations, operators of essential services follow the NIS Regulations, card-handling firms follow PCI DSS, and customer contracts often require independent test reports. Confirm which apply to you with your compliance team."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between CREST and CHECK?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CREST is an independent accreditation body that assesses testing companies. CHECK is a separate scheme run by the National Cyber Security Centre (NCSC) under which approved companies carry out IT health checks for government and some national infrastructure systems. Most commercial organisations do not need CHECK, but public sector and some infrastructure work may. Check which scheme your contract requires before you buy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can ISECURION deliver work that requires NCSC CHECK?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CHECK is a separate NCSC scheme and our accreditation is CREST for penetration testing. If your engagement needs a CHECK company, tell us at scoping and we will confirm in writing what we can and cannot deliver, and, where appropriate, work with an approved partner."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How fast must a UK organisation report a cyber incident or data breach?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under UK GDPR, a notifiable personal data breach must be reported to the ICO without undue delay and, where feasible, within 72 hours of becoming aware of it. Operators of essential services under the NIS Regulations have their own reporting duties to their regulator. The Cyber Security and Resilience Bill proposes a 24-hour initial notification and a fuller 72-hour report for significant incidents once it takes effect. Confirm the current rules for your sector."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the FCA and PRA expect penetration testing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The FCA and PRA operational resilience rules expect firms to identify important business services, set impact tolerances and test that they can stay within them in severe but plausible scenarios. The FCA has said testing should mature beyond desk-based exercises toward methods such as penetration tests, failover tests and simulations, including third parties. Penetration testing is one of the clearest ways to produce that evidence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a penetration test take, and how is it priced?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A focused application test often runs for about two weeks from kick-off to report, and larger estates take longer. Price depends on how many applications, APIs, hosts or cloud accounts are in scope, whether you want retesting, and how deep the test goes, so we quote after a short scoping call. Booking a yearly programme is usually cheaper per test than buying single projects."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "You are based in India. How do you handle UK data and working hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ISECURION delivers remotely from Bengaluru. Testing windows, rules of engagement, data handling and any cross-border transfer arrangements for UK personal data are agreed in writing before work starts, and we align our schedule with your testing windows. Written authorisation is always required, because unauthorised testing can be an offence under the Computer Misuse Act 1990."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you deliver testing for UK consultancies and MSPs under their own brand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, where it suits the client and the contract. We can run engagements and write reports to your template, and the arrangements for contracting, client contact and any scheme requirements are agreed in writing first. Start the conversation through the partnership link on this page."
+      }
+    }
+  ]
+}
+]

@@ -17,7 +17,7 @@ const nextConfig = {
   reactCompiler: true,
 
   allowedDevOrigins: [
-    "*.trycloudflare.com", "175.175.0.170"
+    "*.trycloudflare.com", "175.175.0.163"
   ],
 
   turbopack: {

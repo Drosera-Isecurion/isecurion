@@ -1,0 +1,326 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": [
+          "Organization",
+          "ProfessionalService"
+        ],
+        "@id": "https://isecurion.com/#organization",
+        "name": "ISECURION",
+        "legalName": "ISECURION Technology & Consulting Pvt. Ltd.",
+        "url": "https://isecurion.com",
+        "logo": "https://isecurion.com/images/isecurion1.png",
+        "email": "info@isecurion.com",
+        "telephone": "+91-8861201570",
+        "description": "CREST accredited company for penetration testing and CERT-In empanelled information security auditing organisation offering MCP server pentesting, AI security testing, VAPT, red teaming, DevSecOps and compliance services in India and globally.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd",
+          "addressLocality": "Thalaghattapura, Bengaluru",
+          "addressRegion": "Karnataka",
+          "postalCode": "560109",
+          "addressCountry": "IN"
+        },
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "CREST Accredited Penetration Testing Company",
+            "credentialCategory": "Accreditation",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "CREST",
+              "url": "https://www.crest-approved.org/"
+            }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "CERT-In Empanelled Information Security Auditing Organisation",
+            "credentialCategory": "Empanelment",
+            "recognizedBy": {
+              "@type": "GovernmentOrganization",
+              "name": "CERT-In, Government of India"
+            }
+          }
+        ],
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "India"
+          },
+          {
+            "@type": "City",
+            "name": "Bengaluru"
+          },
+          {
+            "@type": "City",
+            "name": "Mumbai"
+          },
+          {
+            "@type": "City",
+            "name": "Delhi NCR"
+          },
+          {
+            "@type": "City",
+            "name": "Noida"
+          },
+          {
+            "@type": "City",
+            "name": "Hyderabad"
+          },
+          {
+            "@type": "City",
+            "name": "Pune"
+          },
+          {
+            "@type": "City",
+            "name": "Chennai"
+          },
+          {
+            "@type": "City",
+            "name": "Kolkata"
+          },
+          {
+            "@type": "City",
+            "name": "Ahmedabad"
+          },
+          {
+            "@type": "Country",
+            "name": "United States"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
+          },
+          {
+            "@type": "Country",
+            "name": "Australia"
+          },
+          {
+            "@type": "Country",
+            "name": "Malaysia"
+          },
+          {
+            "@type": "Country",
+            "name": "Germany"
+          },
+          {
+            "@type": "Country",
+            "name": "New Zealand"
+          },
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "Singapore"
+          },
+          {
+            "@type": "Country",
+            "name": "United Arab Emirates"
+          }
+        ],
+        "knowsAbout": [
+          "MCP server penetration testing",
+          "Model Context Protocol security",
+          "AI agent security",
+          "Prompt injection",
+          "Tool poisoning",
+          "OAuth 2.1 security",
+          "AI-assisted penetration testing",
+          "LLM security testing",
+          "AI red teaming",
+          "OWASP Top 10 for LLM Applications",
+          "OWASP MCP Top 10",
+          "NIST AI Risk Management Framework",
+          "ISO/IEC 42001",
+          "CERT-In Directions 2022",
+          "Digital Personal Data Protection Act 2023",
+          "RBI cybersecurity framework",
+          "SEBI CSCRF",
+          "Vulnerability assessment and penetration testing",
+          "DevSecOps",
+          "Cloud security"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/isecurion",
+          "https://www.facebook.com/ISECURION/",
+          "https://twitter.com/ISECURION"
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://isecurion.com/insights/mcp-server-penetration-testing-india#article",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://isecurion.com/insights/mcp-server-penetration-testing-india"
+        },
+        "headline": "MCP Server Penetration Testing in India: Risks, Methodology, Regulation and Global Standards",
+        "description": "MCP server penetration testing in India: key risks, how tests work, CERT-In and DPDP context, global standards and a CREST-accredited approach from ISECURION.",
+        "datePublished": "2026-11-17",
+        "dateModified": "2026-11-17",
+        "wordCount": 3600,
+        "author": {
+          "@id": "https://isecurion.com/#organization"
+        },
+        "publisher": {
+          "@id": "https://isecurion.com/#organization"
+        },
+        "image": "https://isecurion.com/images/isecurion1.png",
+        "keywords": "MCP server penetration testing India, MCP pentest India, MCP server pentesting, MCP security testing India, MCP security assessment India, Model Context Protocol security, Model Context Protocol penetration testing, MCP server vulnerabilities, MCP security audit India, MCP tool poisoning, MCP prompt injection, MCP OAuth security, MCP token passthrough, MCP confused deputy, MCP server hardening, OWASP MCP Top 10, AI agent security testing India, agentic AI security India, LLM penetration testing India, AI red teaming India, AI-assisted penetration testing, CREST accredited penetration testing India, CREST accredited pentest company, CERT-In empanelled penetration testing, MCP security Bengaluru, MCP security Mumbai, MCP security Delhi NCR, MCP security Hyderabad, MCP security Pune, MCP security Chennai, AI security fintech India, AI security BFSI India, DPDP Act AI security, CERT-In 6 hour reporting AI, RBI FREE-AI framework, SEBI CSCRF AI security, IRDAI cyber security AI, global capability centre AI security, SaaS MCP server security, NIST AI RMF MCP, ISO 42001 MCP security, OWASP Top 10 for LLM, OWASP agentic applications Top 10, MCP security USA, MCP security UK, MCP security Singapore, MCP security UAE, secure MCP deployment, AI agent tool authorization, ISECURION MCP pentest, ISECURION",
+        "about": [
+          {
+            "@id": "https://isecurion.com/technical-services/ai-mcp-security-services.html#service"
+          },
+          {
+            "@type": "Thing",
+            "name": "Model Context Protocol security"
+          },
+          {
+            "@type": "Thing",
+            "name": "Penetration testing"
+          },
+          {
+            "@type": "Thing",
+            "name": "AI agent security"
+          }
+        ],
+        "mentions": [
+          {
+            "@type": "Thing",
+            "name": "OWASP MCP Top 10"
+          },
+          {
+            "@type": "Thing",
+            "name": "CERT-In Directions 2022"
+          },
+          {
+            "@type": "Thing",
+            "name": "Digital Personal Data Protection Act 2023"
+          },
+          {
+            "@type": "Thing",
+            "name": "NIST AI Risk Management Framework"
+          },
+          {
+            "@type": "Thing",
+            "name": "ISO/IEC 42001"
+          }
+        ],
+        "inLanguage": "en-IN"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://isecurion.com/insights/mcp-server-penetration-testing-india#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://isecurion.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Insights",
+            "item": "https://isecurion.com/insights"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "MCP Server Penetration Testing in India",
+            "item": "https://isecurion.com/insights/mcp-server-penetration-testing-india"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://isecurion.com/insights/mcp-server-penetration-testing-india#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is MCP server penetration testing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MCP server penetration testing is a hands-on security assessment of Model Context Protocol servers, the clients that connect to them and the AI workflows around them. Testers try to abuse authentication, authorisation, tool inputs, tool descriptions and agent behaviour to show how an attacker could reach data or systems the AI is allowed to touch."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is an MCP pentest different from normal VAPT or LLM red teaming?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Traditional VAPT tests the application and infrastructure around a system. LLM red teaming tests model behaviour such as jailbreaks. An MCP pentest sits between them: it tests the tool layer that turns model output into real actions, including OAuth flows, tool permissions, injection in tool code, tool poisoning and cross-server trust. Most programmes need all three."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do Indian companies need an MCP server pentest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any Indian organisation that connects AI assistants or agents to internal data, SaaS tools or customer systems through MCP has a new privileged interface to protect. It matters most for fintech, BFSI, healthtech, SaaS and global capability centres, where customers, auditors and regulators ask for evidence that AI integrations were independently tested."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Indian regulations are relevant to MCP security?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no MCP-specific law in India, but several obligations apply to the systems MCP connects. The CERT-In Directions of April 2022 require listed cyber incidents to be reported within six hours. The DPDP Act and Rules require reasonable security safeguards and breach notification, with core obligations commencing in May 2027. Sector regulators such as RBI, SEBI and IRDAI add their own technology and cyber resilience expectations. Confirm applicability with your legal and compliance advisers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is ISECURION CREST accredited for penetration testing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ISECURION is CREST accredited for penetration testing and is a CERT-In empanelled information security auditing organisation. MCP and AI security engagements are delivered under the same quality-assured, human-led methodology, with AI used to assist testers rather than replace them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the MCP specification say about security?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The MCP specification defines an authorisation model for HTTP transports based on OAuth 2.1 and treats MCP servers as OAuth resource servers. Its security best practices page covers confused deputy attacks, token passthrough, which it forbids, session hijacking and related risks. Authorisation is optional in the specification, so many servers ship without it, and the spec cannot guarantee that a particular server implements its controls correctly. That is what a pentest verifies."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the most common MCP vulnerabilities?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common findings include prompt injection that triggers unintended tool calls, tool poisoning through malicious tool descriptions, missing or weak authorisation on tools, token misuse, command or path injection in tool code, over-privileged tool scopes, cross-tenant data exposure and untrusted third-party servers or packages. Publicly reported cases include critical flaws in mcp-remote and the MCP Inspector."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the OWASP MCP Top 10?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The OWASP MCP Top 10 is OWASP's first dedicated list of risks for Model Context Protocol implementations. It is still a beta project, so it works best as a reference alongside the OWASP Top 10 for LLM Applications and the OWASP Top 10 for Agentic Applications, not as a final standard."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does an MCP server pentest take and what do I receive?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Timelines depend on the number of servers, tools, identities and integrations in scope, and standard AI security assessments typically take two to four weeks. You receive an executive summary, a technical report with proof-of-concept evidence, developer-friendly remediation guidance, a retest of fixes and evidence mapped to the frameworks you report against."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you test MCP servers in production?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, with agreed rules of engagement. We normally test against a staging environment with realistic data and permissions, and use carefully controlled, read-only or sandboxed actions when production testing is unavoidable, because an agent with live tool access can change real data."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

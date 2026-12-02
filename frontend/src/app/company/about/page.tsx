@@ -11,9 +11,9 @@ import TimelineAnimation from "../../../components/ui/TimelineAnimation";
 import profile from "../../../assets/about/profile.jpg";
 import ceo from "../../../assets/about/ceo.png";
 import saleshead from "../../../assets/about/sales.png";
-import compliancehead from "../../../assets/about/compliancehead.png";
+import compliancehead from "../../../assets/about/complianceHead.png";
 import offensivesecurityhead from "../../../assets/about/offensivesecurityhead.png";
-import productlead from "../../../assets/about/productlead.png";
+import productlead from "../../../assets/about/productLead.png";
 import hrteam from "../../../assets/about/hrteam.png";
 import team from "../../../assets/about/team.png";
 import team1 from "../../../assets/about/team1.png";
@@ -223,15 +223,15 @@ function About() {
                   ABOUT Company
                 </p>
               </div>
-              <h2 className=" font-medium mx-auto lg:mx-0 text-center lg:text-left leading-8 sm:leading-12 max-w-md text-white mt-4">
+              <h2 className=" font-medium mx-auto lg:mx-0 text-center lg:text-left leading-8 sm:leading-12 max-w-md text-[#D1D1D1] mt-4">
                 Building a safer digital tomorrow, today.
               </h2>
               <p className="text-base sm:text-base font-medium max-w-3xl mx-auto lg:mx-0 text-center lg:text-left leading-6 md:leading-7 text-[#D1D1D1] max-w-[850px]">
                 ISECURION is an{" "}
-                <span className="text-[#9AA4BA]">
+                <span className="text-[white] font-bold">
                   CERT-In Empanelled and ISO 27001:2022 certified
                 </span>{" "}
-                information security consulting company and a <span className="text-[#9AA4BA]"> CREST Member </span>, accredited for Penetration Testing.
+                information security consulting company and a <span className="text-white font-bold"> CREST Member </span>, accredited for Penetration Testing.
                 ISECURION is fully compliant with India's Digital Personal Data Protection (DPDP) Act, 2023, providing out-most service quality, innovation and research in the
                 field of Information Security and Consultancy. We provide a unique blend of services to our customers catering to the current information security and data privacy landscape.
               </p>
