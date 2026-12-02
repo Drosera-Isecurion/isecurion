@@ -1,4 +1,3 @@
-
 "use client";
 
 import { ReactNode, useState } from "react";
@@ -35,10 +34,9 @@ export default function FAQSection({
   return (
     <section className="bg-[#050B18]">
       <div
-        className={`mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 ${isInsight
-            ? "py-12 sm:py-16 lg:py-20"
-            : "py-16 lg:py-20"
-          }`}
+        className={`mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 ${
+          isInsight ? "py-12 sm:py-16 lg:py-20" : "py-16 lg:py-20"
+        }`}
       >
         {/* FAQ HEADER */}
         <Animation>
@@ -58,8 +56,8 @@ export default function FAQSection({
             <h2
               className={
                 isInsight
-                  ? "max-w-[650px] text-[24px] font-normal leading-[1.45] text-white sm:text-[28px] lg:text-[30px]"
-                  : "mx-auto max-w-[700px] text-3xl font-normal text-white sm:text-4xl sm:leading-[1.4]"
+                  ? "max-w-[650px]  font-normal leading-[1.45] text-white "
+                  : "mx-auto max-w-[700px]  font-medium text-white  sm:leading-[1.4]"
               }
             >
               {title}
@@ -67,10 +65,11 @@ export default function FAQSection({
 
             {description && (
               <p
-                className={`sectionDescription mt-3 text-[#D1D1D1] ${isInsight
+                className={`sectionDescription mt-3 text-[#D1D1D1] ${
+                  isInsight
                     ? "max-w-[670px] text-left"
                     : "mx-auto max-w-[670px]"
-                  }`}
+                }`}
               >
                 {description}
               </p>
@@ -81,10 +80,11 @@ export default function FAQSection({
         {/* FAQ LIST */}
         <Animation>
           <div
-            className={`mx-auto ${isInsight
+            className={`mx-auto ${
+              isInsight
                 ? "mt-8 w-full space-y-3 sm:mt-10 lg:mt-12"
                 : "mt-12 max-w-[1020px] space-y-4"
-              }`}
+            }`}
           >
             {faqs.map((faq, index) => {
               const isOpen = openFaq === index;
@@ -100,7 +100,7 @@ export default function FAQSection({
                     onClick={() => toggleFaq(index)}
                     aria-expanded={isOpen}
                     aria-controls={`faq-answer-${index}`}
-                    className="flex min-h-[50px] w-full cursor-pointer items-stretch justify-between text-left"
+                    className="flex  w-full cursor-pointer items-stretch justify-between text-left"
                   >
                     <span className="flex flex-1 items-center px-4 py-3 text-[13px] leading-relaxed text-white sm:px-4 sm:text-sm">
                       {faq.question}

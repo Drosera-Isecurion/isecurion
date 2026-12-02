@@ -156,29 +156,30 @@ export default function RedTeamAssessmentPage() {
                   posture across people, processes, and technology.
                 </p>
 
-                
                 {/* CTA BUTTON */}
-              <div className="flex mt-8 animate-hero-reveal gap-4" style={{ animationDelay: "1050ms" }} >
-                <Link href="/company/contact">
-                  <button className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-white px-6 py-3.5 text-[15px] font-medium text-[#31435C] transition-all duration-200 hover:bg-gray-100 shadow-lg">
-                    <span>Request Simulation</span>
-                    <Icon icon="lucide:arrow-right" className="h-4 w-4" />
-                  </button>
-                </Link>
-
-                <button
-                  onClick={() =>
-                    document
-                      .getElementById("scopeofwork")
-                      ?.scrollIntoView({ behavior: "smooth", block: "start" })
-                  }
-                  className="flex items-center justify-center gap-3 py-3 px-5 text-base font-medium cursor-pointer text-white rounded-lg border border-[#FFFFFF29]"
+                <div
+                  className="flex mt-8 animate-hero-reveal gap-4"
+                  style={{ animationDelay: "1050ms" }}
                 >
-                  <span></span>
-                  See Scope of Work ›
-                </button>
+                  <Link href="/company/contact">
+                    <button className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-white px-6 py-3.5 text-[15px] font-medium text-[#31435C] transition-all duration-200 hover:bg-gray-100 shadow-lg">
+                      <span>Request Simulation</span>
+                      <Icon icon="lucide:arrow-right" className="h-4 w-4" />
+                    </button>
+                  </Link>
 
-              </div>
+                  <button
+                    onClick={() =>
+                      document
+                        .getElementById("scopeofwork")
+                        ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                    }
+                    className="flex items-center justify-center gap-3 py-3 px-5 text-base font-medium cursor-pointer text-white rounded-lg border border-[#FFFFFF29]"
+                  >
+                    <span></span>
+                    See Scope of Work ›
+                  </button>
+                </div>
 
                 {/* ==================== STATS ==================== */}
                 <div className="mt-9 grid lg:max-w-[380px] grid-cols-3 lg:grid-cols-2 gap-x-10 gap-y-6 text-center">
@@ -254,11 +255,16 @@ export default function RedTeamAssessmentPage() {
                       name="workEmail"
                       type="email"
                       placeholder="youremail@gmail.com"
-                      className="h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585]"
+                      className={`h-[43px] w-full rounded-[7px]  bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : "border border-[#29292C]"}`}
                       {...register("email", {
                         required: "Email is required",
                       })}
                     />
+                    {errors.email && (
+                      <p className="text-sm font-normal mt-1 text-red-500">
+                        {errors.email.message}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -266,7 +272,7 @@ export default function RedTeamAssessmentPage() {
                       htmlFor="companyName"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      Company Name
+                      Company Name <span className="text-[#E42F23]">*</span>
                     </label>
 
                     <input
@@ -274,9 +280,16 @@ export default function RedTeamAssessmentPage() {
                       name="companyName"
                       type="text"
                       placeholder="Company name"
-                      className="h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585]"
-                      {...register("companyName")}
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.companyName ? "border border-red-500" : "border border-[#29292C]"}`}
+                      {...register("companyName", {
+                        required: "Company name is required",
+                      })}
                     />
+                    {errors.companyName && (
+                      <p className="text-sm font-normal mt-1 text-red-500">
+                        {errors.companyName.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -293,8 +306,7 @@ export default function RedTeamAssessmentPage() {
                       id="assessmentType"
                       name="assessmentType"
                       defaultValue=""
-                      required
-                      className="h-[43px] w-full appearance-none rounded-[7px] border border-[#29292C] bg-[#090304] px-3 pr-10 text-[13px] text-[#858585] outline-none "
+                      className={`h-[43px] w-full appearance-none rounded-[7px] border border-[#29292C] bg-[#090304] px-3 pr-10 text-[13px] text-[#858585] outline-none ${errors.assessment ? "border border-red-500" : "border border-[#29292C]"}`}
                       {...register("assessment", {
                         required: "Assessment is required",
                       })}
@@ -309,6 +321,11 @@ export default function RedTeamAssessmentPage() {
 
                       <option value="internal">Internal Red Team</option>
                     </select>
+                    {errors.assessment && (
+                      <p className="text-sm font-normal text-red-500 mt-1">
+                        {errors.assessment.message}
+                      </p>
+                    )}
 
                     <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#777]">
                       <svg width="14" height="8" viewBox="0 0 14 8" fill="none">
@@ -327,7 +344,6 @@ export default function RedTeamAssessmentPage() {
                 {/* Captcha */}
                 <div className="mt-7">
                   <div className="flex items-center gap-3">
-
                     <Turnstile
                       ref={turnstileRef}
                       siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
@@ -387,18 +403,18 @@ export default function RedTeamAssessmentPage() {
               className="leading-[1.2]  text-white text-center lg:text-left"
             />
             <Animation>
-            <p className="mt-7 text-[14px] font-normal leading-[1.8] text-[#D1D1D1] sm:text-[15px] lg:text-[18px] max-w-[700px] text-center lg:text-left">
-              Red Team assessments are goal-oriented attack simulations designed
-              to test how well your people, processes, and technology can
-              withstand a targeted attack.
-            </p>
+              <p className="mt-7 text-[14px] font-normal leading-[1.8] text-[#D1D1D1] sm:text-[15px] lg:text-[18px] max-w-[700px] text-center lg:text-left">
+                Red Team assessments are goal-oriented attack simulations
+                designed to test how well your people, processes, and technology
+                can withstand a targeted attack.
+              </p>
             </Animation>
             <Animation delay={0.5}>
-            <p className="mt-10 text-[14px] font-normal leading-[1.8] text-[#D1D1D1] sm:text-[15px] lg:text-[18px] max-w-[700px] text-center lg:text-left">
-              Unlike traditional penetration testing, Red Team exercises mirror
-              real adversary tactics to achieve objectives such as data
-              exfiltration, system compromise, or physical access.
-            </p>
+              <p className="mt-10 text-[14px] font-normal leading-[1.8] text-[#D1D1D1] sm:text-[15px] lg:text-[18px] max-w-[700px] text-center lg:text-left">
+                Unlike traditional penetration testing, Red Team exercises
+                mirror real adversary tactics to achieve objectives such as data
+                exfiltration, system compromise, or physical access.
+              </p>
             </Animation>
           </div>
         </Animation>{" "}
@@ -520,7 +536,8 @@ export default function RedTeamAssessmentPage() {
 
                 {/* Description */}
                 <p className="relative z-10 mt-3 max-w-[275px] text-[13px] leading-[1.8] text-[#AFAFB4]">
-                  Assess readiness to detect and respond to real-world incidents.
+                  Assess readiness to detect and respond to real-world
+                  incidents.
                 </p>
 
                 {/* Number */}
@@ -552,7 +569,8 @@ export default function RedTeamAssessmentPage() {
 
                 {/* Description */}
                 <p className="relative z-10 mt-3 max-w-[275px] text-[13px] leading-[1.8] text-[#AFAFB4]">
-                  Gain a realistic view of security spends and return on investment.
+                  Gain a realistic view of security spends and return on
+                  investment.
                 </p>
 
                 {/* Number */}
@@ -816,7 +834,8 @@ export default function RedTeamAssessmentPage() {
                         </h3>
 
                         <p className="mt-[11px] text-[13px] leading-[1.6] text-[#D1D1D1]">
-                          Define scope, objectives, and rules of engagement with stakeholders.
+                          Define scope, objectives, and rules of engagement with
+                          stakeholders.
                         </p>
                       </div>
                     </div>
@@ -841,7 +860,8 @@ export default function RedTeamAssessmentPage() {
                         </h3>
 
                         <p className="mt-[11px] text-[13px] leading-[1.6] text-[#D1D1D1]">
-                          Perform phishing, exploitation, lateral movement, and privilege escalation.
+                          Perform phishing, exploitation, lateral movement, and
+                          privilege escalation.
                         </p>
                       </div>
                     </div>
@@ -868,7 +888,8 @@ export default function RedTeamAssessmentPage() {
                         </h3>
 
                         <p className="mt-[11px] text-[13px] leading-[1.6] text-[#D1D1D1]">
-                          Gather OSINT, scan networks, and profile employees for attack planning.
+                          Gather OSINT, scan networks, and profile employees for
+                          attack planning.
                         </p>
                       </div>
                     </div>
@@ -893,7 +914,8 @@ export default function RedTeamAssessmentPage() {
                         </h3>
 
                         <p className="mt-[11px] text-[13px] leading-[1.6] text-[#D1D1D1]">
-                          Document findings, attack paths, and provide remediation guidance.
+                          Document findings, attack paths, and provide
+                          remediation guidance.
                         </p>
                       </div>
                     </div>
@@ -1220,11 +1242,13 @@ export default function RedTeamAssessmentPage() {
 
                   <div className="absolute bottom-[62px] left-[25px] right-[30px]">
                     <h3 className="max-w-[180px] text-[16px] font-medium leading-[1.55] text-white">
-                      Actionable<br /> Insight
+                      Actionable
+                      <br /> Insight
                     </h3>
 
                     <p className="mt-[8px] max-w-[255px] text-[13px] font-normal leading-[1.6] text-[#B9BDC5]">
-                      Recommendations that directly improve your cybersecurity posture.
+                      Recommendations that directly improve your cybersecurity
+                      posture.
                     </p>
                   </div>
                 </div>
@@ -1282,92 +1306,92 @@ export default function RedTeamAssessmentPage() {
               <div className="border-t border-[#B1B1B114] pt-[45px] lg:border-l lg:border-t-0 lg:pl-[32px] lg:pt-0">
                 <div className="space-y-[20px]">
                   <AnimatedCard delay={0.2}>
-                  <div className="grid grid-cols-[35px_1fr] gap-[14px]">
-                    <span className="text-[13px] font-medium leading-[1.5] text-[#E24B4A]">
-                      01
-                    </span>
-                    <div>
-                      <h3 className="text-[15px] font-medium leading-[1.5] text-white">
-                        Certified Experts
-                      </h3>
-                      <p className="mt-[6px] max-w-[400px] text-[13px] font-normal leading-[1.8] text-[#D1D1D1]">
-                        Our team holds industry-recognized certifications like
-                        OSCP, OSCE, CEH, and CISSP, ensuring top-quality
-                        assessments.
-                      </p>
+                    <div className="grid grid-cols-[35px_1fr] gap-[14px]">
+                      <span className="text-[13px] font-medium leading-[1.5] text-[#E24B4A]">
+                        01
+                      </span>
+                      <div>
+                        <h3 className="text-[15px] font-medium leading-[1.5] text-white">
+                          Certified Experts
+                        </h3>
+                        <p className="mt-[6px] max-w-[400px] text-[13px] font-normal leading-[1.8] text-[#D1D1D1]">
+                          Our team holds industry-recognized certifications like
+                          OSCP, OSCE, CEH, and CISSP, ensuring top-quality
+                          assessments.
+                        </p>
+                      </div>
                     </div>
-                  </div>
                   </AnimatedCard>
 
                   <AnimatedCard delay={0.4}>
-                  <div className="grid grid-cols-[35px_1fr] gap-[14px]">
-                    <span className="text-[13px] font-medium leading-[1.5] text-[#E24B4A]">
-                      02
-                    </span>
-                    <div>
-                      <h3 className="text-[15px] font-medium leading-[1.5] text-white">
-                        Proven Experience
-                      </h3>
-                      <p className="mt-[6px] max-w-[420px] text-[13px] font-normal leading-[1.8] text-[#D1D1D1]">
-                        Years of experience conducting Red Team operations
-                        across industries including finance, healthcare, and
-                        critical infrastructure.
-                      </p>
+                    <div className="grid grid-cols-[35px_1fr] gap-[14px]">
+                      <span className="text-[13px] font-medium leading-[1.5] text-[#E24B4A]">
+                        02
+                      </span>
+                      <div>
+                        <h3 className="text-[15px] font-medium leading-[1.5] text-white">
+                          Proven Experience
+                        </h3>
+                        <p className="mt-[6px] max-w-[420px] text-[13px] font-normal leading-[1.8] text-[#D1D1D1]">
+                          Years of experience conducting Red Team operations
+                          across industries including finance, healthcare, and
+                          critical infrastructure.
+                        </p>
+                      </div>
                     </div>
-                  </div>
                   </AnimatedCard>
 
                   <AnimatedCard delay={0.6}>
-                  <div className="grid grid-cols-[35px_1fr] gap-[14px]">
-                    <span className="text-[13px] font-medium leading-[1.5] text-[#E24B4A]">
-                      03
-                    </span>
-                    <div>
-                      <h3 className="text-[15px] font-medium leading-[1.5] text-white">
-                        Trusted Partnership
-                      </h3>
-                      <p className="mt-[6px] max-w-[400px] text-[13px] font-normal leading-[1.8] text-[#D1D1D1]">
-                        We prioritize long-term client relationships by
-                        providing guidance, remediation support, and continuous
-                        improvement.
-                      </p>
+                    <div className="grid grid-cols-[35px_1fr] gap-[14px]">
+                      <span className="text-[13px] font-medium leading-[1.5] text-[#E24B4A]">
+                        03
+                      </span>
+                      <div>
+                        <h3 className="text-[15px] font-medium leading-[1.5] text-white">
+                          Trusted Partnership
+                        </h3>
+                        <p className="mt-[6px] max-w-[400px] text-[13px] font-normal leading-[1.8] text-[#D1D1D1]">
+                          We prioritize long-term client relationships by
+                          providing guidance, remediation support, and
+                          continuous improvement.
+                        </p>
+                      </div>
                     </div>
-                  </div>
                   </AnimatedCard>
 
                   <AnimatedCard delay={0.8}>
-                  <div className="grid grid-cols-[35px_1fr] gap-[14px]">
-                    <span className="text-[13px] font-medium leading-[1.5] text-[#E24B4A]">
-                      04
-                    </span>
-                    <div>
-                      <h3 className="text-[15px] font-medium leading-[1.5] text-white">
-                        Global Standards
-                      </h3>
-                      <p className="mt-[6px] max-w-[380px] text-[13px] font-normal leading-[1.8] text-[#D1D1D1]">
-                        Our methodology aligns with MITRE ATT&CK, NIST, and
-                        global security frameworks for comprehensive coverage.
-                      </p>
+                    <div className="grid grid-cols-[35px_1fr] gap-[14px]">
+                      <span className="text-[13px] font-medium leading-[1.5] text-[#E24B4A]">
+                        04
+                      </span>
+                      <div>
+                        <h3 className="text-[15px] font-medium leading-[1.5] text-white">
+                          Global Standards
+                        </h3>
+                        <p className="mt-[6px] max-w-[380px] text-[13px] font-normal leading-[1.8] text-[#D1D1D1]">
+                          Our methodology aligns with MITRE ATT&CK, NIST, and
+                          global security frameworks for comprehensive coverage.
+                        </p>
+                      </div>
                     </div>
-                  </div>
                   </AnimatedCard>
 
                   <AnimatedCard delay={0.9}>
-                  <div className="grid grid-cols-[35px_1fr] gap-[14px]">
-                    <span className="text-[13px] font-medium leading-[1.5] text-[#E24B4A]">
-                      05
-                    </span>
-                    <div>
-                      <h3 className="text-[15px] font-medium leading-[1.5] text-white">
-                        Client-Centric Approach
-                      </h3>
-                      <p className="mt-[6px] max-w-[350px] text-[13px] font-normal leading-[1.8] text-[#D1D1D1]">
-                        Every engagement is tailored to your unique threat
-                        landscape and business objectives, ensuring actionable
-                        outcomes.
-                      </p>
+                    <div className="grid grid-cols-[35px_1fr] gap-[14px]">
+                      <span className="text-[13px] font-medium leading-[1.5] text-[#E24B4A]">
+                        05
+                      </span>
+                      <div>
+                        <h3 className="text-[15px] font-medium leading-[1.5] text-white">
+                          Client-Centric Approach
+                        </h3>
+                        <p className="mt-[6px] max-w-[350px] text-[13px] font-normal leading-[1.8] text-[#D1D1D1]">
+                          Every engagement is tailored to your unique threat
+                          landscape and business objectives, ensuring actionable
+                          outcomes.
+                        </p>
+                      </div>
                     </div>
-                  </div>
                   </AnimatedCard>
                 </div>
               </div>
