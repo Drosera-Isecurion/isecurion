@@ -1,5 +1,10 @@
-import type { ReactNode } from "react";
+"use client";
+import { useRef, useState, type ReactNode } from "react";
 import { Icon } from "@iconify/react";
+import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
+import { usa } from "../../../services/api/contact";
+import { toast } from "react-toastify";
+import { useForm } from "react-hook-form";
 
 const reasons = [
   "What MCP is and why it changes your attack surface",
@@ -8,6 +13,15 @@ const reasons = [
   "US compliance context, customer requirements and audit evidence",
   "Global standards, scope planning and a pre-test hardening checklist",
 ];
+interface ContactFormData {
+  email: string;
+  companyname: string;
+  phonenumber: string;
+  need: string;
+  testingType: string;
+  targetReportDate?: string;
+  turnstileToken: string;
+}
 
 const serviceAreas = [
   "Nationwide",
@@ -380,6 +394,39 @@ function Note({
 }
 
 function Page() {
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [loading, setLoading] = useState(false);
+  const turnstileRef = useRef<TurnstileInstance>(null);
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<ContactFormData>({
+    mode: "onSubmit",
+  });
+  // this is the api calling
+  const submit = async (data: ContactFormData) => {
+    setLoading(true);
+    try {
+      const response = await usa({ ...data, turnstileToken });
+      if (response.status === 200) {
+        toast.success(response.message);
+        reset();
+        setTurnstileToken("");
+        turnstileRef.current?.reset();
+      } else {
+        toast.error(response.message);
+      }
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message ||
+          "Something went wrong. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <main className="min-h-screen overflow-hidden bg-[#050B16] text-white">
       <section className="relative bg-[#071120]">
@@ -479,7 +526,8 @@ function Page() {
             <p className="mt-1 text-[12px] leading-5 text-[#BCC4D1] sm:text-[13px] 2xl:text-[15px]">
               Tell us what you need and when. We reply within one working day.
             </p>
-            <form className="mt-8 space-y-3">
+
+            <form className="mt-8 space-y-3" onSubmit={handleSubmit(submit)}>
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
                   <label
@@ -490,14 +538,29 @@ function Page() {
                   </label>
                   <input
                     id="work-email"
-                    name="email"
                     type="email"
                     placeholder="youremail@gmail.com"
                     autoComplete="email"
-                    required
-                    className={fieldClassName}
+                    {...register("email", {
+                      required: "Work email is required",
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: "Enter a valid email address",
+                      },
+                    })}
+                    className={`${fieldClassName} ${
+                      errors.email
+                        ? "border border-[#EF5555] focus:border-[#EF5555]"
+                        : ""
+                    }`}
                   />
+                  {errors.email && (
+                    <p className="mt-1 text-[11px] text-[#EF5555]">
+                      {errors.email.message}
+                    </p>
+                  )}
                 </div>
+
                 <div>
                   <label
                     htmlFor="company-name"
@@ -507,13 +570,14 @@ function Page() {
                   </label>
                   <input
                     id="company-name"
-                    name="company"
                     type="text"
                     placeholder="Company name"
                     autoComplete="organization"
+                    {...register("companyname")}
                     className={fieldClassName}
                   />
                 </div>
+
                 <div>
                   <label
                     htmlFor="phone-number"
@@ -524,14 +588,29 @@ function Page() {
                   </label>
                   <input
                     id="phone-number"
-                    name="phone"
                     type="tel"
                     placeholder="+91..."
                     autoComplete="tel"
-                    required
-                    className={fieldClassName}
+                    {...register("phonenumber", {
+                      required: "Phone number is required",
+                      minLength: {
+                        value: 7,
+                        message: "Enter a valid phone number",
+                      },
+                    })}
+                    className={`${fieldClassName} ${
+                      errors.phonenumber
+                        ? "border border-[#EF5555] focus:border-[#EF5555]"
+                        : ""
+                    }`}
                   />
+                  {errors.phonenumber && (
+                    <p className="mt-1 text-[11px] text-[#EF5555]">
+                      {errors.phonenumber.message}
+                    </p>
+                  )}
                 </div>
+
                 <div>
                   <label
                     htmlFor="test-driver"
@@ -542,10 +621,15 @@ function Page() {
                   </label>
                   <select
                     id="test-driver"
-                    name="testDriver"
                     defaultValue=""
-                    required
-                    className={`${fieldClassName} appearance-none`}
+                    {...register("need", {
+                      required: "Please select a reason",
+                    })}
+                    className={`${fieldClassName} appearance-none ${
+                      errors.need
+                        ? "border border-[#EF5555] focus:border-[#EF5555]"
+                        : ""
+                    }`}
                   >
                     <option value="" disabled>
                       Select a reason
@@ -555,7 +639,13 @@ function Page() {
                     <option value="release">Product release</option>
                     <option value="other">Other</option>
                   </select>
+                  {errors.need && (
+                    <p className="mt-1 text-[11px] text-[#EF5555]">
+                      {errors.need.message}
+                    </p>
+                  )}
                 </div>
+
                 <div>
                   <label
                     htmlFor="testing-type"
@@ -566,10 +656,15 @@ function Page() {
                   </label>
                   <select
                     id="testing-type"
-                    name="testingType"
                     defaultValue=""
-                    required
-                    className={`${fieldClassName} appearance-none`}
+                    {...register("testingType", {
+                      required: "Please select testing type",
+                    })}
+                    className={`${fieldClassName} appearance-none ${
+                      errors.testingType
+                        ? "border border-[#EF5555] focus:border-[#EF5555]"
+                        : ""
+                    }`}
                   >
                     <option value="" disabled>
                       Select testing type
@@ -581,7 +676,13 @@ function Page() {
                     <option value="network">Network</option>
                     <option value="multiple">Multiple environments</option>
                   </select>
+                  {errors.testingType && (
+                    <p className="mt-1 text-[11px] text-[#EF5555]">
+                      {errors.testingType.message}
+                    </p>
+                  )}
                 </div>
+
                 <div>
                   <label
                     htmlFor="report-date"
@@ -591,35 +692,29 @@ function Page() {
                   </label>
                   <input
                     id="report-date"
-                    name="targetReportDate"
                     type="text"
                     placeholder="e.g. before audit on 15 March"
+                    {...register("targetReportDate")}
                     className={fieldClassName}
                   />
                 </div>
               </div>
-              <div>
-                <div className="mb-2 flex items-center gap-3">
-                  <span className="text-[10px] text-[#D7DCE5]">Captcha</span>
-                  <span className="rounded bg-[#318765] px-5 py-1.5 text-[10px] font-semibold tracking-wider text-white">
-                    ZRLD9Y
-                  </span>
+
+              <div className="mt-7">
+                <div className="flex items-center gap-3">
+                  <Turnstile
+                    ref={turnstileRef}
+                    siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+                    onSuccess={(token) => setTurnstileToken(token)}
+                    onExpire={() => setTurnstileToken("")}
+                    onError={() => setTurnstileToken("")}
+                  />
                 </div>
-                <label className="sr-only" htmlFor="captcha">
-                  Enter the text shown above
-                </label>
-                <input
-                  id="captcha"
-                  name="captcha"
-                  type="text"
-                  placeholder="Enter the text shown above"
-                  className={fieldClassName}
-                />
               </div>
+
               <div className="flex items-start gap-2 pt-2">
                 <input
                   id="consent"
-                  name="consent"
                   type="checkbox"
                   required
                   className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#4D78C4]"
@@ -634,11 +729,14 @@ function Page() {
                   submitted above to provide the requested content.
                 </label>
               </div>
+
               <button
-                type="button"
+                type="submit"
+                disabled={loading}
                 className="mt-8 flex h-14 w-full items-center justify-center rounded-md border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[13px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition hover:brightness-110 sm:text-[15px] 2xl:text-[18px]"
               >
-                Request a Scoping Call <span className="ml-1.5">→</span>
+                {loading ? "Submitting..." : "Request a Scoping Call"}
+                {!loading && <span className="ml-1.5">→</span>}
               </button>
             </form>
           </div>

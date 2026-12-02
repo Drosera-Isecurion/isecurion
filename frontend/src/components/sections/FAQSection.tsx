@@ -56,8 +56,8 @@ export default function FAQSection({
             <h2
               className={
                 isInsight
-                  ? "max-w-[650px] text-[24px] font-normal leading-[1.45] text-white sm:text-[28px] lg:text-[30px]"
-                  : "mx-auto max-w-[700px] text-3xl font-normal text-white sm:text-4xl sm:leading-[1.4]"
+                  ? "max-w-[650px]  font-normal leading-[1.45] text-white "
+                  : "mx-auto max-w-[700px]  font-medium text-white  sm:leading-[1.4]"
               }
             >
               {title}
