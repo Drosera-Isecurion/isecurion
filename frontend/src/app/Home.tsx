@@ -618,13 +618,7 @@ export default function Home() {
               accredited for Penetration Testing. We are fully compliant with
               India's Digital Personal Data Protection (DPDP) Act, 2023,
               providing outstanding service quality, innovation and research in
-              the field of Information Security and Consultancy. ISECURION is a
-              CERT-In empanelled and ISO 27001:2022 certified information
-              security consulting company and a CREST Member, accredited for
-              Penetration Testing. We are fully compliant with India's Digital
-              Personal Data Protection (DPDP) Act, 2023, providing outstanding
-              service quality, innovation and research in the field of
-              Information Security and Consultancy.
+              the field of Information Security and Consultancy.
             </p>
           </div>
 
