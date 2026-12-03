@@ -1,0 +1,353 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://isecurion.com/#organization",
+    "name": "ISECURION",
+    "legalName": "ISECURION Technology & Consulting Pvt. Ltd.",
+    "url": "https://isecurion.com",
+    "logo": "https://isecurion.com/images/isecurion1.png",
+    "email": "info@isecurion.com",
+    "telephone": "+91-8861201570",
+    "description": "CREST accredited company for penetration testing, offering VAPT, product security, AI and MCP security testing, vCISO and compliance services to organisations in Singapore, India, Australia and the wider Asia-Pacific region.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd",
+      "addressLocality": "Thalaghattapura, Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560109",
+      "addressCountry": "IN"
+    },
+    "areaServed": [
+      {
+        "@type": "Country",
+        "name": "Singapore"
+      },
+      {
+        "@type": "Place",
+        "name": "Marina Bay"
+      },
+      {
+        "@type": "Place",
+        "name": "Raffles Place"
+      },
+      {
+        "@type": "Place",
+        "name": "Shenton Way"
+      },
+      {
+        "@type": "Place",
+        "name": "one-north"
+      },
+      {
+        "@type": "Place",
+        "name": "Jurong"
+      },
+      {
+        "@type": "Place",
+        "name": "Changi Business Park"
+      },
+      {
+        "@type": "Place",
+        "name": "Tampines"
+      }
+    ],
+    "knowsAbout": [
+      "Penetration Testing",
+      "VAPT",
+      "CREST Accredited Penetration Testing",
+      "MAS Technology Risk Management",
+      "Cybersecurity Act Singapore",
+      "PDPA",
+      "PCI DSS",
+      "API Security Testing",
+      "Cloud Security Assessment",
+      "AI Application Security",
+      "MCP Server Security",
+      "Product Security",
+      "ISO 27001",
+      "SOC 2",
+      "vCISO",
+      "OWASP Top 10",
+      "NIST SP 800-115",
+      "PTES",
+      "Active Directory Security",
+      "Kubernetes Security",
+      "Secure Code Review",
+      "Red Team Assessment"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/company/isecurion"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://isecurion.com/insights/penetration-testing-vapt-services-gcc"
+    },
+    "headline": "Penetration Testing Services in the GCC: Scoped Country by Country",
+    "description": "Penetration testing and VAPT for organisations in Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Oman from ISECURION, a CREST-accredited company for penetration testing. Scoped country by country around NCA ECC, SAMA, UAE information assurance standards, PDPL, provider eligibility and data residency requirements.",
+    "datePublished": "2026-11-12",
+    "dateModified": "2026-11-12",
+    "author": {
+      "@id": "https://isecurion.com/#organization"
+    },
+    "publisher": {
+      "@id": "https://isecurion.com/#organization"
+    },
+    "image": "https://isecurion.com/images/isecurion1.png",
+    "keywords": "penetration testing GCC, penetration testing Gulf region, CREST accredited penetration testing GCC, VAPT services GCC, VAPT services Middle East, penetration testing Saudi Arabia, penetration testing Riyadh, penetration testing Jeddah, penetration testing UAE, penetration testing Dubai, penetration testing Abu Dhabi, penetration testing Qatar, penetration testing Doha, penetration testing Kuwait, penetration testing Bahrain, penetration testing Oman, penetration testing Muscat, NCA ECC penetration testing, NCA essential cybersecurity controls testing, NCA CCC cloud cybersecurity controls, SAMA cyber security framework penetration testing, SAMA CSF compliance testing, UAE information assurance penetration testing, DESC ISR penetration testing, CBUAE cybersecurity testing, ADHICS penetration testing, Qatar NIA penetration testing, CBB cyber security rulebook testing, Saudi PDPL security testing, UAE PDPL security assessment, web application penetration testing GCC, API penetration testing Saudi Arabia, mobile app penetration testing UAE, cloud penetration testing GCC, red team assessment GCC, Arabic application security testing, RTL application penetration testing, fintech penetration testing GCC, bank penetration testing Saudi Arabia, oil and gas cybersecurity testing GCC, smart city security testing, government supplier penetration testing GCC, AI penetration testing GCC, LLM security testing Middle East, MCP server security testing, penetration testing for MSSPs GCC, white label penetration testing GCC, local partner penetration testing Saudi, ISECURION GCC, ISECURION Saudi Arabia, ISECURION UAE, CERT-In empanelled penetration testing, ISO 27001 certified penetration testing company, penetration testing cost UAE, penetration testing report GCC",
+    "about": [
+      "Penetration testing",
+      "CREST accreditation",
+      "NCA ECC",
+      "SAMA Cyber Security Framework",
+      "UAE information assurance",
+      "PDPL"
+    ],
+    "inLanguage": "en"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://isecurion.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Insights",
+        "item": "https://isecurion.com/insights"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "GCC Penetration Testing",
+        "item": "https://isecurion.com/insights/penetration-testing-vapt-services-gcc"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Penetration Testing and VAPT Services in the GCC",
+    "serviceType": "Penetration testing",
+    "provider": {
+      "@id": "https://isecurion.com/#organization"
+    },
+    "areaServed": [
+      {
+        "@type": "Country",
+        "name": "Saudi Arabia"
+      },
+      {
+        "@type": "Country",
+        "name": "United Arab Emirates"
+      },
+      {
+        "@type": "Country",
+        "name": "Qatar"
+      },
+      {
+        "@type": "Country",
+        "name": "Kuwait"
+      },
+      {
+        "@type": "Country",
+        "name": "Bahrain"
+      },
+      {
+        "@type": "Country",
+        "name": "Oman"
+      },
+      {
+        "@type": "City",
+        "name": "Riyadh"
+      },
+      {
+        "@type": "City",
+        "name": "Jeddah"
+      },
+      {
+        "@type": "City",
+        "name": "Dammam"
+      },
+      {
+        "@type": "City",
+        "name": "Dubai"
+      },
+      {
+        "@type": "City",
+        "name": "Abu Dhabi"
+      },
+      {
+        "@type": "City",
+        "name": "Sharjah"
+      },
+      {
+        "@type": "City",
+        "name": "Doha"
+      },
+      {
+        "@type": "City",
+        "name": "Kuwait City"
+      },
+      {
+        "@type": "City",
+        "name": "Manama"
+      },
+      {
+        "@type": "City",
+        "name": "Muscat"
+      }
+    ],
+    "description": "Penetration testing and VAPT for organisations in Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Oman from ISECURION, a CREST-accredited company for penetration testing. Scoped country by country around NCA ECC, SAMA, UAE information assurance standards, PDPL, provider eligibility and data residency requirements.",
+    "url": "https://isecurion.com/insights/penetration-testing-vapt-services-gcc",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Penetration testing services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Web application and API penetration testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Mobile application penetration testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Cloud security testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Internal and external network penetration testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Red team assessment"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "AI and MCP security testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Regulator-aligned testing for NCA, SAMA and UAE standards"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Retesting and remediation validation"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is penetration testing mandatory in the GCC?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There is no single GCC-wide rule. Requirements are set country by country and sector by sector. Saudi Arabia's NCA Essential Cybersecurity Controls include a penetration testing requirement, SAMA expects regular testing from financial institutions, UAE information assurance standards and sector regulators set expectations for critical entities and banks, and PCI DSS applies to card data everywhere. Confirm the exact obligation with your regulator or compliance adviser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need a locally licensed or registered provider?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Possibly, and this is the first question to settle. The Saudi National Cybersecurity Authority runs a licensing service for entities that provide cybersecurity services, solutions or products in the Kingdom, and its published regime for managed SOC providers requires a Saudi-established entity operating from within the Kingdom. Whether and how penetration testing is caught depends on the current NCA rules, so check them. Oman is reported to require accreditation for providers serving government. ISECURION confirms in writing the position for each country and delivery model before proposing work, and we say plainly if a local licensed partner is needed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can testing be delivered from outside the country?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sometimes, but data residency and approvals vary. Saudi cloud controls expect cloud systems and data to remain inside the Kingdom, Kuwait requires approval for some sensitive data transfers abroad, and government work often restricts offshore access. We agree where test data is held, how we connect and who has access in writing before any work begins, and we decline engagements where the rules do not allow remote delivery."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does CREST accreditation add for a Gulf buyer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CREST is an international not-for-profit body that independently reviews how a testing company works, protects client data and develops its testers. ISECURION is CREST accredited for penetration testing. It gives your procurement team a credential to verify, but it does not replace any local licence or registration."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the Saudi PDPL breach notification rules?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under the current implementing regulations, controllers must notify SDAIA within 72 hours when a breach is likely to cause harm to personal data or to the people concerned. SDAIA published draft amendments for consultation from 6 October to 5 November 2026 that would apply the 72-hour notice whatever the likelihood of harm and add a requirement to store personal data inside Saudi Arabia. They are drafts, so check their status."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What about breach reporting in the UAE?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The federal personal data protection law requires controllers to report breaches to the UAE Data Office, with timing set by the implementing rules, and processors must alert the controller without delay. Sector regulators add duties: the Central Bank of the UAE expects notice of significant breaches affecting consumer data, and healthcare regulators in Abu Dhabi and Dubai require reporting of health data breaches. Free zones such as DIFC and ADGM have their own regimes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you test Arabic and bilingual applications?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, in the sense that testing logic is language-independent and our testers cover right-to-left interfaces, localised content and regional payment and identity integrations as part of normal application testing. If your application depends on a national digital identity or payment scheme, tell us at scoping so we can plan test accounts and access."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do time zones work with an India-based team?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bengaluru is 1.5 to 2.5 hours ahead of the Gulf, so working days overlap almost completely. Kick-offs, status calls and readouts are scheduled inside your business hours, including the Sunday to Thursday working week used in much of the region."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does a test take and what does it cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A single web app plus its API commonly runs two to three weeks end to end; bigger estates run longer. Cost follows the count of applications, user roles, endpoints, hosts or cloud accounts, plus depth and retest. Quotes come after a scoping call, and yearly programmes lower the unit price."
+        }
+      }
+    ]
+  }
+]

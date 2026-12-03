@@ -153,12 +153,18 @@ export interface User {
  */
 export interface Media {
   id: string;
-  alt: string;
-  filename: string;
-  mimeType: string;
-  imageData: string;
+  alt?: string | null;
   updatedAt: string;
   createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -208,6 +214,13 @@ export interface CaseStudy {
     mainheading: string;
     description?:
       | {
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    engagementsnapshot?:
+      | {
+          heading?: string | null;
           description?: string | null;
           id?: string | null;
         }[]
@@ -502,11 +515,17 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
-  filename?: T;
-  mimeType?: T;
-  imageData?: T;
   updatedAt?: T;
   createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -546,6 +565,13 @@ export interface CaseStudiesSelect<T extends boolean = true> {
         description?:
           | T
           | {
+              description?: T;
+              id?: T;
+            };
+        engagementsnapshot?:
+          | T
+          | {
+              heading?: T;
               description?: T;
               id?: T;
             };

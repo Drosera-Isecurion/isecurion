@@ -1,5 +1,6 @@
 import "./globals.css";
 import Navbar from "../components/layout/Navbar";
+import ScrollProgress from "../components/layout/ScrollProgress";
 
 import type { ReactNode } from "react";
 import Footer from "../components/layout/Footer";
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         {/* {children} */}
         <SmoothScroll>{children}</SmoothScroll>
         <Footer />
+        <ScrollProgress/>
         <ToastContainer position="top-right" autoClose={1000} />
         <CookieConsent />
         <Analytics />

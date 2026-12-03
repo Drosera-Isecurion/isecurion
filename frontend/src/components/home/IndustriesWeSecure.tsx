@@ -7,9 +7,9 @@ import education from "../../assets/home/education.png";
 import government from "../../assets/home/government.png";
 import { Animation } from "../../components/ui/Animation";
 import industryHoverBg from "../../assets/home/industryHoverBg.png";
-import bfsi from "../../assets/home/bfsi.png"
-import manufacturing from "../../assets/home/manufacturing.png"
-import crypto from "../../assets/home/crypto.png"
+import bfsi from "../../assets/home/bfsi.png";
+import manufacturing from "../../assets/home/manufacturing.png";
+import crypto from "../../assets/home/crypto.png";
 
 const industriesData = [
   // ROW 1: Both Images on LEFT
@@ -137,51 +137,62 @@ const industriesData = [
 function IndustryCard({ item }) {
   const isImageLeft = item.imagePosition === "left";
 
-  // Reusable inline transition style to ensure precision & avoid Tailwind config limitations
   const smoothTransitionStyle = {
     transitionProperty: "width, background-color, opacity, transform",
     transitionDuration: "1000ms",
-    transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)", // Premium smooth easing curve
+    transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
   };
 
   const imageBlock = (
     <div
-      className="relative w-1/2 shrink-0 overflow-hidden bg-cover bg-center group-hover:w-0"
+      className="relative order-first sm:order-none h-44 w-full sm:h-full sm:w-1/2 shrink-0 overflow-hidden bg-cover bg-center sm:group-hover:w-0"
       style={{
         ...smoothTransitionStyle,
         backgroundImage: `url(${item.image})`,
       }}
     >
-      <p className="p-5 text-2xl font-medium text-white">{item.id}</p>
+      <p className="p-4 sm:p-5 text-xl sm:text-2xl font-medium text-white">
+        {item.id}
+      </p>
     </div>
   );
 
   const contentBlock = (
     <div
-      className={`relative flex w-1/2 shrink-0 flex-col justify-center overflow-hidden p-8 group-hover:w-full group-hover:bg-white ${item.bgColor}`}
+      className={`relative flex w-full sm:w-1/2 shrink-0 flex-col justify-start sm:justify-center overflow-hidden p-5 md:p-8 sm:group-hover:w-full sm:group-hover:bg-white ${item.bgColor}`}
       style={smoothTransitionStyle}
     >
       {/* Background Hover Pattern Overlay */}
       <div
-        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-800 ease-out group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-800 ease-out sm:group-hover:opacity-100"
         style={{
           backgroundImage: `url(${industryHoverBg.src || industryHoverBg})`,
         }}
       />
 
       {/* Default Card Content */}
-    <div className="relative z-10 w-full min-w-0 opacity-100 transition-all duration-1000 ease-out sm:group-hover:-translate-x-6 sm:group-hover:opacity-0">
-      <h3 className="mt-4 sm:mt-12 lg:mt-20 text-xl sm:text-2xl font-medium text-white break-words">
-        {item.title}
-      </h3>
+      <div className="relative z-10 w-full min-w-0 opacity-100 transition-all duration-1000 ease-out sm:group-hover:-translate-x-6 sm:group-hover:opacity-0">
+        <h3 className="mt-0 sm:mt-12 lg:mt-20 text-xl sm:text-2xl font-medium text-white">
+          {item.title}
+        </h3>
 
-      <p className="mt-3 sm:mt-4 text-sm sm:text-base font-medium leading-6 text-[#FFFFFFBF]">
-        {item.description}
-      </p>
-    </div>
+        <p className="mt-2 sm:mt-4 text-sm sm:text-base font-medium leading-6 text-[#FFFFFFBF]">
+          {item.description}
+        </p>
 
-      {/* Hover Statistics Reveal (Appears smoothly after delay) */}
-      <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-10 sm:gap-16 translate-x-6 opacity-0 transition-all duration-2000 ease-out delay-100 group-hover:translate-x-0 group-hover:opacity-100">
+        {/* Static stats: mobile only */}
+        <div className="mt-4 flex gap-8 sm:hidden">
+          {item.stats.map((stat, idx) => (
+            <div key={idx}>
+              <p className="text-2xl font-medium text-white">{stat.value}</p>
+              <p className="mt-1 text-xs text-[#FFFFFFBF]">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Hover Statistics Reveal: sm and up only */}
+      <div className="pointer-events-none absolute inset-0 z-20 hidden sm:flex items-center justify-center gap-10 sm:gap-16 translate-x-6 opacity-0 transition-all duration-2000 ease-out delay-100 sm:group-hover:translate-x-0 sm:group-hover:opacity-100">
         {item.stats.map((stat, idx) => (
           <div key={idx} className="text-left">
             <h4 className="text-3xl sm:text-4xl font-medium text-[#0F66EA]">
@@ -197,7 +208,7 @@ function IndustryCard({ item }) {
   );
 
   return (
-    <div className="group flex h-[280px] flex-1 overflow-hidden lg:max-w-1/2">
+    <div className="group flex flex-col sm:flex-row h-auto sm:h-[280px] w-full flex-none lg:flex-1 overflow-hidden lg:max-w-1/2">
       {isImageLeft ? (
         <>
           {imageBlock}

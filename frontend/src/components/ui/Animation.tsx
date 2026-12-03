@@ -143,7 +143,6 @@ function RightAnimation({ children, delay = 0 }: RightAnimationProps) {
   );
 }
 
-
 interface GradientIconProps {
   Icon?: string;
   className?: string;
@@ -215,7 +214,6 @@ export default function WordReveal({
     </MotionTag>
   );
 }
-
 
 export {
   Animation,

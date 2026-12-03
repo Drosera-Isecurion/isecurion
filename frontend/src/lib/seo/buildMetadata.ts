@@ -105,6 +105,7 @@ export const homeSeo: SeoInput = {
     "Drosera",
     "Vulnytics",
     "vulnerability management platform",
+    
   ],
   ogTitle: "CREST Member & CERT-In Empanelled VAPT & Penetration Testing Company in India - ISECURION",
   ogDescription:

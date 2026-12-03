@@ -40,7 +40,6 @@ export const getAllblogs: PayloadHandler = async (req) => {
               alt: media.alt,
               filename: media.filename,
               mimeType: media.mimeType,
-              imageData: media.imageData,
             }
           } catch (error) {
             console.error(`Unable to find Media document with ID: ${imageId}`, error)

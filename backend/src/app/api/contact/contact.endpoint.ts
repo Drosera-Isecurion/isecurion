@@ -16,6 +16,12 @@ import {
   iso27001,
   soc2Compliance,
   doraCompliance,
+  mcp,
+  usaPenetrationTesting,
+  ukPenetrationTesting,
+  marketScoSebi,
+  penetrationTestingVaptServicesAustralia,
+  penetrationTestingVaptServicesGcc,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -112,4 +118,38 @@ export const doraComplianceEndpoint: Endpoint = {
   path: '/dora-compliance',
   method: 'post',
   handler: doraCompliance,
+}
+export const marketSocSebiEndpoint: Endpoint = {
+  path: '/market-soc-sebi',
+  method: 'post',
+  handler: marketScoSebi,
+}
+
+// insights
+
+export const mcpEndpoint: Endpoint = {
+  path: '/mcp-compliance',
+  method: 'post',
+  handler: mcp,
+}
+export const usaPenetrationTestingEndpoint: Endpoint = {
+  path: '/penetration-testing-vapt-services-usa',
+  method: 'post',
+  handler: usaPenetrationTesting,
+}
+export const ukPenetrationTestingEndpoint: Endpoint = {
+  path: '/penetration-testing-vapt-services-uk',
+  method: 'post',
+  handler: ukPenetrationTesting,
+}
+
+export const penetrationTestingVaptServicesAustraliaEndpoint: Endpoint = {
+  path: '/penetration-testing-vapt-services-australia',
+  method: 'post',
+  handler: penetrationTestingVaptServicesAustralia,
+}
+export const penetrationTestingVaptServicesGccEndpoint: Endpoint = {
+  path: '/penetration-testing-vapt-services-gcc',
+  method: 'post',
+  handler: penetrationTestingVaptServicesGcc,
 }

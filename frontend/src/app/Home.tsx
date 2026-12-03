@@ -7,27 +7,27 @@ import indegene from "../assets/home/client/indegene.png";
 import allianz from "../assets/home/client/allianz.png";
 import shellinfo from "../assets/home/client/shellinfo.png";
 import bosch from "../assets/home/client/Bosch_logo.png";
-import capital108 from "../assets/home/client/capital108.png"
-import eficyent from "../assets/home/client/eficyent.png"
-import ashokaBuildcon from "../assets/home/client/ashoka-buildcon-limited-logo.png"
-import ascenthr from "../assets/home/client/ascenthr.png"
-import avantiFinance from "../assets/home/client/avanti-logo.png"
-import beltechAi from "../assets/home/client/BeltechAI.png"
-import bluekaktus from "../assets/home/client/Bluekaktus.png"
-import bugsmirror from "../assets/home/client/bugsmirror-logo.png"
-import campaignHq from "../assets/home/client/campaignHq.png"
-import codemonk from "../assets/home/client/Codemonk.png"
-import cognida from "../assets/home/client/Cognida Pvt Limited.svg"
-import cohsem from "../assets/home/client/COHSEM.png"
-import dista from "../assets/home/client/DistaPvt. Ltd.png"
-import driffle from "../assets/home/client/driffle.svg"
-import envision from "../assets/home/client/Envision.png"
-import indgrowth from "../assets/home/client/Indgrowth.png"
-import kiocl from "../assets/home/client/KIOCL.png"
-import taghash from "../assets/home/client/Taghash.svg"
-import zirka from "../assets/home/client/zrika.svg"
+import capital108 from "../assets/home/client/capital108.png";
+import eficyent from "../assets/home/client/eficyent.png";
+import ashokaBuildcon from "../assets/home/client/ashoka-buildcon-limited-logo.png";
+import ascenthr from "../assets/home/client/ascenthr.png";
+import avantiFinance from "../assets/home/client/avanti-logo.png";
+import beltechAi from "../assets/home/client/BeltechAI.png";
+import bluekaktus from "../assets/home/client/Bluekaktus.png";
+import bugsmirror from "../assets/home/client/bugsmirror-logo.png";
+import campaignHq from "../assets/home/client/campaignHq.png";
+import codemonk from "../assets/home/client/Codemonk.png";
+import cognida from "../assets/home/client/Cognida Pvt Limited.svg";
+import cohsem from "../assets/home/client/COHSEM.png";
+import dista from "../assets/home/client/DistaPvt. Ltd.png";
+import driffle from "../assets/home/client/driffle.svg";
+import envision from "../assets/home/client/Envision.png";
+import indgrowth from "../assets/home/client/Indgrowth.png";
+import kiocl from "../assets/home/client/KIOCL.png";
+import taghash from "../assets/home/client/Taghash.svg";
+import zirka from "../assets/home/client/zrika.svg";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import FAQSection from "../components/sections/FAQSection";
 
 import indentifyrisk from "../assets/home/indentifyrisk.jpg";
@@ -72,6 +72,7 @@ import crestcertificate from "../assets/home/auditorcertifications/crestcertific
 import { title } from "node:process";
 import { link } from "node:fs";
 import mapBackground from "../assets/home/mapBackground.png";
+
 
 const containerVariants = {
   hidden: {},
@@ -277,7 +278,7 @@ const mapMarkers = [
   { id: 1, x: "18.4%", y: "38.6%", type: "red", country: "USA" },
   { id: 2, x: "49.3%", y: "31%", type: "red", country: "UK" },
   { id: 3, x: "73%", y: "51%", type: "blue", country: "India" },
-  { id: 4, x: "63.9%", y: "49%", type: "red", country: "Qatar" },
+  { id: 4, x: "60%", y: "49%", type: "red", country: "Qatar" },
   { id: 5, x: "65.8%", y: "49%", type: "red", country: "UAE" },
   { id: 6, x: "80.5%", y: "56.7%", type: "red", country: "Singapore" },
   { id: 7, x: "90.1%", y: "75.1%", type: "red", country: "Australia" },
@@ -413,8 +414,6 @@ const trustedCompanies = [
     alt: "Zrika",
     className: "h-10 w-35",
   },
-
-
 ];
 
 const impactCards = [
@@ -589,13 +588,14 @@ const homeFAQs = [
 ];
 
 export default function Home() {
+  const [activeMarker, setActiveMarker] = useState<number | null>(null);
   return (
     <div className="w-full bg-[#060D1B]">
       <section
         className="flex w-full items-center bg-cover bg-center bg-no-repeat py-12 sm:py-14 lg:py-16 xl:min-h-[70vh] 2xl:min-h-[80vh]"
         style={{ backgroundImage: `url(${herobackground.src})` }}
       >
-        <div className="mx-auto w-full max-w-7xl px-6 sm:px-10">
+        <div className="max-w-7xl w-full mx-auto px-6 sm:px-10">
           <div className="space-y-5 text-center lg:text-left">
             <p
               className="text-sm sm:text-base font-semibold text-[#0F66EA] sectionheading animate-hero-reveal uppercase"
@@ -608,16 +608,23 @@ export default function Home() {
               text="CREST Member & CERT-In Empanelled VAPT Company - ISECURION"
               className="mx-auto max-w-[840px] bg-linear-to-r from-[#E5ECF7] via-[#8FB1F4] to-[#86D7E2] bg-clip-text font-bold text-transparent lg:mx-0"
             ></WordReveal>
-            
 
             <p
               className="mx-auto max-w-2xl text-sm sm:text-base lg:mx-0 lg:text-[17px] font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#ACAFEE] animate-hero-reveal"
               style={{ animationDelay: "650ms" }}
             >
-              ISECURION is a CERT-In empanelled and ISO 27001:2022 certified information security consulting company and a CREST Member,
-              accredited for Penetration Testing. We are fully compliant with India's Digital Personal Data Protection (DPDP) Act, 2023,
-              providing outstanding service quality, innovation and research in the field
-              of Information Security and Consultancy.
+              ISECURION is a CERT-In empanelled and ISO 27001:2022 certified
+              information security consulting company and a CREST Member,
+              accredited for Penetration Testing. We are fully compliant with
+              India's Digital Personal Data Protection (DPDP) Act, 2023,
+              providing outstanding service quality, innovation and research in
+              the field of Information Security and Consultancy. ISECURION is a
+              CERT-In empanelled and ISO 27001:2022 certified information
+              security consulting company and a CREST Member, accredited for
+              Penetration Testing. We are fully compliant with India's Digital
+              Personal Data Protection (DPDP) Act, 2023, providing outstanding
+              service quality, innovation and research in the field of
+              Information Security and Consultancy.
             </p>
           </div>
 
@@ -631,7 +638,10 @@ export default function Home() {
               Schedule a Consultation
               <Icon icon="mdi:arrow-right" width={20} />
             </Link> */}
-            <div className="animate-hero-reveal" style={{ animationDelay: "1200ms" }}>
+            <div
+              className="animate-hero-reveal"
+              style={{ animationDelay: "1200ms" }}
+            >
               <Link
                 href="/company/contact"
                 className="flex items-center justify-center gap-3 rounded-[10px] border-2 border-[#3263B1] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] px-5 py-3 text-base font-medium text-white transition-all duration-200 hover:brightness-120"
@@ -640,7 +650,6 @@ export default function Home() {
                 <Icon icon="mdi:arrow-right" width={20} />
               </Link>
             </div>
-
 
             <button
               type="button"
@@ -767,7 +776,10 @@ export default function Home() {
         </div>
         {/*logos */}
         <div className="pb-10 overflow-hidden">
-          <div className="flex w-max animate-tcar03-scroll" style={{ animationDuration: `${trustedCompanies.length * 3}s` }}>
+          <div
+            className="flex w-max animate-tcar03-scroll"
+            style={{ animationDuration: `${trustedCompanies.length * 3}s` }}
+          >
             {/* First set */}
             <div className="flex shrink-0 items-center gap-16 pr-16">
               {trustedCompanies.map((company, index) => (
@@ -999,7 +1011,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-
 
       {/* Capabilities  */}
       <div className="bg-[#070D1A] overflow-hidden" id="services">
@@ -1406,7 +1417,7 @@ export default function Home() {
                     {item.value}
                   </h3>
 
-                  <p className="mt-3 max-w-[130px] text-[14px] font-medium leading-6 text-[#C5C5C5]">
+                  <p className="lg:mt-3 lg:max-w-[130px] text-[14px] font-medium leading-6 text-[#C5C5C5]">
                     {item.label}
                   </p>
                 </AnimatedCard>
@@ -1420,7 +1431,7 @@ export default function Home() {
       <IndustriesWeSecure />
 
       <section className="relative w-full overflow-hidden bg-[#060D1B]">
-        <div className="relative mx-auto flex min-h-[550px] max-w-7xl flex-col justify-center px-6 py-10 sm:px-10 lg:min-h-[600px] lg:py-20 xl:px-2">
+        <div className="relative mx-auto flex min-h-[550px] max-w-7xl flex-col justify-center px-6 py-10 sm:px-10 lg:min-h-[600px] lg:py-20 overflow-hidden">
           {/* Left Content */}
           <div className="relative z-20 w-full lg:w-[45%] xl:w-[43%]">
             <p className="text-sm font-semibold text-[#0F66EA] sm:text-base">
@@ -1451,26 +1462,33 @@ export default function Home() {
                 India
               </div>
 
-
               <span className="h-6 w-px shrink-0 bg-[#88888880]" />
 
-              {["USA", "UK", "UAE", "Qatar", "Singapore", "Australia", "GCC"].map(
-                (country, index) => (
-                  <React.Fragment key={country}>
-                    <span className="shrink-0 text-sm font-medium text-[#D1D1D1] sm:text-base">
-                      {country}
-                    </span>
+              {[
+                "USA",
+                "UK",
+                "UAE",
+                "Qatar",
+                "Singapore",
+                "Australia",
+                "GCC",
+              ].map((country, index) => (
+                <React.Fragment key={country}>
+                  <span className="shrink-0 text-sm font-medium text-[#D1D1D1] sm:text-base">
+                    {country}
+                  </span>
 
-                    {index !== 6 && <span className="hidden h-6 w-px shrink-0 bg-[#787891] sm:block" />
-                    }
-                  </React.Fragment>
-                ),
-              )}
+                  {index !== 6 && (
+                    <span className="hidden h-6 w-px shrink-0 bg-[#787891] sm:block" />
+                  )}
+                </React.Fragment>
+              ))}
             </div>
           </div>
 
-          {/* Right Map + Markers */}
-          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:h-full lg:w-[62%] lg:aspect-auto xl:w-[68%]">
+
+          {/* Right Map + Always Visible Country Labels */}
+          <div className="relative mt-8 aspect-[16/9] w-full overflow-visible lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:h-full lg:w-[62%] lg:aspect-auto xl:w-[68%]">
             <Image
               src={mapBackground}
               alt="Global presence map"
@@ -1480,26 +1498,52 @@ export default function Home() {
               className="object-contain object-center"
             />
 
+
             {mapMarkers.map((marker) => (
               <div
                 key={marker.id}
                 className="group absolute z-10 -translate-x-1/2 -translate-y-1/2"
                 style={{ left: marker.x, top: marker.y }}
               >
-                <span
-                  className={`block cursor-pointer rounded-full ${marker.type === "blue"
-                    ? "h-3.5 w-3.5 bg-[#2563EB] shadow-[0_0_12px_5px_#2563EB80]"
-                    : "h-2.5 w-2.5 bg-[#EF5350] shadow-[0_0_8px_3px_#EF535080]"
-                    }`}
-                />
+                {/* Marker */}
+                <button
+                  type="button"
+                  aria-label={`${marker.country} location`}
+                  aria-expanded={activeMarker === marker.id}
+                  onClick={() =>
+                    setActiveMarker((prev) =>
+                      prev === marker.id ? null : marker.id
+                    )
+                  }
+                  className="relative grid place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <span
+                    className={`block rounded-full ${marker.type === "blue"
+                        ? "h-3.5 w-3.5 bg-[#2563EB] shadow-[0_0_12px_5px_#2563EB80]"
+                        : "h-2.5 w-2.5 bg-[#EF5350] shadow-[0_0_8px_3px_#EF535080]"
+                      }`}
+                  />
+                </button>
 
-                {/* Tooltip */}
-                <div className="pointer-events-none invisible absolute bottom-full left-1/2 z-30 mb-3 -translate-x-1/2 whitespace-nowrap rounded-md border border-[#FFFFFF1F] bg-[#121828] px-4 py-2 text-sm font-medium text-white opacity-0 shadow-lg transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                {/* Desktop: Always visible */}
+                <div className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-[#121828] px-3 py-1.5 text-xs font-medium text-white shadow-lg lg:block">
+                  {marker.country}
+                </div>
+
+                {/* Mobile + Tablet: Tap tooltip */}
+                <div
+                  className={`pointer-events-none absolute bottom-full left-1/2 z-30 mb-3 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-[#121828] px-3 py-2 text-xs font-medium text-white shadow-xl transition-all duration-200 lg:hidden ${activeMarker === marker.id
+                      ? "visible translate-y-0 opacity-100"
+                      : "invisible translate-y-1 opacity-0"
+                    }`}
+                >
                   {marker.country}
                 </div>
               </div>
             ))}
+
           </div>
+
         </div>
       </section>
 

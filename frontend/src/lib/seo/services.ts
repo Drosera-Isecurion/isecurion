@@ -1050,6 +1050,35 @@ export const services: ServiceEntry[] = [
   },
 
   {
+    slug: "data-localization",
+    path: "/services/data-localization",
+    name: "Data Localization",
+    serviceType: "Data Localization Audit",
+    title: "Data Localization Audit | Compliance & SAR Report",
+    description:
+      "Get your Data Localization System Audit Report (SAR) from CERT-In empanelled experts. Ensure compliance, security, and data sovereignty with ISECURION.",
+    keywords: ["Data Localization Audit", "SAR", "System Audit Report", "Data Compliance", "CERT-In Audit", "Data Sovereignty", "India Data Security", "Compliance Audit Services", "ISECURION"],
+    ogTitle: "Data Localization Audit | Compliance & SAR Report",
+    ogDescription:
+      "Ensure security and compliance with a Data Localization System Audit Report (SAR) from ISECURION, a CERT-In empanelled cybersecurity company.",
+    ogType: "website",
+  },
+  {
+    slug: "market-soc",
+    path: "/services/market-soc-sebi",
+    name: "SEBI Market SOC",
+    serviceType: "SEBI Market SOC Compliance",
+    title: "Market SOC (MSOC) Compliance & Audit Services in India",
+    description:
+      "ISECURION provides Market SOC (MSOC) compliance and audit services in India for SEBI-regulated entities. Get gap assessment, cybersecurity audits, readiness evaluation, and expert remediation support for SEBI Market SOC compliance.",
+    keywords: ["Market SOC Audit", "SEBI Market SOC Compliance", "MSOC Services India", "SEBI Cybersecurity Framework", "Market SOC Readiness", "SEBI Audit Gap Assessment", "Market SOC Compliance Consultants India", "MSOC Audit Services", "ISECURION Market SOC Audit"],
+    ogTitle: "Market SOC (MSOC) Services in India | ISECURION",
+    ogDescription:
+      "Achieve SEBI Market SOC compliance with ISECURION’s certified experts. We deliver audits, gap analysis, readiness assessments, and compliance reports.",
+    ogType: "website",
+  },
+
+  {
     slug: "company-contact",
     path: "/company/contact",
     name: "Contact Us",

@@ -26,6 +26,12 @@ import {
   ciraAuditEndpoint,
   soc2ComplianceEndpoint,
   doraComplianceEndpoint,
+  mcpEndpoint,
+  usaPenetrationTestingEndpoint,
+  ukPenetrationTestingEndpoint,
+  marketSocSebiEndpoint,
+  penetrationTestingVaptServicesAustraliaEndpoint,
+  penetrationTestingVaptServicesGccEndpoint,
 } from './app/api/contact/contact.endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -56,6 +62,12 @@ export default buildConfig({
     ciraAuditEndpoint,
     soc2ComplianceEndpoint,
     doraComplianceEndpoint,
+    mcpEndpoint,
+    usaPenetrationTestingEndpoint,
+    ukPenetrationTestingEndpoint,
+    marketSocSebiEndpoint,
+    penetrationTestingVaptServicesAustraliaEndpoint,
+    penetrationTestingVaptServicesGccEndpoint,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
@@ -68,11 +80,8 @@ export default buildConfig({
   sharp,
   plugins: [],
 
-  cors: [
-    'http://localhost:3000',
-    'http://localhost:3001',
-    'https://rom-holland-cheque-stones.trycloudflare.com',
-  ],
+  cors: ['http://localhost:3000', 'http://localhost:3001'],
+
   upload: {
     requestSizeLimit: 10 * 1024 * 1024,
     limits: {

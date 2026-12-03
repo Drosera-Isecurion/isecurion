@@ -202,10 +202,10 @@ const TEXT_GAP = 27; // gap between icon edge and text
 // index -> position of icon centre on canvas
 const desktopPos = [
   { x: CX - 235, y: CY - 203, side: "left" }, // 01
-  { x: CX - 294, y: CY, side: "left" }, // 02
+  { x: CX - 294, y: CY - 35, side: "left" },  // 02 - moved up
   { x: CX - 235, y: CY + 203, side: "left" }, // 03
   { x: CX + 235, y: CY - 203, side: "right" }, // 04
-  { x: CX + 294, y: CY, side: "right" }, // 05
+  { x: CX + 294, y: CY - 35, side: "right" }, // 05 - moved up
   { x: CX + 235, y: CY + 203, side: "right" }, // 06
 ] as const;
 
