@@ -351,11 +351,11 @@ const company = [
         description: "Cybersecurity insights and research",
         link: "/insights",
       },
-      {
-        name: "Case Studies",
-        description: "Real-world security challenges and outcomes",
-        link: "/case-studies",
-      },
+      // {
+      //   name: "Case Studies",
+      //   description: "Real-world security challenges and outcomes",
+      //   link: "/case-studies",
+      // },
 
       {
         name: "Contact Us",
