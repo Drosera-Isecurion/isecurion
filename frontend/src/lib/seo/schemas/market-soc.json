@@ -1,0 +1,174 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.isecurion.com/",
+        "name": "ISECURION",
+        "url": "https://www.isecurion.com",
+        "logo": "https://www.isecurion.com/images/isecurion1.png",
+        "sameAs": [
+          "https://www.facebook.com/ISECURION/",
+          "https://twitter.com/ISECURION",
+          "https://www.linkedin.com/company/isecurion"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://isecurion.com/services/market-soc-sebi",
+        "url": "https://isecurion.com/services/market-soc-sebi",
+        "name": "Market SOC (MSOC) Compliance & Audit Services - ISECURION",
+        "description": "ISECURION provides Market SOC (MSOC) compliance and audit services for SEBI-regulated entities in India, including gap assessments, risk analysis, cybersecurity audit, and readiness support.",
+        "inLanguage": "en",
+        "keywords": "Market SOC, MSOC Audit, SEBI Compliance, SEBI Cybersecurity Framework, Stock Broker Security Audit, Market Infrastructure Audit India, Cybersecurity Audit India, SEBI Regulated Audit, Market Compliance Services, MSOC Certification India, SEBI IT Audit, Cyber Risk Assessment SEBI, SEBI Guidelines Compliance, SEBI Cyber Risk, SEBI IT Security Audit, Broker Compliance Audit, Depository Compliance Audit, Stock Exchange Security Audit, SEBI Cybersecurity Audit, MSOC Readiness Assessment, SEBI Audit Services, SEBI Compliance Consultancy, MSOC Gap Assessment, SEBI IT Risk Management, Stock Market IT Security, SEBI Audit Checklist, Cybersecurity Compliance India, SEBI Regulatory Audit, MSOC Certification Services, SEBI Risk Analysis, SEBI Compliance Solutions, Market Operations Security Audit",
+        "publisher": {
+          "@id": "https://www.isecurion.com/"
+        },
+        "mainEntity": {
+          "@id": "https://isecurion.com/services/market-soc-sebi"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://isecurion.com/services/market-soc-sebi",
+        "name": "Market SOC (MSOC) Audit & Compliance",
+        "provider": {
+          "@id": "https://www.isecurion.com/"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "serviceType": "Market SOC Audit, SEBI Cybersecurity Framework Compliance, Gap Assessment, IT Security Audit, Regulatory Compliance",
+        "audience": {
+          "@type": "Audience",
+          "audienceType": [
+            "Stock Brokers",
+            "Depositories",
+            "Market Infrastructure Entities",
+            "SEBI Regulated Entities",
+            "Investment Firms",
+            "Clearing Corporations",
+            "Stock Exchanges"
+          ]
+        },
+        "offers": {
+          "@type": "Offer",
+          "availability": "https://schema.org/InStock"
+        },
+        "url": "https://isecurion.com/services/market-soc-sebi"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://isecurion.com/services/market-soc-sebi",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.isecurion.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compliance Services",
+            "item": "https://www.isecurion.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Market SOC (MSOC)",
+            "item": "https://isecurion.com/services/market-soc-sebi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Market SOC (MSOC)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Market SOC (MSOC) is a SEBI-mandated Security Operations Center framework for stock brokers, depositories, and other market participants to ensure cyber resilience."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who needs to comply with Market SOC?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All SEBI-regulated market entities including stock exchanges, depositories, stock brokers, and market intermediaries must comply with MSOC guidelines."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does ISECURION offer for MSOC?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISECURION provides MSOC gap assessments, compliance audits, readiness consulting, and audit-ready documentation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is included in the MSOC deliverables?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our deliverables include compliance reports, risk findings, remediation guidance, and gap analysis aligned with SEBI requirements."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does MSOC ensure SEBI compliance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, MSOC compliance ensures adherence to SEBI's cybersecurity framework and regulatory expectations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does MSOC compliance take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Typically, MSOC readiness assessments and compliance projects take 4-6 weeks depending on the entity size and infrastructure."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can ISECURION help with remediation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, apart from audits, ISECURION assists with remediation support and security hardening for faster compliance readiness."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What industries benefit most?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Stock brokers, depositories, trading members, clearing corporations, and SEBI-regulated entities benefit from MSOC compliance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does MSOC overlap with SOC 2 or ISO 27001?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, MSOC shares controls with SOC 2 and ISO 27001, but it is SEBI-specific and more tailored for market entities."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why choose ISECURION for Market SOC compliance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISECURION is CERT-In empanelled, ISO 27001 certified, and has deep expertise in SEBI audits, ensuring trusted MSOC compliance services."
+        }
+      }
+    ]
+  }
+]

@@ -26,7 +26,8 @@
     "**/*.mts",
     "**/*.ts",
     "**/*.tsx",
-    "src/components/layout/Footer.tsx"
+    "src/components/layout/Footer.tsx",
+    "src/app/insights/page.tss"
   ],
   "exclude": ["node_modules"]
 }

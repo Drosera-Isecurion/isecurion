@@ -110,17 +110,17 @@ const services: Record<string, string[]> = {
   "Application Security": [
     "Web Application Security",
     "Mobile Application Security",
-    "Secure Code Review", 
+    "Secure Code Review",
   ],
-  "Cloud & Infrastructure" : [
+  "Cloud & Infrastructure": [
     "Vulnerability Assessment & Penetration Testing (VAPT)",
     "Cloud Security Assessment",
   ],
-  "Digital Platforms":[
+  "Digital Platforms": [
     "Crypto Currency Exchange Pentest",
     "Smart Contract Security Audit",
   ],
-  "Connected & Industrial":[
+  "Connected & Industrial": [
     "Iot Security Testing",
     "Industrial Control System Security Assessment",
   ],
@@ -135,26 +135,18 @@ const services: Record<string, string[]> = {
     "In-House SOC Service",
     "Hybrid SOC Service",
   ],
-  "Security Governance": [
-    "vCISO Services",
-    "ISO 27001",
-    "SOC 2 Compliance"
-  ],
+  "Security Governance": ["vCISO Services", "ISO 27001", "SOC 2 Compliance"],
   "Regulatory & Industry": [
     "DORA Compliance",
     "CICRA Audit Services",
     "BSE/NSE Audit Services ",
   ],
-  "Privacy & Data Protection": [
-    "DPO Services",
-    "GDPR",
-    "DPDP Compliance",
-  ],
-  "Identity & Trust":[
+  "Privacy & Data Protection": ["DPO Services", "GDPR", "DPDP Compliance"],
+  "Identity & Trust": [
     "Aadhaar/UIDAI Audit",
     "IRDA Information Security Audit",
     "RBI Information Security Audit",
-  ]
+  ],
 };
 
 function Contact() {
@@ -187,6 +179,9 @@ function Contact() {
         toast.success(response.message);
         reset();
         setTurnstileToken("");
+        setSelectedService("");
+        setSelectedCategory("");
+        setIsServiceOpen(false);
         turnstileRef.current?.reset();
       } else {
         toast.error(response.message);
@@ -340,7 +335,7 @@ function Contact() {
                         required: "Full name is required",
                         pattern: {
                           value: /^[A-Za-z\s]+$/,
-                          message: "Invalid full name",
+                          message: "Invalid  name",
                         },
                       })}
                     />
@@ -356,22 +351,26 @@ function Contact() {
                       className="text-sm font-medium text-white"
                     >
                       Company Name{" "}
-                      {/* <span className="text-[#E42F23]">*</span>{" "} */}
+                      <span className="text-[#E42F23]">*</span>{" "}
                     </label>
                     <input
                       type="text"
-                      className="text-sm font-normal px-4 py-3 w-full rounded-[10px] outline-none border-[1.14px] border-[#262D3D] text-[#D1D1D1]"
+                      className={`text-sm font-normal px-4 py-3 w-full rounded-[10px] outline-none border-[1.14px] border-[#262D3D] text-[#D1D1D1]`}
                       placeholder="Company name"
-                      {...register("company")}
+                      {...register("company", {
+                        required: "Company is required",
+                      })}
                     />
+                    {errors.company && (
+                      <p className="text-sm font-normal text-red-500">
+                        {errors.company.message}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div className="flex flex-col md:flex-row w-full   gap-5">
                   <div className="w-full flex flex-col gap-2">
-                    <label
-                      htmlFor=""
-                      className="text-sm font-medium text-white"
-                    >
+                    <label className="text-sm font-medium text-white">
                       Email <span className="text-[#E42F23]">*</span>{" "}
                     </label>
                     <input
@@ -400,6 +399,10 @@ function Contact() {
                       placeholder="+91 987-654-321"
                       {...register("phonenumber", {
                         required: "Phone number is required",
+                        pattern: {
+                          value: /^\+?[0-9]+$/,
+                          message: "Invalid phone number",
+                        },
                       })}
                     />
                     {errors.phonenumber && (
@@ -411,7 +414,8 @@ function Contact() {
                 </div>
                 <div className="flex flex-col gap-2 w-full">
                   <label className="text-sm font-medium text-white">
-                    Service Interested In
+                    Service Interested In{" "}
+                    <span className="text-[#E42F23]">*</span>
                   </label>
 
                   <div className="relative">
@@ -477,7 +481,11 @@ function Contact() {
                                     type="button"
                                     onClick={() => {
                                       setSelectedService(service);
-                                      setValue("service", service);
+                                      setValue("service", service, {
+                                        shouldValidate: true,
+                                        shouldDirty: true,
+                                        shouldTouch: true,
+                                      });
                                       setIsServiceOpen(false);
                                       setSelectedCategory("");
                                     }}
@@ -532,7 +540,6 @@ function Contact() {
                 <div className="flex gap-3">
                   <input
                     type="checkbox"
-                    required
                     className="appearance-auto not-checked:appearance-none w-4 h-4 rounded-sm cursor-pointer shrink-0 text-white border-[1.4px] border-[#D1D1D1] bg-[#000C1C] "
                   />
 

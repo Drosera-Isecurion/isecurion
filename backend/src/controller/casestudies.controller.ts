@@ -53,9 +53,7 @@ export const getAllCaseStudies: PayloadHandler = async (req) => {
             featuredImage = {
               id: media.id,
               alt: media.alt,
-              filename: media.filename,
-              mimeType: media.mimeType,
-              imageData: media.imageData,
+              url: media.url,
             }
           } catch (error) {
             console.error(

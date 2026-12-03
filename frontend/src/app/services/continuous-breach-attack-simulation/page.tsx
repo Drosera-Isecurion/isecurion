@@ -163,7 +163,8 @@ function ContinuousBreachAttackSimulation() {
                 className="mt-4 font-semibold leading-[1.4] tracking-[-0.02em] text-white lg:max-w-[500px] opacity-0 animate-hero-reveal text-3xl"
                 style={{ animationDelay: "800ms" }}
               >
-                Continuous Breach & Attack Simulation (CBAS) to Validate Your Defenses Against Real-World Attacks
+                Continuous Breach & Attack Simulation (CBAS) to Validate Your
+                Defenses Against Real-World Attacks
               </h1>
 
               {/* DESCRIPTION */}
@@ -172,12 +173,18 @@ function ContinuousBreachAttackSimulation() {
                 className="mt-5 text-[14px] sm:text-[16px] font-medium leading-[1.7] text-[#D1D1D1] lg:max-w-[500px] opacity-0 animate-hero-reveal"
                 style={{ animationDelay: "950ms" }}
               >
-                ISECURION's CBAS continuously simulates real-world attacks using adversary simulation techniques to identify gaps, validate defenses,
-                and improve your cybersecurity posture proactively. Delivered by a CERT-In empanelled, ISO 27001:2022 certified team.
+                ISECURION's CBAS continuously simulates real-world attacks using
+                adversary simulation techniques to identify gaps, validate
+                defenses, and improve your cybersecurity posture proactively.
+                Delivered by a CERT-In empanelled, ISO 27001:2022 certified
+                team.
               </p>
 
               {/* CTA BUTTON */}
-              <div className="flex mt-8 animate-hero-reveal gap-4" style={{ animationDelay: "1050ms" }} >
+              <div
+                className="flex mt-8 animate-hero-reveal gap-4"
+                style={{ animationDelay: "1050ms" }}
+              >
                 <Link href="/company/contact">
                   <button className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-white px-6 py-3.5 text-[15px] font-medium text-[#31435C] transition-all duration-200 hover:bg-gray-100 shadow-lg">
                     <span>Request Simulation</span>
@@ -196,7 +203,6 @@ function ContinuousBreachAttackSimulation() {
                   <span></span>
                   See Scope of Work ›
                 </button>
-
               </div>
 
               {/* FOOTER TAGLINE */}
@@ -235,13 +241,13 @@ function ContinuousBreachAttackSimulation() {
                       <input
                         type="email"
                         placeholder="youremail@gmail.com"
-                        className="text-sm font-normal px-3 py-3 w-full rounded-[10px] bg-[#110404] border border-[#262D3D]  outline-none text-[#D1D1D1] placeholder-gray-500 "
+                        className={`text-sm font-normal px-3 py-3 w-full rounded-[10px] bg-[#110404]  outline-none text-[#D1D1D1] placeholder-gray-500 ${errors.email ? "border border-red-500" : " border border-[#262D3D]"}`}
                         {...register("email", {
                           required: "Email is required",
                         })}
                       />
                       {errors.email && (
-                        <p className="text-sm font-normal text-red-500">
+                        <p className="text-sm font-normal mt-1 text-red-500">
                           {errors.email.message}
                         </p>
                       )}
@@ -252,15 +258,22 @@ function ContinuousBreachAttackSimulation() {
                         htmlFor="company-name"
                         className="block text-sm font-medium text-[#FEFEFE] mb-1.5"
                       >
-                        Company Name
+                        Company Name <span className="text-red-500">*</span>
                       </label>
                       <input
                         id="company-name"
                         type="text"
                         placeholder="Company name"
-                        className="text-sm font-normal px-3 py-3 w-full rounded-[10px] bg-[#110404] border border-[#262D3D] outline-none  text-[#D1D1D1] placeholder-gray-500"
-                        {...register("companyName")}
+                        className={`text-sm font-normal px-3 py-3 w-full rounded-[10px] bg-[#110404]  outline-none  text-[#D1D1D1] placeholder-gray-500 ${errors.companyName ? "border border-red-500" : "border border-[#262D3D]"}`}
+                        {...register("companyName", {
+                          required: "Company name is required",
+                        })}
                       />
+                      {errors.companyName && (
+                        <p className="text-sm font-normal mt-1 text-red-500">
+                          {errors.companyName.message}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -274,14 +287,12 @@ function ContinuousBreachAttackSimulation() {
                     </label>
                     <div className="relative">
                       <select
-                        className="w-full text-sm font-normal px-3 py-3 appearance-none rounded-[8px] outline-none bg-[#110404] border border-[#262D3D]  text-[#D1D1D1]"
+                        className={`w-full text-sm font-normal px-3 py-3 appearance-none rounded-[8px] outline-none bg-[#110404]   text-[#D1D1D1] ${errors.simulation ? "border border-red-500" : "border border-[#262D3D]"}`}
                         {...register("simulation", {
                           required: "Simulation is required",
                         })}
                       >
-                        <option value="" disabled>
-                          Select Simulation Type
-                        </option>
+                        <option value="">Select Simulation Type</option>
                         <option value="external">External Simulation</option>
                         <option value="internal">Internal Simulation</option>
                         <option value="cloud">Hybrid Approach</option>
@@ -291,7 +302,7 @@ function ContinuousBreachAttackSimulation() {
                         className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none"
                       />
                       {errors.simulation && (
-                        <p className="text-sm font-normal text-red-500">
+                        <p className="text-sm font-normal mt-1 text-red-500">
                           {errors.simulation.message}
                         </p>
                       )}
@@ -301,7 +312,6 @@ function ContinuousBreachAttackSimulation() {
                   {/* Captcha */}
                   <div className="mt-7">
                     <div className="flex items-center gap-3">
-
                       <Turnstile
                         ref={turnstileRef}
                         siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
@@ -318,7 +328,6 @@ function ContinuousBreachAttackSimulation() {
                       id="consent"
                       name="consent"
                       type="checkbox"
-                      required
                       className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
                     />
                     <label
@@ -360,7 +369,11 @@ function ContinuousBreachAttackSimulation() {
                 className="mt-4 sectionDescription text-[#D1D1D1] lg:max-w-[700px] animate-hero-reveal"
                 style={{ animationDelay: "500ms" }}
               >
-                Continuous Breach Attack Simulation (CBAS) is an automated, ongoing process that mimics cyber attackers using adversary simulation techniques. It validates your security investments daily, tests real-world attack scenarios, and provides actionable insights to strengthen resilience.
+                Continuous Breach Attack Simulation (CBAS) is an automated,
+                ongoing process that mimics cyber attackers using adversary
+                simulation techniques. It validates your security investments
+                daily, tests real-world attack scenarios, and provides
+                actionable insights to strengthen resilience.
               </p>
             </Animation>
             <Animation delay={0.5}>
@@ -377,7 +390,10 @@ function ContinuousBreachAttackSimulation() {
         </Animation>
       </section>
 
-      <section id="scopeofwork" className="bg-black px-0 relative overflow-hidden">
+      <section
+        id="scopeofwork"
+        className="bg-black px-0 relative overflow-hidden"
+      >
         <div className="relative min-h-[671px] overflow-hidden">
           {/* Background */}
           <div
@@ -461,7 +477,8 @@ function ContinuousBreachAttackSimulation() {
                         Step 2: Automated <br /> Simulation
                       </h3>
                       <p className="mt-[11px] text-[13px] leading-[1.6] text-[#D1D1D1] max-w-[200px]">
-                        Continuous execution of controlled attack scenarios across your security environment with zero downtime.
+                        Continuous execution of controlled attack scenarios
+                        across your security environment with zero downtime.
                       </p>
                     </div>
                   </div>
@@ -510,7 +527,9 @@ function ContinuousBreachAttackSimulation() {
                         Step 4: Reporting
                       </h3>
                       <p className="mt-[11px] text-[13px] leading-[1.6] text-[#D1D1D1] max-w-[200px]">
-                        Comprehensive dashboards and audit-ready compliance reports, with clear findings, control insights, and prioritized recommendations.
+                        Comprehensive dashboards and audit-ready compliance
+                        reports, with clear findings, control insights, and
+                        prioritized recommendations.
                       </p>
                     </div>
                   </div>
@@ -578,7 +597,7 @@ function ContinuousBreachAttackSimulation() {
 
                 <div className="absolute bottom-[85px] left-[25px] right-[30px]">
                   <h3 className="max-w-[180px] text-[16px] font-medium leading-[1.55] text-white">
-                    Actionable <br/> Insights
+                    Actionable <br /> Insights
                   </h3>
 
                   <p className="mt-[8px] max-w-[225px] text-[13px] font-normal leading-[1.6] text-[#B9BDC5]">
