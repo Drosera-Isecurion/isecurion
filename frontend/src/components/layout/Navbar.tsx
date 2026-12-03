@@ -336,11 +336,11 @@ const company = [
         description: "Who we are and our cybersecurity mission",
         link: "/company/about",
       },
-      // {
-      //   name: "Careers",
-      //   description: "Build a safer digital future with us",
-      //   link: "/careers",
-      // },
+      {
+        name: "Careers",
+        description: "Build a safer digital future with us",
+        link: "/careers",
+      },
     ],
   },
   {
