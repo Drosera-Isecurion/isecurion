@@ -16,6 +16,7 @@ import WordReveal, {
 import FAQSection from "../../../components/sections/FAQSection";
 import { toast } from "react-toastify";
 import { penetrationTestingVaptServicesGcc } from "../../../services/api/contact";
+import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 
 function MobileLabel({ children }: { children: string }) {
   return (
@@ -650,6 +651,7 @@ function PenetrationTestingUK() {
       setLoading(false);
     }
   };
+
   return (
     <div className="min-h-screen w-full bg-[#060D1B]">
       {/* hero section  */}
@@ -660,20 +662,8 @@ function PenetrationTestingUK() {
         <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col lg:flex-row items-start gap-10">
           {/* left side content  */}
           <div className="flex-1 space-y-4">
-            <div className="flex w-fit items-center gap-2 px-6 py-2.5 text-sm font-medium rounded-[10px] bg-[#0081F140]">
-              <Link href="/" className="text-[#A2BFFF] ">
-                Home
-              </Link>
-              <Icon
-                icon="mdi:chevron-right"
-                className="text-xl text-[#A2BFFF]"
-              />
-              <Link href="/insights" className="text-[#A2BFFF]">
-                Insights
-              </Link>
-              <Icon icon="mdi:chevron-right" className="text-xl text-white" />
-              <span className="text-[#FFFFFF]">GCC Penetration Testing</span>
-            </div>
+            <InsightBreadcrumb currentPage="GCC Penetration Testing" />
+
             <h1 className="text-[#FFFFFF]">
               Penetration Testing Services for the GCC
             </h1>
@@ -828,6 +818,10 @@ function PenetrationTestingUK() {
                       autoComplete="organization"
                       {...register("company", {
                         required: "Company name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
                       })}
                       className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${
                         errors.company ? "border-red-500" : ""

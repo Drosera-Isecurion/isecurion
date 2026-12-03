@@ -763,15 +763,21 @@ function PenetrationTestingUK() {
               </p>
             </div>
             <div className="flex flex-col lg:flex-row justify-center lg:justify-start gap-3">
-              <button className="text-[15px] font-medium flex items-center justify-center gap-2 py-3 px-4 rounded-lg  cursor-pointer bg-[#FFFFFF] text-[#31435C]">
+              <Link
+                href="/company/contact"
+                className="text-[15px] font-medium flex items-center justify-center gap-2 py-3 px-4 rounded-lg  cursor-pointer bg-[#FFFFFF] text-[#31435C]"
+              >
                 Request a scoping call{" "}
                 <span>
                   <Icon icon="akar-icons:arrow-right" />
                 </span>
-              </button>
-              <button className="text-[15px] font-medium  py-3 px-4 rounded-lg  cursor-pointer  text-[#FFFFFF] border border-[#FFFFFF29]">
+              </Link>
+              <Link
+                href="/services/vulnerability-assessment-penetration-testing"
+                className="text-[15px] font-medium  py-3 px-4 rounded-lg  cursor-pointer  text-[#FFFFFF] border border-[#FFFFFF29]"
+              >
                 Explore VAPT services{" "}
-              </button>
+              </Link>
             </div>
             <div className="flex flex-col md:flex-row gap-3">
               <h3 className="text-sm font-bold whitespace-nowrap text-[#9AA6CB]">
@@ -1244,12 +1250,15 @@ function PenetrationTestingUK() {
               Describe your systems and the deadline you are working to. An
               engineer will suggest a sensible scope.
             </p>
-            <button className="flex items-center px-4 py-2.5 rounded-[10px] bg-[#FFFFFF]">
+            <Link
+              href="/services/vulnerability-assessment-penetration-testing"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#FFFFFF]"
+            >
               Explore VAPT Services{" "}
               <span>
                 <Icon icon="akar-icons:arrow-right" />
               </span>
-            </button>
+            </Link>
           </div>
         </div>
       </section>

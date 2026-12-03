@@ -897,7 +897,7 @@ export default function McpPentestHero() {
                       id="phone"
                       name="phone"
                       type="tel"
-                      placeholder="Phone / WhatsApp Number "
+                      placeholder="+91.... "
                       required
                       className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] font-normal text-white outline-none placeholder:text-[#D1D1D1] ${errors.phonenumber ? "border border-red-500" : "border-[1.14px] border-[#262D3D]"}`}
                       {...register("phonenumber", {
