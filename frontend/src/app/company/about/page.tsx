@@ -11,18 +11,18 @@ import TimelineAnimation from "../../../components/ui/TimelineAnimation";
 import profile from "../../../assets/about/profile.jpg";
 import ceo from "../../../assets/about/ceo.png";
 import saleshead from "../../../assets/about/sales.png";
-import compliancehead from "../../../assets/about/complianceHead.png";
+import compliancehead from "../../../assets/about/compliancehead.png";
 import offensivesecurityhead from "../../../assets/about/offensivesecurityhead.png";
-import productlead from "../../../assets/about/productLead.png";
+import productlead from "../../../assets/about/productlead.png";
 import hrteam from "../../../assets/about/hrteam.png";
 import team from "../../../assets/about/team.png";
 import team1 from "../../../assets/about/team1.png";
-import crestLogo from "../../../assets/about/crest.png"
-import certinLogo from "../../../assets/about/certin.png"
-import isoLogo from "../../../assets/about/iso.png"
-import rama from "../../../assets/about/Rama Photo.jpg"
-import satish from "../../../assets/about/Sathish1.png"
-import satishM from "../../../assets/about/Satish_M.png"
+import crestLogo from "../../../assets/about/crest.png";
+import certinLogo from "../../../assets/about/certin.png";
+import isoLogo from "../../../assets/about/iso.png";
+import rama from "../../../assets/about/Rama Photo.jpg";
+import satish from "../../../assets/about/Sathish1.png";
+import satishM from "../../../assets/about/Satish_M.png";
 
 const data = [
   {
@@ -231,13 +231,36 @@ function About() {
                 <span className="text-[white] font-bold">
                   CERT-In Empanelled and ISO 27001:2022 certified
                 </span>{" "}
-                information security consulting company and a <span className="text-white font-bold"> CREST Member </span>, accredited for Penetration Testing.
-                ISECURION is fully compliant with India's Digital Personal Data Protection (DPDP) Act, 2023, providing out-most service quality, innovation and research in the
-                field of Information Security and Consultancy. We provide a unique blend of services to our customers catering to the current information security and data privacy landscape.
+                information security consulting company and a{" "}
+                <span className="text-white font-bold"> CREST Member </span>,
+                accredited for Penetration Testing. ISECURION is fully compliant
+                with India's Digital Personal Data Protection (DPDP) Act, 2023,
+                providing out-most service quality, innovation and research in
+                the field of Information Security and Consultancy. We provide a
+                unique blend of services to our customers catering to the
+                current information security and data privacy landscape.
               </p>
               <p className="text-base sm:text-base font-medium max-w-3xl mx-auto lg:mx-0 text-center lg:text-left leading-6 md:leading-7 text-[#D1D1D1] max-w-[853px]">
-                Our business oriented approach helps us understand our client’s security requirements based on their business type and processes related to it. Along with identifying critical
-                loopholes in our client systems, ISECURION also provides support in remediation by aligning them with <Link href="/services/vulnerability-assessment-penetration-testing" className="hover:underline text-[#0F66CA]" >industry best practices</Link>  and <Link href="/services/iso-27001" className="hover:underline text-[#0F66CA]"> compliance requirements</Link>.
+                Our business oriented approach helps us understand our client’s
+                security requirements based on their business type and processes
+                related to it. Along with identifying critical loopholes in our
+                client systems, ISECURION also provides support in remediation
+                by aligning them with{" "}
+                <Link
+                  href="/services/vulnerability-assessment-penetration-testing"
+                  className="hover:underline text-[#0F66CA]"
+                >
+                  industry best practices
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/services/iso-27001"
+                  className="hover:underline text-[#0F66CA]"
+                >
+                  {" "}
+                  compliance requirements
+                </Link>
+                .
               </p>
             </div>
           </Animation>
@@ -254,7 +277,10 @@ function About() {
       {/* ACCREDITATIONS & RECOGNITION */}
       <section className="relative overflow-hidden bg-[#020712] py-14 sm:py-16">
         {/* Decorative background (glows, arcs, dots) */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+        >
           {/* top-left glow */}
           <div className="absolute -left-28 -top-28 h-[320px] w-[320px] rounded-full bg-[#0F66EA]/25 blur-[100px] sm:h-[420px] sm:w-[420px]" />
 
@@ -268,10 +294,34 @@ function About() {
             viewBox="0 0 260 260"
             fill="none"
           >
-            <circle cx="310" cy="-50" r="170" stroke="#2563D8" strokeOpacity="0.22" />
-            <circle cx="310" cy="-50" r="215" stroke="#2563D8" strokeOpacity="0.18" />
-            <circle cx="310" cy="-50" r="260" stroke="#2563D8" strokeOpacity="0.14" />
-            <circle cx="310" cy="-50" r="305" stroke="#2563D8" strokeOpacity="0.1" />
+            <circle
+              cx="310"
+              cy="-50"
+              r="170"
+              stroke="#2563D8"
+              strokeOpacity="0.22"
+            />
+            <circle
+              cx="310"
+              cy="-50"
+              r="215"
+              stroke="#2563D8"
+              strokeOpacity="0.18"
+            />
+            <circle
+              cx="310"
+              cy="-50"
+              r="260"
+              stroke="#2563D8"
+              strokeOpacity="0.14"
+            />
+            <circle
+              cx="310"
+              cy="-50"
+              r="305"
+              stroke="#2563D8"
+              strokeOpacity="0.1"
+            />
             <circle cx="236" cy="40" r="6" fill="#19D3F3" fillOpacity="0.25" />
             <circle cx="236" cy="40" r="2.5" fill="#19D3F3" />
           </svg>
@@ -282,9 +332,27 @@ function About() {
             viewBox="0 0 200 260"
             fill="none"
           >
-            <circle cx="-70" cy="150" r="110" stroke="#2563D8" strokeOpacity="0.22" />
-            <circle cx="-70" cy="150" r="150" stroke="#2563D8" strokeOpacity="0.18" />
-            <circle cx="-70" cy="150" r="190" stroke="#2563D8" strokeOpacity="0.14" />
+            <circle
+              cx="-70"
+              cy="150"
+              r="110"
+              stroke="#2563D8"
+              strokeOpacity="0.22"
+            />
+            <circle
+              cx="-70"
+              cy="150"
+              r="150"
+              stroke="#2563D8"
+              strokeOpacity="0.18"
+            />
+            <circle
+              cx="-70"
+              cy="150"
+              r="190"
+              stroke="#2563D8"
+              strokeOpacity="0.14"
+            />
             <circle cx="35" cy="92" r="6" fill="#19D3F3" fillOpacity="0.25" />
             <circle cx="35" cy="92" r="2.5" fill="#19D3F3" />
             <circle cx="2" cy="118" r="2" fill="#19D3F3" />
@@ -598,7 +666,9 @@ function About() {
 
                       {/* 5. Connector below the line */}
                       <div className="flex justify-center pt-2.5">
-                        {isBottom && <div className="h-[56px]">{connector}</div>}
+                        {isBottom && (
+                          <div className="h-[56px]">{connector}</div>
+                        )}
                       </div>
 
                       {/* 6. Text below the line */}
@@ -703,7 +773,6 @@ function About() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  mt-8 gap-10">
             <div className="flex flex-col items-center gap-5 ">
-
               <div className="w-[230px] h-[230px] rounded-full border border-[#455F6D] bg-linear-to-b from-[#032557] to-[#00000000] overflow-hidden flex  justify-center">
                 <Image
                   src={saleshead}
@@ -721,7 +790,6 @@ function About() {
               </p>
             </div>
             <div className="flex flex-col items-center gap-5 ">
-
               <div className="w-[230px] h-[230px] rounded-full border border-[#455F6D] bg-linear-to-b from-[#032557] to-[#00000000] overflow-hidden flex  justify-center">
                 <Image
                   src={compliancehead}
@@ -739,7 +807,6 @@ function About() {
               </p>
             </div>
             <div className="flex flex-col items-center gap-5">
-
               <div className="w-[230px] h-[230px] rounded-full border border-[#455F6D] bg-linear-to-b from-[#032557] to-[#00000000] overflow-hidden flex  justify-center">
                 <Image
                   src={rama}
@@ -751,14 +818,12 @@ function About() {
                 <p className="text-base sm:text-xl font-semibold text-[#19213D]">
                   Ramakrishnan S
                 </p>
-
               </div>
               <p className="text-base font-semibold text-[#2388FF]">
                 Senior Manager
               </p>
             </div>
             <div className="flex flex-col items-center gap-5 ">
-
               <div className="w-[230px] h-[230px] rounded-full border border-[#455F6D] bg-linear-to-b from-[#032557] to-[#00000000] overflow-hidden flex  justify-center">
                 <Image
                   src={offensivesecurityhead}
@@ -776,7 +841,6 @@ function About() {
               </p>
             </div>
             <div className="flex flex-col items-center gap-5">
-
               <div className="w-[230px] h-[230px] rounded-full border border-[#455F6D] bg-linear-to-b from-[#032557] to-[#00000000] overflow-hidden flex  justify-center">
                 <Image
                   src={satish}
@@ -788,14 +852,12 @@ function About() {
                 <p className="text-base sm:text-xl font-semibold text-[#19213D]">
                   Satish Shekdar
                 </p>
-
               </div>
               <p className="text-base font-semibold text-[#2388FF]">
                 Presales Manager
               </p>
             </div>
             <div className="flex flex-col items-center gap-5 ">
-
               <div className="w-[230px] h-[230px] rounded-full border border-[#455F6D] bg-linear-to-b from-[#032557] to-[#00000000] overflow-hidden flex  justify-center">
                 <Image
                   src={productlead}
@@ -842,11 +904,8 @@ function About() {
                 <p className="text-base sm:text-xl font-semibold text-[#19213D]">
                   Sathish M
                 </p>
-
               </div>
-              <p className="text-base font-semibold text-[#2388FF]">
-                Advisory
-              </p>
+              <p className="text-base font-semibold text-[#2388FF]">Advisory</p>
             </div>
           </div>
         </div>

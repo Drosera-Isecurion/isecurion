@@ -20,6 +20,8 @@ import {
   usaPenetrationTesting,
   ukPenetrationTesting,
   marketScoSebi,
+  penetrationTestingVaptServicesAustralia,
+  penetrationTestingVaptServicesGcc,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -139,4 +141,15 @@ export const ukPenetrationTestingEndpoint: Endpoint = {
   path: '/penetration-testing-vapt-services-uk',
   method: 'post',
   handler: ukPenetrationTesting,
+}
+
+export const penetrationTestingVaptServicesAustraliaEndpoint: Endpoint = {
+  path: '/penetration-testing-vapt-services-australia',
+  method: 'post',
+  handler: penetrationTestingVaptServicesAustralia,
+}
+export const penetrationTestingVaptServicesGccEndpoint: Endpoint = {
+  path: '/penetration-testing-vapt-services-gcc',
+  method: 'post',
+  handler: penetrationTestingVaptServicesGcc,
 }

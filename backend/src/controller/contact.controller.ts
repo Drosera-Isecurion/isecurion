@@ -156,15 +156,24 @@ interface MarketScoSebi {
   turnstileToken: string
 }
 
-interface ContactFormData {
+interface VaptServicesAustralia {
   email: string
-  companyname?: string
+  companyname: string
   phonenumber: string
   testing: string
   need: string
   territory: string
   turnstileToken: string
-  consent: boolean
+}
+interface VaptServicesGcc {
+  workEmail: string
+  company: string
+  phone: string
+  country: string
+  sector?: string
+  testReason: string
+  testingType: string
+  turnstileToken: string
 }
 
 function containsHTML(value: string): boolean {
@@ -2055,12 +2064,10 @@ export async function penetrationTestingVaptServicesAustralia(request: PayloadRe
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const { email, companyname, phonenumber, testing, country, turnstileToken } = body as Record<
-      string,
-      unknown
-    >
+    const { email, companyname, phonenumber, testing, need, territory, turnstileToken } =
+      body as Record<string, unknown>
 
-    if (!email || !phonenumber || !testing) {
+    if (!email || !phonenumber || !phonenumber || !testing || !testing || !need) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
@@ -2069,7 +2076,8 @@ export async function penetrationTestingVaptServicesAustralia(request: PayloadRe
       typeof companyname !== 'string' ||
       typeof phonenumber !== 'string' ||
       typeof testing !== 'string' ||
-      typeof country !== 'string' ||
+      typeof need !== 'string' ||
+      typeof territory !== 'string' ||
       typeof turnstileToken !== 'string'
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
@@ -2100,24 +2108,137 @@ export async function penetrationTestingVaptServicesAustralia(request: PayloadRe
       )
     }
 
-    const validatedData: Ukpenetrationtesting = {
+    const validatedData: VaptServicesAustralia = {
       email,
       companyname,
       phonenumber,
       testing,
-      country,
+      need,
+      territory,
       turnstileToken,
     }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: 'Penetration Testing Vapt services uk',
+      subject: 'Penetration Testing VAPT Services Australia',
       fields: {
         Email: validatedData.email,
         Company: validatedData.companyname,
         PhoneNumber: validatedData.phonenumber,
         'Type of Testing': validatedData.testing,
-        Country: validatedData.country || 'Not provided',
+        'Test Reason': validatedData.need,
+        Territory: validatedData.territory,
+      },
+    })
+
+    return Response.json(
+      {
+        success: true,
+        message: 'Your message has been sent successfully.',
+      },
+      { status: 200 },
+    )
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ success: false, message: 'Invalid request body.' }, { status: 400 })
+    }
+
+    console.error('Contact form submission failed:', error)
+
+    return Response.json(
+      {
+        success: false,
+        message: 'Unable to send your message. Please try again later.',
+      },
+      { status: 500 },
+    )
+  }
+}
+
+export async function penetrationTestingVaptServicesGcc(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object') {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { workEmail, company, phone, country, sector, testReason, testingType, turnstileToken } =
+      body as Record<string, unknown>
+
+    if (
+      !workEmail ||
+      !company ||
+      !phone ||
+      !country ||
+      !testReason ||
+      !testingType ||
+      !turnstileToken
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    // Type validation
+    if (
+      typeof workEmail !== 'string' ||
+      typeof company !== 'string' ||
+      typeof phone !== 'string' ||
+      typeof country !== 'string' ||
+      typeof testReason !== 'string' ||
+      typeof testingType !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      (sector !== undefined && typeof sector !== 'string')
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(workEmail)) {
+      return Response.json({ message: 'Invalid email address' }, { status: 400 })
+    }
+
+    if (!turnstileToken.trim()) {
+      return Response.json(
+        { success: false, message: 'Please complete CAPTCHA verification.' },
+        { status: 400 },
+      )
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken)
+
+    if (!isVerified) {
+      return Response.json(
+        {
+          success: false,
+          message: 'CAPTCHA verification failed. Please try again.',
+        },
+        { status: 400 },
+      )
+    }
+
+    const validatedData: VaptServicesGcc = {
+      workEmail,
+      company,
+      phone,
+      country,
+      sector,
+      testReason,
+      testingType,
+      turnstileToken,
+    }
+
+    await sendContactEmail({
+      email: validatedData.workEmail,
+      subject: 'Penetration Testing VAPT Services Gcc',
+      fields: {
+        Email: validatedData.workEmail,
+        Company: validatedData.company,
+        PhoneNumber: validatedData.phone,
+        Country: validatedData.country,
+        Sector: validatedData.sector || 'Not specified',
+        'Test Reason': validatedData.testReason,
+        'Type of Testing': validatedData.testingType,
       },
     })
 

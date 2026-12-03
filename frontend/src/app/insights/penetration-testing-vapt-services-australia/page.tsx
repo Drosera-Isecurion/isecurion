@@ -6,10 +6,7 @@ import InsightCTA from "../../../components/ui/InsightCTA";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import {
-  penetrationTestingServiceUk,
-  penetrationTestingVaptServicesAustralia,
-} from "../../../services/api/contact";
+import { penetrationTestingVaptServicesAustralia } from "../../../services/api/contact";
 
 interface ContactFormData {
   email: string;
@@ -365,7 +362,7 @@ const faqs = [
 const getFieldClassName = (hasError: boolean) =>
   `${fieldClassName} ${hasError ? "!border-red-500" : ""}`;
 const fieldClassName =
-  "h-12 w-full rounded-[10px] border border-[#29292C] bg-[#090708] px-2.5 text-xs text-white outline-none placeholder:text-[#858585] focus:border-[#527FC5]";
+  "h-12 w-full rounded-[10px] border border-[#29292C] bg-[#090708] px-2.5 text-[13px] font-normal text-white outline-none placeholder:text-[#D1D1D1] focus:border-[#527FC5]";
 
 function page() {
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -377,7 +374,7 @@ function page() {
     reset,
     register,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   // this is the api calling
   const submit = async (data: ContactFormData) => {
@@ -562,7 +559,7 @@ function page() {
                     htmlFor="company-name"
                     className="mb-1.5 block text-[12px] text-[#E1E4EA] sm:text-[13px] 2xl:text-[15px]"
                   >
-                    Company Name
+                    Company Name <span className="text-red-500">*</span>
                   </label>
 
                   <input
@@ -570,9 +567,21 @@ function page() {
                     type="text"
                     placeholder="Company name"
                     autoComplete="organization"
-                    className={fieldClassName}
-                    {...register("companyname")}
+                    className={getFieldClassName(!!errors.companyname)}
+                    {...register("companyname", {
+                      required: "Company name is required",
+                      pattern: {
+                        value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                        message: "Please enter a valid company name",
+                      },
+                    })}
                   />
+
+                  {errors.companyname && (
+                    <p className="mt-1 text-xs text-red-500">
+                      {errors.companyname.message}
+                    </p>
+                  )}
                 </div>
 
                 {/* Phone / WhatsApp number */}
@@ -593,6 +602,14 @@ function page() {
                     className={getFieldClassName(!!errors.phonenumber)}
                     {...register("phonenumber", {
                       required: "Phone number is required",
+                      pattern: {
+                        value: /^[0-9]+$/,
+                        message: "Only numbers are allowed",
+                      },
+                      minLength: {
+                        value: 7,
+                        message: "Enter a valid phone number",
+                      },
                     })}
                   />
 
@@ -818,9 +835,19 @@ function page() {
               {/* Submit */}
               <button
                 type="submit"
-                className="mt-8 flex h-14 w-full items-center justify-center rounded-md border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[13px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition hover:brightness-110 sm:text-[15px] 2xl:text-[18px]"
+                disabled={loading}
+                className={`mt-8 flex h-14 w-full items-center justify-center rounded-md border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[13px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70 sm:text-[15px] 2xl:text-[18px]`}
               >
-                Request a Scoping Call <span className="ml-1.5">→</span>
+                {loading ? (
+                  <>
+                    <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                    Submitting...
+                  </>
+                ) : (
+                  <>
+                    Request a Scoping Call <span className="ml-1.5">→</span>
+                  </>
+                )}
               </button>
             </form>
           </div>
