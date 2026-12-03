@@ -727,12 +727,15 @@ function PenetrationTestingUK() {
               </p>
             </div>
             <div className="flex gap-3 mt-8">
-              <button className="text-[15px] font-medium flex items-center gap-2 py-3 px-4 rounded-lg  cursor-pointer bg-[#FFFFFF] text-[#31435C]">
+              <Link
+                href="/company/contact"
+                className="text-[15px] font-medium flex items-center gap-2 py-3 px-4 rounded-lg  cursor-pointer bg-[#FFFFFF] text-[#31435C]"
+              >
                 Request a scoping call{" "}
                 <span>
                   <Icon icon="akar-icons:arrow-right" />
                 </span>
-              </button>
+              </Link>
               <button className="text-[15px] font-medium  py-3 px-4 rounded-lg  cursor-pointer  text-[#FFFFFF] border border-[#FFFFFF29]">
                 See Country Notes
               </button>
