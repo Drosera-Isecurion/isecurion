@@ -4,8 +4,8 @@ export const Media: CollectionConfig = {
   slug: 'media',
 
   admin: {
-    useAsTitle: 'filename',
-    defaultColumns: ['alt', 'filename', 'mimeType'],
+    useAsTitle: 'filePath',
+    defaultColumns: ['filePath'],
   },
 
   access: {
@@ -15,48 +15,16 @@ export const Media: CollectionConfig = {
     delete: ({ req }) => Boolean(req.user),
   },
 
-  upload: {
-    staticDir: 'media',
-    mimeTypes: ['image/*'],
-    
-  },
-
-    hooks: {
-    beforeValidate: [
-      async ({ data, req, originalDoc }) => {
-        if (!data?.filename) return data
-
-        const existingMedia = await req.payload.find({
-          collection: 'media',
-          where: {
-            filename: {
-              equals: data.filename,
-            },
-          },
-          limit: 1,
-          depth: 0,
-          overrideAccess: true,
-        })
-
-        const duplicate = existingMedia.docs.find(
-          (media) => media.id !== originalDoc?.id,
-        )
-
-        if (duplicate) {
-          throw new Error(
-            `An image with filename "${data.filename}" already exists.`,
-          )
-        }
-
-        return data
-      },
-    ],
-  },
-
-  fields : [
+  fields: [
     {
-      name: 'alt',
+      name: 'filePath',
       type: 'text',
-    }
-  ]
+      required: true,
+      label: 'File Path',
+      admin: {
+        description:
+          'Enter a path such as frontend/src/assets/casestudies/image.png.',
+      },
+    },
+  ],
 }

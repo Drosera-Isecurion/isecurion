@@ -1,13 +1,11 @@
 "use client";
 import { Icon } from "@iconify/react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { toast } from "react-toastify";
 import { getBlogs } from "../../services/api/blog";
 import { useEffect, useState } from "react";
 import hero from "../../assets/casestudies/Hero.svg";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+import { MediaImage } from "../../components/MediaImage";
 
 const filter = [
   "Blog",
@@ -179,14 +177,10 @@ function Blog() {
                     return (
                       <div key={index} className={`flex gap-10  `}>
                         <div className="w-[150px] overflow-hidden rounded-lg">
-                          {item.featuredImage?.imageData && (
-                            <Image
-                              src={item.featuredImage.imageData}
-                              alt={
-                                item.featuredImage.alt ||
-                                item.title ||
-                                "Blog image"
-                              }
+                          {item.featuredImage?.filePath && (
+                            <MediaImage
+                              filePath={item.featuredImage.filePath}
+                              alt={item.title || "Blog image"}
                               width={150}
                               height={100}
                               style={{ width: "100%", height: "auto" }}
@@ -255,14 +249,10 @@ function Blog() {
                       className="flex flex-col md:flex-row gap-10 p-5 rounded-lg border border-[#0A2D5C]"
                     >
                       <div className="flex-1 overflow-hidden rounded-lg">
-                        {item.featuredImage?.imageData && (
-                          <Image
-                            src={item.featuredImage.imageData}
-                            alt={
-                              item.featuredImage.alt ||
-                              item.title ||
-                              "Blog image"
-                            }
+                        {item.featuredImage?.filePath && (
+                          <MediaImage
+                            filePath={item.featuredImage.filePath}
+                            alt={item.title || "Blog image"}
                             width={150}
                             height={100}
                             style={{ width: "100%", height: "auto" }}
