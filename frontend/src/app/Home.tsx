@@ -605,7 +605,7 @@ export default function Home() {
             </p>
 
             <WordReveal
-              text="CREST Member & CERT-In Empanelled VAPT Company - ISECURION"
+              text="CREST Member & CERT-In Empanelled Cybersecurity Firm - ISECURION"
               className="mx-auto max-w-[840px] bg-linear-to-r from-[#E5ECF7] via-[#8FB1F4] to-[#86D7E2] bg-clip-text font-bold text-transparent lg:mx-0"
             ></WordReveal>
 
@@ -613,12 +613,12 @@ export default function Home() {
               className="mx-auto max-w-2xl text-sm sm:text-base lg:mx-0 lg:text-[17px] font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#ACAFEE] animate-hero-reveal"
               style={{ animationDelay: "650ms" }}
             >
-              ISECURION is a CERT-In empanelled and ISO 27001:2022 certified
-              information security consulting company and a CREST Member,
-              accredited for Penetration Testing. We are fully compliant with
-              India's Digital Personal Data Protection (DPDP) Act, 2023,
-              providing outstanding service quality, innovation and research in
-              the field of Information Security and Consultancy.
+              ISECURION is a CERT-In empanelled, ISO 27001:2022 certified cybersecurity solutions 
+              provider and a CREST Member accredited for Penetration Testing. We leverage Agentic 
+              AI for autonomous security testing, intelligent attack-path discovery, and advanced 
+              threat simulation. Our expertise spans comprehensive security assessments, Vulnerability 
+              Assessment and Penetration Testing (VAPT), vulnerability research, and offensive security, 
+              helping organizations identify and mitigate evolving cyber threats.
             </p>
           </div>
 
