@@ -97,7 +97,15 @@ export const insights: Record<string, InsightEntry> = {
     publishedTime: "2026-11-17T00:00:00+05:30",
     modifiedTime: "2026-11-17T00:00:00+05:30",
     section: "Cybersecurity Insights",
-    tags: ["MCP Security", "Model Context Protocol", "Penetration Testing", "AI Agent Security", "India", "CERT-In", "DPDP"],
+    tags: [
+      "MCP Security",
+      "Model Context Protocol",
+      "Penetration Testing",
+      "AI Agent Security",
+      "India",
+      "CERT-In",
+      "DPDP",
+    ],
   },
   "penetration-testing-vapt-services-usa": {
     title: "Penetration Testing USA | CREST-Accredited Company | VAPT Services",
@@ -171,7 +179,60 @@ export const insights: Record<string, InsightEntry> = {
     hreflang: ["en-us"],
     publishedTime: "2026-11-11T00:00:00+05:30",
     section: "Cybersecurity Insights",
-    tags: ["Penetration Testing", "CREST Accredited", "United States", "SOC 2", "HIPAA", "PCI DSS", "GLBA", "NYDFS"],
+    tags: [
+      "Penetration Testing",
+      "CREST Accredited",
+      "United States",
+      "SOC 2",
+      "HIPAA",
+      "PCI DSS",
+      "GLBA",
+      "NYDFS",
+    ],
+  },
+  "penetration-testing-vapt-services-gcc": {
+    title: "Penetration Testing GCC | VAPT Services",
+    description:
+      "Penetration testing and vulnerability assessment services across the GCC region. ISECURION delivers human-led, AI-assisted security testing for web applications, APIs, mobile applications, cloud infrastructure and networks, helping organizations strengthen security and meet regulatory requirements.",
+    keywords: [
+      "penetration testing GCC",
+      "penetration testing services GCC",
+      "VAPT services GCC",
+      "vulnerability assessment GCC",
+      "penetration testing UAE",
+      "penetration testing Saudi Arabia",
+      "penetration testing Qatar",
+      "penetration testing Bahrain",
+      "penetration testing Kuwait",
+      "penetration testing Oman",
+      "CREST accredited penetration testing",
+      "web application penetration testing GCC",
+      "API penetration testing GCC",
+      "mobile application penetration testing GCC",
+      "cloud penetration testing GCC",
+      "network penetration testing GCC",
+      "red team assessment GCC",
+      "cybersecurity assessment GCC",
+      "ISECURION penetration testing",
+      "ISECURION",
+    ],
+    ogTitle: "Penetration Testing GCC | VAPT Services - ISECURION",
+    ogLocale: "en",
+    ogSiteName: "ISECURION - CERT-In Empanelled Cybersecurity Firm",
+    author: "ISECURION Technology & Consulting Pvt. Ltd.",
+    language: "en",
+    geoRegion: "GCC",
+    geoPlacename: "Gulf Cooperation Council",
+    hreflang: ["en"],
+    section: "Cybersecurity Insights",
+    tags: [
+      "Penetration Testing",
+      "VAPT",
+      "GCC",
+      "UAE",
+      "Saudi Arabia",
+      "Cybersecurity",
+    ],
   },
   "penetration-testing-vapt-services-uk": {
     title: "Penetration Testing USA | CREST-Accredited Company | VAPT Services",
@@ -325,6 +386,9 @@ export const insights: Record<string, InsightEntry> = {
 
 export function getInsight(slug: string): InsightEntry {
   const i = insights[slug];
-  if (!i) throw new Error(`Unknown insight slug "${slug}". Add it to lib/seo/insights.ts`);
+  if (!i)
+    throw new Error(
+      `Unknown insight slug "${slug}". Add it to lib/seo/insights.ts`,
+    );
   return i;
 }

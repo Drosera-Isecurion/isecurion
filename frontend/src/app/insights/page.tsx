@@ -7,6 +7,7 @@ import mcpserver from "../../assets/insights/mcp-server-penetration-testing-indi
 import penetrationtestingusa from "../../assets/insights/penetration-testing-services-usa.jpg";
 import penetrationtestinguk from "../../assets/insights/penetration-testing-services-uk.jpg";
 import penetrationtestinggcc from "../../assets/insights/penetration-testing-services-gcc.jpg";
+import penetrationtestingaustralia from "../../assets/insights/penetration-testing-services-australia.jpg";
 
 const insights = [
   {
@@ -36,14 +37,23 @@ const insights = [
       "CREST-accredited penetration testing for UK firms that must satisfy regulators, auditors and enterprise customers. ISECURION tests web applications, APIs, mobile apps, cloud estates and networks, with hands-on testers supported by tooling and AI, and gives engineers findings they can reproduce and fix.",
     url: "/penetration-testing-vapt-services-uk",
   },
-  // {
-  //   img: penetrationtestinggcc,
-  //   datePublished: "November 11, 2026",
-  //   title: "Penetration Testing Services in the GCC: Scoped Country by Country",
-  //   description:
-  //     "CREST-accredited penetration testing for organisations in Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Oman, scoped one country at a time. Covers which regulator applies, whether a provider may deliver from outside the country, where test data is allowed to live, and how ISECURION tests applications, APIs, cloud and networks to the standard your regulator and customers expect.",
-  //   url: "penetration-testing-vapt-services-gcc",
-  // },
+  {
+    img: penetrationtestinggcc,
+    datePublished: "November 11, 2026",
+    title: "Penetration Testing Services in the GCC: Scoped Country by Country",
+    description:
+      "CREST-accredited penetration testing for organisations in Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Oman, scoped one country at a time. Covers which regulator applies, whether a provider may deliver from outside the country, where test data is allowed to live, and how ISECURION tests applications, APIs, cloud and networks to the standard your regulator and customers expect.",
+    url: "penetration-testing-vapt-services-gcc",
+  },
+  {
+    img: penetrationtestingaustralia,
+    datePublished: "November 10, 2026",
+    title:
+      "Penetration Testing Services in Australia: CREST-Accredited, Human-Led and Regulator-Ready",
+    description:
+      "CREST-accredited testing for Australian organisations answering to APRA, the SOCI Act, the Privacy Act and demanding customers. ISECURION tests web applications, APIs, mobile apps, cloud estates and networks, with hands-on consultants and results written for risk, audit and engineering teams.",
+    url: "penetration-testing-vapt-services-australia",
+  },
 ];
 const blogPost = [
   {
