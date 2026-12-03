@@ -16,12 +16,12 @@ export const Media: CollectionConfig = {
   },
 
   upload: {
-    staticDir: 'media',
+    staticDir: '/var/lib/isecurion/payload-media',
     mimeTypes: ['image/*'],
-    
+
   },
 
-    hooks: {
+  hooks: {
     beforeValidate: [
       async ({ data, req, originalDoc }) => {
         if (!data?.filename) return data
@@ -53,7 +53,7 @@ export const Media: CollectionConfig = {
     ],
   },
 
-  fields : [
+  fields: [
     {
       name: 'alt',
       type: 'text',
