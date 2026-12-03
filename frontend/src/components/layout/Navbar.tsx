@@ -336,11 +336,11 @@ const company = [
         description: "Who we are and our cybersecurity mission",
         link: "/company/about",
       },
-      {
-        name: "Careers",
-        description: "Build a safer digital future with us",
-        link: "/careers",
-      },
+      // {
+      //   name: "Careers",
+      //   description: "Build a safer digital future with us",
+      //   link: "/careers",
+      // },
     ],
   },
   {
@@ -351,12 +351,11 @@ const company = [
         description: "Cybersecurity insights and research",
         link: "/insights",
       },
-      // {
-      //   name: "Case Studies",
-      //   description: "Real-world security challenges and outcomes",
-      //   link: "/case-studies",
-      // },
-
+      {
+        name: "Case Studies",
+        description: "Real-world security challenges and outcomes",
+        link: "/case-studies",
+      },
       {
         name: "Contact Us",
         description: "Connect with our cybersecurity experts",
