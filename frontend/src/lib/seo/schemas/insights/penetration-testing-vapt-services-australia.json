@@ -1,0 +1,333 @@
+[
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://isecurion.com/#organization",
+        "name": "ISECURION",
+        "legalName": "ISECURION Technology & Consulting Pvt. Ltd.",
+        "url": "https://isecurion.com",
+        "logo": "https://isecurion.com/images/isecurion1.png",
+        "email": "info@isecurion.com",
+        "telephone": "+91-8861201570",
+        "description": "CREST accredited company for penetration testing, offering VAPT, product security, AI and MCP security testing, vCISO and compliance services to organisations in Singapore, India, Australia and the wider Asia-Pacific region.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd",
+          "addressLocality": "Thalaghattapura, Bengaluru",
+          "addressRegion": "Karnataka",
+          "postalCode": "560109",
+          "addressCountry": "IN"
+        },
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Singapore"
+          },
+          {
+            "@type": "Place",
+            "name": "Marina Bay"
+          },
+          {
+            "@type": "Place",
+            "name": "Raffles Place"
+          },
+          {
+            "@type": "Place",
+            "name": "Shenton Way"
+          },
+          {
+            "@type": "Place",
+            "name": "one-north"
+          },
+          {
+            "@type": "Place",
+            "name": "Jurong"
+          },
+          {
+            "@type": "Place",
+            "name": "Changi Business Park"
+          },
+          {
+            "@type": "Place",
+            "name": "Tampines"
+          }
+        ],
+        "knowsAbout": [
+          "Penetration Testing",
+          "VAPT",
+          "CREST Accredited Penetration Testing",
+          "MAS Technology Risk Management",
+          "Cybersecurity Act Singapore",
+          "PDPA",
+          "PCI DSS",
+          "API Security Testing",
+          "Cloud Security Assessment",
+          "AI Application Security",
+          "MCP Server Security",
+          "Product Security",
+          "ISO 27001",
+          "SOC 2",
+          "vCISO",
+          "OWASP Top 10",
+          "NIST SP 800-115",
+          "PTES",
+          "Active Directory Security",
+          "Kubernetes Security",
+          "Secure Code Review",
+          "Red Team Assessment"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/isecurion"
+        ]
+      },
+      {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://isecurion.com/insights/penetration-testing-vapt-services-australia"
+  },
+  "headline": "Penetration Testing Services in Australia: CREST-Accredited, Human-Led and Regulator-Ready",
+  "description": "Penetration testing services for Australian organisations from ISECURION, a CREST-accredited company for penetration testing. Human-led, AI-assisted web, API, mobile, cloud and infrastructure testing that supports APRA CPS 234 and CPS 230, SOCI Act, Privacy Act, Essential Eight and customer assurance requirements.",
+  "datePublished": "2026-11-11",
+  "dateModified": "2026-11-11",
+  "author": {
+    "@id": "https://isecurion.com/#organization"
+  },
+  "publisher": {
+    "@id": "https://isecurion.com/#organization"
+  },
+  "image": "https://isecurion.com/images/isecurion1.png",
+  "keywords": "penetration testing Australia, penetration testing services Australia, CREST accredited penetration testing Australia, CREST accredited company Australia, VAPT services Australia, vulnerability assessment and penetration testing Australia, pen testing company Australia, pen test services Sydney, penetration testing Sydney, penetration testing Melbourne, penetration testing Brisbane, penetration testing Perth, penetration testing Adelaide, penetration testing Canberra, web application penetration testing Australia, API penetration testing Australia, mobile app penetration testing Australia, cloud penetration testing Australia, network penetration testing Australia, red team assessment Australia, social engineering testing Australia, AI penetration testing Australia, AI assisted penetration testing, LLM security testing Australia, MCP server security testing, APRA CPS 234 penetration testing, CPS 234 information security testing, CPS 230 operational resilience testing, APRA regulated entity cybersecurity, SOCI Act penetration testing, critical infrastructure risk management program testing, Privacy Act APP 11 security testing, Notifiable Data Breaches preparation, ransomware payment reporting Australia, Essential Eight penetration testing, ASD Essentials assessment, IRAP readiness testing, ISO 27001 penetration testing Australia, SOC 2 penetration testing Australia, penetration testing for banks Australia, penetration testing for superannuation funds, penetration testing for insurers Australia, penetration testing for fintech Australia, penetration testing for healthcare Australia, penetration testing for SaaS Australia, penetration testing for utilities and energy Australia, penetration testing for universities Australia, penetration testing cost Australia, penetration test report Australia, white label penetration testing Australia, penetration testing for MSPs Australia, ISECURION Australia, ISECURION penetration testing, CERT-In empanelled penetration testing, ISO 27001 certified penetration testing company",
+  "about": [
+    "Penetration testing",
+    "CREST accreditation",
+    "APRA CPS 234",
+    "SOCI Act",
+    "Privacy Act",
+    "Essential Eight"
+  ],
+  "inLanguage": "en-AU"
+},
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://isecurion.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Insights",
+      "item": "https://isecurion.com/insights"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Australia Penetration Testing",
+      "item": "https://isecurion.com/insights/penetration-testing-vapt-services-australia"
+    }
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Penetration Testing and VAPT Services in Australia",
+  "serviceType": "Penetration testing",
+  "provider": {
+    "@id": "https://isecurion.com/#organization"
+  },
+  "areaServed": [
+    {
+      "@type": "Country",
+      "name": "Australia"
+    },
+    {
+      "@type": "City",
+      "name": "Sydney"
+    },
+    {
+      "@type": "City",
+      "name": "Melbourne"
+    },
+    {
+      "@type": "City",
+      "name": "Brisbane"
+    },
+    {
+      "@type": "City",
+      "name": "Perth"
+    },
+    {
+      "@type": "City",
+      "name": "Adelaide"
+    },
+    {
+      "@type": "City",
+      "name": "Canberra"
+    },
+    {
+      "@type": "City",
+      "name": "Gold Coast"
+    },
+    {
+      "@type": "City",
+      "name": "Newcastle"
+    },
+    {
+      "@type": "City",
+      "name": "Hobart"
+    },
+    {
+      "@type": "City",
+      "name": "Darwin"
+    }
+  ],
+  "description": "Penetration testing services for Australian organisations from ISECURION, a CREST-accredited company for penetration testing. Human-led, AI-assisted web, API, mobile, cloud and infrastructure testing that supports APRA CPS 234 and CPS 230, SOCI Act, Privacy Act, Essential Eight and customer assurance requirements.",
+  "url": "https://isecurion.com/insights/penetration-testing-vapt-services-australia",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Penetration testing services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Web application and API penetration testing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Mobile application penetration testing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Cloud security testing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Internal and external network penetration testing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Red team assessment"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "AI and MCP security testing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "APRA CPS 234 control testing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Retesting and remediation validation"
+        }
+      }
+    ]
+  }
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is penetration testing mandatory in Australia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Australia has no blanket rule that every organisation must be penetration tested, yet several regimes make it difficult to avoid. APRA CPS 234 expects regulated entities to test the effectiveness of their information security controls through a systematic testing programme. Critical infrastructure operators must maintain a risk management programme under the SOCI Act, the Privacy Act expects reasonable steps to protect personal information, and customers and insurers increasingly ask for test reports. Confirm which apply to you with your advisers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does APRA CPS 234 expect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CPS 234 makes the board responsible for information security, expects capability proportionate to the threats you face, requires controls to be tested for effectiveness by suitably independent specialists, and extends to third parties that hold your information. It also requires notifying APRA within 72 hours of a material information security incident and within 10 business days of becoming aware of a material control weakness."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does CPS 230 affect penetration testing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CPS 230 deals with operational risk management and resilience, including critical operations, tolerance levels and material service providers, and it took effect on 1 July 2025. It does not name penetration testing, but testing evidence helps show that technology supporting critical operations can withstand attack. Service providers feel it through contract requirements from their APRA-regulated customers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is happening with the Essential Eight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ASD has introduced ASD Essentials, a risk-based framework that evolves the Essential Eight, and reportedly it keeps both on its website during a transition with no mandatory changeover date set. Essential Eight maturity ratings do not convert to Essentials ratings, so organisations will need to be reassessed. Penetration testing complements either model by showing whether controls hold up against a real attacker. Check ASD's current guidance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do we have to report a ransomware payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under the Cyber Security Act 2024, businesses with annual turnover above A$3 million and entities responsible for critical infrastructure assets must report a ransomware or cyber extortion payment to the Australian Signals Directorate within 72 hours of making the payment or becoming aware that one was made. The obligation has applied since 30 May 2025, and there is no minimum payment threshold."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Notifiable Data Breaches scheme require?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you suspect an eligible data breach you must assess it within 30 days, and if it is likely to cause serious harm you must notify the Information Commissioner and affected individuals as soon as practicable. A draft Privacy Amendment (Personal Data Protection) Bill 2026 proposes a 72-hour deadline for notifying the Commissioner, but it is a draft, so check its status."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between CREST and IRAP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CREST looks at the testing company: its method, its handling of client data and its people. IRAP looks at a system: ASD-endorsed assessors check cloud and government environments against the Information Security Manual. They answer different questions. When a government customer needs IRAP, raise it at scoping and we will confirm what testing support we can give."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an India-based team test Australian systems?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Frequently, though it depends on the contract and on how the data is classified, and some government or regulated work limits offshore access. Our team works from Bengaluru, about 4.5 to 5.5 hours behind eastern Australia, and books calls within your day. We record data location, access method and personnel terms before testing and will tell you directly if a contract does not allow offshore delivery."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What affects the duration and cost of a test?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typical application and API tests run two to three weeks from start to final report, with bigger estates taking longer. The price depends on the number of applications, user roles, APIs, hosts or cloud accounts, how deep you want to go and whether a retest is included. After a short scoping call we send a quote, and a yearly programme works out cheaper per test than separate projects."
+      }
+    }
+  ]
+}
+]
