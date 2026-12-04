@@ -873,9 +873,8 @@ function Page() {
                 {/* Company Name */}
                 <div className="min-w-0">
                   <label htmlFor="company-name" className={labelClassName}>
-                    Company Name <span className="text-red-400">*</span>
+                    Company Name
                   </label>
-
                   <input
                     id="company-name"
                     type="text"
@@ -883,14 +882,12 @@ function Page() {
                     autoComplete="organization"
                     className={getFieldClassName(!!errors.companyname)}
                     {...register("companyname", {
-                      required: "Company name is required",
                       pattern: {
                         value: /^[a-zA-Z0-9\s&.,'-]+$/,
                         message: "Please enter a valid company name",
                       },
                     })}
                   />
-
                   {errors.companyname && (
                     <p className="mt-1 text-xs text-red-500">
                       {errors.companyname.message}

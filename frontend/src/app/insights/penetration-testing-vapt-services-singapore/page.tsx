@@ -1067,18 +1067,18 @@ function Page() {
             </div>
 
             <div className="flex flex-wrap gap-2">
-              <a
-                href="#quote-form"
+              <Link
+                href="/company/contact"
                 className="inline-flex min-h-9 items-center rounded-[10px] bg-white px-4 py-3 text-[12px] font-medium text-[#31435C] transition hover:bg-[#DCE8F7] sm:text-[14px] 2xl:text-[15px]"
               >
                 Request a scoping call <span className="ml-1">→</span>
-              </a>
-              <a
-                href="#related-services"
+              </Link>
+              <Link
+                href="/services/vulnerability-assessment-penetration-testing"
                 className="inline-flex min-h-9 items-center rounded-[10px] border border-white/15 px-4 py-3 text-[12px] font-medium text-white transition hover:bg-white/10 sm:text-[14px] 2xl:text-[15px]"
               >
                 Explore VAPT services
-              </a>
+              </Link>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">

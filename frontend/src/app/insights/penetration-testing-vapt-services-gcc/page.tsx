@@ -17,6 +17,7 @@ import FAQSection from "../../../components/sections/FAQSection";
 import { toast } from "react-toastify";
 import { penetrationTestingVaptServicesGcc } from "../../../services/api/contact";
 import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
+import InsightCTA from "../../../components/ui/InsightCTA";
 
 function MobileLabel({ children }: { children: string }) {
   return (
@@ -274,7 +275,7 @@ const fourLevelsOfTesting = [
     number: "03",
     title: "Adversary simulation",
     description:
-      "Goal-driven red team exercises that test detection and response, for firms with a strong baseline.",
+      (<>Goal-driven <Link href="/services/red-team-assessment" className="text-[#0F66EA] underline">red team exercises</Link> that test detection and response, for firms with a strong baseline.</>),
   },
   {
     number: "04",
@@ -736,9 +737,9 @@ function PenetrationTestingUK() {
                   <Icon icon="akar-icons:arrow-right" />
                 </span>
               </Link>
-              <button className="text-[15px] font-medium  py-3 px-4 rounded-lg  cursor-pointer  text-[#FFFFFF] border border-[#FFFFFF29]">
+              <Link href="#country-notes" className="text-[15px] font-medium  py-3 px-4 rounded-lg  cursor-pointer  text-[#FFFFFF] border border-[#FFFFFF29]">
                 See Country Notes
-              </button>
+              </Link>
             </div>
             <div className="flex gap-3 mt-8">
               <h3 className="text-sm font-bold whitespace-nowrap text-[#9AA6CB]">
@@ -1290,7 +1291,7 @@ function PenetrationTestingUK() {
       </section>
 
       {/* GCC COUNTRY NOTES SECTION */}
-      <section className="w-full bg-[#060B17] py-12 sm:py-14 lg:py-[64px]">
+      <section id="country-notes" className="w-full bg-[#060B17] py-12 sm:py-14 lg:py-[64px]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[27px]">
           {/* SECTION HEADER */}
           <div className="mb-8 sm:mb-10 lg:mb-[46px]">
@@ -1568,19 +1569,16 @@ function PenetrationTestingUK() {
                 Responding to an incident?
               </strong>{" "}
               Call our{" "}
-              <a
-                href=""
-                className="text-[#3979E8] transition-colors hover:text-[#6FA0FF]"
-              >
-                DFIR and incident response specialists
-              </a>
+
+              DFIR and incident response specialists
+
               , or ask about{" "}
-              <a
-                href=""
+              <Link
+                href="/services/managed-security-services"
                 className="text-[#3979E8] transition-colors hover:text-[#6FA0FF]"
               >
                 24/7 managed monitoring
-              </a>
+              </Link>
               .
             </p>
           </div>
@@ -1799,17 +1797,17 @@ function PenetrationTestingUK() {
                 Hold the licence but need testing capacity?
               </h3>
               <p className="mt-2 text-[15px] font-normal text-center text-[#D1D1D1]">
-                If you are a licensed Gulf security firm or systems integrator, 
-                our Bengaluru team can supply testers and reporting behind your brand, 
+                If you are a licensed Gulf security firm or systems integrator,
+                our Bengaluru team can supply testers and reporting behind your brand,
                 within the limits of your licence and your customer contracts.
               </p>
               <Link href="/company/contact">
-              <button className="mt-2 flex gap-2 items-center px-4 py-2.5 rounded-[10px] bg-[#FFFFFF] cursor-pointer">
-                Discuss a Partnership{" "}
-                <span className="flex">
-                  <Icon icon="akar-icons:arrow-right" />
-                </span>
-              </button>
+                <button className="mt-2 flex gap-2 items-center px-4 py-2.5 rounded-[10px] bg-[#FFFFFF] cursor-pointer">
+                  Discuss a Partnership{" "}
+                  <span className="flex">
+                    <Icon icon="akar-icons:arrow-right" />
+                  </span>
+                </button>
               </Link>
             </div>
           </div>
@@ -1822,6 +1820,34 @@ function PenetrationTestingUK() {
         title="Frequently Asked Questions: Penetration Testing in the GCC"
         faqs={faqs}
       />
+
+      <InsightCTA
+        heading="Get a Country-Specific Penetration Test Plan for the Gulf"
+        paragraph="Share your country, sector and regulator. We will first confirm whether and how we can deliver, then propose a scope. ISECURION is CREST accredited, CERT-In empanelled and ISO 27001:2022 certified."
+        buttons={[
+          {
+            href: "/company/contact",
+            content: (
+              <>
+                Request a Scoping Call
+                <Icon icon="ep:right" width={20} aria-hidden="true" />
+              </>
+            ),
+          },
+          {
+            href: "/services/vulnerability-assessment-penetration-testing",
+            content: "Explore VAPT services",
+            className:
+              "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
+          },
+          {
+            href: "/company/contact",
+            content: "Request a Sample Report",
+            className:
+              "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
+          },
+        ]}
+      ></InsightCTA>
     </div>
   );
 }
