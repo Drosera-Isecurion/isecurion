@@ -8,7 +8,7 @@ import hero from "../../assets/casestudies/Hero.svg";
 import client1 from "../../assets/casestudies/client1.png";
 import client2 from "../../assets/casestudies/client2.png";
 import client3 from "../../assets/casestudies/client3.png";
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+import { MediaImage } from "../../components/MediaImage";
 
 const filters = [
   "All",
@@ -127,7 +127,7 @@ function CaseStudies() {
             </div>
           </div>
           {/* cards  */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mt-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
             {isLoading ? (
               <div
                 className="col-span-full flex flex-col items-center justify-center gap-4 py-16 text-[#D1D1D1]"
@@ -147,12 +147,12 @@ function CaseStudies() {
                 >
                   {/* Featured Image */}
                   <div className="relative w-full h-[300px] aspect-[4/3] overflow-hidden">
-                    {item.featuredImage?.url && (
-                      <Image
-                        src={`${API_URL}${item.featuredImage.url}`}
+                    {item.featuredImage?.filePath && (
+                      <MediaImage
+                        filePath={item.featuredImage.filePath}
                         width={500}
                         height={300}
-                        alt={item.featuredImage.alt || item.title}
+                        alt={item.title || "Case study image"}
                         className="w-full h-full  transition-transform duration-500 hover:scale-105"
                         unoptimized
                       />

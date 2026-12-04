@@ -29,7 +29,7 @@ export default function InsightCTA({
   return (
     <section className="w-full bg-[#000000]">
       <div className="mx-auto max-w-7xl px-6 py-10 sm:px-8 lg:px-10">
-        <h2 className="max-w-[700px]">{heading}</h2>
+        <h2 className="max-w-[700px] text-[#FFFFFF]">{heading}</h2>
         <p className="mt-4 max-w-[1040px] text-[15px] leading-[1.6] text-[#D1D1D1] sm:text-[16px]">
           {paragraph}
         </p>

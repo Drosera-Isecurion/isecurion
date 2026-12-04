@@ -1,0 +1,272 @@
+[
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://isecurion.com/#organization",
+        "name": "ISECURION",
+        "legalName": "ISECURION Technology & Consulting Pvt. Ltd.",
+        "url": "https://isecurion.com",
+        "logo": "https://isecurion.com/images/isecurion1.png",
+        "email": "info@isecurion.com",
+        "telephone": "+91-8861201570",
+        "description": "CREST accredited company for penetration testing, offering VAPT, product security, AI and MCP security testing, vCISO and compliance services to organisations in Singapore, India, Australia and the wider Asia-Pacific region.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd",
+          "addressLocality": "Thalaghattapura, Bengaluru",
+          "addressRegion": "Karnataka",
+          "postalCode": "560109",
+          "addressCountry": "IN"
+        },
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Singapore"
+          },
+          {
+            "@type": "Place",
+            "name": "Marina Bay"
+          },
+          {
+            "@type": "Place",
+            "name": "Raffles Place"
+          },
+          {
+            "@type": "Place",
+            "name": "Shenton Way"
+          },
+          {
+            "@type": "Place",
+            "name": "one-north"
+          },
+          {
+            "@type": "Place",
+            "name": "Jurong"
+          },
+          {
+            "@type": "Place",
+            "name": "Changi Business Park"
+          },
+          {
+            "@type": "Place",
+            "name": "Tampines"
+          }
+        ],
+        "knowsAbout": [
+          "Penetration Testing",
+          "VAPT",
+          "CREST Accredited Penetration Testing",
+          "MAS Technology Risk Management",
+          "Cybersecurity Act Singapore",
+          "PDPA",
+          "PCI DSS",
+          "API Security Testing",
+          "Cloud Security Assessment",
+          "AI Application Security",
+          "MCP Server Security",
+          "Product Security",
+          "ISO 27001",
+          "SOC 2",
+          "vCISO",
+          "OWASP Top 10",
+          "NIST SP 800-115",
+          "PTES",
+          "Active Directory Security",
+          "Kubernetes Security",
+          "Secure Code Review",
+          "Red Team Assessment"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/isecurion"
+        ]
+      },
+      {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://isecurion.com/insights/mas-trm-compliance-services-singapore"
+  },
+  "headline": "MAS TRM Compliance Services in Singapore: Gap Assessment, Testing and Evidence",
+  "description": "MAS TRM compliance services in Singapore: gap assessment against the MAS Technology Risk Management Guidelines, Cyber Hygiene Notice readiness, CREST-accredited penetration testing, incident response readiness and audit-ready evidence for banks, insurers, fintechs and payment institutions.",
+  "datePublished": "2026-11-06",
+  "dateModified": "2026-11-06",
+  "author": {
+    "@id": "https://isecurion.com/#organization"
+  },
+  "publisher": {
+    "@id": "https://isecurion.com/#organization"
+  },
+  "image": "https://isecurion.com/images/isecurion1.png",
+  "keywords": "MAS TRM Singapore, MAS TRM compliance Singapore, MAS TRM guidelines, MAS technology risk management guidelines, MAS TRM gap assessment, MAS TRM assessment services, MAS TRM consulting Singapore, MAS TRM audit, MAS TRM readiness, MAS cyber hygiene notice, MAS cyber hygiene compliance, MAS notice on technology risk management, MAS incident reporting 1 hour, MAS technology risk compliance for fintech, MAS TRM for banks, MAS TRM for insurers, MAS TRM for payment institutions, MAS TRM penetration testing, MAS TRM VAPT, MAS vulnerability assessment penetration testing, MAS cyber security assessment, MAS adversarial attack simulation, MAS red team exercise, MAS third party risk, MAS outsourcing technology risk, MAS cloud security assessment, MAS API security, technology risk management Singapore, financial institution cybersecurity Singapore, Singapore fintech security compliance, Singapore bank penetration testing, Singapore insurer cybersecurity, Singapore payment institution cybersecurity, digital payment token cybersecurity Singapore, MAS regulated entity cybersecurity, MAS TRM evidence pack, MAS TRM remediation support, MAS TRM vCISO, technology risk consulting Singapore, cyber resilience Singapore financial sector, CREST accredited penetration testing Singapore, ISECURION MAS TRM, ISECURION Singapore, CERT-In empanelled MAS TRM, ISO 27001 MAS TRM mapping, SOC 2 MAS TRM mapping, incident response readiness MAS, tabletop exercise MAS, privileged access management MAS cyber hygiene, multi-factor authentication MAS notice",
+  "about": [
+    "MAS Technology Risk Management Guidelines",
+    "MAS Cyber Hygiene Notice",
+    "Penetration testing",
+    "Technology risk management"
+  ],
+  "inLanguage": "en-SG"
+},
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://isecurion.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Insights",
+      "item": "https://isecurion.com/insights"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "MAS TRM Compliance Services Singapore",
+      "item": "https://isecurion.com/insights/mas-trm-compliance-services-singapore"
+    }
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "MAS TRM Compliance and Assessment Services",
+  "serviceType": "Technology risk management assessment, penetration testing and compliance support",
+  "provider": {
+    "@id": "https://isecurion.com/#organization"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Singapore"
+  },
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "Banks, insurers, capital markets firms, payment institutions and fintechs regulated by MAS"
+  },
+  "description": "MAS TRM compliance services in Singapore: gap assessment against the MAS Technology Risk Management Guidelines, Cyber Hygiene Notice readiness, CREST-accredited penetration testing, incident response readiness and audit-ready evidence for banks, insurers, fintechs and payment institutions.",
+  "url": "https://isecurion.com/insights/mas-trm-compliance-services-singapore",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "MAS TRM services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "MAS TRM gap assessment"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Cyber Hygiene Notice readiness review"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Penetration testing and vulnerability assessment"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Adversarial attack simulation"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Incident response readiness and tabletop exercises"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Third-party and cloud technology risk review"
+        }
+      }
+    ]
+  }
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is MAS TRM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MAS TRM refers to the Monetary Authority of Singapore's Technology Risk Management Guidelines, which set out expectations for how financial institutions govern and manage technology and cyber risk. MAS issued a revised version on 18 January 2021. Alongside the Guidelines, MAS issues legally binding notices, including a Cyber Hygiene Notice and notices on technology risk management and incident reporting, and their numbering and exact wording differ by licence type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the MAS TRM Guidelines mandatory?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Guidelines themselves are issued as guidance, but MAS expects financial institutions to implement them in proportion to their size and risk, and supervisors test whether you have done so. Separate MAS notices are legally binding and turn some key requirements into obligations. Confirm with your compliance team which notices apply to your licence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who needs to follow MAS TRM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Guidelines apply to financial institutions regulated by MAS, such as banks, insurers, capital markets firms and payment institutions. Technology providers to those firms are not regulated by the Guidelines directly, but are usually held to them through contracts, due diligence and third-party risk assessments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the MAS Cyber Hygiene Notice require?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It sets six baseline requirements: secure configuration of IT systems, prompt security updates, security devices that restrict unauthorised network traffic, malware protection, securing privileged accounts, and stronger authentication for critical systems and systems that access customer information. Our gap assessment tests each of the six against evidence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How quickly must a relevant incident be reported to MAS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MAS notices commonly require notification as soon as possible and not later than one hour after discovering a relevant incident, followed by a root cause and impact report within 14 days unless MAS allows longer. A relevant incident is generally a system malfunction or IT security incident with severe and widespread impact. Check the notice that applies to your licence type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does MAS require penetration testing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Guidelines expect regular assessment of cyber defences, including vulnerability assessment, penetration testing and exercises that simulate real attacker techniques against critical functions, with findings tracked to closure. The right scope and frequency depend on your risk profile. Our team helps you set a defensible testing programme and produces the reports your technology risk function can track."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a MAS TRM certification?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. MAS TRM is a supervisory framework, not a certificate you can buy. What you can have is an independent gap assessment, remediation tracking and an evidence pack that shows how you meet each expectation. Frameworks such as ISO 27001 and SOC 2 overlap with MAS TRM and can be mapped to it, but they do not replace it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can ISECURION deliver penetration testing for Singapore financial institutions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ISECURION is CREST accredited for penetration testing and works from Bengaluru, India. Because Singapore licenses penetration testing providers and CREST accreditation is not a licence, we check and document the licensing and eligibility position before proposing work for a Singapore institution. Put the same question to every provider."
+      }
+    }
+  ]
+}
+
+]

@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { usa } from "../../../services/api/contact";
 import { toast } from "react-toastify";
+import Link from "next/link";
 
 const reasons = [
   "What MCP is and why it changes your attack surface",
@@ -22,6 +23,7 @@ interface ContactFormData {
   need: string;
   testingType: string;
   targetReportDate?: string;
+  consent: boolean;
   turnstileToken: string;
 }
 
@@ -348,7 +350,7 @@ const faqs = [
 ];
 
 const fieldClassName =
-  "h-12 w-full rounded-[10px] border border-[#29292C] bg-[#090708] px-2.5 text-xs text-white outline-none placeholder:text-[#858585] focus:border-[#527FC5]";
+  "h-12 w-full rounded-[10px] border border-[#29292C] bg-[#090708] px-2.5 text-[13px] font-normal text-white outline-none placeholder:text-[#D1D1D1] focus:border-[#527FC5]";
 
 function Page() {
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -360,7 +362,7 @@ function Page() {
     reset,
     formState: { errors },
   } = useForm<ContactFormData>({
-    mode: "onSubmit",
+    mode: "onChange",
   });
   // this is the api calling
   const submit = async (data: ContactFormData) => {
@@ -445,18 +447,17 @@ function Page() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-2">
-              <a
-                href="#quote-form"
+              <Link href="/company/contact"
                 className="inline-flex min-h-9 items-center rounded-md bg-white px-3 py-2.5 text-[12px] font-semibold text-[#17263B] transition hover:bg-[#DCE8F7] sm:text-[14px] 2xl:text-[15px]"
               >
                 Request a scoping call <span className="ml-1">→</span>
-              </a>
-              <a
-                href="#related-services"
+              </Link>
+              <Link
+                href="/services/vulnerability-assessment-penetration-testing"
                 className="inline-flex min-h-9 items-center rounded-md border border-white/15 px-3 py-2.5 text-[12px] text-white transition hover:bg-white/10 sm:text-[14px] 2xl:text-[15px]"
               >
                 Explore VAPT services
-              </a>
+              </Link>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-2.5">
@@ -485,7 +486,11 @@ function Page() {
               Tell us what you need and when. We reply within one working day.
             </p>
 
-            <form className="mt-8 space-y-3" onSubmit={handleSubmit(submit)}>
+            <form
+              className="mt-8 space-y-3"
+              onSubmit={handleSubmit(submit)}
+              noValidate
+            >
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
                   <label
@@ -507,9 +512,7 @@ function Page() {
                       },
                     })}
                     className={`${fieldClassName} ${
-                      errors.email
-                        ? "border border-[#EF5555] focus:border-[#EF5555]"
-                        : ""
+                      errors.email ? "border border-red-500 " : ""
                     }`}
                   />
                   {errors.email && (
@@ -524,16 +527,31 @@ function Page() {
                     htmlFor="company-name"
                     className="mb-1.5 block text-[12px] text-[#E1E4EA] sm:text-[13px] 2xl:text-[15px]"
                   >
-                    Company Name
+                    Company Name <span className="text-[#EF5555]">*</span>
                   </label>
                   <input
                     id="company-name"
                     type="text"
                     placeholder="Company name"
                     autoComplete="organization"
-                    {...register("companyname")}
-                    className={fieldClassName}
+                    {...register("companyname", {
+                      required: "Company name is required",
+                      pattern: {
+                        value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                        message: "Please enter a valid company name",
+                      },
+                    })}
+                    className={`${fieldClassName} ${
+                      errors.companyname
+                        ? "border border-[#EF5555] focus:border-[#EF5555]"
+                        : ""
+                    }`}
                   />
+                  {errors.companyname && (
+                    <p className="mt-1 text-[11px] text-[#EF5555]">
+                      {errors.companyname.message}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -551,6 +569,10 @@ function Page() {
                     autoComplete="tel"
                     {...register("phonenumber", {
                       required: "Phone number is required",
+                      pattern: {
+                        value: /^[0-9]+$/,
+                        message: "Only numbers are allowed",
+                      },
                       minLength: {
                         value: 7,
                         message: "Enter a valid phone number",
@@ -580,10 +602,15 @@ function Page() {
                   <div className="relative">
                     <select
                       id="test-driver"
-                      name="testDriver"
                       defaultValue=""
-                      required
-                      className={`${fieldClassName} appearance-none pr-10`}
+                      {...register("need", {
+                        required: "Please select what is driving the test",
+                      })}
+                      className={`${fieldClassName} appearance-none pr-10 ${
+                        errors.need
+                          ? "border border-[#EF5555] focus:border-[#EF5555]"
+                          : ""
+                      }`}
                     >
                       <option value="">What is driving the test</option>
                       <option value="soc-2">SOC 2</option>
@@ -612,6 +639,11 @@ function Page() {
                       className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#E1E4EA]"
                     />
                   </div>
+                  {errors.need && (
+                    <p className="mt-1 text-[11px] text-[#EF5555]">
+                      {errors.need.message}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -625,10 +657,15 @@ function Page() {
                   <div className="relative">
                     <select
                       id="testing-type"
-                      name="testingType"
                       defaultValue=""
-                      required
-                      className={`${fieldClassName} appearance-none pr-10`}
+                      {...register("testingType", {
+                        required: "Please select a testing type",
+                      })}
+                      className={`${fieldClassName} appearance-none pr-10 ${
+                        errors.testingType
+                          ? "border border-[#EF5555] focus:border-[#EF5555]"
+                          : ""
+                      }`}
                     >
                       <option value="">Type of testing required</option>
                       <option value="web-application">Web application</option>
@@ -655,6 +692,11 @@ function Page() {
                       className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#E1E4EA]"
                     />
                   </div>
+                  {errors.testingType && (
+                    <p className="mt-1 text-[11px] text-[#EF5555]">
+                      {errors.testingType.message}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -666,7 +708,7 @@ function Page() {
                   </label>
                   <input
                     id="report-date"
-                    type="text"
+                    type="date"
                     placeholder="e.g. before audit on 15 March"
                     {...register("targetReportDate")}
                     className={fieldClassName}
@@ -686,22 +728,37 @@ function Page() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-2 pt-2">
-                <input
-                  id="consent"
-                  type="checkbox"
-                  required
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#4D78C4]"
-                />
-                <label
-                  htmlFor="consent"
-                  className="text-[10px] leading-[1.6] text-[#AEB7C7] sm:text-[11px] 2xl:text-[12px]"
-                >
-                  By clicking submit below, you agree to our Terms of Use and
-                  Privacy Policy. You consent to ISECURION Technology &
-                  Consulting Pvt. Ltd. storing and processing the information
-                  submitted above to provide the requested content.
-                </label>
+              <div className="flex flex-col gap-1.5 pt-2">
+                <div className="flex items-start gap-2">
+                  <input
+                    id="consent"
+                    type="checkbox"
+                    {...register("consent", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
+                    className={`mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#4D78C4] ${
+                      errors.consent
+                        ? "outline outline-1 outline-[#EF5555]"
+                        : ""
+                    }`}
+                  />
+                  <label
+                    htmlFor="consent"
+                    className="text-[10px] leading-[1.6] text-[#AEB7C7] sm:text-[11px] 2xl:text-[12px]"
+                  >
+                    By clicking submit below, you agree to our Terms of Use and
+                    Privacy Policy. You consent to ISECURION Technology &
+                    Consulting Pvt. Ltd. storing and processing the information
+                    submitted above to provide the requested content.
+                  </label>
+                </div>
+
+                {errors.consent && (
+                  <p className="text-[11px] text-[#EF5555]">
+                    {errors.consent.message}
+                  </p>
+                )}
               </div>
 
               <button
@@ -1389,12 +1446,12 @@ function Page() {
               report to your template under your brand, where your customer
               agreements allow.
             </p>
-            <a
-              href="#quote-form"
+            <Link
+              href="/company/contact"
               className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-white px-5 text-[14px] font-medium text-[#31435C] transition-colors hover:bg-[#DCE8F7] sm:mt-8 sm:px-6 2xl:text-[15px]"
             >
               Start a Conversation <span className="ml-1">→</span>
-            </a>
+            </Link>
           </div>
         </section>
 
@@ -1449,7 +1506,7 @@ function Page() {
               "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
           },
           {
-            href: "/services/vulnerability-assessment-penetration-testing",
+            href: "/company/contact",
             content: "Request a Sample Report",
             className:
               "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",

@@ -10,13 +10,15 @@ import { AnimatedCard } from "../../../components/ui/Animation";
 import FAQSection from "../../../components/sections/FAQSection";
 import { toast } from "react-toastify";
 import { penetrationTestingServiceUk } from "../../../services/api/contact";
+import InsightCTA from "../../../components/ui/InsightCTA";
 
 interface ContactFormData {
   email: string;
-  companyname?: string;
+  companyname: string;
   phonenumber: string;
   testing: string;
-  country?: string;
+  country: string;
+  consent: boolean;
   turnstileToken: string;
 }
 
@@ -120,42 +122,42 @@ const whatWeTest = [
     heading: "Mobile apps",
     description:
       "iOS and Android apps measured against OWASP MASVS, including local storage, transport and backend calls.",
-    Icon: "fontisto:world-o",
+    Icon: "akar-icons:mobile-device",
     bgColor: "bg-gradient-to-r from-[#2F7BFF] to-[#22D3EE]",
   },
   {
     heading: "Networks and wireless",
     description:
       "Internet-facing hosts,internal networks, ActiveDirectory and Wi-Fi testedfor a way in and a way across.",
-    Icon: "fontisto:world-o",
+    Icon: "bi:hdd-network",
     bgColor: "bg-gradient-to-r from-[#7CB342] to-[#A4C75F]",
   },
   {
     heading: "Cloud environments",
     description:
       "Identity, storage, network exposure and misconfiguration across AWS, Azure and Google Cloud.",
-    Icon: "fontisto:world-o",
+    Icon: "akar-icons:cloud",
     bgColor: "bg-gradient-to-r from-[#FBBF24] to-[#F472B6]",
   },
   {
     heading: "Thick clients",
     description:
       "Desktop and trading clients checked for insecure local data, weak updates and misplaced client-side trust.",
-    Icon: "fontisto:world-o",
+    Icon: "iconmind:client-credentials-outline-regular",
     bgColor: "bg-gradient-to-r from-[#F472B6] to-[#7C5CFF]",
   },
   {
     heading: "Source code",
     description:
       "Secure code review for design and logic flaws that black-box testing can miss.",
-    Icon: "fontisto:world-o",
+    Icon: "andrsrxn:code-slash",
     bgColor: "bg-gradient-to-r from-[#7C5CFF] to-[#2F7BFF]",
   },
   {
     heading: "People",
     description:
       "Phishing, phone and physical scenarios that show how staff react under pressure.",
-    Icon: "fontisto:world-o",
+    Icon: "clarity:email-line",
     bgColor: "bg-gradient-to-r from-[#2F7BFF] to-[#22D3EE]",
   },
 
@@ -163,7 +165,7 @@ const whatWeTest = [
     heading: "Adversary simulation",
     description:
       "Goal-led red team exercises that test detection and response across people, process and technology.",
-    Icon: "fontisto:world-o",
+    Icon: "clarity:target-line",
     bgColor: "bg-gradient-to-r from-[#7CB342] to-[#A4C75F]",
   },
 ];
@@ -653,7 +655,9 @@ function PenetrationTestingUK() {
     reset,
     register,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({
+    mode: "onChange",
+  });
 
   // this is the api calling
   const submit = async (data: ContactFormData) => {
@@ -760,15 +764,21 @@ function PenetrationTestingUK() {
               </p>
             </div>
             <div className="flex flex-col lg:flex-row justify-center lg:justify-start gap-3">
-              <button className="text-[15px] font-medium flex items-center justify-center gap-2 py-3 px-4 rounded-lg  cursor-pointer bg-[#FFFFFF] text-[#31435C]">
+              <Link
+                href="/company/contact"
+                className="text-[15px] font-medium flex items-center justify-center gap-2 py-3 px-4 rounded-lg  cursor-pointer bg-[#FFFFFF] text-[#31435C]"
+              >
                 Request a scoping call{" "}
                 <span>
                   <Icon icon="akar-icons:arrow-right" />
                 </span>
-              </button>
-              <button className="text-[15px] font-medium  py-3 px-4 rounded-lg  cursor-pointer  text-[#FFFFFF] border border-[#FFFFFF29]">
+              </Link>
+              <Link
+                href="/services/vulnerability-assessment-penetration-testing"
+                className="text-[15px] font-medium  py-3 px-4 rounded-lg  cursor-pointer  text-[#FFFFFF] border border-[#FFFFFF29]"
+              >
                 Explore VAPT services{" "}
-              </button>
+              </Link>
             </div>
             <div className="flex flex-col md:flex-row gap-3">
               <h3 className="text-sm font-bold whitespace-nowrap text-[#9AA6CB]">
@@ -797,7 +807,11 @@ function PenetrationTestingUK() {
               </p>
             </div>
             <div className="mt-5">
-              <form className="space-y-4" onSubmit={handleSubmit(submit)}>
+              <form
+                className="space-y-4"
+                onSubmit={handleSubmit(submit)}
+                noValidate
+              >
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="flex flex-col gap-1.5 w-full">
                     <label
@@ -818,7 +832,7 @@ function PenetrationTestingUK() {
                           message: "Enter a valid email address",
                         },
                       })}
-                      className={`text-sm font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${errors.email ? "border-red-500" : ""}`}
+                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${errors.email ? "border-red-500" : ""}`}
                     />
                     {errors.email && (
                       <p className="text-xs text-red-500">
@@ -832,16 +846,27 @@ function PenetrationTestingUK() {
                       htmlFor="company"
                       className="text-sm font-medium text-[#FEFEFE]"
                     >
-                      Company Name
+                      Company Name <span className="text-red-500">*</span>
                     </label>
                     <input
                       id="company"
                       type="text"
                       placeholder="Company name"
                       autoComplete="organization"
-                      {...register("companyname")}
-                      className="text-sm font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1]"
+                      {...register("companyname", {
+                        required: "Company name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
+                      })}
+                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${errors.companyname ? "border-red-500" : ""}`}
                     />
+                    {errors.companyname && (
+                      <p className="text-xs text-red-500">
+                        {errors.companyname.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -861,8 +886,16 @@ function PenetrationTestingUK() {
                       autoComplete="tel"
                       {...register("phonenumber", {
                         required: "Phone number is required",
+                        pattern: {
+                          value: /^[0-9]+$/,
+                          message: "Only numbers are allowed",
+                        },
+                        minLength: {
+                          value: 7,
+                          message: "Enter a valid phone number",
+                        },
                       })}
-                      className={`text-sm font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${errors.phonenumber ? "border-red-500" : ""}`}
+                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${errors.phonenumber ? "border-red-500" : ""}`}
                     />
                     {errors.phonenumber && (
                       <p className="text-xs text-red-500">
@@ -885,7 +918,7 @@ function PenetrationTestingUK() {
                       {...register("testing", {
                         required: "Please select a testing type",
                       })}
-                      className={`text-sm font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${errors.testing ? "border-red-500" : ""}`}
+                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${errors.testing ? "border-red-500" : ""}`}
                     >
                       <option value="" disabled>
                         Type of testing required
@@ -925,7 +958,7 @@ function PenetrationTestingUK() {
                       id="country"
                       defaultValue=""
                       {...register("country")}
-                      className="text-sm font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1]"
+                      className="text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1]"
                     >
                       <option value="">Select your Country / Region</option>
                       <option value="United Kingdom">United Kingdom</option>
@@ -950,20 +983,33 @@ function PenetrationTestingUK() {
                   />
                 </div>
 
-                <div className="flex gap-3">
-                  <input
-                    type="checkbox"
-                    required
-                    className="appearance-auto not-checked:appearance-none w-4 h-4 rounded-sm cursor-pointer shrink-0 text-white border-[1.4px] border-[#D1D1D1] bg-[#000C1C]"
-                  />
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex gap-3">
+                    <input
+                      type="checkbox"
+                      {...register("consent", {
+                        required:
+                          "Please accept the Terms of Use and Privacy Policy",
+                      })}
+                      className={`appearance-auto not-checked:appearance-none w-4 h-4 rounded-sm cursor-pointer shrink-0 text-white border-[1.4px] border-[#D1D1D1] bg-[#000C1C] ${
+                        errors.consent ? "border-red-500" : ""
+                      }`}
+                    />
 
-                  <p className="text-[11px] font-medium text-[#D1D1D1] max-w-[500px]">
-                    By clicking submit below, you agree to our Terms of Use and
-                    Privacy Policy. Additionally, you consent to allow ISECURION
-                    Technology & Consulting Pvt. Ltd. to store and process the
-                    personal information submitted above to provide you the
-                    content requested.
-                  </p>
+                    <p className="text-[11px] font-medium text-[#D1D1D1] max-w-[500px]">
+                      By clicking submit below, you agree to our Terms of Use
+                      and Privacy Policy. Additionally, you consent to allow
+                      ISECURION Technology & Consulting Pvt. Ltd. to store and
+                      process the personal information submitted above to
+                      provide you the content requested.
+                    </p>
+                  </div>
+
+                  {errors.consent && (
+                    <p className="text-xs text-red-500">
+                      {errors.consent.message}
+                    </p>
+                  )}
                 </div>
 
                 <button
@@ -1088,7 +1134,7 @@ function PenetrationTestingUK() {
       </section>
 
       <section className="bg-[#060D1B] px-6 py-10 sm:px-10">
-        <div className=" max-w-7xl  mx-auto  rounded-lg">
+        <div className=" max-w-7xl  mx-auto px-6 sm:px-10  rounded-lg">
           <div className="space-y-4">
             <h2 className="max-w-3xl text-[#FEFEFE]">
               Which Penetration Test Fits Your Situation?
@@ -1205,12 +1251,15 @@ function PenetrationTestingUK() {
               Describe your systems and the deadline you are working to. An
               engineer will suggest a sensible scope.
             </p>
-            <button className="flex items-center px-4 py-2.5 rounded-[10px] bg-[#FFFFFF]">
+            <Link
+              href="/services/vulnerability-assessment-penetration-testing"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#FFFFFF]"
+            >
               Explore VAPT Services{" "}
               <span>
                 <Icon icon="akar-icons:arrow-right" />
               </span>
-            </button>
+            </Link>
           </div>
         </div>
       </section>
@@ -1799,6 +1848,34 @@ function PenetrationTestingUK() {
         title="Frequently Asked Questions: Penetration Testing in the UK"
         faqs={faqs}
       />
+
+      <InsightCTA
+              heading="Get a UK Penetration Test Scoped This Week"
+              paragraph="CREST accredited for penetration testing, CERT-In empanelled and ISO 27001:2022 certified. Tell us what you run and what you must prove, and we will propose a plan."
+              buttons={[
+                {
+                  href: "/company/contact",
+                  content: (
+                    <>
+                      Request a Scoping Call
+                      <Icon icon="ep:right" width={20} aria-hidden="true" />
+                    </>
+                  ),
+                },
+                {
+                  href: "/services/vulnerability-assessment-penetration-testing",
+                  content: "Explore VAPT services",
+                  className:
+                    "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
+                },
+                {
+                  href: "/company/contact",
+                  content: "Request a Sample Report",
+                  className:
+                    "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
+                },
+              ]}
+            ></InsightCTA>
     </div>
   );
 }

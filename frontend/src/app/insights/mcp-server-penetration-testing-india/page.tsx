@@ -27,6 +27,7 @@ interface ContactFormData {
   phonenumber: string;
   organisation: string;
   need: string;
+  consent: boolean;
   turnstileToken: string;
 }
 
@@ -442,13 +443,13 @@ const globalStandards = [
 const globalMarkets = [
   {
     title: "United States",
-    body: "Enterprise security reviews, SOC 2 and NIST AI RMF alignment drive most requests for AI integration evidence. See SOC 2 compliance.",
+    body: (<>Enterprise security reviews, SOC 2 and NIST AI RMF alignment drive most requests for AI integration evidence. See <Link href="/services/soc-2-compliance" className="text-[#0F66EA] underline">SOC 2 compliance</Link>.</>),
     gradient: "from-[#7C5CFF] to-[#2F7BFF]",
     icon: "bi-flag-fill",
   },
   {
     title: "European Union and UK",
-    body: "GDPR, DORA for financial entities and the EU AI Act's risk management expectations make independent testing evidence valuable. See GDPR and DORA.",
+    body: (<>GDPR, DORA for financial entities and the EU AI Act's risk management expectations make independent testing evidence valuable. See <Link href="/services/gdpr" className="text-[#0F66EA] underline">GDPR</Link> and <Link href="/services/dora-compliance" className="text-[#0F66EA] underline">DORA</Link>.</>),
     gradient: "from-[#2F7BFF] to-[#22D3EE]",
     icon: "bi-globe-europe-africa",
   },
@@ -679,7 +680,7 @@ export default function McpPentestHero() {
     reset,
     register,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   // this is the api calling
   const submit = async (data: ContactFormData) => {
@@ -775,7 +776,7 @@ export default function McpPentestHero() {
                 className="mt-6 text-center lg:text-left animate-hero-reveal"
                 style={{ animationDelay: "780ms" }}
               >
-                <Link href="tel:+918861201570" target="_blank">
+                <Link href="/company/contact">
                   <button
                     type="button"
                     className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3] cursor-pointer"
@@ -816,7 +817,8 @@ export default function McpPentestHero() {
               </div>
 
               {/* Form*/}
-              <form className="mt-8" onSubmit={handleSubmit(submit)}>
+
+              <form className="mt-8" onSubmit={handleSubmit(submit)} noValidate>
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label
@@ -832,14 +834,18 @@ export default function McpPentestHero() {
                       type="email"
                       placeholder="youremail@gmail.com"
                       required
-                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : "border-[1.14px] border-[#262D3D] "}`}
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] font-normal text-white outline-none placeholder:text-[#D1D1D1] ${errors.email ? "border border-red-500" : "border-[1.14px] border-[#262D3D]"}`}
                       {...register("email", {
                         required: "Email is required",
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Enter a valid email address",
+                        },
                       })}
                     />
 
                     {errors.email && (
-                      <p className="text-sm font-normal  text-red-500">
+                      <p className="text-sm font-normal text-red-500">
                         {errors.email.message}
                       </p>
                     )}
@@ -850,7 +856,7 @@ export default function McpPentestHero() {
                       htmlFor="companyname"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      Company Name
+                      Company Name <span className="text-[#E42F23]">*</span>
                     </label>
 
                     <input
@@ -858,9 +864,22 @@ export default function McpPentestHero() {
                       name="companyname"
                       type="text"
                       placeholder="Company name"
-                      className="h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585]"
-                      {...register("companyname")}
+                      required
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] font-normal text-white outline-none placeholder:text-[#D1D1D1] ${errors.companyname ? "border border-red-500" : ""}`}
+                      {...register("companyname", {
+                        required: "Company name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
+                      })}
                     />
+
+                    {errors.companyname && (
+                      <p className="text-sm font-normal text-red-500">
+                        {errors.companyname.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -878,9 +897,9 @@ export default function McpPentestHero() {
                       id="phone"
                       name="phone"
                       type="tel"
-                      placeholder="Phone / WhatsApp Number "
+                      placeholder="+91.... "
                       required
-                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.phonenumber ? "border border-red-500" : "border-[1.14px] border-[#262D3D] "}`}
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] font-normal text-white outline-none placeholder:text-[#D1D1D1] ${errors.phonenumber ? "border border-red-500" : "border-[1.14px] border-[#262D3D]"}`}
                       {...register("phonenumber", {
                         required: "Phone number is required",
                         pattern: {
@@ -889,6 +908,7 @@ export default function McpPentestHero() {
                         },
                       })}
                     />
+
                     {errors.phonenumber && (
                       <p className="text-sm font-normal text-red-500">
                         {errors.phonenumber.message}
@@ -911,7 +931,7 @@ export default function McpPentestHero() {
                         name="organisation"
                         required
                         aria-placeholder="Type of Organization"
-                        className={`h-[43px] w-full appearance-none rounded-[7px] border border-[#29292C] bg-[#090304] px-3 pr-10 text-[13px] text-[#858585] outline-none ${errors.organisation ? "border border-red-500" : "border-[1.14px] border-[#262D3D] "}`}
+                        className={`h-[43px] w-full appearance-none rounded-[7px] border border-[#29292C] bg-[#090304] px-3 pr-10 text-[13px] font-normal  outline-none text-[#D1D1D1] outline-none ${errors.organisation ? "border border-red-500" : "border-[1.14px] border-[#262D3D]"}`}
                         {...register("organisation", {
                           required: "Organization is required",
                         })}
@@ -952,6 +972,7 @@ export default function McpPentestHero() {
                         </svg>
                       </span>
                     </div>
+
                     {errors.organisation && (
                       <p className="text-sm font-normal text-red-500">
                         {errors.organisation.message}
@@ -973,7 +994,7 @@ export default function McpPentestHero() {
                       id="need"
                       name="need"
                       required
-                      className={`h-[43px] w-full appearance-none rounded-[7px] border border-[#29292C] bg-[#090304] px-3 pr-10 text-[13px] text-[#858585] outline-none ${errors.need ? "border border-red-500" : "border-[1.14px] border-[#262D3D] "}`}
+                      className={`h-[43px] w-full appearance-none rounded-[7px] border border-[#29292C] bg-[#090304] px-3 pr-10 text-[13px] font-normal text-[#D1D1D1] outline-none ${errors.need ? "border border-red-500" : "border-[1.14px] border-[#262D3D]"}`}
                       {...register("need", {
                         required: "Your need is required",
                       })}
@@ -1010,6 +1031,7 @@ export default function McpPentestHero() {
                       </svg>
                     </span>
                   </div>
+
                   {errors.need && (
                     <p className="text-sm font-normal text-red-500">
                       {errors.need.message}
@@ -1031,25 +1053,38 @@ export default function McpPentestHero() {
                 </div>
 
                 {/* Consent */}
-                <div className="mt-5 flex items-start gap-2.5">
-                  <input
-                    id="consent"
-                    name="consent"
-                    type="checkbox"
-                    required
-                    className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
-                  />
+                <div className="mt-5 flex flex-col gap-1.5">
+                  <div className="flex items-start gap-2.5">
+                    <input
+                      id="consent"
+                      type="checkbox"
+                      required
+                      {...register("consent", {
+                        required:
+                          "Please accept the Terms of Use and Privacy Policy",
+                      })}
+                      className={`mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] ${
+                        errors.consent ? "border-red-500" : ""
+                      }`}
+                    />
 
-                  <label
-                    htmlFor="consent"
-                    className="text-[10px] leading-[1.7] text-[#BDBDBD] sm:text-[11px]"
-                  >
-                    By clicking submit below, you agree to our Terms of Use and
-                    Privacy Policy. Additionally, you consent to allow ISECURION
-                    Technology & Consulting Pvt. Ltd. to store and process the
-                    personal information submitted above to provide you the
-                    content requested.
-                  </label>
+                    <label
+                      htmlFor="consent"
+                      className="text-[10px] leading-[1.7] text-[#BDBDBD] sm:text-[11px]"
+                    >
+                      By clicking submit below, you agree to our Terms of Use
+                      and Privacy Policy. Additionally, you consent to allow
+                      ISECURION Technology & Consulting Pvt. Ltd. to store and
+                      process the personal information submitted above to
+                      provide you the content requested.
+                    </label>
+                  </div>
+
+                  {errors.consent && (
+                    <p className="text-sm font-normal text-red-500">
+                      {errors.consent.message}
+                    </p>
+                  )}
                 </div>
 
                 {/* Submit */}
@@ -1209,9 +1244,9 @@ export default function McpPentestHero() {
 
           <div className="mt-10 rounded-[12px] border-l-[3px] border-l-[#22D3EE] bg-[#0a1a26] px-4 py-5 text-[14px] leading-[1.6] text-white sm:px-[17px] sm:text-[15px] lg:mt-[60px]">
             Want the service view instead of the guide? See{" "}
-            <a href="" className="text-[#0F66EA] hover:underline">
+            
               ISECURION&apos;s MCP server pentesting and AI security services
-            </a>{" "}
+            
             for scope, deliverables and FAQs.
           </div>
         </div>
@@ -2025,12 +2060,12 @@ export default function McpPentestHero() {
               </>
             ),
           },
-          {
-            href: "/services/vulnerability-assessment-penetration-testing",
-            content: "View MCP Pentesting Service",
-            className:
-              "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
-          },
+          // {
+          //   href: "/services/vulnerability-assessment-penetration-testing",
+          //   content: "View MCP Pentesting Service",
+          //   className:
+          //     "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
+          // },
         ]}
       />
     </div>

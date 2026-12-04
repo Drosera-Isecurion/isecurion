@@ -1,0 +1,437 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://isecurion.com/#organization",
+    "name": "ISECURION",
+    "legalName": "ISECURION Technology & Consulting Pvt. Ltd.",
+    "url": "https://isecurion.com",
+    "logo": "https://isecurion.com/images/isecurion1.png",
+    "description": "CREST accredited (penetration testing) and CERT-In empanelled cybersecurity consulting company offering Virtual CISO (vCISO) services, compliance audits, penetration testing, incident response and managed SOC services to organizations in the United States, India, UAE, Qatar and the wider GCC. Corporate office in Bengaluru, India; US office in Schaumburg, Illinois.",
+    "email": "info@isecurion.com",
+    "telephone": "+91-8861201570",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560109",
+      "addressCountry": "IN"
+    },
+    "location": [
+      {
+        "@type": "Place",
+        "name": "ISECURION USA Office",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1014 N Plum Grove Road",
+          "addressLocality": "Schaumburg",
+          "addressRegion": "IL",
+          "postalCode": "60173",
+          "addressCountry": "US"
+        }
+      },
+      {
+        "@type": "Place",
+        "name": "ISECURION Corporate Office, Bengaluru",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
+          "addressLocality": "Bengaluru",
+          "addressRegion": "Karnataka",
+          "postalCode": "560109",
+          "addressCountry": "IN"
+        }
+      }
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "info@isecurion.com",
+      "areaServed": "US",
+      "availableLanguage": "English"
+    },
+    "hasCertification": [
+      {
+        "@type": "Certification",
+        "name": "CREST Accredited Company - Penetration Testing",
+        "issuedBy": {
+          "@type": "Organization",
+          "name": "CREST",
+          "url": "https://www.crest-approved.org"
+        }
+      }
+    ],
+    "areaServed": [
+      {
+        "@type": "Country",
+        "name": "United States"
+      },
+      {
+        "@type": "Country",
+        "name": "India"
+      },
+      {
+        "@type": "Country",
+        "name": "United Arab Emirates"
+      },
+      {
+        "@type": "Country",
+        "name": "Qatar"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "New York"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "California"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Texas"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Florida"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Massachusetts"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Illinois"
+      }
+    ],
+    "knowsAbout": [
+      "Virtual CISO",
+      "vCISO",
+      "Fractional CISO",
+      "CISO as a Service",
+      "VAPT",
+      "Vulnerability Assessment and Penetration Testing",
+      "CREST Accredited Penetration Testing",
+      "Incident Response",
+      "Digital Forensics",
+      "Managed SOC",
+      "ISO 27001",
+      "SOC 2",
+      "SEC Cybersecurity Disclosure Rules",
+      "NYDFS 23 NYCRR Part 500",
+      "FTC Safeguards Rule",
+      "GLBA",
+      "HIPAA Security Rule",
+      "CCPA",
+      "CPRA",
+      "CMMC 2.0",
+      "NIST Cybersecurity Framework",
+      "PCI DSS",
+      "Red Team Assessment",
+      "Cloud Security Assessment",
+      "Ransomware Response",
+      "Board Cybersecurity Governance"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/company/isecurion"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://isecurion.com/insights/vciso-cybersecurity-services-usa#article",
+    "headline": "vCISO Services USA: A Guide to Virtual & Fractional CISO Leadership for SOC 2, HIPAA, NYDFS, SEC & CMMC",
+    "description": "A guide for US companies on virtual CISO (vCISO) services: what a vCISO does, how it compares with a full-time CISO, how it supports SOC 2, HIPAA, NYDFS Part 500, FTC Safeguards, SEC disclosure and CMMC readiness, and how engagements and pricing work.",
+    "image": "https://isecurion.com/images/isecurion1.png",
+    "datePublished": "2026-07-10",
+    "dateModified": "2026-11-16",
+    "inLanguage": "en-US",
+    "author": {
+      "@type": "Organization",
+      "name": "ISECURION Security Team",
+      "url": "https://isecurion.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ISECURION",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://isecurion.com/images/isecurion1.png"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://isecurion.com/insights/vciso-cybersecurity-services-usa"
+    },
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Virtual CISO Services"
+      },
+      {
+        "@type": "Thing",
+        "name": "Fractional CISO"
+      },
+      {
+        "@type": "Thing",
+        "name": "Cybersecurity Compliance"
+      }
+    ],
+    "keywords": "vCISO services USA, virtual CISO services USA, vCISO consulting USA, virtual chief information security officer USA, CISO as a service USA, fractional CISO USA, outsourced CISO services USA, part-time CISO USA, vCISO cost USA, vCISO pricing USA, vCISO vs full-time CISO, vCISO for NYDFS Part 500, vCISO for HIPAA, vCISO for SOC 2, vCISO for CMMC, vCISO Illinois, vCISO Chicago, vCISO Schaumburg, CREST accredited penetration testing company, vCISO services USA, virtual CISO company USA, vCISO company United States, outsourced CISO USA, fractional CISO services, part time CISO USA, vCISO for startups, vCISO for SMB, vCISO for mid-market, vCISO pricing USA, best vCISO company USA, virtual CISO New York, virtual CISO California, virtual CISO Texas, virtual CISO Florida, VAPT company USA, penetration testing company USA, cybersecurity compliance USA, incident response USA, SEC cybersecurity disclosure rule, SEC 8-K Item 1.05, SEC cyber materiality, NYDFS Part 500 compliance, 23 NYCRR 500, NYDFS CISO requirement, FTC Safeguards Rule compliance, GLBA compliance, HIPAA security rule compliance, HIPAA risk assessment, HITECH Act compliance, CCPA compliance, CPRA compliance, state privacy law compliance, CMMC 2.0 certification, CMMC compliance USA, DFARS compliance, NIST CSF 2.0 implementation, NIST 800-53 compliance, SOC 2 audit USA, ISO 27001 certification USA, PCI DSS compliance USA, vCISO for healthcare, vCISO for fintech, vCISO for SaaS companies, vCISO for law firms, vCISO for defense contractors, vCISO for private equity portfolio companies, board cybersecurity reporting, cyber risk governance USA, managed SOC services USA, MDR services USA, DFIR company USA, ransomware response USA, breach notification USA, data breach notification laws by state, CERT-In empanelled security company, cybersecurity audit firm USA, red team assessment USA, purple team assessment USA, cloud security assessment USA, web application penetration testing USA, network penetration testing USA, API security testing USA, third party risk management USA, vendor risk assessment USA, cyber insurance readiness USA, tabletop exercise USA, incident response retainer USA"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://isecurion.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Insights",
+        "item": "https://isecurion.com/insights"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "vCISO Services USA",
+        "item": "https://isecurion.com/insights/vciso-cybersecurity-services-usa"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "vCISO Services USA",
+    "serviceType": "Virtual CISO (vCISO) / Fractional CISO Services",
+    "url": "https://isecurion.com/insights/vciso-cybersecurity-services-usa",
+    "provider": {
+      "@id": "https://isecurion.com/#organization"
+    },
+    "areaServed": [
+      {
+        "@type": "Country",
+        "name": "United States"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "New York"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "California"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Texas"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Florida"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Massachusetts"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Illinois"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Washington"
+      }
+    ],
+    "audience": {
+      "@type": "BusinessAudience",
+      "audienceType": "Startups, SMBs, mid-market companies, publicly traded companies, financial institutions, healthcare providers, SaaS companies, defense contractors and private equity portfolio companies in the United States"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "USA vCISO Services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Virtual CISO (vCISO) Advisory Retainer"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Security Strategy & Roadmap"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Board & Executive Cybersecurity Reporting"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Named CISO / Qualified Individual Support (NYDFS Part 500, FTC Safeguards Rule)"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "SEC Cybersecurity Disclosure Readiness"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "HIPAA Security Leadership"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "SOC 2 & ISO 27001 Readiness Leadership"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "CMMC 2.0 Readiness Leadership"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Third-Party & Vendor Risk Management"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Incident Response Leadership & Breach Notification Planning"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Customer Security Questionnaire & Trust Documentation Support"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "M&A and Investor Security Due Diligence"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "CREST Accredited Penetration Testing Oversight"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a vCISO and how is it different from a full-time CISO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A virtual CISO (vCISO), also called a fractional, part-time or outsourced CISO, is an experienced security executive who provides CISO-level strategy, governance, risk and compliance leadership on a retainer or project basis instead of as a full-time employee. A vCISO delivers the same core outputs as an in-house CISO - a security roadmap, policies, board reporting, vendor risk oversight and incident response leadership - while the company avoids the full-time cost, which in the US typically exceeds $250,000-$400,000 in total compensation, and the 3-6 month hiring cycle."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much do vCISO services cost in the USA?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "vCISO fees depend on scope, company size, regulatory exposure and how many hours of leadership per month are needed. Most engagements are monthly retainers with a defined level of advisory time, plus project-based work for audits, certifications or incidents. Costs are typically a fraction of a full-time CISO, whose total compensation commonly runs $250,000-$400,000 or more in the US. Contact ISECURION for a tailored proposal based on your organization's size, sector and regulatory footprint."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which US companies need a vCISO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Common fits include SaaS and technology startups that need SOC 2 to close enterprise deals, mid-market companies regulated under NYDFS, FTC Safeguards or HIPAA without in-house security leadership, defense contractors preparing for CMMC, private equity portfolio companies, public companies strengthening SEC cybersecurity governance disclosures, and any organization that is between CISO hires or recovering from an incident."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a vCISO act as the named CISO for NYDFS Part 500 or the Qualified Individual under the FTC Safeguards Rule?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In many cases, yes. NYDFS Part 500 allows the CISO role to be filled by an employee, an affiliate or a third-party service provider, and the FTC Safeguards Rule similarly allows the Qualified Individual to be employed by a service provider. In both cases the covered entity remains responsible for compliance and must oversee the arrangement, so a vCISO engagement is structured with clear accountability, documented oversight and regular reporting to senior management or the board."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does a vCISO help public companies with the SEC cybersecurity disclosure rules?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SEC rules require public companies to disclose material cybersecurity incidents on Form 8-K Item 1.05 within four business days of determining materiality, and to describe cybersecurity risk management, strategy and governance in the annual Form 10-K. A vCISO helps build the incident escalation and materiality-assessment workflow, documents board oversight and management's role, and prepares incident playbooks so the process exists before an incident occurs. Disclosure decisions remain with the company, its counsel and its disclosure committee."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a vCISO help with HIPAA compliance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. A vCISO can lead the HIPAA Security Rule risk analysis, oversee safeguards for electronic protected health information, review business associate agreements from a security standpoint, and build a breach notification workflow. HIPAA breach notification to affected individuals is required without unreasonable delay and no later than 60 days after discovery, with additional HHS and media requirements for larger breaches."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a vCISO help us get SOC 2 and answer customer security questionnaires?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. For SaaS and service companies, a vCISO typically scopes the SOC 2 effort, drives control implementation and evidence collection, coordinates with the independent auditor, and owns customer security questionnaire responses and trust documentation so security stops slowing down enterprise sales cycles. SOC 2 itself is an attestation issued by an independent CPA firm, not by the vCISO."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How quickly can a vCISO engagement start, and how does it work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISECURION typically onboards a vCISO within one to two weeks. Engagements begin with a regulatory classification and current-state assessment, followed by a security roadmap, policy and governance build, control implementation and audit or certification support, then ongoing governance on a monthly or quarterly cadence. Hours can scale up during audits, funding rounds, M&A due diligence or incidents."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "ISECURION's corporate office is in India. How do you serve US clients?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISECURION has a US office in Schaumburg, Illinois, and its corporate office in Bengaluru, India. vCISO advisory, board reporting and compliance oversight are delivered remote-first by video, with scheduling across Eastern, Central, Mountain and Pacific time zones, and on-site sessions such as executive workshops and tabletop exercises arranged where needed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does CREST accreditation mean for ISECURION's penetration testing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CREST is an international accreditation body for cybersecurity service providers. ISECURION is a CREST accredited company for penetration testing, which means its penetration testing services have been assessed against CREST standards for methodology, data handling and staff competence. For vCISO clients this gives a credible technical validation path: penetration tests required by NYDFS Part 500, the FTC Safeguards Rule, SOC 2 auditors or cyber insurers can be scoped and overseen under the same engagement."
+        }
+      }
+    ]
+  }
+]
