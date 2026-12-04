@@ -776,7 +776,7 @@ export default function McpPentestHero() {
                 className="mt-6 text-center lg:text-left animate-hero-reveal"
                 style={{ animationDelay: "780ms" }}
               >
-                <Link href="tel:+918861201570" target="_blank">
+                <Link href="/company/contact">
                   <button
                     type="button"
                     className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3] cursor-pointer"
@@ -897,7 +897,7 @@ export default function McpPentestHero() {
                       id="phone"
                       name="phone"
                       type="tel"
-                      placeholder="Phone / WhatsApp Number "
+                      placeholder="+91.... "
                       required
                       className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] font-normal text-white outline-none placeholder:text-[#D1D1D1] ${errors.phonenumber ? "border border-red-500" : "border-[1.14px] border-[#262D3D]"}`}
                       {...register("phonenumber", {

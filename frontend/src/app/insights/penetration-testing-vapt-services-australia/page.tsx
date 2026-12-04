@@ -7,6 +7,7 @@ import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { penetrationTestingVaptServicesAustralia } from "../../../services/api/contact";
+import Link from "next/link";
 
 interface ContactFormData {
   email: string;
@@ -477,18 +478,18 @@ function page() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-2">
-              <a
-                href="#quote-form"
+              <Link
+                href="/company/contact"
                 className="inline-flex min-h-9 items-center rounded-md bg-white px-3 py-2.5 text-[12px] font-semibold text-[#17263B] transition hover:bg-[#DCE8F7] sm:text-[14px] 2xl:text-[15px]"
               >
                 Request a scoping call <span className="ml-1">→</span>
-              </a>
-              <a
-                href="#related-services"
+              </Link>
+              <Link
+                href="/services/vulnerability-assessment-penetration-testing"
                 className="inline-flex min-h-9 items-center rounded-md border border-white/15 px-3 py-2.5 text-[12px] text-white transition hover:bg-white/10 sm:text-[14px] 2xl:text-[15px]"
               >
                 Explore VAPT services
-              </a>
+              </Link>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-2.5">
