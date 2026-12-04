@@ -11,6 +11,12 @@ import penetrationtestingaustralia from "../../assets/insights/penetration-testi
 import mastrmcomplianceservicesinsingapore from "../../assets/insights/mas-trm-compliance-services-singapore.jpg";
 import penetrationtestingservicesinsingapore from "../../assets/insights/penetration-testing-services-singapore.jpg";
 import cresraccreditedforpenetrationtesting from "../../assets/insights/crest-penetration-testing.png";
+import vaptcompliancekuwait from "../../assets/insights/blog-vapt-compliance-kuwait.jpg";
+import phishingsimulationcompleteguide from "../../assets/insights/phishing-simulation-complete-guide.jpg";
+import droseraphishing from "../../assets/insights/drosera-phishing-simulation-security-awareness-training.jpg";
+import saudiarabia from "../../assets/insights/blog-vapt-compliance-saudi-arabia.jpg";
+import dpdpcomplicance from "../../assets/insights/blog-dpdp-compliance-updates-2026.jpg";
+import vcisousa from "../../assets/insights/blog-vciso-usa.jpg";
 
 const insights = [
   // 1
@@ -91,6 +97,63 @@ const insights = [
     description:
       "A complete guide to CREST accreditation for penetration testing – what it is, why it matters for procurement, audits and customer security reviews, and how it is recognised globally. Covers ISECURION’s expert-led approach to web application, mobile application, API, network, cloud and red team testing, how CREST complements CERT-In empanelment, common myths about accreditation, and how to verify a CREST accredited company – supporting organisations in the US, UK, Singapore, Malaysia, Japan, South Korea, Australia, New Zealand, Canada, the GCC, MENA and APAC.",
     url: "/crest-accreditation-penetration-testing",
+  },
+  // 9
+  {
+    img: phishingsimulationcompleteguide,
+    datePublished: "October 15, 2026",
+    title:
+      "Phishing Simulation: The Complete Guide to Types of Phishing, Attacker Tactics & How to Stop Them",
+    description:
+      "Attackers don't break in - they get invited in. This guide covers 15 types of phishing, from spear phishing and BEC to smishing, vishing, quishing and deepfake voice fraud, walks through the step-by-step playbook attackers follow after a click, and sets out 12 practical steps to stop them. See how Drosera by ISECURION combines phishing simulation, multilingual security awareness training and an integrated LMS into one measurable human risk program.",
+    url: "/phishing-simulation-complete-guide",
+  },
+  // 10
+  // {
+  //   img: droseraphishing,
+  //   datePublished: "September 22, 2026",
+  //   title:
+  //     "Drosera: Building the Human Firewall Your Organization Actually Needs",
+  //   description:
+  //     "Firewalls and EDR stop malware, but they can't stop an employee from clicking a convincing link. Drosera is ISECURION's phishing simulation and security awareness training platform, built to turn your workforce from your weakest link into your strongest line of defense - through realistic phishing campaigns, behavior-based analytics, and continuous, role-specific training.",
+  //   url: "/drosera-phishing-simulation-security-awareness-training",
+  // },
+  // 11
+  {
+    img: vaptcompliancekuwait,
+    datePublished: "July 14, 2026",
+    title:
+      "Complete Guide to VAPT, Cybersecurity Compliance & Incident Response in Kuwait 2026",
+    description:
+      "A comprehensive guide for Kuwait organizations on VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, OT/ICS security testing, red team assessment, and multi-framework compliance across CITRA's Data Privacy Protection Regulation (DPPR), the Cloud Computing Regulatory Framework, Kuwait's National Cybersecurity Framework and the CBK's Cyber and Operational Resilience Framework (CORF) – delivered by ISECURION’s CERT-In empanelled team, serving Kuwait City, Hawalli, Ahmadi, Farwaniya, Jahra and Mubarak Al-Kabeer.",
+    url: "/cybersecurity-vapt-services-kuwait",
+  },
+  {
+    img: saudiarabia,
+    datePublished: "July 13, 2026",
+    title:
+      "Complete Guide to VAPT, Cybersecurity Compliance & Incident Response in Saudi Arabia 2026",
+    description:
+      "A comprehensive guide for Saudi Arabia organizations on VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, OT/ICS security testing, red team assessment, and multi-framework compliance across the NCA Essential Cybersecurity Controls (ECC-2:2024), NCNICC-1:2025, the SAMA Cyber Security Framework and PDPL – delivered by ISECURION’s CERT-In empanelled team, serving Riyadh, Jeddah, Dammam, Khobar, Mecca, Medina, NEOM and the wider Kingdom.",
+    url: "/cybersecurity-vapt-services-saudi-arabia",
+  },
+  {
+    img: dpdpcomplicance,
+    datePublished: "July 15, 2026",
+    title:
+      "DPDP Compliance Latest Updates 2026: Scope, Deliverables & How ISECURION Helps",
+    description:
+      "compliance updates for 2026 – the Data Protection Board of India’s formation, the Consent Manager framework rollout, and the May 2027 enforcement deadline. Covers the full scope of DPDP compliance, required deliverables including data inventories, consent artefacts and DPIA reports, Significant Data Fiduciary obligations, and a 5-phase compliance roadmap – delivered by ISECURION’s CERT-In empanelled team, serving Bengaluru, Mumbai, Delhi NCR, Pune, Hyderabad, Chennai, Kolkata and Ahmedabad.",
+    url: "/dpdp-compliance-latest-updates-2026",
+  },
+  {
+    img: vcisousa,
+    datePublished: "July 10, 2026",
+    title:
+      "vCISO Services USA - Virtual CISO, VAPT & Cybersecurity Compliance Guide 2026",
+    description:
+      "A complete guide for US organizations on Virtual CISO (vCISO) services, VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers vCISO engagement models and deliverables, SEC cybersecurity disclosure rules, NYDFS 23 NYCRR Part 500, the FTC Safeguards Rule (GLBA), HIPAA, state privacy laws (CCPA/CPRA and beyond), CMMC 2.0, NIST CSF 2.0, SOC 2 and PCI DSS – delivered by ISECURION’s CERT-In empanelled team, serving fintech, healthcare, SaaS, defense contractors and private equity portfolio companies nationwide across New York, California, Texas, Florida, Massachusetts, Illinois and Washington.",
+    url: "/vciso-cybersecurity-services-usa",
   },
 ];
 const blogPost = [

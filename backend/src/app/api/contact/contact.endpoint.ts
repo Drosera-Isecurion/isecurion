@@ -24,6 +24,11 @@ import {
   penetrationTestingVaptServicesGcc,
   crestAccrediationPenetrationTesting,
   penetrationTestingVaptServicesSingapore,
+  masTrmComplianceServicesSingapore,
+  kuwaitVaptServices,
+  saudiVaptServices,
+  vcisoServices,
+  phishingSimulationGuide,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -165,4 +170,31 @@ export const penetrationTestingVaptServicesSingaporeEndpoint: Endpoint = {
   path: '/penetration-testing-vapt-services-singapore',
   method: 'post',
   handler: penetrationTestingVaptServicesSingapore,
+}
+export const masTrmComplianceServicesSingaporeEndpoint: Endpoint = {
+  path: '/mas-trm-compliance-service',
+  method: 'post',
+  handler: masTrmComplianceServicesSingapore,
+}
+
+export const kuwaitVaptServicesEndpoint: Endpoint = {
+  path: '/kuwait-vapt-services',
+  method: 'post',
+  handler: kuwaitVaptServices,
+}
+export const saudiarabiaEndpoint: Endpoint = {
+  path: '/saudi-arabia-vapt-services',
+  method: 'post',
+  handler: saudiVaptServices,
+}
+export const vcisoServiceEndpoint: Endpoint = {
+  path: '/vcisoservices',
+  method: 'post',
+  handler: vcisoServices,
+}
+
+export const phishingSimulationGuideEndpoint: Endpoint = {
+  path: '/phishingsimulation',
+  method: 'post',
+  handler: phishingSimulationGuide,
 }

@@ -6,7 +6,7 @@ import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { toast } from "react-toastify";
 import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import InsightCTA from "../../../components/ui/InsightCTA";
-import { contactForm } from "../../../services/api/contact";
+import { contactForm, kuwaitVaptServices } from "../../../services/api/contact";
 import FAQSection from "../../../components/sections/FAQSection";
 
 interface KuwaitFormData {
@@ -63,7 +63,10 @@ const vaCoverage = [
     "Web Application Scanning:",
     "Common vulnerabilities (OWASP Top 10) including SQL injection, cross-site scripting (XSS), insecure deserialization, broken authentication",
   ],
-  ["Network Scanning:", "Open ports, unpatched services, weak ciphers, insecure protocols"],
+  [
+    "Network Scanning:",
+    "Open ports, unpatched services, weak ciphers, insecure protocols",
+  ],
   [
     "System Configuration Auditing:",
     "Missing security patches, weak access controls, insecure default configurations",
@@ -83,9 +86,18 @@ const vaCoverage = [
 ];
 
 const ptMethods = [
-  ["Black-Box Testing:", "Simulating external attacker with no prior knowledge (most realistic)"],
-  ["White-Box Testing:", "Full access to source code, architecture, credentials (most thorough)"],
-  ["Grey-Box Testing:", "Limited prior knowledge (mimics insider threat or social engineering compromise)"],
+  [
+    "Black-Box Testing:",
+    "Simulating external attacker with no prior knowledge (most realistic)",
+  ],
+  [
+    "White-Box Testing:",
+    "Full access to source code, architecture, credentials (most thorough)",
+  ],
+  [
+    "Grey-Box Testing:",
+    "Limited prior knowledge (mimics insider threat or social engineering compromise)",
+  ],
   [
     "Red Team Exercises:",
     "Full-scope APT-style simulation including social engineering, physical security, supply chain attacks",
@@ -134,49 +146,118 @@ const frameworks = [
     icon: "bi:file-lock",
     title: "CITRA Data Privacy Protection Regulation (DPPR)",
     rows: [
-      ["Scope", "CITRA-licensed telecommunications and IT service providers collecting, processing or storing personal data"],
-      ["Administered by", "Communication and Information Technology Regulatory Authority (CITRA)"],
-      ["Key Requirements", "Explicit informed consent, transparency in English and Arabic, data minimization, cross-border transfer restrictions, retention limitation post-contract"],
-      ["Penalties", "Regulatory action tied to licensing conditions; 24-hour breach notification to CITRA is a strict, actively-monitored obligation"],
+      [
+        "Scope",
+        "CITRA-licensed telecommunications and IT service providers collecting, processing or storing personal data",
+      ],
+      [
+        "Administered by",
+        "Communication and Information Technology Regulatory Authority (CITRA)",
+      ],
+      [
+        "Key Requirements",
+        "Explicit informed consent, transparency in English and Arabic, data minimization, cross-border transfer restrictions, retention limitation post-contract",
+      ],
+      [
+        "Penalties",
+        "Regulatory action tied to licensing conditions; 24-hour breach notification to CITRA is a strict, actively-monitored obligation",
+      ],
     ],
   },
   {
     icon: "bi:cloud-fill",
     title: "CITRA Cloud Computing Regulatory Framework",
     rows: [
-      ["Scope", "Cloud service providers (CSPs) and data centers operating in Kuwait"],
-      ["Administered by", "CITRA (originally Resolution No. 112 of 2021, since updated)"],
-      ["Key Requirements", "Mandatory encryption for Tier 2+ data, data residency for Tier 3/4 data within Kuwait, documented SLAs with data ownership and exit-strategy clauses"],
-      ["Breach Notification", "CSPs must report breaches to CITRA within 72 hours"],
+      [
+        "Scope",
+        "Cloud service providers (CSPs) and data centers operating in Kuwait",
+      ],
+      [
+        "Administered by",
+        "CITRA (originally Resolution No. 112 of 2021, since updated)",
+      ],
+      [
+        "Key Requirements",
+        "Mandatory encryption for Tier 2+ data, data residency for Tier 3/4 data within Kuwait, documented SLAs with data ownership and exit-strategy clauses",
+      ],
+      [
+        "Breach Notification",
+        "CSPs must report breaches to CITRA within 72 hours",
+      ],
     ],
   },
   {
     icon: "bi:shield-fill-check",
     title: "Kuwait National Cybersecurity Framework",
     rows: [
-      ["Scope", "Government entities and critical national infrastructure operators"],
+      [
+        "Scope",
+        "Government entities and critical national infrastructure operators",
+      ],
       ["Administered by", "CITRA and the National Cybersecurity Center (NCSC)"],
-      ["Key Requirements", "Mandatory baseline controls spanning governance and technical domains, electronic data classification into sensitive, restricted and public categories"],
-      ["Strategic Context", "Supports the National Cybersecurity Strategy 2023-2027, aligned with the New Kuwait 2035 development vision"],
+      [
+        "Key Requirements",
+        "Mandatory baseline controls spanning governance and technical domains, electronic data classification into sensitive, restricted and public categories",
+      ],
+      [
+        "Strategic Context",
+        "Supports the National Cybersecurity Strategy 2023-2027, aligned with the New Kuwait 2035 development vision",
+      ],
     ],
   },
   {
     icon: "bi:bank",
     title: "CBK Cyber and Operational Resilience Framework (CORF)",
     rows: [
-      ["Scope", "Banks, financial institutions and payment service providers regulated by the Central Bank of Kuwait"],
-      ["Administered by", "Central Bank of Kuwait (CBK), issued 3 December 2025, updating the January 2020 CSF"],
-      ["Key Requirements", "Board-level cybersecurity governance and expertise, structured risk management aligned to ISO 27001/NIST CSF/PCI DSS, baseline self-assessment and Statement of Applicability, independent audits"],
-      ["Focus Areas", "Cyber resilience, operational resilience, and third-party/vendor risk management for critical IT environments"],
+      [
+        "Scope",
+        "Banks, financial institutions and payment service providers regulated by the Central Bank of Kuwait",
+      ],
+      [
+        "Administered by",
+        "Central Bank of Kuwait (CBK), issued 3 December 2025, updating the January 2020 CSF",
+      ],
+      [
+        "Key Requirements",
+        "Board-level cybersecurity governance and expertise, structured risk management aligned to ISO 27001/NIST CSF/PCI DSS, baseline self-assessment and Statement of Applicability, independent audits",
+      ],
+      [
+        "Focus Areas",
+        "Cyber resilience, operational resilience, and third-party/vendor risk management for critical IT environments",
+      ],
     ],
   },
 ];
 
 const matrixRows = [
-  ["CITRA DPPR", "CITRA-licensed telecom/IT service providers", "24 hours (breach)", "Recommended for technical safeguards", "CITRA"],
-  ["CITRA Cloud Framework", "Cloud service providers, data centers", "72 hours (CSP breach)", "Recommended, tier-dependent", "CITRA"],
-  ["National Cybersecurity Framework", "Government, critical national infrastructure", "Per NCSC-defined procedures", "Expected for mature compliance evidence", "CITRA / NCSC"],
-  ["CBK CORF", "Banks, financial institutions", "Per institution's documented incident process", "Independent audits and testing required", "Central Bank of Kuwait"],
+  [
+    "CITRA DPPR",
+    "CITRA-licensed telecom/IT service providers",
+    "24 hours (breach)",
+    "Recommended for technical safeguards",
+    "CITRA",
+  ],
+  [
+    "CITRA Cloud Framework",
+    "Cloud service providers, data centers",
+    "72 hours (CSP breach)",
+    "Recommended, tier-dependent",
+    "CITRA",
+  ],
+  [
+    "National Cybersecurity Framework",
+    "Government, critical national infrastructure",
+    "Per NCSC-defined procedures",
+    "Expected for mature compliance evidence",
+    "CITRA / NCSC",
+  ],
+  [
+    "CBK CORF",
+    "Banks, financial institutions",
+    "Per institution's documented incident process",
+    "Independent audits and testing required",
+    "Central Bank of Kuwait",
+  ],
 ];
 
 const reportingCards = [
@@ -185,11 +266,26 @@ const reportingCards = [
     iconColor: "text-[#F0384A]",
     title: "CITRA DPPR Personal Data Breach",
     rows: [
-      ["Reporting Timeline", "24 hours from occurrence - one of the strictest windows in the GCC"],
-      ["Recipient", "Communication and Information Technology Regulatory Authority (CITRA)"],
-      ["What Triggers It", "Any data breach affecting personal data collected, processed or stored by a CITRA-licensed telecom or IT service provider"],
-      ["Consequence of Non-Compliance", "Regulatory action tied to licensing conditions and cooperation obligations"],
-      ["What Must Be Included", "Breach details, specific protocols followed to minimize consequences, and notification to affected individuals with remediation steps"],
+      [
+        "Reporting Timeline",
+        "24 hours from occurrence - one of the strictest windows in the GCC",
+      ],
+      [
+        "Recipient",
+        "Communication and Information Technology Regulatory Authority (CITRA)",
+      ],
+      [
+        "What Triggers It",
+        "Any data breach affecting personal data collected, processed or stored by a CITRA-licensed telecom or IT service provider",
+      ],
+      [
+        "Consequence of Non-Compliance",
+        "Regulatory action tied to licensing conditions and cooperation obligations",
+      ],
+      [
+        "What Must Be Included",
+        "Breach details, specific protocols followed to minimize consequences, and notification to affected individuals with remediation steps",
+      ],
     ],
   },
   {
@@ -199,9 +295,18 @@ const reportingCards = [
     rows: [
       ["Reporting Timeline", "72 hours from discovery"],
       ["Recipient", "CITRA, under the Cloud Computing Regulatory Framework"],
-      ["What Triggers It", "Security incidents affecting cloud-hosted data, particularly Tier 2+ classified information"],
-      ["Related Obligation", "Tier 3 and Tier 4 data must reside within Kuwait, limiting cross-border exposure in the first place"],
-      ["What Must Be Included", "Incident scope, affected tier classifications, containment measures taken"],
+      [
+        "What Triggers It",
+        "Security incidents affecting cloud-hosted data, particularly Tier 2+ classified information",
+      ],
+      [
+        "Related Obligation",
+        "Tier 3 and Tier 4 data must reside within Kuwait, limiting cross-border exposure in the first place",
+      ],
+      [
+        "What Must Be Included",
+        "Incident scope, affected tier classifications, containment measures taken",
+      ],
     ],
   },
   {
@@ -209,11 +314,20 @@ const reportingCards = [
     iconColor: "text-[#2F7BFF]",
     title: "CBK-Regulated Entity Incident",
     rows: [
-      ["Reporting Timeline", "Per each institution's documented incident management process under CORF, informed by board-approved governance procedures"],
+      [
+        "Reporting Timeline",
+        "Per each institution's documented incident management process under CORF, informed by board-approved governance procedures",
+      ],
       ["Recipient", "Central Bank of Kuwait"],
-      ["What Triggers It", "Cyber incidents affecting banking operations, customer data, or critical IT environments as defined in the institution's Statement of Applicability"],
+      [
+        "What Triggers It",
+        "Cyber incidents affecting banking operations, customer data, or critical IT environments as defined in the institution's Statement of Applicability",
+      ],
       ["Consequence of Non-Compliance", "CBK supervisory enforcement action"],
-      ["What Must Be Included", "Incident classification, business interruption assessment, remediation and recovery status aligned to operational resilience expectations"],
+      [
+        "What Must Be Included",
+        "Incident classification, business interruption assessment, remediation and recovery status aligned to operational resilience expectations",
+      ],
     ],
   },
   {
@@ -221,11 +335,26 @@ const reportingCards = [
     iconColor: "text-[#2DB87A]",
     title: "National Cybersecurity Framework Incident",
     rows: [
-      ["Reporting Timeline", "Per NCSC-defined incident escalation procedures for government and CNI entities"],
-      ["Recipient", "National Cybersecurity Center (NCSC), for entities outside CITRA's direct licensing scope"],
-      ["What Triggers It", "Incidents affecting government systems or critical national infrastructure, classified per sensitive/restricted/public data categories"],
-      ["Direction of Travel", "Increasing formalization under the National Cybersecurity Strategy 2023-2027"],
-      ["What Must Be Included", "Impact assessment aligned to data classification, containment status, coordination with sector-relevant bodies"],
+      [
+        "Reporting Timeline",
+        "Per NCSC-defined incident escalation procedures for government and CNI entities",
+      ],
+      [
+        "Recipient",
+        "National Cybersecurity Center (NCSC), for entities outside CITRA's direct licensing scope",
+      ],
+      [
+        "What Triggers It",
+        "Incidents affecting government systems or critical national infrastructure, classified per sensitive/restricted/public data categories",
+      ],
+      [
+        "Direction of Travel",
+        "Increasing formalization under the National Cybersecurity Strategy 2023-2027",
+      ],
+      [
+        "What Must Be Included",
+        "Impact assessment aligned to data classification, containment status, coordination with sector-relevant bodies",
+      ],
     ],
   },
   {
@@ -233,9 +362,18 @@ const reportingCards = [
     iconColor: "text-[#9AA6B8]",
     title: "Multi-Framework Organizations",
     rows: [
-      ["Reality", "Telecom-licensed banks, fintechs and IT-service-provider subsidiaries of larger groups often owe simultaneous notifications on different timelines"],
-      ["Example", "A CITRA-licensed telecom operator using a Kuwait-based cloud provider that experiences a breach may need to notify CITRA within 24 hours for the DPPR obligation while the cloud provider separately notifies CITRA within 72 hours under the Cloud Framework"],
-      ["Best Practice", "Pre-drafted, framework-specific notification templates and a single incident response playbook that maps every applicable deadline"],
+      [
+        "Reality",
+        "Telecom-licensed banks, fintechs and IT-service-provider subsidiaries of larger groups often owe simultaneous notifications on different timelines",
+      ],
+      [
+        "Example",
+        "A CITRA-licensed telecom operator using a Kuwait-based cloud provider that experiences a breach may need to notify CITRA within 24 hours for the DPPR obligation while the cloud provider separately notifies CITRA within 72 hours under the Cloud Framework",
+      ],
+      [
+        "Best Practice",
+        "Pre-drafted, framework-specific notification templates and a single incident response playbook that maps every applicable deadline",
+      ],
     ],
   },
   {
@@ -243,19 +381,43 @@ const reportingCards = [
     iconColor: "text-[#21C6E8]",
     title: "Data Classification-Driven Response",
     rows: [
-      ["Framework", "The NCSC's data classification model (sensitive, restricted, public) shapes both prevention controls and incident response priority"],
-      ["Practical Impact", "Organizations should map their data inventory against this classification before an incident occurs, so response teams know immediately which notification obligations are triggered"],
-      ["Common Approach", "Combine data classification exercises with incident response playbook development in the same compliance workstream"],
+      [
+        "Framework",
+        "The NCSC's data classification model (sensitive, restricted, public) shapes both prevention controls and incident response priority",
+      ],
+      [
+        "Practical Impact",
+        "Organizations should map their data inventory against this classification before an incident occurs, so response teams know immediately which notification obligations are triggered",
+      ],
+      [
+        "Common Approach",
+        "Combine data classification exercises with incident response playbook development in the same compliance workstream",
+      ],
     ],
   },
 ];
 
 const parallelExample = [
-  ["CBK Timeline (Per CORF):", "Escalate to Central Bank of Kuwait following the institution's board-approved incident response procedures given the impact on banking operations"],
-  ["CITRA DPPR Timeline (24 hours):", "If the bank holds a relevant CITRA license, notify CITRA of the personal data breach within 24 hours"],
-  ["Cloud Provider Timeline (72 hours):", "The cloud service provider hosting the affected data separately notifies CITRA within 72 hours under the Cloud Computing Framework"],
-  ["Incident Response Timeline (Parallel):", "While notifying regulators, initiate forensics, contain malware, prepare ransomware negotiation strategy"],
-  ["Cyber Insurance Timeline (Immediate):", "Notify insurer to preserve coverage and activate incident response retainer"],
+  [
+    "CBK Timeline (Per CORF):",
+    "Escalate to Central Bank of Kuwait following the institution's board-approved incident response procedures given the impact on banking operations",
+  ],
+  [
+    "CITRA DPPR Timeline (24 hours):",
+    "If the bank holds a relevant CITRA license, notify CITRA of the personal data breach within 24 hours",
+  ],
+  [
+    "Cloud Provider Timeline (72 hours):",
+    "The cloud service provider hosting the affected data separately notifies CITRA within 72 hours under the Cloud Computing Framework",
+  ],
+  [
+    "Incident Response Timeline (Parallel):",
+    "While notifying regulators, initiate forensics, contain malware, prepare ransomware negotiation strategy",
+  ],
+  [
+    "Cyber Insurance Timeline (Immediate):",
+    "Notify insurer to preserve coverage and activate incident response retainer",
+  ],
 ];
 
 const cniScope = [
@@ -269,10 +431,26 @@ const cniScope = [
 ];
 
 const ncfRows = [
-  ["Governance & Compliance Monitoring", "Organizational accountability and oversight", "Documented cybersecurity programme, defined roles and responsibilities, compliance monitoring"],
-  ["Technical Controls", "Baseline security controls across systems", "Access control, encryption, monitoring and logging, incident detection capability"],
-  ["Data Classification", "Electronic data categorization", "Classification into sensitive, restricted and public categories, driving handling and protection requirements"],
-  ["Incident Management", "Detection, response and NCSC coordination", "Documented response procedures, coordination with NCSC for entities outside CITRA's direct licensing scope"],
+  [
+    "Governance & Compliance Monitoring",
+    "Organizational accountability and oversight",
+    "Documented cybersecurity programme, defined roles and responsibilities, compliance monitoring",
+  ],
+  [
+    "Technical Controls",
+    "Baseline security controls across systems",
+    "Access control, encryption, monitoring and logging, incident detection capability",
+  ],
+  [
+    "Data Classification",
+    "Electronic data categorization",
+    "Classification into sensitive, restricted and public categories, driving handling and protection requirements",
+  ],
+  [
+    "Incident Management",
+    "Detection, response and NCSC coordination",
+    "Documented response procedures, coordination with NCSC for entities outside CITRA's direct licensing scope",
+  ],
 ];
 
 const sectors = [
@@ -315,8 +493,14 @@ const irServices = [
     title: "Emergency Response & Triage",
     rows: [
       ["Response Time", "On-call 24/7, <15 minutes to critical incident"],
-      ["What We Do", "Immediate incident assessment, containment decision, ransomware identification, data exfiltration risk assessment"],
-      ["Deliverable", "Initial incident summary within 4 hours, containment recommendation, estimated timeline to forensics handoff"],
+      [
+        "What We Do",
+        "Immediate incident assessment, containment decision, ransomware identification, data exfiltration risk assessment",
+      ],
+      [
+        "Deliverable",
+        "Initial incident summary within 4 hours, containment recommendation, estimated timeline to forensics handoff",
+      ],
     ],
   },
   {
@@ -324,9 +508,18 @@ const irServices = [
     iconColor: "text-[#2F7BFF]",
     title: "Digital Forensics & Investigation (DFIR)",
     rows: [
-      ["Scope", "Chain-of-custody evidence preservation, forensic analysis, attack timeline reconstruction, root cause determination"],
-      ["What We Deliver", "Regulator-ready forensic report with evidence of attacker access timeline, compromise scope, data impact assessment"],
-      ["Timeline", "Initial findings within 48 hours, comprehensive report within 10 business days"],
+      [
+        "Scope",
+        "Chain-of-custody evidence preservation, forensic analysis, attack timeline reconstruction, root cause determination",
+      ],
+      [
+        "What We Deliver",
+        "Regulator-ready forensic report with evidence of attacker access timeline, compromise scope, data impact assessment",
+      ],
+      [
+        "Timeline",
+        "Initial findings within 48 hours, comprehensive report within 10 business days",
+      ],
     ],
   },
   {
@@ -334,9 +527,15 @@ const irServices = [
     iconColor: "text-[#2DB87A]",
     title: "Containment & Eradication",
     rows: [
-      ["Process", "Isolation of compromised systems, malware removal, persistence mechanism elimination, clean-baseline restoration"],
+      [
+        "Process",
+        "Isolation of compromised systems, malware removal, persistence mechanism elimination, clean-baseline restoration",
+      ],
       ["Coordination", "Parallel with your IT operations to minimize downtime"],
-      ["Validation", "Post-remediation forensic verification to confirm attacker removal"],
+      [
+        "Validation",
+        "Post-remediation forensic verification to confirm attacker removal",
+      ],
     ],
   },
   {
@@ -344,9 +543,18 @@ const irServices = [
     iconColor: "text-[#21C6E8]",
     title: "Breach Notification & Regulatory Reporting",
     rows: [
-      ["What We Handle", "Structured breach notifications to CITRA (DPPR and Cloud Framework) and CBK as applicable"],
-      ["Compliance", "Pre-drafted templates aligned to each framework's specific requirements, including the tight 24-hour CITRA window"],
-      ["Timing", "We manage concurrent 24-hour and 72-hour reporting obligations"],
+      [
+        "What We Handle",
+        "Structured breach notifications to CITRA (DPPR and Cloud Framework) and CBK as applicable",
+      ],
+      [
+        "Compliance",
+        "Pre-drafted templates aligned to each framework's specific requirements, including the tight 24-hour CITRA window",
+      ],
+      [
+        "Timing",
+        "We manage concurrent 24-hour and 72-hour reporting obligations",
+      ],
     ],
   },
   {
@@ -354,9 +562,18 @@ const irServices = [
     iconColor: "text-[#9AA6B8]",
     title: "Ransomware Negotiation & Recovery",
     rows: [
-      ["Intelligence-Driven Engagement", "Controlled threat actor communication, decryption validation"],
-      ["Parallel Recovery", "Clean-room restoration to reduce ransom dependency"],
-      ["Aligned to Kuwait Timelines", "Recovery strategy prepared within applicable regulatory reporting windows"],
+      [
+        "Intelligence-Driven Engagement",
+        "Controlled threat actor communication, decryption validation",
+      ],
+      [
+        "Parallel Recovery",
+        "Clean-room restoration to reduce ransom dependency",
+      ],
+      [
+        "Aligned to Kuwait Timelines",
+        "Recovery strategy prepared within applicable regulatory reporting windows",
+      ],
     ],
   },
   {
@@ -364,17 +581,41 @@ const irServices = [
     iconColor: "text-[#2F7BFF]",
     title: "Stakeholder Communication & Coordination",
     rows: [
-      ["Internal", "Executive briefing, board communication, employee notification"],
-      ["External", "Customer notification, regulatory liaison, law enforcement coordination, PR support"],
-      ["Documentation", "Incident timeline, lessons-learned documentation for future preparedness"],
+      [
+        "Internal",
+        "Executive briefing, board communication, employee notification",
+      ],
+      [
+        "External",
+        "Customer notification, regulatory liaison, law enforcement coordination, PR support",
+      ],
+      [
+        "Documentation",
+        "Incident timeline, lessons-learned documentation for future preparedness",
+      ],
     ],
   },
 ];
 
 const socRows = [
-  ["Tier 1: Alert Monitoring", "24/7 SIEM alert triage, basic threat correlation", "1-hour initial assessment", "Large enterprises with in-house IR capability"],
-  ["Tier 2: Managed Detection & Response (MDR)", "AI-driven threat detection, behavioral analytics, automated response", "<15 min critical, <1 hour high", "CITRA licensees, CBK-regulated banks and fintechs"],
-  ["Tier 3: Extended Detection & Response (XDR)", "Full-stack visibility (network, endpoint, cloud, application), coordinated response", "<10 min critical, <30 min high", "Enterprise with complex, distributed infrastructure"],
+  [
+    "Tier 1: Alert Monitoring",
+    "24/7 SIEM alert triage, basic threat correlation",
+    "1-hour initial assessment",
+    "Large enterprises with in-house IR capability",
+  ],
+  [
+    "Tier 2: Managed Detection & Response (MDR)",
+    "AI-driven threat detection, behavioral analytics, automated response",
+    "<15 min critical, <1 hour high",
+    "CITRA licensees, CBK-regulated banks and fintechs",
+  ],
+  [
+    "Tier 3: Extended Detection & Response (XDR)",
+    "Full-stack visibility (network, endpoint, cloud, application), coordinated response",
+    "<10 min critical, <30 min high",
+    "Enterprise with complex, distributed infrastructure",
+  ],
 ];
 
 const auditServices = [
@@ -383,8 +624,14 @@ const auditServices = [
     title: "ISO 27001 Audit & Certification",
     rows: [
       ["Gap Assessment", "27001 control mapping across your organization"],
-      ["Implementation Support", "Policy development, procedure documentation, control evidence gathering"],
-      ["Certification Prep", "Internal audit, non-conformance remediation, certification readiness"],
+      [
+        "Implementation Support",
+        "Policy development, procedure documentation, control evidence gathering",
+      ],
+      [
+        "Certification Prep",
+        "Internal audit, non-conformance remediation, certification readiness",
+      ],
       ["Timeline", "3-4 months typical for small/medium organization"],
     ],
   },
@@ -392,9 +639,18 @@ const auditServices = [
     icon: "bi:award",
     title: "SOC 2 Compliance",
     rows: [
-      ["Type I & II Support", "Initial readiness, control evidence gathering, sustaining procedures"],
-      ["Audit Coordination", "Liaison with external auditor, evidence package organization"],
-      ["Common Controls", "Security, availability, processing integrity, confidentiality, privacy"],
+      [
+        "Type I & II Support",
+        "Initial readiness, control evidence gathering, sustaining procedures",
+      ],
+      [
+        "Audit Coordination",
+        "Liaison with external auditor, evidence package organization",
+      ],
+      [
+        "Common Controls",
+        "Security, availability, processing integrity, confidentiality, privacy",
+      ],
       ["Timeline", "Type II typically 6-12 months observation period"],
     ],
   },
@@ -402,9 +658,18 @@ const auditServices = [
     icon: "bi:file-lock",
     title: "CITRA DPPR Compliance",
     rows: [
-      ["Coverage", "Consent mechanisms, data mapping, cross-border transfer review, retention policy alignment"],
-      ["Deliverable", "Gap analysis, remediation roadmap, 24-hour breach notification workflow"],
-      ["Regulator Ready", "Documentation formatted for CITRA inspection and audit cooperation"],
+      [
+        "Coverage",
+        "Consent mechanisms, data mapping, cross-border transfer review, retention policy alignment",
+      ],
+      [
+        "Deliverable",
+        "Gap analysis, remediation roadmap, 24-hour breach notification workflow",
+      ],
+      [
+        "Regulator Ready",
+        "Documentation formatted for CITRA inspection and audit cooperation",
+      ],
       ["Timeline", "2-4 weeks depending on scope"],
     ],
   },
@@ -412,9 +677,18 @@ const auditServices = [
     icon: "bi:bank",
     title: "CBK CORF Compliance",
     rows: [
-      ["Coverage", "Governance, risk management, third-party risk, operational resilience gap analysis"],
-      ["Deliverable", "Baseline self-assessment support, Statement of Applicability (SoA) drafting, independent audit preparation"],
-      ["Testing", "Independent penetration testing aligned to CORF assurance expectations"],
+      [
+        "Coverage",
+        "Governance, risk management, third-party risk, operational resilience gap analysis",
+      ],
+      [
+        "Deliverable",
+        "Baseline self-assessment support, Statement of Applicability (SoA) drafting, independent audit preparation",
+      ],
+      [
+        "Testing",
+        "Independent penetration testing aligned to CORF assurance expectations",
+      ],
       ["Timeline", "4-8 weeks depending on institution size"],
     ],
   },
@@ -422,9 +696,18 @@ const auditServices = [
     icon: "bi:cloud-fill",
     title: "Cloud Computing Framework Compliance",
     rows: [
-      ["Coverage", "Data tier classification, encryption validation, residency assessment for Tier 3/4 data"],
-      ["Deliverable", "SLA and exit-strategy documentation review, technical/operational documentation package"],
-      ["Relevance", "Essential for cloud service providers and data centers operating in Kuwait"],
+      [
+        "Coverage",
+        "Data tier classification, encryption validation, residency assessment for Tier 3/4 data",
+      ],
+      [
+        "Deliverable",
+        "SLA and exit-strategy documentation review, technical/operational documentation package",
+      ],
+      [
+        "Relevance",
+        "Essential for cloud service providers and data centers operating in Kuwait",
+      ],
       ["Timeline", "2-4 weeks depending on scope"],
     ],
   },
@@ -432,9 +715,18 @@ const auditServices = [
     icon: "bi:shield-fill-check",
     title: "National Cybersecurity Framework Readiness",
     rows: [
-      ["Coverage", "Governance and technical control gap analysis for government and CNI entities"],
-      ["Deliverable", "Data classification support (sensitive/restricted/public), NCSC-aligned incident procedures"],
-      ["Regulator Ready", "Evidence formatted for CITRA/NCSC compliance monitoring"],
+      [
+        "Coverage",
+        "Governance and technical control gap analysis for government and CNI entities",
+      ],
+      [
+        "Deliverable",
+        "Data classification support (sensitive/restricted/public), NCSC-aligned incident procedures",
+      ],
+      [
+        "Regulator Ready",
+        "Evidence formatted for CITRA/NCSC compliance monitoring",
+      ],
       ["Timeline", "3-6 weeks depending on scope"],
     ],
   },
@@ -443,43 +735,103 @@ const auditServices = [
 const regions = [
   {
     name: "Kuwait City",
-    regulatory: "CITRA DPPR (telecom and IT service providers), CBK CORF (banking headquarters), National Cybersecurity Framework (government entities)",
-    industry: "Government, banking and finance, telecommunications, professional services, real estate",
+    regulatory:
+      "CITRA DPPR (telecom and IT service providers), CBK CORF (banking headquarters), National Cybersecurity Framework (government entities)",
+    industry:
+      "Government, banking and finance, telecommunications, professional services, real estate",
     services: [
-      ["CBK CORF Compliance:", "Central Bank of Kuwait headquartered in Kuwait City - dense concentration of CBK-regulated banks and financial institutions"],
-      ["Government Entity Compliance:", "National Cybersecurity Framework alignment for ministries and government-affiliated bodies"],
-      ["Telecom & IT Service Provider VAPT:", "CITRA-licensed operators requiring DPPR-aligned technical safeguards and 24-hour breach readiness"],
-      ["Professional Services Security:", "Law firms, consultancies and financial advisory firms handling sensitive client data"],
-      ["Real Estate & PropTech Security:", "Property management platforms, smart building systems, tenant data protection"],
-      ["Cloud & Data Center Compliance:", "Cloud Computing Framework alignment for providers serving the capital's dense enterprise base"],
+      [
+        "CBK CORF Compliance:",
+        "Central Bank of Kuwait headquartered in Kuwait City - dense concentration of CBK-regulated banks and financial institutions",
+      ],
+      [
+        "Government Entity Compliance:",
+        "National Cybersecurity Framework alignment for ministries and government-affiliated bodies",
+      ],
+      [
+        "Telecom & IT Service Provider VAPT:",
+        "CITRA-licensed operators requiring DPPR-aligned technical safeguards and 24-hour breach readiness",
+      ],
+      [
+        "Professional Services Security:",
+        "Law firms, consultancies and financial advisory firms handling sensitive client data",
+      ],
+      [
+        "Real Estate & PropTech Security:",
+        "Property management platforms, smart building systems, tenant data protection",
+      ],
+      [
+        "Cloud & Data Center Compliance:",
+        "Cloud Computing Framework alignment for providers serving the capital's dense enterprise base",
+      ],
     ],
     note: "As Kuwait's capital and financial hub, Kuwait City hosts the highest concentration of CBK-regulated institutions and CITRA-licensed service providers, meaning many organizations navigate two or more overlapping frameworks simultaneously.",
   },
   {
     name: "Ahmadi",
-    regulatory: "National Cybersecurity Framework (critical energy infrastructure), sector-specific OT/ICS expectations",
-    industry: "Oil and gas production, refining, petrochemicals, energy infrastructure",
+    regulatory:
+      "National Cybersecurity Framework (critical energy infrastructure), sector-specific OT/ICS expectations",
+    industry:
+      "Oil and gas production, refining, petrochemicals, energy infrastructure",
     services: [
-      ["Oil & Gas OT/ICS Security:", "Industrial control system assessment for Kuwait's core oil production and refining infrastructure"],
-      ["SCADA & ICS Testing:", "Non-disruptive security testing methodologies for critical energy production systems"],
-      ["Critical National Infrastructure Compliance:", "National Cybersecurity Framework alignment given the sector's outsized national economic importance"],
-      ["Industrial Manufacturing Security:", "Factory networks, process control systems, supply chain integration for petrochemical operations"],
-      ["Network Segmentation Review:", "IT/OT boundary security for converged industrial and enterprise networks"],
-      ["Business Continuity Testing:", "Disaster recovery validation for nationally significant energy infrastructure"],
+      [
+        "Oil & Gas OT/ICS Security:",
+        "Industrial control system assessment for Kuwait's core oil production and refining infrastructure",
+      ],
+      [
+        "SCADA & ICS Testing:",
+        "Non-disruptive security testing methodologies for critical energy production systems",
+      ],
+      [
+        "Critical National Infrastructure Compliance:",
+        "National Cybersecurity Framework alignment given the sector's outsized national economic importance",
+      ],
+      [
+        "Industrial Manufacturing Security:",
+        "Factory networks, process control systems, supply chain integration for petrochemical operations",
+      ],
+      [
+        "Network Segmentation Review:",
+        "IT/OT boundary security for converged industrial and enterprise networks",
+      ],
+      [
+        "Business Continuity Testing:",
+        "Disaster recovery validation for nationally significant energy infrastructure",
+      ],
     ],
     note: "Given Ahmadi's role as the heart of Kuwait's energy sector, organizations here benefit from OT/ICS-focused security testing alongside standard IT VAPT to cover the full industrial attack surface.",
   },
   {
     name: "Hawalli",
-    regulatory: "CITRA DPPR baseline, National Cybersecurity Framework where applicable",
-    industry: "Retail, hospitality, healthcare, education, SME digital services",
+    regulatory:
+      "CITRA DPPR baseline, National Cybersecurity Framework where applicable",
+    industry:
+      "Retail, hospitality, healthcare, education, SME digital services",
     services: [
-      ["Retail & E-commerce VAPT:", "Web application, mobile app, payment integration security for Kuwait's dense retail sector"],
-      ["Healthcare Sector Security:", "Clinic and hospital systems, patient data protection aligned to Kuwait's data classification model"],
-      ["Education Sector Security:", "School and university systems, student data protection"],
-      ["Hospitality Tech:", "Booking platforms, guest management systems, payment security"],
-      ["SME Security Assessment:", "Affordable VAPT for Hawalli's dense concentration of small and medium enterprises"],
-      ["CITRA DPPR Baseline Compliance:", "Core data protection requirement for CITRA-licensed service providers"],
+      [
+        "Retail & E-commerce VAPT:",
+        "Web application, mobile app, payment integration security for Kuwait's dense retail sector",
+      ],
+      [
+        "Healthcare Sector Security:",
+        "Clinic and hospital systems, patient data protection aligned to Kuwait's data classification model",
+      ],
+      [
+        "Education Sector Security:",
+        "School and university systems, student data protection",
+      ],
+      [
+        "Hospitality Tech:",
+        "Booking platforms, guest management systems, payment security",
+      ],
+      [
+        "SME Security Assessment:",
+        "Affordable VAPT for Hawalli's dense concentration of small and medium enterprises",
+      ],
+      [
+        "CITRA DPPR Baseline Compliance:",
+        "Core data protection requirement for CITRA-licensed service providers",
+      ],
     ],
     note: "",
   },
@@ -487,15 +839,35 @@ const regions = [
     name: "Farwaniya, Jahra & Mubarak Al-Kabeer",
     heading: "Farwaniya, Jahra & Mubarak Al-Kabeer VAPT Services",
     servicesLabel: "Other Governorates Services:",
-    regulatory: "CITRA DPPR baseline, National Cybersecurity Framework for relevant government and infrastructure entities",
-    industry: "Logistics, manufacturing, growing residential and commercial development, SME sector",
+    regulatory:
+      "CITRA DPPR baseline, National Cybersecurity Framework for relevant government and infrastructure entities",
+    industry:
+      "Logistics, manufacturing, growing residential and commercial development, SME sector",
     services: [
-      ["Logistics & Supply Chain Security:", "Freight and warehouse management systems, supply-chain visibility platforms"],
-      ["Industrial Manufacturing:", "Factory networks, process control systems for manufacturing operations across Farwaniya and Jahra"],
-      ["Growing Residential & Commercial Development:", "Smart building and property management system security as these governorates expand"],
-      ["Startup & SME VAPT:", "Affordable security testing for early-stage businesses entering digital transformation"],
-      ["CITRA DPPR Baseline Compliance:", "Core data protection requirement across all organizations"],
-      ["Government Facility Compliance:", "National Cybersecurity Framework alignment for government offices across these governorates"],
+      [
+        "Logistics & Supply Chain Security:",
+        "Freight and warehouse management systems, supply-chain visibility platforms",
+      ],
+      [
+        "Industrial Manufacturing:",
+        "Factory networks, process control systems for manufacturing operations across Farwaniya and Jahra",
+      ],
+      [
+        "Growing Residential & Commercial Development:",
+        "Smart building and property management system security as these governorates expand",
+      ],
+      [
+        "Startup & SME VAPT:",
+        "Affordable security testing for early-stage businesses entering digital transformation",
+      ],
+      [
+        "CITRA DPPR Baseline Compliance:",
+        "Core data protection requirement across all organizations",
+      ],
+      [
+        "Government Facility Compliance:",
+        "National Cybersecurity Framework alignment for government offices across these governorates",
+      ],
     ],
     note: "Kuwait's outer governorates offer emerging growth opportunities as digital transformation extends beyond the capital - many organizations here benefit from foundational VAPT and ISO 27001 roadmaps as a starting point.",
   },
@@ -505,51 +877,126 @@ const roadmapPhases = [
   {
     title: "Phase 1: Assess (Months 0-1)",
     items: [
-      ["Regulatory Classification:", "Determine which Kuwait frameworks apply to your organization (CITRA DPPR, Cloud Framework, National Cybersecurity Framework, CBK CORF)"],
-      ["VAPT Baseline:", "Initial penetration test to identify highest-risk vulnerabilities"],
-      ["Compliance Gap Analysis:", "Audit against applicable frameworks, identify control deficiencies"],
-      ["Data Classification Exercise:", "Map data inventory against sensitive/restricted/public categories to drive both prevention and response priorities"],
-      ["Risk Prioritization:", "Rank remediation effort by regulatory urgency and business impact"],
+      [
+        "Regulatory Classification:",
+        "Determine which Kuwait frameworks apply to your organization (CITRA DPPR, Cloud Framework, National Cybersecurity Framework, CBK CORF)",
+      ],
+      [
+        "VAPT Baseline:",
+        "Initial penetration test to identify highest-risk vulnerabilities",
+      ],
+      [
+        "Compliance Gap Analysis:",
+        "Audit against applicable frameworks, identify control deficiencies",
+      ],
+      [
+        "Data Classification Exercise:",
+        "Map data inventory against sensitive/restricted/public categories to drive both prevention and response priorities",
+      ],
+      [
+        "Risk Prioritization:",
+        "Rank remediation effort by regulatory urgency and business impact",
+      ],
     ],
   },
   {
     title: "Phase 2: Plan (Months 1-2)",
     items: [
-      ["Incident Response Playbook:", "Document incident discovery, triage, escalation, notification procedures aligned to the 24-hour CITRA and CBK CORF timelines"],
-      ["ISMS Foundation:", "Develop ISO 27001-aligned ISMS as unified evidence base, since CBK's framework and Kuwait's National Cybersecurity Framework both reference ISO 27001 and NIST CSF"],
-      ["Vulnerability Management Program:", "Establish continuous scanning, patch management, remediation tracking"],
-      ["Consent & Data Governance:", "DPPR-aligned consent flows, retention policy design, cross-border transfer assessment"],
-      ["Vendor Risk Framework:", "Supplier assessment, contractual security requirements, cloud provider tier-classification alignment"],
+      [
+        "Incident Response Playbook:",
+        "Document incident discovery, triage, escalation, notification procedures aligned to the 24-hour CITRA and CBK CORF timelines",
+      ],
+      [
+        "ISMS Foundation:",
+        "Develop ISO 27001-aligned ISMS as unified evidence base, since CBK's framework and Kuwait's National Cybersecurity Framework both reference ISO 27001 and NIST CSF",
+      ],
+      [
+        "Vulnerability Management Program:",
+        "Establish continuous scanning, patch management, remediation tracking",
+      ],
+      [
+        "Consent & Data Governance:",
+        "DPPR-aligned consent flows, retention policy design, cross-border transfer assessment",
+      ],
+      [
+        "Vendor Risk Framework:",
+        "Supplier assessment, contractual security requirements, cloud provider tier-classification alignment",
+      ],
     ],
   },
   {
     title: "Phase 3: Build (Months 2-6)",
     items: [
-      ["Security Controls Implementation:", "Deploy access controls, encryption, monitoring, logging across infrastructure"],
-      ["Managed SOC Deployment:", "Stand up 24/7 threat detection for rapid 24-hour regulatory reporting readiness"],
-      ["Incident Response Testing:", "Tabletop exercises, breach simulation, regulator notification dry-runs"],
-      ["Data Protection Program:", "Consent mechanism deployment, data mapping, handling procedures for DPPR compliance"],
-      ["Security Awareness:", "Training program covering incident reporting, phishing, social engineering"],
+      [
+        "Security Controls Implementation:",
+        "Deploy access controls, encryption, monitoring, logging across infrastructure",
+      ],
+      [
+        "Managed SOC Deployment:",
+        "Stand up 24/7 threat detection for rapid 24-hour regulatory reporting readiness",
+      ],
+      [
+        "Incident Response Testing:",
+        "Tabletop exercises, breach simulation, regulator notification dry-runs",
+      ],
+      [
+        "Data Protection Program:",
+        "Consent mechanism deployment, data mapping, handling procedures for DPPR compliance",
+      ],
+      [
+        "Security Awareness:",
+        "Training program covering incident reporting, phishing, social engineering",
+      ],
     ],
   },
   {
     title: "Phase 4: Audit (Months 6-8)",
     items: [
-      ["Internal Audit:", "Pre-compliance assessment against ISO 27001, applicable Kuwait framework control sets"],
-      ["Penetration Testing:", "Full-scope VAPT to validate control effectiveness post-implementation"],
-      ["Third-Party Audit:", "External auditor assessment for ISO 27001 certification, SOC 2 readiness, or CBK's independent audit requirement"],
-      ["Gap Remediation:", "Address audit findings before formal certification or regulatory submission"],
-      ["Regulatory Submission:", "Evidence package preparation for framework-specific audits (CITRA, CBK, etc.)"],
+      [
+        "Internal Audit:",
+        "Pre-compliance assessment against ISO 27001, applicable Kuwait framework control sets",
+      ],
+      [
+        "Penetration Testing:",
+        "Full-scope VAPT to validate control effectiveness post-implementation",
+      ],
+      [
+        "Third-Party Audit:",
+        "External auditor assessment for ISO 27001 certification, SOC 2 readiness, or CBK's independent audit requirement",
+      ],
+      [
+        "Gap Remediation:",
+        "Address audit findings before formal certification or regulatory submission",
+      ],
+      [
+        "Regulatory Submission:",
+        "Evidence package preparation for framework-specific audits (CITRA, CBK, etc.)",
+      ],
     ],
   },
   {
     title: "Phase 5: Sustain (Months 8+)",
     items: [
-      ["Continuous Monitoring:", "Ongoing SIEM/SOAR, threat intelligence integration, vulnerability scanning"],
-      ["Incident Response Readiness:", "Annual tabletop exercises, DFIR playbook updates, regulator liaison"],
-      ["Compliance Monitoring:", "Quarterly compliance status dashboards, control evidence updates"],
-      ["Baseline Self-Assessment Cycle:", "Ongoing CORF self-assessment and Statement of Applicability maintenance for CBK-regulated entities"],
-      ["vCISO Advisory:", "Ongoing board reporting, security strategy alignment, emerging threat advisory"],
+      [
+        "Continuous Monitoring:",
+        "Ongoing SIEM/SOAR, threat intelligence integration, vulnerability scanning",
+      ],
+      [
+        "Incident Response Readiness:",
+        "Annual tabletop exercises, DFIR playbook updates, regulator liaison",
+      ],
+      [
+        "Compliance Monitoring:",
+        "Quarterly compliance status dashboards, control evidence updates",
+      ],
+      [
+        "Baseline Self-Assessment Cycle:",
+        "Ongoing CORF self-assessment and Statement of Applicability maintenance for CBK-regulated entities",
+      ],
+      [
+        "vCISO Advisory:",
+        "Ongoing board reporting, security strategy alignment, emerging threat advisory",
+      ],
     ],
   },
 ];
@@ -563,62 +1010,74 @@ const timelineRows = [
 
 const faqs = [
   {
-    question: "What is the difference between a vulnerability assessment and a penetration test?",
+    question:
+      "What is the difference between a vulnerability assessment and a penetration test?",
     answer:
       "A vulnerability assessment uses automated tools to scan systems, applications, networks and infrastructure for known security flaws and produces an inventory of weaknesses with severity ratings and remediation guidance. A penetration test goes further: professional ethical hackers manually simulate real-world attacks, with your permission, to demonstrate actual exploitability - including business logic flaws and chained low-severity issues that scanners miss. Most Kuwait organizations need both.",
   },
   {
-    question: "My organization is a CITRA licensee. What is the DPPR and what are my obligations?",
+    question:
+      "My organization is a CITRA licensee. What is the DPPR and what are my obligations?",
     answer:
       "The Data Privacy Protection Regulation (DPPR) applies to CITRA-licensed telecommunications and IT service providers that collect, process or store personal data. It requires explicit informed consent, transparency in English and Arabic, data minimization, cross-border transfer restrictions and retention limitation after the contract ends. Personal data breaches must be reported to CITRA within 24 hours, and non-compliance can lead to regulatory action tied to your licensing conditions.",
   },
   {
-    question: "What is Kuwait's National Cybersecurity Framework and who enforces it?",
+    question:
+      "What is Kuwait's National Cybersecurity Framework and who enforces it?",
     answer:
       "The National Cybersecurity Framework sets mandatory baseline governance and technical controls for government entities and critical national infrastructure operators, including electronic data classification into sensitive, restricted and public categories. It is administered by CITRA and the National Cybersecurity Center (NCSC) and supports the National Cybersecurity Strategy 2023-2027, aligned with the New Kuwait 2035 vision.",
   },
   {
-    question: "My bank or fintech is regulated by the Central Bank of Kuwait. What does the CORF require?",
+    question:
+      "My bank or fintech is regulated by the Central Bank of Kuwait. What does the CORF require?",
     answer:
       "The CBK Cyber and Operational Resilience Framework (CORF), issued on 3 December 2025 to update the January 2020 CSF, requires board-level cybersecurity governance and expertise, structured risk management aligned to ISO 27001, NIST CSF and PCI DSS, a baseline self-assessment and Statement of Applicability, and independent audits. It also focuses on operational resilience and third-party/vendor risk management for critical IT environments.",
   },
   {
-    question: "I operate a cloud service or data center in Kuwait. What does the Cloud Computing Regulatory Framework require?",
+    question:
+      "I operate a cloud service or data center in Kuwait. What does the Cloud Computing Regulatory Framework require?",
     answer:
       "CITRA's Cloud Computing Regulatory Framework requires mandatory encryption for Tier 2+ data, residency within Kuwait for Tier 3 and Tier 4 data, and documented SLAs with data ownership and exit-strategy clauses. Cloud service providers must report breaches to CITRA within 72 hours of discovery, including incident scope, affected tier classifications and containment measures taken.",
   },
   {
-    question: "My organization operates under multiple Kuwait frameworks. How do I coordinate compliance?",
+    question:
+      "My organization operates under multiple Kuwait frameworks. How do I coordinate compliance?",
     answer:
       "Because CBK's framework and Kuwait's National Cybersecurity Framework both draw substantially from ISO 27001, NIST CSF and PCI DSS, the most efficient approach is a unified ISMS as the shared control foundation, with Kuwait-specific evidence layered on top. For incidents, use a single response playbook with pre-drafted, framework-specific notification templates that map every applicable deadline - for example the 24-hour CITRA DPPR window and the 72-hour cloud provider window.",
   },
   {
-    question: "How should I structure my incident response team to meet Kuwait's regulatory timelines?",
+    question:
+      "How should I structure my incident response team to meet Kuwait's regulatory timelines?",
     answer:
       "Combine 24/7 monitoring with a documented escalation path so incidents are detected within minutes, not hours - otherwise much of CITRA's 24-hour window can elapse before discovery. Assign clear owners for containment, forensics, regulatory notification and stakeholder communication, map your data against the sensitive/restricted/public classification in advance, and rehearse the playbook through tabletop exercises and regulator notification dry-runs.",
   },
   {
-    question: "How long does a VAPT engagement typically take and what is involved?",
+    question:
+      "How long does a VAPT engagement typically take and what is involved?",
     answer:
       "A VAPT engagement typically takes 1-2 weeks for an SME, 2-3 weeks for a mid-market organization, 3-5 weeks for an enterprise and 5-8 weeks for banks and CNI operators. It covers scoping, testing across the agreed domains (web, mobile, API, network, cloud or OT), reporting with severity-rated findings and remediation guidance, and a retest to confirm fixes.",
   },
   {
-    question: "Can ISO 27001 certification alone satisfy my Kuwait regulatory requirements?",
+    question:
+      "Can ISO 27001 certification alone satisfy my Kuwait regulatory requirements?",
     answer:
       "No. ISO 27001 provides a strong shared control foundation, and both CBK's framework and the National Cybersecurity Framework reference it, but each Kuwait framework adds specific obligations - such as CITRA's 24-hour breach notification, DPPR consent and transparency requirements, cloud data residency rules, and CBK's Statement of Applicability and independent audits. ISO 27001 should be the base, with Kuwait-specific evidence layered on top.",
   },
   {
-    question: "What penalties apply for cybersecurity and data protection non-compliance in Kuwait?",
+    question:
+      "What penalties apply for cybersecurity and data protection non-compliance in Kuwait?",
     answer:
       "Under the DPPR, consequences take the form of regulatory action tied to CITRA licensing conditions and cooperation obligations, with the 24-hour breach notification actively monitored. CBK-regulated institutions face supervisory enforcement action from the Central Bank of Kuwait. Confirm the exact exposure for your organization with legal counsel.",
   },
   {
-    question: "Do you provide VAPT services across Kuwait City and the rest of Kuwait?",
+    question:
+      "Do you provide VAPT services across Kuwait City and the rest of Kuwait?",
     answer:
       "Yes. ISECURION delivers VAPT and compliance services across Kuwait City, Hawalli, Ahmadi, Farwaniya, Jahra and Mubarak Al-Kabeer, tailoring the approach to each region's regulatory emphasis and industry mix - from CBK-regulated banks in Kuwait City to OT/ICS environments in Ahmadi.",
   },
   {
-    question: "Why should we choose ISECURION as our Kuwait cybersecurity partner versus other vendors?",
+    question:
+      "Why should we choose ISECURION as our Kuwait cybersecurity partner versus other vendors?",
     answer:
       "ISECURION covers the complete security value chain in one engagement - VAPT across six testing domains, compliance audits mapped across CITRA DPPR, the Cloud Computing Framework, the National Cybersecurity Framework and CBK CORF, managed SOC with a <15-minute critical incident SLA, and DFIR with integrated breach notification support. With 500+ completed VAPT engagements, we map overlapping requirements to reduce duplicate audit effort.",
   },
@@ -627,7 +1086,8 @@ const faqs = [
 const sectionClass = "mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8";
 const h2Class =
   "max-w-[1000px] text-[20px] font-medium tracking-[-0.02em] text-white sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]";
-const h3Class = "text-[17px] font-medium text-white sm:text-[22px] 2xl:text-[24px]";
+const h3Class =
+  "text-[17px] font-medium text-white sm:text-[22px] 2xl:text-[24px]";
 const leadClass =
   "mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]";
 const blueCardClass =
@@ -743,7 +1203,10 @@ function DataTable({
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row[0]} className="border-b border-[#1E2A38] align-middle">
+              <tr
+                key={row[0]}
+                className="border-b border-[#1E2A38] align-middle"
+              >
                 {row.map((cell, i) =>
                   i === 0 ? (
                     <th
@@ -808,15 +1271,11 @@ function Page() {
       toast.error("Please complete CAPTCHA verification.");
       return;
     }
+
     setLoading(true);
     try {
-      const response = await contactForm({
-        fullname: data.companyname,
-        email: data.email,
-        company: data.companyname,
-        phonenumber: data.phonenumber,
-        service: `Kuwait - ${data.need}`,
-        message: `Free Security Assessment request (Kuwait insight page). Primary need: ${data.need}. Location: ${data.location}.`,
+      const response = await kuwaitVaptServices({
+        ...data,
         turnstileToken,
       });
       if (response.status === 200) {
@@ -827,8 +1286,11 @@ function Page() {
       } else {
         toast.error(response.message);
       }
-    } catch {
-      toast.error("Something went wrong. Please try again.");
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message ||
+          "Something went wrong. Please try again.",
+      );
     } finally {
       setLoading(false);
     }
@@ -1047,7 +1509,8 @@ function Page() {
                     id="kw-consent"
                     type="checkbox"
                     {...register("consent", {
-                      required: "Please accept the Terms of Use and Privacy Policy",
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
                     })}
                     className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#4D78C4]"
                   />
@@ -1091,8 +1554,14 @@ function Page() {
                 className={`px-3 py-2 sm:px-5 ${index > 1 ? "border-t border-white/10 lg:border-t-0" : ""}`}
               >
                 <p
-                  className={`text-[24px] font-medium sm:text-[30px] 2xl:text-[42px] ${["text-[#0F66EA]", "text-[#C8912A]", "text-[#3B9E6A]", "text-[#E24B4A]"][index]
-                    }`}
+                  className={`text-[24px] font-medium sm:text-[30px] 2xl:text-[42px] ${
+                    [
+                      "text-[#0F66EA]",
+                      "text-[#C8912A]",
+                      "text-[#3B9E6A]",
+                      "text-[#E24B4A]",
+                    ][index]
+                  }`}
                 >
                   {value}
                 </p>
@@ -1134,7 +1603,10 @@ function Page() {
             Vulnerability assessments typically cover:
           </p>
           <CheckList items={vaCoverage} />
-          <Callout icon="bi:lightbulb-fill" title="Why Automated Scanning Alone Isn't Enough">
+          <Callout
+            icon="bi:lightbulb-fill"
+            title="Why Automated Scanning Alone Isn't Enough"
+          >
             Automated vulnerability scanners are effective at finding known
             vulnerabilities, but they miss context-dependent flaws, business
             logic flaws, and the compound impact of multiple low-severity issues
@@ -1150,10 +1622,10 @@ function Page() {
           <p className={leadClass}>
             Penetration testing (pen testing) involves professional ethical
             hackers simulating real-world attacks against your systems with your
-            explicit permission. Unlike vulnerability assessment which identifies
-            flaws, penetration testing demonstrates actual exploitability -
-            showing exactly what an attacker could accomplish if they
-            successfully exploited a weakness.
+            explicit permission. Unlike vulnerability assessment which
+            identifies flaws, penetration testing demonstrates actual
+            exploitability - showing exactly what an attacker could accomplish
+            if they successfully exploited a weakness.
           </p>
           <p className={`${leadClass} mt-5`}>
             Penetration testing methodologies include:
@@ -1163,7 +1635,9 @@ function Page() {
 
         {/* VAPT TYPES */}
         <section className={sectionClass}>
-          <h2 className={h2Class}>VAPT Service Types Available Through ISECURION</h2>
+          <h2 className={h2Class}>
+            VAPT Service Types Available Through ISECURION
+          </h2>
           <p className={leadClass}>
             ISECURION delivers specialized penetration testing across multiple
             technology domains:
@@ -1172,7 +1646,11 @@ function Page() {
             {vaptTypes.map((t) => (
               <article key={t.title} className={blueCardClass}>
                 <h3 className={blueTitleClass}>
-                  <Icon icon={t.icon} aria-hidden="true" className="mt-1 shrink-0 text-[20px]" />
+                  <Icon
+                    icon={t.icon}
+                    aria-hidden="true"
+                    className="mt-1 shrink-0 text-[20px]"
+                  />
                   {t.title}
                 </h3>
                 <p className="mt-4 text-[12px] leading-[1.85] text-[#C2C9D6] sm:text-[15px]">
@@ -1192,13 +1670,14 @@ function Page() {
           <p className={leadClass}>
             Kuwait organizations - particularly CITRA licensees, banks, and
             government entities - often operate under two or more overlapping
-            regulatory instruments simultaneously. Understanding which frameworks
-            apply to your business is critical for scoping compliant security
-            testing and compliance audits. Because CBK&apos;s cybersecurity
-            framework and Kuwait&apos;s National Cybersecurity Framework both draw
-            substantially from ISO 27001, NIST CSF and PCI DSS, most
-            organizations benefit from building a unified ISMS as the shared
-            control foundation, then layering Kuwait-specific evidence on top.
+            regulatory instruments simultaneously. Understanding which
+            frameworks apply to your business is critical for scoping compliant
+            security testing and compliance audits. Because CBK&apos;s
+            cybersecurity framework and Kuwait&apos;s National Cybersecurity
+            Framework both draw substantially from ISO 27001, NIST CSF and PCI
+            DSS, most organizations benefit from building a unified ISMS as the
+            shared control foundation, then layering Kuwait-specific evidence on
+            top.
           </p>
           <h3 className={`${h3Class} mt-14`}>
             The Primary Kuwait Cybersecurity & Data Protection Frameworks
@@ -1207,7 +1686,11 @@ function Page() {
             {frameworks.map((f) => (
               <article key={f.title} className={blueCardClass}>
                 <h3 className={blueTitleClass}>
-                  <Icon icon={f.icon} aria-hidden="true" className="mt-1 shrink-0 text-[20px]" />
+                  <Icon
+                    icon={f.icon}
+                    aria-hidden="true"
+                    className="mt-1 shrink-0 text-[20px]"
+                  />
                   {f.title}
                 </h3>
                 <LabelRows rows={f.rows} />
@@ -1244,28 +1727,30 @@ function Page() {
               <strong className="font-semibold text-white">
                 Multi-Framework Reality
               </strong>
-              : A digital bank in Kuwait City offering mobile and internet banking
-              services answers to CBK&apos;s CORF for its core financial
+              : A digital bank in Kuwait City offering mobile and internet
+              banking services answers to CBK&apos;s CORF for its core financial
               operations, and may also fall under CITRA&apos;s DPPR if it is
               separately licensed for telecom or app-distribution-related
-              services, or uses a Kuwait-based cloud provider subject to the Cloud
-              Computing Framework&apos;s residency rules. A single incident
-              touching customer data could require coordinated notification to
-              both CBK and CITRA on different but overlapping timelines.
-              ISECURION&apos;s incident response planning accounts for this
-              complexity from day one.
+              services, or uses a Kuwait-based cloud provider subject to the
+              Cloud Computing Framework&apos;s residency rules. A single
+              incident touching customer data could require coordinated
+              notification to both CBK and CITRA on different but overlapping
+              timelines. ISECURION&apos;s incident response planning accounts
+              for this complexity from day one.
             </p>
           </div>
         </section>
 
         {/* REPORTING TIMELINES */}
         <section className={sectionClass}>
-          <h2 className={h2Class}>Kuwait Incident & Breach Reporting Timelines</h2>
+          <h2 className={h2Class}>
+            Kuwait Incident & Breach Reporting Timelines
+          </h2>
           <p className={leadClass}>
             Understanding which incidents trigger which reporting obligations -
             and to which authority - is essential for Kuwait organizations
-            operating under multiple frameworks. CITRA&apos;s DPPR sets one of the
-            strictest breach notification windows in the region at 24 hours,
+            operating under multiple frameworks. CITRA&apos;s DPPR sets one of
+            the strictest breach notification windows in the region at 24 hours,
             while the Cloud Computing Framework and CBK&apos;s CORF each carry
             their own distinct expectations.
           </p>
@@ -1294,7 +1779,9 @@ function Page() {
 
         {/* PARALLEL OBLIGATIONS */}
         <section className={sectionClass}>
-          <h2 className={h2Class}>Parallel Reporting Obligations: The Real Complexity</h2>
+          <h2 className={h2Class}>
+            Parallel Reporting Obligations: The Real Complexity
+          </h2>
           <p className={leadClass}>
             A single incident often triggers{" "}
             <strong className="font-semibold text-white">
@@ -1313,9 +1800,9 @@ function Page() {
                 Total Regulatory Notifications Required:
               </strong>{" "}
               Potentially 2-3 separate authorities/obligations across a 24-72
-              hour window. ISECURION&apos;s incident response programme builds in
-              parallel notification workflows to ensure none of these deadlines
-              are missed.
+              hour window. ISECURION&apos;s incident response programme builds
+              in parallel notification workflows to ensure none of these
+              deadlines are missed.
             </p>
           </div>
         </section>
@@ -1367,9 +1854,16 @@ function Page() {
           </p>
           <div className="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {sectors.map((s) => (
-              <article key={s.title} className={`${blueCardClass} bg-[#070C1C]`}>
+              <article
+                key={s.title}
+                className={`${blueCardClass} bg-[#070C1C]`}
+              >
                 <h4 className={blueTitleClass}>
-                  <Icon icon={s.icon} aria-hidden="true" className="mt-1 shrink-0 text-[20px]" />
+                  <Icon
+                    icon={s.icon}
+                    aria-hidden="true"
+                    className="mt-1 shrink-0 text-[20px]"
+                  />
                   {s.title}
                 </h4>
                 <p className="mt-4 text-[12px] leading-[1.85] text-[#C2C9D6] sm:text-[15px]">
@@ -1396,7 +1890,13 @@ function Page() {
           </p>
           <div className="mt-10 grid gap-7 md:grid-cols-2">
             {irServices.map((s) => (
-              <article key={s.title} className={blueCardClass.replace("bg-[#0E1522]", "bg-transparent")}>
+              <article
+                key={s.title}
+                className={blueCardClass.replace(
+                  "bg-[#0E1522]",
+                  "bg-transparent",
+                )}
+              >
                 <h3 className={blueTitleClass}>
                   <Icon
                     icon={s.icon}
@@ -1422,7 +1922,10 @@ function Page() {
             automated threat detection, and rapid incident escalation to meet
             Kuwait&apos;s tight 24-hour CITRA and CBK reporting expectations.
           </p>
-          <Callout icon="bi:clock-history" title="Why Managed SOC Matters for Kuwait's 24-Hour Reporting Window">
+          <Callout
+            icon="bi:clock-history"
+            title="Why Managed SOC Matters for Kuwait's 24-Hour Reporting Window"
+          >
             CITRA&apos;s 24-hour DPPR breach notification requirement is one of
             the tightest in the region - without 24/7 monitoring, a licensee may
             not even discover an incident until well into that window has
@@ -1436,7 +1939,12 @@ function Page() {
             Managed SOC Service Levels
           </h3>
           <DataTable
-            headers={["Service Level", "Detection Capability", "Response SLA", "Ideal For"]}
+            headers={[
+              "Service Level",
+              "Detection Capability",
+              "Response SLA",
+              "Ideal For",
+            ]}
             rows={socRows}
             widths={["w-[22%]", "w-[33%]", "w-[17%]", "w-[28%]"]}
           />
@@ -1458,9 +1966,19 @@ function Page() {
           </h3>
           <div className="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {auditServices.map((s) => (
-              <article key={s.title} className={blueCardClass.replace("bg-[#0E1522]", "bg-transparent")}>
+              <article
+                key={s.title}
+                className={blueCardClass.replace(
+                  "bg-[#0E1522]",
+                  "bg-transparent",
+                )}
+              >
                 <h4 className={blueTitleClass}>
-                  <Icon icon={s.icon} aria-hidden="true" className="mt-1 shrink-0 text-[20px]" />
+                  <Icon
+                    icon={s.icon}
+                    aria-hidden="true"
+                    className="mt-1 shrink-0 text-[20px]"
+                  />
                   {s.title}
                 </h4>
                 <LabelRows rows={s.rows} />
@@ -1471,7 +1989,9 @@ function Page() {
 
         {/* REGIONS */}
         <section className={sectionClass}>
-          <h2 className={h2Class}>Region-Wise VAPT & Compliance Services Across Kuwait</h2>
+          <h2 className={h2Class}>
+            Region-Wise VAPT & Compliance Services Across Kuwait
+          </h2>
           <p className={leadClass}>
             ISECURION delivers comprehensive VAPT and compliance services across
             Kuwait City, Hawalli, Ahmadi, Farwaniya, Jahra and Mubarak
@@ -1485,15 +2005,23 @@ function Page() {
                 className="rounded-[14px] border-l-[6px] border-[#1F6BFF] bg-[#0E1522] p-5 sm:p-12"
               >
                 <h3 className="flex items-center gap-2 text-[19px] font-bold text-[#2F7BFF] sm:text-[32px]">
-                  <Icon icon="bi:geo-alt" aria-hidden="true" className="shrink-0 text-[26px]" />
+                  <Icon
+                    icon="bi:geo-alt"
+                    aria-hidden="true"
+                    className="shrink-0 text-[26px]"
+                  />
                   {r.heading ?? `${r.name} VAPT & Compliance Services`}
                 </h3>
                 <p className="mt-5 text-[12px] leading-[1.8] text-[#C2C9D6] sm:text-[15px] 2xl:text-[17px]">
-                  <strong className="font-semibold text-white">Regulatory Focus:</strong>{" "}
+                  <strong className="font-semibold text-white">
+                    Regulatory Focus:
+                  </strong>{" "}
                   {r.regulatory}
                 </p>
                 <p className="mt-3 text-[12px] leading-[1.8] text-[#C2C9D6] sm:text-[15px] 2xl:text-[17px]">
-                  <strong className="font-semibold text-white">Industry Focus:</strong>{" "}
+                  <strong className="font-semibold text-white">
+                    Industry Focus:
+                  </strong>{" "}
                   {r.industry}
                 </p>
                 <h4 className="mt-7 text-[15px] font-bold text-[#2F7BFF] sm:text-[19px]">
@@ -1548,7 +2076,10 @@ function Page() {
             rows={timelineRows}
             widths={["w-[32%]", "w-[18%]", "w-[19%]", "w-[31%]"]}
           />
-          <Callout icon="bi:calendar-check" title="2026 Reality: CORF and Active CITRA Enforcement Raise the Bar">
+          <Callout
+            icon="bi:calendar-check"
+            title="2026 Reality: CORF and Active CITRA Enforcement Raise the Bar"
+          >
             Organizations that haven&apos;t yet implemented 24-hour CITRA breach
             notification readiness, CBK&apos;s new CORF baseline self-assessment
             process, or National Cybersecurity Framework data classification
@@ -1560,7 +2091,6 @@ function Page() {
             organization&apos;s size and scope.
           </Callout>
         </section>
-        
       </div>
 
       <FAQSection

@@ -7,7 +7,7 @@ import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { toast } from "react-toastify";
 import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import InsightCTA from "../../../components/ui/InsightCTA";
-import { vcsio } from "../../../services/api/contact";
+import { vcisoServices } from "../../../services/api/contact";
 
 interface VcisoFormData {
   email: string;
@@ -69,13 +69,34 @@ const stats = [
 ];
 
 const whyChoose = [
-  ["Cost Efficiency:", "Executive-level expertise at a fraction of full-time CISO compensation, which includes salary, bonus, equity and benefits"],
-  ["Speed:", "No 3-6 month executive hiring cycle. ISECURION typically onboards a vCISO within 1-2 weeks"],
-  ["Regulatory Breadth:", "Exposure across SEC, NYDFS, FTC Safeguards, HIPAA, CMMC and state privacy laws, rather than the narrower experience of a single in-house hire"],
-  ["Board & Investor Credibility:", "Independent, external validation of your security program carries weight with boards, auditors, acquirers and cyber insurers"],
-  ["Scalability:", "Engagement scope flexes up during audits, funding rounds, M&A due diligence or incidents, and scales down in steady-state periods"],
-  ["Objectivity:", "An external vCISO can deliver unpopular risk assessments without internal political pressure"],
-  ["Sales Enablement:", "Faster, more credible answers to enterprise security questionnaires and a clear path to SOC 2, so security stops stalling deals"],
+  [
+    "Cost Efficiency:",
+    "Executive-level expertise at a fraction of full-time CISO compensation, which includes salary, bonus, equity and benefits",
+  ],
+  [
+    "Speed:",
+    "No 3-6 month executive hiring cycle. ISECURION typically onboards a vCISO within 1-2 weeks",
+  ],
+  [
+    "Regulatory Breadth:",
+    "Exposure across SEC, NYDFS, FTC Safeguards, HIPAA, CMMC and state privacy laws, rather than the narrower experience of a single in-house hire",
+  ],
+  [
+    "Board & Investor Credibility:",
+    "Independent, external validation of your security program carries weight with boards, auditors, acquirers and cyber insurers",
+  ],
+  [
+    "Scalability:",
+    "Engagement scope flexes up during audits, funding rounds, M&A due diligence or incidents, and scales down in steady-state periods",
+  ],
+  [
+    "Objectivity:",
+    "An external vCISO can deliver unpopular risk assessments without internal political pressure",
+  ],
+  [
+    "Sales Enablement:",
+    "Faster, more credible answers to enterprise security questionnaires and a clear path to SOC 2, so security stops stalling deals",
+  ],
 ];
 
 const deliverables: { icon: string; title: string; text: ReactNode }[] = [
@@ -104,8 +125,8 @@ const deliverables: { icon: string; title: string; text: ReactNode }[] = [
     title: "Incident Response Leadership",
     text: (
       <>
-        Incident response plan development and testing, tabletop exercises,
-        live incident command and coordination of notification deadlines across
+        Incident response plan development and testing, tabletop exercises, live
+        incident command and coordination of notification deadlines across
         applicable regulators. See our{" "}
         <Link href={IR_SERVICE} className={inlineLinkClass}>
           incident response services
@@ -136,117 +157,273 @@ const whoNeeds = [
     icon: "bi:cloud-fill",
     title: "SaaS & Technology",
     trigger: "Enterprise buyers demand SOC 2 and long security questionnaires.",
-    focus: "SOC 2 readiness and maintenance, trust documentation, cloud security architecture, sub-processor risk, right-sized security for your growth stage.",
+    focus:
+      "SOC 2 readiness and maintenance, trust documentation, cloud security architecture, sub-processor risk, right-sized security for your growth stage.",
   },
   {
     icon: "bi:cash-coin",
     title: "Fintech & Financial Services",
-    trigger: "NYDFS, FTC Safeguards or investor due diligence with no named security leader.",
-    focus: "Named CISO or Qualified Individual support, PCI DSS, examination-ready documentation, multi-state privacy mapping.",
+    trigger:
+      "NYDFS, FTC Safeguards or investor due diligence with no named security leader.",
+    focus:
+      "Named CISO or Qualified Individual support, PCI DSS, examination-ready documentation, multi-state privacy mapping.",
   },
   {
     icon: "bi:heart-pulse",
     title: "Healthcare & Health Tech",
-    trigger: "HIPAA risk analysis gaps, BAAs and payer or partner security reviews.",
-    focus: "HIPAA Security Rule leadership, BAA security review, ePHI access governance, breach notification readiness.",
+    trigger:
+      "HIPAA risk analysis gaps, BAAs and payer or partner security reviews.",
+    focus:
+      "HIPAA Security Rule leadership, BAA security review, ePHI access governance, breach notification readiness.",
   },
   {
     icon: "bi:shield-fill",
     title: "Defense & Government Contractors",
-    trigger: "CMMC requirements arriving in contracts and subcontract flow-downs.",
-    focus: "CMMC readiness against NIST SP 800-171, System Security Plan development, C3PAO preparation, CUI handling.",
+    trigger:
+      "CMMC requirements arriving in contracts and subcontract flow-downs.",
+    focus:
+      "CMMC readiness against NIST SP 800-171, System Security Plan development, C3PAO preparation, CUI handling.",
   },
   {
     icon: "bi:briefcase-fill",
     title: "Private Equity Portfolio Companies",
-    trigger: "Inconsistent security across portfolio companies, acquisitions and exits.",
-    focus: "Pre-acquisition security diligence, portfolio-wide baselines, first-100-days uplift, exit readiness.",
+    trigger:
+      "Inconsistent security across portfolio companies, acquisitions and exits.",
+    focus:
+      "Pre-acquisition security diligence, portfolio-wide baselines, first-100-days uplift, exit readiness.",
   },
   {
     icon: "bi:graph-up-arrow",
     title: "Public Companies & IPO-Bound",
-    trigger: "SEC cybersecurity governance disclosures and the 4-business-day 8-K clock.",
-    focus: "Incident escalation and materiality workflow, board oversight documentation, disclosure-ready playbooks.",
+    trigger:
+      "SEC cybersecurity governance disclosures and the 4-business-day 8-K clock.",
+    focus:
+      "Incident escalation and materiality workflow, board oversight documentation, disclosure-ready playbooks.",
   },
 ];
 
 const regulatoryRows = [
-  ["SEC cybersecurity disclosure rules", "Public companies (SEC registrants)", "Form 8-K Item 1.05 within 4 business days after determining an incident is material; annual 10-K disclosure of risk management, strategy and governance", "Builds the escalation and materiality-assessment workflow, documents board oversight and management's role, prepares disclosure-ready playbooks"],
-  ["NYDFS 23 NYCRR Part 500", "Banks, insurers, mortgage lenders, money transmitters and other DFS-licensed entities", "72 hours after determining a cybersecurity incident occurred; 24 hours for ransomware or extortion payments; annual compliance notice due April 15", "Serves as the named CISO or supports an internal CISO with examination-ready documentation, risk assessments and board reporting"],
-  ["FTC Safeguards Rule (GLBA)", "Non-bank financial institutions such as mortgage brokers, auto dealers offering financing, tax preparers and financial advisors", "As soon as possible, no later than 30 days after discovery, for events involving unencrypted information of 500+ consumers", "Commonly serves as the outsourced Qualified Individual and owns the written risk assessment and incident response plan"],
-  ["HIPAA Security & Breach Notification Rules", "Covered entities and their business associates", "Without unreasonable delay and no later than 60 days after discovery; added HHS and media requirements for larger breaches", "Leads the risk analysis, safeguards for ePHI, BAA security review and breach workflow"],
-  ["State privacy and breach laws (CCPA/CPRA and others)", "Organizations handling residents' personal data in each state", "Varies by state; many require notice to residents and, in some states, the Attorney General", "Builds a single data inventory and control baseline, then layers state-specific rights and notification rules on top"],
-  ["CMMC 2.0 / DFARS", "Defense contractors and subcontractors handling FCI or CUI", "DFARS cyber incident reporting to DoD, generally within 72 hours", "Leads NIST SP 800-171 gap assessment, System Security Plan and C3PAO preparation"],
+  [
+    "SEC cybersecurity disclosure rules",
+    "Public companies (SEC registrants)",
+    "Form 8-K Item 1.05 within 4 business days after determining an incident is material; annual 10-K disclosure of risk management, strategy and governance",
+    "Builds the escalation and materiality-assessment workflow, documents board oversight and management's role, prepares disclosure-ready playbooks",
+  ],
+  [
+    "NYDFS 23 NYCRR Part 500",
+    "Banks, insurers, mortgage lenders, money transmitters and other DFS-licensed entities",
+    "72 hours after determining a cybersecurity incident occurred; 24 hours for ransomware or extortion payments; annual compliance notice due April 15",
+    "Serves as the named CISO or supports an internal CISO with examination-ready documentation, risk assessments and board reporting",
+  ],
+  [
+    "FTC Safeguards Rule (GLBA)",
+    "Non-bank financial institutions such as mortgage brokers, auto dealers offering financing, tax preparers and financial advisors",
+    "As soon as possible, no later than 30 days after discovery, for events involving unencrypted information of 500+ consumers",
+    "Commonly serves as the outsourced Qualified Individual and owns the written risk assessment and incident response plan",
+  ],
+  [
+    "HIPAA Security & Breach Notification Rules",
+    "Covered entities and their business associates",
+    "Without unreasonable delay and no later than 60 days after discovery; added HHS and media requirements for larger breaches",
+    "Leads the risk analysis, safeguards for ePHI, BAA security review and breach workflow",
+  ],
+  [
+    "State privacy and breach laws (CCPA/CPRA and others)",
+    "Organizations handling residents' personal data in each state",
+    "Varies by state; many require notice to residents and, in some states, the Attorney General",
+    "Builds a single data inventory and control baseline, then layers state-specific rights and notification rules on top",
+  ],
+  [
+    "CMMC 2.0 / DFARS",
+    "Defense contractors and subcontractors handling FCI or CUI",
+    "DFARS cyber incident reporting to DoD, generally within 72 hours",
+    "Leads NIST SP 800-171 gap assessment, System Security Plan and C3PAO preparation",
+  ],
 ];
 
 const comparisonRows = [
-  ["vCISO (fractional)", "Startups through mid-market and regulated companies that need executive security ownership", "Retainer sized to scope, a fraction of a full-time CISO", "Typically 1-2 weeks with ISECURION", "Part-time presence, so day-to-day execution needs an internal owner or implementation support"],
-  ["Full-time CISO", "Large or complex organizations with a dedicated security budget and team", "Typically $250,000-$400,000+ in total US compensation", "3-6 months to hire", "High fixed cost and key-person dependency"],
-  ["MSSP / MDR only", "24/7 monitoring and response capacity", "Subscription based on endpoints or data volume", "Weeks", "Provides detection, not governance, strategy or compliance ownership"],
-  ["GRC platform + auditor", "Automating evidence collection for an audit", "Platform subscription plus audit fees", "Weeks", "Automates paperwork but does not supply strategy, risk judgment or executive accountability"],
+  [
+    "vCISO (fractional)",
+    "Startups through mid-market and regulated companies that need executive security ownership",
+    "Retainer sized to scope, a fraction of a full-time CISO",
+    "Typically 1-2 weeks with ISECURION",
+    "Part-time presence, so day-to-day execution needs an internal owner or implementation support",
+  ],
+  [
+    "Full-time CISO",
+    "Large or complex organizations with a dedicated security budget and team",
+    "Typically $250,000-$400,000+ in total US compensation",
+    "3-6 months to hire",
+    "High fixed cost and key-person dependency",
+  ],
+  [
+    "MSSP / MDR only",
+    "24/7 monitoring and response capacity",
+    "Subscription based on endpoints or data volume",
+    "Weeks",
+    "Provides detection, not governance, strategy or compliance ownership",
+  ],
+  [
+    "GRC platform + auditor",
+    "Automating evidence collection for an audit",
+    "Platform subscription plus audit fees",
+    "Weeks",
+    "Automates paperwork but does not supply strategy, risk judgment or executive accountability",
+  ],
 ];
 
 const roadmapPhases = [
   {
     title: "Phase 1: Onboard & Assess (Weeks 1-4)",
     items: [
-      ["Regulatory Classification:", "Determine which US frameworks apply to you (SEC, NYDFS, FTC Safeguards, HIPAA, state privacy laws, CMMC)"],
-      ["Current-State Assessment:", "Control gap analysis, policy and documentation review, and a review of existing penetration test results"],
-      ["Stakeholder Mapping:", "Align the board, executive team, legal and existing IT and security staff"],
-      ["Risk Prioritization:", "Rank remediation by regulatory urgency and business impact"],
+      [
+        "Regulatory Classification:",
+        "Determine which US frameworks apply to you (SEC, NYDFS, FTC Safeguards, HIPAA, state privacy laws, CMMC)",
+      ],
+      [
+        "Current-State Assessment:",
+        "Control gap analysis, policy and documentation review, and a review of existing penetration test results",
+      ],
+      [
+        "Stakeholder Mapping:",
+        "Align the board, executive team, legal and existing IT and security staff",
+      ],
+      [
+        "Risk Prioritization:",
+        "Rank remediation by regulatory urgency and business impact",
+      ],
     ],
   },
   {
     title: "Phase 2: Build the Program (Months 1-3)",
     items: [
-      ["Security Strategy & Roadmap:", "Board-approved multi-quarter roadmap tied to budget"],
-      ["Policy & Governance Framework:", "Written security policies mapped to applicable frameworks"],
-      ["Incident Response Plan:", "Playbook covering every applicable notification deadline"],
-      ["Vendor Risk Program:", "Third-party assessment process and contract security-clause standards"],
+      [
+        "Security Strategy & Roadmap:",
+        "Board-approved multi-quarter roadmap tied to budget",
+      ],
+      [
+        "Policy & Governance Framework:",
+        "Written security policies mapped to applicable frameworks",
+      ],
+      [
+        "Incident Response Plan:",
+        "Playbook covering every applicable notification deadline",
+      ],
+      [
+        "Vendor Risk Program:",
+        "Third-party assessment process and contract security-clause standards",
+      ],
     ],
   },
   {
     title: "Phase 3: Operationalize (Months 3-6)",
     items: [
-      ["Control Implementation:", "MFA, encryption, access controls, logging and monitoring"],
-      ["Tabletop Exercises:", "Incident and regulatory-notification dry runs with executive participation"],
-      ["Security Awareness Training:", "Organization-wide training and phishing simulation"],
-      ["Monitoring Coverage:", "24/7 detection through a managed SOC where regulation or customer contracts require it"],
+      [
+        "Control Implementation:",
+        "MFA, encryption, access controls, logging and monitoring",
+      ],
+      [
+        "Tabletop Exercises:",
+        "Incident and regulatory-notification dry runs with executive participation",
+      ],
+      [
+        "Security Awareness Training:",
+        "Organization-wide training and phishing simulation",
+      ],
+      [
+        "Monitoring Coverage:",
+        "24/7 detection through a managed SOC where regulation or customer contracts require it",
+      ],
     ],
   },
   {
     title: "Phase 4: Validate & Certify (Months 6-9)",
     items: [
-      ["Penetration Testing:", "Full-scope testing by ISECURION's CREST accredited team to validate control effectiveness"],
-      ["Audit Readiness:", "SOC 2, ISO 27001 or framework-specific readiness and auditor coordination"],
-      ["Board Reporting Cadence:", "Regular quarterly board cyber risk reporting established"],
-      ["Regulatory Filings Support:", "NYDFS annual compliance notice, HIPAA risk analysis documentation or equivalent, as applicable"],
+      [
+        "Penetration Testing:",
+        "Full-scope testing by ISECURION's CREST accredited team to validate control effectiveness",
+      ],
+      [
+        "Audit Readiness:",
+        "SOC 2, ISO 27001 or framework-specific readiness and auditor coordination",
+      ],
+      [
+        "Board Reporting Cadence:",
+        "Regular quarterly board cyber risk reporting established",
+      ],
+      [
+        "Regulatory Filings Support:",
+        "NYDFS annual compliance notice, HIPAA risk analysis documentation or equivalent, as applicable",
+      ],
     ],
   },
   {
     title: "Phase 5: Sustain (Ongoing)",
     items: [
-      ["Continuous Governance:", "Monthly or quarterly leadership cadence with risk register and metrics"],
-      ["Annual Reassessment:", "Risk assessment refresh, retesting and framework updates"],
-      ["Executive Advisory:", "Ongoing guidance as the business, threat landscape and regulations evolve"],
-      ["Incident Readiness:", "Standing readiness for surge support during active incidents"],
+      [
+        "Continuous Governance:",
+        "Monthly or quarterly leadership cadence with risk register and metrics",
+      ],
+      [
+        "Annual Reassessment:",
+        "Risk assessment refresh, retesting and framework updates",
+      ],
+      [
+        "Executive Advisory:",
+        "Ongoing guidance as the business, threat landscape and regulations evolve",
+      ],
+      [
+        "Incident Readiness:",
+        "Standing readiness for surge support during active incidents",
+      ],
     ],
   },
 ];
 
 const pricingRows = [
-  ["Early-stage startup", "Project-based or light retainer", "SOC 2 Type I readiness, security questionnaires"],
-  ["Growth-stage SMB", "Monthly retainer, part-time", "SOC 2 Type II, state privacy laws, vendor risk"],
-  ["Mid-market regulated entity", "Ongoing retainer, higher weekly hours", "NYDFS, FTC Safeguards, HIPAA, board reporting"],
-  ["Public company or defense contractor", "Dedicated retainer plus surge support", "SEC governance disclosure, CMMC, sector frameworks"],
+  [
+    "Early-stage startup",
+    "Project-based or light retainer",
+    "SOC 2 Type I readiness, security questionnaires",
+  ],
+  [
+    "Growth-stage SMB",
+    "Monthly retainer, part-time",
+    "SOC 2 Type II, state privacy laws, vendor risk",
+  ],
+  [
+    "Mid-market regulated entity",
+    "Ongoing retainer, higher weekly hours",
+    "NYDFS, FTC Safeguards, HIPAA, board reporting",
+  ],
+  [
+    "Public company or defense contractor",
+    "Dedicated retainer plus surge support",
+    "SEC governance disclosure, CMMC, sector frameworks",
+  ],
 ];
 
 const costDrivers = [
-  ["Regulatory exposure:", "Number of frameworks you must satisfy and whether a named CISO or Qualified Individual is required"],
-  ["Company size and complexity:", "Headcount, systems, data sensitivity and cloud footprint"],
-  ["Hours of leadership per month:", "From a light advisory cadence to near-full-time involvement"],
-  ["Add-on projects:", "Penetration testing, audits, tabletop exercises and incident support"],
-  ["Timing events:", "Audits, funding rounds, M&A due diligence or active incidents"],
+  [
+    "Regulatory exposure:",
+    "Number of frameworks you must satisfy and whether a named CISO or Qualified Individual is required",
+  ],
+  [
+    "Company size and complexity:",
+    "Headcount, systems, data sensitivity and cloud footprint",
+  ],
+  [
+    "Hours of leadership per month:",
+    "From a light advisory cadence to near-full-time involvement",
+  ],
+  [
+    "Add-on projects:",
+    "Penetration testing, audits, tabletop exercises and incident support",
+  ],
+  [
+    "Timing events:",
+    "Audits, funding rounds, M&A due diligence or active incidents",
+  ],
 ];
 
 const whyIsecurion = [
@@ -308,12 +485,14 @@ const faqs = [
       "vCISOs are especially common at SaaS and technology companies facing SOC 2 demands, fintech and financial services firms under NYDFS or the FTC Safeguards Rule, healthcare and health tech organizations handling ePHI, defense contractors preparing for CMMC, private equity portfolio companies, and public or IPO-bound companies subject to SEC cybersecurity disclosure rules. Companies between CISO hires, preparing for a funding round or recovering from an incident also benefit.",
   },
   {
-    question: "Can a vCISO act as the named CISO for NYDFS Part 500 or the Qualified Individual under the FTC Safeguards Rule?",
+    question:
+      "Can a vCISO act as the named CISO for NYDFS Part 500 or the Qualified Individual under the FTC Safeguards Rule?",
     answer:
       "Yes. NYDFS Part 500 allows a covered entity to designate a CISO employed by a third-party service provider, provided senior personnel at the entity retain oversight. The FTC Safeguards Rule likewise allows the Qualified Individual to be an outside provider, with the institution retaining responsibility and supervising the provider. An ISECURION vCISO can fill or support either role, including examination-ready documentation and board reporting.",
   },
   {
-    question: "How does a vCISO help public companies with the SEC cybersecurity disclosure rules?",
+    question:
+      "How does a vCISO help public companies with the SEC cybersecurity disclosure rules?",
     answer:
       "A vCISO builds the incident escalation and materiality-assessment workflow that supports a Form 8-K Item 1.05 filing within 4 business days of determining an incident is material, documents board oversight and management's role for the annual 10-K disclosure, and prepares disclosure-ready playbooks so legal, finance and security can act together under time pressure.",
   },
@@ -323,7 +502,8 @@ const faqs = [
       "Yes. A vCISO leads the HIPAA Security Rule risk analysis, defines administrative, physical and technical safeguards for ePHI, reviews the security terms of business associate agreements, governs access to ePHI and prepares a breach notification workflow that meets the 60-day outer limit and the additional HHS and media requirements for larger breaches.",
   },
   {
-    question: "Can a vCISO help us get SOC 2 and answer customer security questionnaires?",
+    question:
+      "Can a vCISO help us get SOC 2 and answer customer security questionnaires?",
     answer:
       "Yes, this is one of the most common reasons US SaaS companies engage a vCISO. The vCISO scopes SOC 2, builds the policies and controls, coordinates readiness and the auditor, and maintains the program afterwards. They also own trust documentation and answer enterprise security questionnaires, so security reviews stop stalling deals.",
   },
@@ -333,12 +513,14 @@ const faqs = [
       "ISECURION typically onboards a vCISO within 1-2 weeks. The first 4 weeks cover regulatory classification, a current-state assessment, stakeholder mapping and risk prioritization. The program is then built over months 1-3, operationalized over months 3-6 and validated through testing and audit readiness over months 6-9, followed by ongoing governance on a monthly or quarterly cadence.",
   },
   {
-    question: "ISECURION's corporate office is in India. How do you serve US clients?",
+    question:
+      "ISECURION's corporate office is in India. How do you serve US clients?",
     answer:
       "ISECURION has a US office at 1014 N Plum Grove Road, Schaumburg, Illinois. Delivery is remote-first, with meetings scheduled across Eastern, Central, Mountain and Pacific time zones, and on-site workshops and tabletop exercises where needed. Behind each vCISO is a bench of certified professionals covering cloud, GRC, application security and incident response.",
   },
   {
-    question: "What does CREST accreditation mean for ISECURION's penetration testing?",
+    question:
+      "What does CREST accreditation mean for ISECURION's penetration testing?",
     answer:
       "CREST is an international accreditation body for technical security services. As a CREST accredited company for penetration testing, ISECURION follows independently assessed methodologies, quality controls and tester standards. For vCISO clients, that means the penetration tests expected by NYDFS, the FTC Safeguards Rule, SOC 2 auditors and cyber insurers can be scoped, overseen and delivered under one engagement.",
   },
@@ -347,7 +529,8 @@ const faqs = [
 const sectionClass = "mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8";
 const h2Class =
   "max-w-[1000px] text-[20px] font-medium tracking-[-0.02em] text-white sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]";
-const h3Class = "text-[17px] font-medium text-white sm:text-[22px] 2xl:text-[24px]";
+const h3Class =
+  "text-[17px] font-medium text-white sm:text-[22px] 2xl:text-[24px]";
 const leadClass =
   "mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]";
 const blueCardClass =
@@ -463,7 +646,10 @@ function DataTable({
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row[0]} className="border-b border-[#1E2A38] align-middle">
+              <tr
+                key={row[0]}
+                className="border-b border-[#1E2A38] align-middle"
+              >
                 {row.map((cell, i) =>
                   i === 0 ? (
                     <th
@@ -524,21 +710,10 @@ function Page() {
   } = useForm<VcisoFormData>({ mode: "onChange" });
 
   const submit = async (data: VcisoFormData) => {
-    if (!turnstileToken) {
-      toast.error("Please complete CAPTCHA verification.");
-      return;
-    }
     setLoading(true);
-    const company = data.companyname?.trim() || "Not provided";
     try {
-      const response = await vcsio({
-        fullname: data.companyname?.trim() || data.email,
-        email: data.email,
-        companyname: company,
-        phonenumber: data.phonenumber,
-        location: data.location,
-        engagement: data.need,
-        message: `Free vCISO Consultation request (vCISO USA insight page). Need: ${data.need}. Location: ${data.location}.`,
+      const response = await vcisoServices({
+        ...data,
         turnstileToken,
       });
       if (response.status === 200) {
@@ -549,8 +724,11 @@ function Page() {
       } else {
         toast.error(response.message);
       }
-    } catch {
-      toast.error("Something went wrong. Please try again.");
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message ||
+          "Something went wrong. Please try again.",
+      );
     } finally {
       setLoading(false);
     }
@@ -591,7 +769,9 @@ function Page() {
         />
       </div>
       {errors[name] && (
-        <p className="mt-1 text-[11px] text-[#EF5555]">{errors[name]?.message}</p>
+        <p className="mt-1 text-[11px] text-[#EF5555]">
+          {errors[name]?.message}
+        </p>
       )}
     </div>
   );
@@ -651,7 +831,11 @@ function Page() {
               Get a tailored US regulatory compliance and vCISO roadmap.
             </p>
 
-            <form className="mt-6 space-y-5" onSubmit={handleSubmit(submit)} noValidate>
+            <form
+              className="mt-6 space-y-5"
+              onSubmit={handleSubmit(submit)}
+              noValidate
+            >
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="vc-email" className={labelClass}>
@@ -672,27 +856,34 @@ function Page() {
                     className={`${fieldClassName} ${errors.email ? "border-[#EF5555]" : ""}`}
                   />
                   {errors.email && (
-                    <p className="mt-1 text-[11px] text-[#EF5555]">{errors.email.message}</p>
+                    <p className="mt-1 text-[11px] text-[#EF5555]">
+                      {errors.email.message}
+                    </p>
                   )}
                 </div>
 
                 <div>
                   <label htmlFor="vc-company" className={labelClass}>
-                    Company Name
+                    Company Name <span className="text-red-400 ">*</span>
                   </label>
+
                   <input
                     id="vc-company"
                     type="text"
                     placeholder="Company name"
                     autoComplete="organization"
                     {...register("companyname", {
+                      required: "Company name is required",
                       pattern: {
                         value: /^[a-zA-Z0-9\s&.,'-]*$/,
                         message: "Please enter a valid company name",
                       },
                     })}
-                    className={`${fieldClassName} ${errors.companyname ? "border-[#EF5555]" : ""}`}
+                    className={`${fieldClassName} ${
+                      errors.companyname ? "border-[#EF5555]" : ""
+                    }`}
                   />
+
                   {errors.companyname && (
                     <p className="mt-1 text-[11px] text-[#EF5555]">
                       {errors.companyname.message}
@@ -759,7 +950,8 @@ function Page() {
                     id="vc-consent"
                     type="checkbox"
                     {...register("consent", {
-                      required: "Please accept the Terms of Use and Privacy Policy",
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
                     })}
                     className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#4D78C4]"
                   />
@@ -775,7 +967,9 @@ function Page() {
                   </label>
                 </div>
                 {errors.consent && (
-                  <p className="mt-1 text-[11px] text-[#EF5555]">{errors.consent.message}</p>
+                  <p className="mt-1 text-[11px] text-[#EF5555]">
+                    {errors.consent.message}
+                  </p>
                 )}
               </div>
 
@@ -802,7 +996,12 @@ function Page() {
               >
                 <p
                   className={`text-[22px] font-medium sm:text-[30px] 2xl:text-[42px] ${
-                    ["text-[#0F66EA]", "text-[#C8912A]", "text-[#3B9E6A]", "text-[#E24B4A]"][index]
+                    [
+                      "text-[#0F66EA]",
+                      "text-[#C8912A]",
+                      "text-[#3B9E6A]",
+                      "text-[#E24B4A]",
+                    ][index]
                   }`}
                 >
                   {value}
@@ -821,8 +1020,10 @@ function Page() {
             What is a vCISO? Virtual, Fractional & Outsourced CISO Explained
           </h2>
           <p className={leadClass}>
-            <strong className="font-semibold text-white">A virtual CISO (vCISO)</strong>,
-            also called a{" "}
+            <strong className="font-semibold text-white">
+              A virtual CISO (vCISO)
+            </strong>
+            , also called a{" "}
             <strong className="font-semibold text-white">
               fractional CISO, part-time CISO, outsourced CISO or CISO as a
               service,
@@ -857,7 +1058,9 @@ function Page() {
 
         {/* WHY VCISO */}
         <section className={sectionClass}>
-          <h2 className={h2Class}>Why US Organizations Choose vCISO Services</h2>
+          <h2 className={h2Class}>
+            Why US Organizations Choose vCISO Services
+          </h2>
           <CheckList items={whyChoose} />
         </section>
 
@@ -865,15 +1068,19 @@ function Page() {
         <section className={sectionClass}>
           <h2 className={h2Class}>Core vCISO Deliverables</h2>
           <p className={leadClass}>
-            ISECURION&apos;s US vCISO engagements are scoped to your size, sector
-            and regulatory footprint, and typically include these core service
-            areas:
+            ISECURION&apos;s US vCISO engagements are scoped to your size,
+            sector and regulatory footprint, and typically include these core
+            service areas:
           </p>
           <div className="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {deliverables.map((d) => (
               <article key={d.title} className={blueCardClass}>
                 <h3 className={blueTitleClass}>
-                  <Icon icon={d.icon} aria-hidden="true" className="mt-1 shrink-0 text-[20px]" />
+                  <Icon
+                    icon={d.icon}
+                    aria-hidden="true"
+                    className="mt-1 shrink-0 text-[20px]"
+                  />
                   {d.title}
                 </h3>
                 <p className="mt-4 text-[12px] leading-[1.85] text-[#C2C9D6] sm:text-[15px]">
@@ -894,9 +1101,16 @@ function Page() {
           </p>
           <div className="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {whoNeeds.map((w) => (
-              <article key={w.title} className={`${blueCardClass} bg-[#070C1C]`}>
+              <article
+                key={w.title}
+                className={`${blueCardClass} bg-[#070C1C]`}
+              >
                 <h3 className={blueTitleClass}>
-                  <Icon icon={w.icon} aria-hidden="true" className="mt-1 shrink-0 text-[20px]" />
+                  <Icon
+                    icon={w.icon}
+                    aria-hidden="true"
+                    className="mt-1 shrink-0 text-[20px]"
+                  />
                   {w.title}
                 </h3>
                 <LabelRows
@@ -908,7 +1122,10 @@ function Page() {
               </article>
             ))}
           </div>
-          <Callout icon="bi:lightning-charge-fill" title="Other Common Triggers">
+          <Callout
+            icon="bi:lightning-charge-fill"
+            title="Other Common Triggers"
+          >
             Organizations that are between CISO hires, preparing for a funding
             round or acquisition, renewing cyber insurance under tougher
             underwriting, or recovering from an incident and needing to mature
@@ -920,31 +1137,42 @@ function Page() {
 
         {/* US REGULATORY COMPLEXITY */}
         <section className={sectionClass}>
-          <h2 className={h2Class}>How a vCISO Handles US Regulatory Complexity</h2>
+          <h2 className={h2Class}>
+            How a vCISO Handles US Regulatory Complexity
+          </h2>
           <p className={leadClass}>
             The United States has no single national cybersecurity law.
             Companies answer to a patchwork of federal sector rules (SEC,
-            GLBA/FTC Safeguards, HIPAA), state regulations (NYDFS Part 500, state
-            privacy and breach laws) and contractual or defense frameworks
+            GLBA/FTC Safeguards, HIPAA), state regulations (NYDFS Part 500,
+            state privacy and breach laws) and contractual or defense frameworks
             (CMMC). Most US organizations sit under two or more of these at
             once.
           </p>
           <p className={`${leadClass} mt-5`}>
             A vCISO&apos;s core value is building one unified control set,
             typically anchored in NIST CSF 2.0, SOC 2 or ISO 27001, and then
-            mapping each framework&apos;s specific obligations on top, instead of
-            running parallel compliance programs. The table below shows the main
-            regimes, their reporting clocks and where a vCISO fits.
+            mapping each framework&apos;s specific obligations on top, instead
+            of running parallel compliance programs. The table below shows the
+            main regimes, their reporting clocks and where a vCISO fits.
           </p>
           <DataTable
-            headers={["Framework", "Applies to", "Reporting clock", "How a vCISO helps"]}
+            headers={[
+              "Framework",
+              "Applies to",
+              "Reporting clock",
+              "How a vCISO helps",
+            ]}
             rows={regulatoryRows}
             widths={["w-[19%]", "w-[24%]", "w-[29%]", "w-[28%]"]}
           />
 
           <div className="mt-12 rounded-[12px] border-l-4 border-[#1F6BFF] bg-gradient-to-r from-[#121A2A] to-[#161C27] p-5 sm:p-9">
             <h3 className="flex items-start gap-2 text-[15px] font-bold text-white sm:text-[21px]">
-              <Icon icon="bi:diagram-3" aria-hidden="true" className="mt-1 shrink-0 text-[#2F7BFF]" />
+              <Icon
+                icon="bi:diagram-3"
+                aria-hidden="true"
+                className="mt-1 shrink-0 text-[#2F7BFF]"
+              />
               Why This Needs Leadership, Not Just Tools
             </h3>
             <p className="mt-4 text-[12px] leading-[1.8] text-[#C2C9D6] sm:text-[15px] 2xl:text-[17px]">
@@ -966,7 +1194,10 @@ function Page() {
             </p>
           </div>
 
-          <Callout icon="bi:patch-check" title="SOC 2 and ISO 27001 Are Foundations, Not Finish Lines">
+          <Callout
+            icon="bi:patch-check"
+            title="SOC 2 and ISO 27001 Are Foundations, Not Finish Lines"
+          >
             <Link href={SOC2_SERVICE} className={inlineLinkClass}>
               SOC 2
             </Link>{" "}
@@ -976,8 +1207,8 @@ function Page() {
             </Link>{" "}
             cover much of the technical and organizational control baseline
             expected under NYDFS, FTC Safeguards and HIPAA, but not the
-            US-specific mechanics: SEC materiality workflow, NYDFS named-CISO and
-            notification rules, the GLBA Qualified Individual, state privacy
+            US-specific mechanics: SEC materiality workflow, NYDFS named-CISO
+            and notification rules, the GLBA Qualified Individual, state privacy
             rights or CMMC&apos;s NIST SP 800-171 controls. A vCISO builds the
             shared foundation first, then layers the sector and state
             requirements on top.
@@ -993,7 +1224,13 @@ function Page() {
             different problems:
           </p>
           <DataTable
-            headers={["Option", "Best for", "Cost profile", "Time to start", "Main limitation"]}
+            headers={[
+              "Option",
+              "Best for",
+              "Cost profile",
+              "Time to start",
+              "Main limitation",
+            ]}
             rows={comparisonRows}
             widths={["w-[16%]", "w-[24%]", "w-[20%]", "w-[15%]", "w-[25%]"]}
           />
@@ -1012,7 +1249,9 @@ function Page() {
           <div className="mt-10 space-y-10">
             {roadmapPhases.map((p) => (
               <div key={p.title}>
-                <h3 className="text-[17px] font-bold text-white sm:text-[24px]">{p.title}</h3>
+                <h3 className="text-[17px] font-bold text-white sm:text-[24px]">
+                  {p.title}
+                </h3>
                 <div className="-mt-3">
                   <CheckList items={p.items} />
                 </div>
@@ -1033,7 +1272,11 @@ function Page() {
             $250,000-$400,000 or more in the US.
           </p>
           <DataTable
-            headers={["Organization stage", "Typical engagement", "Compliance focus"]}
+            headers={[
+              "Organization stage",
+              "Typical engagement",
+              "Compliance focus",
+            ]}
             rows={pricingRows}
             widths={["w-[29%]", "w-[29%]", "w-[42%]"]}
           />
@@ -1066,7 +1309,11 @@ function Page() {
             {whyIsecurion.map((w) => (
               <article key={w.title} className={blueCardClass}>
                 <h3 className={blueTitleClass}>
-                  <Icon icon={w.icon} aria-hidden="true" className="mt-1 shrink-0 text-[20px]" />
+                  <Icon
+                    icon={w.icon}
+                    aria-hidden="true"
+                    className="mt-1 shrink-0 text-[20px]"
+                  />
                   {w.title}
                 </h3>
                 <p className="mt-4 text-[12px] leading-[1.85] text-[#C2C9D6] sm:text-[15px]">
@@ -1076,8 +1323,10 @@ function Page() {
             ))}
           </div>
           <p className="mt-8 text-[12px] leading-[1.8] text-[#C2C9D6] sm:text-[15px] 2xl:text-[17px]">
-            <strong className="font-semibold text-white">What we are not:</strong> a
-            compliance checkbox vendor. The goal is genuine risk reduction
+            <strong className="font-semibold text-white">
+              What we are not:
+            </strong>{" "}
+            a compliance checkbox vendor. The goal is genuine risk reduction
             alongside regulatory alignment, and building lasting security
             leadership rather than just passing an audit.
           </p>
@@ -1086,7 +1335,10 @@ function Page() {
             {relatedServices.map(([label, href], i) => (
               <span key={label}>
                 {i > 0 && <span className="px-1 text-[#6B7280]">|</span>}
-                <Link href={href} className="font-semibold text-[#2F7BFF] hover:text-[#6EA2FF]">
+                <Link
+                  href={href}
+                  className="font-semibold text-[#2F7BFF] hover:text-[#6EA2FF]"
+                >
                   {label}
                 </Link>
               </span>
@@ -1096,7 +1348,11 @@ function Page() {
           <div className="mt-10 grid gap-7 md:grid-cols-2">
             <address className="rounded-[12px] border-l-[6px] border-[#19C2A0] bg-[#0E1522] p-5 not-italic sm:p-7">
               <h3 className="flex items-center gap-2 text-[17px] font-bold text-[#2F7BFF] sm:text-[21px]">
-                <Icon icon="bi:geo-alt-fill" aria-hidden="true" className="shrink-0" />
+                <Icon
+                  icon="bi:geo-alt-fill"
+                  aria-hidden="true"
+                  className="shrink-0"
+                />
                 ISECURION USA Office
               </h3>
               <p className="mt-4 text-[12px] leading-[1.9] text-[#C2C9D6] sm:text-[15px]">
@@ -1110,13 +1366,21 @@ function Page() {
                 href="mailto:info@isecurion.com"
                 className="mt-3 inline-flex items-center gap-2 text-[12px] font-semibold text-[#2F7BFF] hover:text-[#6EA2FF] sm:text-[15px]"
               >
-                <Icon icon="bi:envelope-fill" aria-hidden="true" className="text-[#C2C9D6]" />
+                <Icon
+                  icon="bi:envelope-fill"
+                  aria-hidden="true"
+                  className="text-[#C2C9D6]"
+                />
                 info@isecurion.com
               </a>
             </address>
             <address className="rounded-[12px] border-l-[6px] border-[#19C2A0] bg-[#0E1522] p-5 not-italic sm:p-7">
               <h3 className="flex items-center gap-2 text-[17px] font-bold text-[#2F7BFF] sm:text-[21px]">
-                <Icon icon="bi:building" aria-hidden="true" className="shrink-0" />
+                <Icon
+                  icon="bi:building"
+                  aria-hidden="true"
+                  className="shrink-0"
+                />
                 Corporate Office, Bengaluru
               </h3>
               <p className="mt-4 text-[12px] leading-[1.9] text-[#C2C9D6] sm:text-[15px]">
