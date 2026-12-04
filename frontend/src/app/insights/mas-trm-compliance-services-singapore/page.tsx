@@ -6,7 +6,10 @@ import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import { penetrationTestingVaptServicesAustralia } from "../../../services/api/contact";
+import {
+  masTrmComplianceServicesSingapore,
+  penetrationTestingVaptServicesAustralia,
+} from "../../../services/api/contact";
 import Link from "next/link";
 import WordReveal, {
     Animation,
@@ -972,9 +975,7 @@ function Page() {
                         {/* <button className="text-[15px] font-medium  py-3 px-4 rounded-lg  cursor-pointer  text-[#FFFFFF] border border-[#FFFFFF29]">
                             See our MAS TRM services
                         </button> */}
-
-
-                    </div>
+          </div>
 
                     <div className="mt-8 flex flex-wrap items-center gap-2.5">
                         <span className="mr-1 text-[#9AA6CB] sm:text-[13px] 2xl:text-[14px]">
