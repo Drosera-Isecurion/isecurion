@@ -13,10 +13,7 @@ interface InsightCTASecondaryButton extends InsightCTAPrimaryButton {
 interface InsightCTAProps {
   heading: string;
   paragraph: string;
-  buttons: [
-    InsightCTAPrimaryButton,
-    ...InsightCTASecondaryButton[],
-  ];
+  buttons: [InsightCTAPrimaryButton, ...InsightCTASecondaryButton[]];
 }
 
 const primaryButtonClassName =
@@ -30,19 +27,14 @@ export default function InsightCTA({
   const [primaryButton, ...secondaryButtons] = buttons;
 
   return (
-    <section className="w-full bg-[#000000] px-5 py-10 sm:px-8 sm:py-12">
-      <div className="mx-auto max-w-[1240px]">
-        <h2 className="max-w-[700px] text-[28px] font-semibold leading-[1.3] text-white sm:text-[38px]">
-          {heading}
-        </h2>
+    <section className="w-full bg-[#000000]">
+      <div className="mx-auto max-w-7xl px-6 py-10 sm:px-8 lg:px-10">
+        <h2 className="max-w-[700px]">{heading}</h2>
         <p className="mt-4 max-w-[1040px] text-[15px] leading-[1.6] text-[#D1D1D1] sm:text-[16px]">
           {paragraph}
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <Link
-            href={primaryButton.href}
-            className={primaryButtonClassName}
-          >
+          <Link href={primaryButton.href} className={primaryButtonClassName}>
             {primaryButton.content}
           </Link>
           {secondaryButtons.map((button, index) => (
