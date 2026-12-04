@@ -38,199 +38,111 @@ const serviceAreas = [
   "Tampines",
 ];
 
-const standardsRows = [
+const sectorCards = [
   {
-    name: "GLBA Safeguards Rule (GLBA)",
-    expectation:
-      "Annual penetration testing, unless effective continuous monitoring is in place, plus vulnerability assessments at least every 6 months and after material changes",
-    reaches: "Non-bank financial institutions under FTC jurisdiction",
-  },
-  {
-    name: "NYDFS 23 NYCRR 500",
-    expectation:
-      "Annual penetration testing, automated vulnerability scanning, and phased-in MFA remediation controls that reached effect on 1 November 2025",
-    reaches: "Entities licensed by the New York DFS",
-  },
-  {
-    name: "PCI DSS 4.x",
-    expectation:
-      "Requirement 11.4: internal and external penetration testing at least annually and after significant change",
-    reaches: "Anyone handling cardholder data",
-  },
-  {
-    name: "HIPAA Security Rule",
-    expectation:
-      "Today risk analysis and evaluation. Proposed in January 2025: penetration testing every 12 months and vulnerability scans every 6x months, with final action projects for 2027",
-    reaches: "Covered entities and business associates",
-  },
-  {
-    name: "SEC cyber disclosure",
-    expectation:
-      "No test mandate. Annual reports must describe cybersecurity risk management and governance; incident disclosures and Form 8-K",
-    reaches: "SEC registrants",
-  },
-  {
-    name: "SOC 2",
-    expectation:
-      "No named test, but auditors and customer reviews commonly ask for recent independent penetration testing",
-    reaches: "Service organizations selling to businesses",
-  },
-];
-
-const testAreas = [
-  {
-    title: "Web applications and APIs",
-    text: "Login and session handling, authorisation between users and tenants, business logic, injection and file handling, across REST, GraphQL and SOAP services. Frequent discoveries include object-level access flaws, weak token handling and missing rate limits.",
-  },
-  {
-    title: "Mobile applications",
-    text: "iOS and Android builds checked against OWASP MASVS, covering data stored on the device, transport security, tampering resistance and the services behind the app. Frequent discoveries include embedded secrets, cleartext storage and weak certificate validation.",
-  },
-  {
-    title: "Cloud environments (AWS, Azure, Google Cloud)",
-    text: "Identity and permissions, storage exposure, network paths, key management and misconfiguration, followed by attempts to turn weaknesses into real access. Frequent discoveries include public buckets, over-privileged roles and secrets in code or logs.",
-  },
-  {
-    title: "Internal and external networks",
-    text: "What an outsider can reach from the internet, and how far an intruder with a foothold can move through Active Directory and internal services. Frequent discoveries include exposed management interfaces, credential reuse and unpatched systems.",
-  },
-  {
-    title: "Wireless and thick clients",
-    text: "Wi-Fi encryption, rogue access points and segmentation, plus desktop and trading clients that store data locally or trust the client too much. Frequent discoveries include weak segmentation, unsigned updates and hard-coded credentials.",
-  },
-  {
-    title: "Source code review",
-    text: "Manual review of design and logic that testing from the outside can miss, useful before a major release or an acquisition. Frequent discoveries include unsafe deserialisation, hidden admin paths and secrets committed to repositories.",
-  },
-  {
-    title: "People and social engineering",
-    text: "Phishing, voice and physical scenarios that show how staff respond, with results you can feed into awareness training.",
-  },
-  {
-    title: "Red team and adversary simulation",
-    text: "A goal-driven attack simulation across people, process and technology, best run after baseline testing so it measures detection and response rather than basic hygiene.",
-  },
-];
-
-const engagementWays = [
-  {
-    label: "Project",
-    title: "One-off test",
-    icon: "bi-bullseye",
-    text: "A defined scope, a fixed window and a final report with a retest. Suits a launch, an audit, a customer deadline or an acquisition.",
-    detail: "Best when you need one report by a set date.",
-  },
-  {
-    label: "Programme",
-    title: "Annual programme",
-    icon: "bi-arrow-repeat",
-    text: "A yearly test plus scheduled retests and quick checks after major changes, with one team that already knows your environment.",
-    detail: "Best for frameworks that expect annual or change-driven testing.",
-  },
-  {
-    label: "Per release",
-    title: "Release-based testing",
-    icon: "bi-rocket-takeoff",
-    text: "Targeted tests tied to your release calendar, so risky features are examined before customers see them.",
-    detail: "Best for fast-shipping SaaS and fintech teams.",
-  },
-];
-
-const reportRows = [
-  {
-    name: "NYDFS Part 500",
-    deadline: "72 hours",
-    trigger:
-      "After determining a reportable cybersecurity incident has occurred; ransomware payments must also be notified",
-  },
-  {
-    name: "FTC Safeguards Rule",
-    deadline: "As soon as possible, no later than 30 days",
-    trigger:
-      "After discovering an event involving the information of at least 500 consumers",
-  },
-  {
-    name: "SEC Form 8-K, Item 1.05",
-    deadline: "Four business days",
-    trigger:
-      "After the company determines an incident is material, not after discovery",
-  },
-  {
-    name: "HIPAA Breach Notification",
-    deadline: "Without unreasonable delay, and within 60 days for individuals",
-    trigger:
-      "After discovering a breach of unsecured protected health information",
-  },
-  {
-    name: "State breach laws",
-    deadline: "Varies by state",
-    trigger:
-      "Residents' personal information exposed; every state has its own rule",
-  },
-  {
-    name: "CIRCIA (proposed)",
-    deadline: "72 hours for incidents; 24 hours for ransom payments",
-    trigger:
-      "Covered critical infrastructure entities, once the final rule takes effect",
-  },
-];
-
-const usLocations = [
-  {
-    title: "Fintech and BFSI",
-    text: "Payment flows, onboarding, mobile apps and bank-partner integrations are examined for abuse paths that move money or expose customer data.",
-    icon: "boxicons:bank",
-  },
-  {
-    title: "SaaS and Product Companies",
-    text: "Enterprise prospects ask for a pentest summary in every security review. We test multi-tenant isolation, APIs and the pipelines behind them.",
-    icon: "iconmind:vpc-outline-regular",
-  },
-  {
-    title: "Healthtech",
-    text: "Patient portals, telehealth apps and integrations that move protected health information get tested end-to-end, including the connections to partners.",
-    icon: "iconmind:medical-record-outline-regular",
-  },
-  {
-    title: "Public and pre-IPO companies",
-    text: "Boards and audit committees want proof that cyber risk is managed. Testing results feed risk disclosures and governance reporting.",
-    icon: "ri:global-line",
-  },
-  {
-    title: "Retail and e-commerce",
-    text: "Checkout logic, account takeover resistance and payment segmentation are tested ahead of peak seasons.",
-    icon: "ic:outline-business-center",
-  },
-  {
-    title: "Government contractors",
-    text: "Suppliers working toward FedRAMP or customer flow-down clauses use testing to find gaps before a formal assessment.",
-    icon: "fe:sitemap",
-  },
-];
-
-const auditTips = [
-  {
-    title: "SOC 2",
-    tips: [
-      "Align the test date with your audit observation period",
-      "Cover the production systems named in your system description",
-      "Plan the retest before the period ends so findings show as closed",
+    icon: "bi:bank2",
+    gradient: "from-[#4B3BFF] to-[#2F6BFF]",
+    title: "Banks & financial institutions",
+    regulatoryFocus:
+      "MAS TRM, MAS cyber hygiene notices, outsourcing and third-party risk",
+    whoWeServe:
+      "Banks, insurers, asset managers, brokers and other MAS-regulated firms",
+    points: [
+      {
+        label: "Regulatory-aligned testing",
+        text: " Web, mobile, API and infrastructure tests scoped to MAS expectations",
+      },
+      {
+        label: "Third-party assurance",
+        text: "Independent testing of vendors and outsourced platforms",
+      },
+      {
+        label: "Board reporting",
+        text: "Findings summarised for technology risk committees",
+      },
+      {
+        label: "Retesting",
+        text: "Verification evidence for internal audit and supervisors",
+      },
     ],
   },
   {
-    title: "PCI DSS",
-    tips: [
-      "Include both internal and external testing of the cardholder data environment",
-      "Test segmentation controls that keep out-of-scope systems out of scope",
-      "Repeat testing after significant changes, not only once a year",
+    icon: "bi-cash-coin",
+    gradient: "from-[#2F6BFF] to-[#0E7FB8]",
+    title: "Fintech & payment companies",
+    regulatoryFocus: "MAS payment services requirements, PCI DSS, PDPA",
+    whoWeServe:
+      "Payment institutions, digital banks, lending platforms, wallets and remittance firms",
+    points: [
+      {
+        label: "API and payment flow testing",
+        text: "Abuse-case testing for transaction, onboarding and open banking APIs",
+      },
+      {
+        label: "PCI DSS-related testing",
+        text: "Cardholder data environment and segmentation testing",
+      },
+      {
+        label: "Cloud-native review",
+        text: "AWS, Azure and GCP configuration and identity review",
+      },
+      {
+        label: "Release-based testing",
+        text: "Targeted tests before major launches",
+      },
     ],
   },
   {
-    title: "HIPAA and GLBA",
-    tips: [
-      "List every system that stores or processes regulated customer or patient data",
-      "Include third-party connections and APIs that carry that data",
-      "Keep reports with your risk analysis as supporting evidence",
+    icon: "bi:cloud-fill",
+    gradient: "from-[#0E7C86] to-[#2F6BFF]",
+    title: "SaaS & technology companies",
+    regulatoryFocus: "Customer security questionnaires, SOC 2, ISO 27001, PDPA",
+    whoWeServe:
+      "B2B SaaS vendors, AI platforms, developer tools and software product companies",
+    points: [
+      {
+        label: "Product security",
+        text: "Threat modelling and testing of multi-tenant architecture",
+      },
+      {
+        label: "AI and MCP security",
+        text: "Prompt injection, tool abuse and data leakage testing",
+      },
+      {
+        label: "Enterprise sales support",
+        text: "Independent reports that answer buyer due diligence",
+      },
+      {
+        label: "DevSecOps",
+        text: "Pipeline and secrets review aligned to your release cycle",
+      },
+    ],
+  },
+  {
+    icon: "bi:people-fill",
+    gradient: "from-[#7C3AED] to-[#C026D3]",
+    title: "Consultancies & MSSPs needing delivery partners",
+    regulatoryFocus:
+      "Contract-specific; licensing agreed in writing with each partner",
+    whoWeServe:
+      "Cybersecurity consulting firms and managed security service providers",
+    points: [
+      {
+        label: "White-label delivery",
+        text: "Testing and reporting to your template where agreed",
+      },
+      {
+        label: "Surge capacity",
+        text: "Additional testers for peak periods and large programmes",
+      },
+      {
+        label: "Named project lead",
+        text: "A single accountable contact for scoping and delivery",
+      },
+      {
+        label: "Quality review",
+        text: "Technical QA before every report is released",
+      },
     ],
   },
 ];
@@ -346,51 +258,415 @@ const typeOfPenetrationTest = [
   },
 ];
 
+const engagementPhases = [
+  {
+    phase: "Phase 01",
+    title: "Scoping and Rules of Engagement",
+    description:
+      "We agree targets, environments, testing windows, approach (black, grey or white box), contacts and escalation paths, and confirm licensing and data handling in writing.",
+  },
+  {
+    phase: "Phase 02",
+    title: "Reconnaissance and Mapping",
+    description:
+      "Testers map the attack surface: domains, hosts, services, endpoints, technologies and user roles, using both public sources and authenticated exploration.",
+  },
+  {
+    phase: "Phase 03",
+    title: "Vulnerability Analysis",
+    description:
+      "Tooling finds known weaknesses, and testers review them by hand to remove false positives and spot logic flaws no scanner can see.",
+  },
+  {
+    phase: "Phase 04",
+    title: "Exploitation",
+    description:
+      "Testers attempt to exploit confirmed weaknesses, chain them together and show real impact, while avoiding disruption to production.",
+  },
+  {
+    phase: "Phase 05",
+    title: "Post-Exploitation and Impact",
+    description:
+      "Where scope allows, we test privilege escalation, lateral movement and access to sensitive data to show what an attacker could actually reach.",
+  },
+  {
+    phase: "Phase 06",
+    title: "Reporting and Walkthrough",
+    description:
+      "You receive an executive summary, technical detail with evidence and reproduction steps, CVSS-based severity and prioritised fixes, followed by a walkthrough with your teams.",
+  },
+  {
+    phase: "Phase 07",
+    title: "Remediation Support and Retest",
+    description:
+      "We guide your engineers as they fix issues, then retest and update the report so you hold evidence for auditors, regulators and customers.",
+  },
+];
+
 const faqs = [
   {
-    question: "Is penetration testing legally required in the United States?",
+    question:
+      "IWhy does CREST accreditation matter when I buy penetration testing in Singapore?",
     answer:
-      "There is no single federal law that requires every company to run penetration tests. The requirement comes from sector rules and contracts. The FTC Safeguards Rule calls for annual penetration testing, unless effective continuous monitoring is in place, and vulnerability assessments at least every six months for the non-bank financial institutions it covers. NYDFS Part 500 requires annual penetration testing for covered entities, and PCI DSS requires regular testing of card environments. Check with counsel which of these apply to you.",
+      "CREST independently assesses a company's testing methodology, data handling and tester competence, so you are not relying on a sales claim. Singapore's official buyer guidance encourages organisations to consider whether a provider is CREST accredited. ISECURION is a CREST-accredited company for penetration testing. Always check the accredited scope with CREST and ask any provider for its Singapore licensing position.",
   },
   {
-    question: "What do SOC 2 auditors expect from a penetration test?",
+    question: "Does Singapore regulate penetration testing providers?",
     answer:
-      "SOC 2 does not prescribe a penetration test by name. In practice auditors and enterprise customers commonly ask for a recent independent test as evidence that vulnerabilities are found and managed, along with proof that findings were fixed. A scoped test with a retest report is the cleanest way to answer that request.",
+      "Yes. The Cyber Security Agency treats penetration testing as a licensable cybersecurity service under the Cybersecurity Act, and CREST accreditation does not replace local licensing. Before proposing a Singapore engagement, we establish and confirm in writing the licensing and eligibility position for the proposed delivery model. Ask every provider for the same.",
   },
   {
-    question: "Does HIPAA require penetration testing?",
+    question:
+      "What does MAS expect from financial institutions on penetration testing?",
     answer:
-      "The current HIPAA Security Rule centres on risk analysis and technical evaluation rather than naming penetration tests. HHS proposed an update in January 2025 that would require penetration testing at least every 12 months and vulnerability scans at least every six months, and final action is currently projected for 2027. Many healthcare buyers already ask for test reports, so waiting for the final rule carries its own risk.",
+      "The MAS Technology Risk Management Guidelines expect regular vulnerability assessments and penetration tests, with findings tracked to closure and reported to senior management. MAS cyber hygiene notices add baseline controls such as patching and multi-factor authentication. Your compliance team should confirm which notices apply to your licence type.",
   },
   {
-    question: "What does CREST accreditation tell me about a testing company?",
+    question: "How quickly must I report a cyber incident in Singapore?",
     answer:
-      "CREST is an international not-for-profit body, founded in the UK, whose accreditation shows that an independent assessor has reviewed how a company tests, protects client data and develops its people. ISECURION is CREST accredited for penetration testing. Verify the accredited scope on CREST's website and ask any provider to show theirs. Some US customers name a scheme in their contracts and many do not, so check your own requirements.",
+      "It depends on your regulator. MAS-regulated entities commonly face a one-hour window for relevant incidents, CII owners have their own short duty under the Cybersecurity Act, and the PDPA requires notifying the PDPC within three calendar days of assessing a breach as notifiable. One incident can trigger all three, so confirm the current notices that apply to you.",
   },
   {
-    question: "Can an India-based team test systems that hold US data?",
+    question: "When is a data breach notifiable under the PDPA?",
     answer:
-      "Often yes, but contracts, regulators and data classifications differ. Some federal, defence and regulated work restricts offshore access or requires specific personnel checks. ISECURION delivers from Bengaluru, and we agree data location, access method, personnel terms and retention in writing before testing begins. If a contract rules offshore delivery out, we will tell you plainly.",
+      "A breach is notifiable if it is likely to cause significant harm to affected individuals or is of significant scale, generally 500 or more individuals. After assessing it as notifiable you must tell the PDPC within three calendar days. A documented, prompt assessment is what regulators expect to see.",
   },
   {
-    question: "Do you need written authorisation to test?",
+    question:
+      "What is the difference between a vulnerability assessment and a penetration test?",
     answer:
-      "Yes, always. Accessing systems without permission can violate the Computer Fraud and Abuse Act and state laws. Every engagement starts with signed scope and rules of engagement. If you host on a cloud platform, we also check that platform's current testing policy before we begin.",
+      "A vulnerability assessment uses scanners to list known weaknesses at scale. A penetration test has skilled testers exploit weaknesses manually, chain them together and show business impact. VAPT combines both. Regulators and auditors usually expect penetration testing, not scanning alone, for critical systems.",
   },
   {
-    question: "Can you test production, or only staging?",
+    question: "How long does a penetration test take and what does it cost?",
     answer:
-      "Either, depending on what you need to prove. Staging is safer for aggressive testing but may hide configuration issues that exist only in production. Many clients test staging in depth and run a lighter, carefully controlled pass on production. We agree testing windows, rate limits and stop conditions in the rules of engagement.",
+      "A focused web application or API test commonly takes one to three weeks including reporting, while larger cloud, infrastructure or multi-application programmes take longer. Cost depends on scope and depth, so we quote after a scoping call. Annual programmes with retesting usually cost less per test than one-off projects.",
   },
   {
-    question: "How long does a test take and how is it priced?",
+    question:
+      "Can you act as a delivery partner for Singapore consultancies and MSSPs?",
     answer:
-      "A focused application and API test usually runs two to three weeks from kick-off to final report, and larger environments take longer. Price follows scope: the number of applications, roles, APIs, hosts or cloud accounts, the depth of testing and whether a retest is included. We quote after a short scoping call, and annual programmes cost less per test than one-off projects.",
+      "Yes. Consultancies and managed security service providers can use ISECURION for testing delivery, with reports to your template and under your branding where agreed. Licensing, contracting and client-facing responsibilities are agreed in writing before work begins. Use the partnership link on this page to start the conversation.",
+  },
+];
+
+const aiBasedPt = [
+  {
+    icon: "bi-cpu",
+    gradient: "from-[#7C5CFF] to-[#2F7BFF]",
+    iconColor: "text-white",
+    title: "Wider Attack-Surface Coverage",
+    text: "AI-assisted tooling helps map endpoints, parameters, roles and technologies faster, so large applications and APIs are covered more completely within the same testing window.",
   },
   {
-    question: "Do you work with US consultancies, MSPs and MSSPs?",
-    answer:
-      "Yes. US service providers can use ISECURION for overflow or specialist testing, with reports to your template and under your brand where agreed. Contracting, client contact and any customer-specific requirements are settled in writing before work starts. Use the partnership link on this page to begin.",
+    icon: "bi-search",
+    gradient: "from-[#2F7BFF] to-[#22D3EE]",
+    iconColor: "text-[#FFFFFF]",
+    title: "Smarter Vulnerability Analysis",
+    text: "Models help triage scanner output, group related findings and suggest test cases, which reduces noise and false positives before a tester reviews each result.",
+  },
+  {
+    icon: "bi-diagram-3",
+    gradient: "from-[#7CB342] to-[#A4C75F]",
+    iconColor: "text-[#0B1A07]",
+    title: "Attack-Path Discovery",
+    text: "AI helps surface combinations of small weaknesses that could chain into a serious breach, which our testers then validate by hand with safe, controlled exploitation.",
+  },
+  {
+    icon: "bi-file-earmark-text",
+    gradient: "from-[#FBBF24] to-[#F472B6]",
+    iconColor: "text-white",
+    title: "Clearer, Faster Reporting",
+    text: "AI assists with drafting evidence, reproduction steps and remediation guidance. Every report is reviewed and approved by a senior tester before it reaches you.",
+  },
+];
+
+const relatedServiceCards = [
+  {
+    icon: "bi:bug-fill",
+    gradient: "from-[#855BFF] to-[#386DFF]",
+    iconColor: "text-white",
+    title: "Vulnerability Assessment & Penetration Testing",
+    text: "Full VAPT service overview and approach",
+  },
+  {
+    icon: "bi:envelope-exclamation-fill",
+    gradient: "from-[#2587FF] to-[#21C6E8]",
+    iconColor: "text-white",
+    title: "Phishing Simulation",
+    text: "Test how your people respond to real attack techniques",
+  },
+  {
+    icon: "bi:life-preserver",
+    gradient: "from-[#7CB342] to-[#A4C75F]",
+    iconColor: "text-[#0B1A07]",
+    title: "Incident Response & DFIR",
+    text: "Contain, investigate and recover from security incidents",
+  },
+  {
+    icon: "bi:activity",
+    gradient: "from-[#FBBF24] to-[#F472B6]",
+    iconColor: "text-white",
+    title: "Managed Security Services (MSSP)",
+    text: "24/7 monitoring and response",
+  },
+  {
+    icon: "bi:person-badge-fill",
+    gradient: "from-[#F472B6] to-[#7C5CFF]",
+    iconColor: "text-white",
+    title: "vCISO Services",
+    text: "Security leadership and governance on demand",
+  },
+  {
+    icon: "bi:award-fill",
+    gradient: "from-[#7C5CFF] to-[#2F7BFF]",
+    iconColor: "text-[#FFFFFF]",
+    title: "SOC 2 Compliance",
+    text: "Readiness and audit support for SaaS and service firms",
+  },
+  {
+    icon: "bi:patch-check-fill",
+    gradient: "from-[#2587FF] to-[#21C6E8]",
+    iconColor: "text-white",
+    title: "ISO 27001 Consulting",
+    text: "Implementation, gap assessment and certification support",
+  },
+
+  {
+    icon: "bi:book-fill",
+    gradient: "from-[#80B941] to-[#A4CE4D]",
+    iconColor: "text-[#17220A]",
+    title: "Guide: Phishing Simulation",
+    text: "Types of phishing and how to prevent them",
+  },
+];
+
+const singaporeFrameworkCards = [
+  {
+    icon: "bi-bank2",
+    title: "MAS Technology Risk Management Guidelines",
+    details: [
+      {
+        label: "Scope",
+        text: " Banks, insurers, capital markets intermediaries, payment institutions and other MAS-regulated financial institutions",
+      },
+      {
+        label: "Administered by",
+        text: "Monetary Authority of Singapore",
+      },
+      {
+        label: "Key expectations",
+        text: "Technology risk governance, secure development, regular vulnerability assessment and penetration testing, access control, cyber incident management and third-party oversight",
+      },
+      {
+        label: "How we help",
+        text: "Scoping tests to the systems MAS examiners care about, and producing reports your technology risk function can track to closure.",
+      },
+    ],
+  },
+  {
+    icon: "bi-shield-lock",
+    title: "Cybersecurity Act (CII and Licensing)",
+    details: [
+      {
+        label: "Scope",
+        text: "Owners of critical information infrastructure, plus providers of licensable cybersecurity services",
+      },
+      {
+        label: "Administered by",
+        text: "Cyber Security Agency of Singapore (CSA)",
+      },
+      {
+        label: "Key expectations",
+        text: "Risk assessments, audits, incident reporting and compliance with codes of practice for CII owners; licensing for penetration testing and managed SOC providers",
+      },
+      {
+        label: "How we help",
+        text: "Supporting CII supply chains with independent testing, and confirming licensing and eligibility before any Singapore engagement.",
+      },
+    ],
+  },
+  {
+    icon: "bi-file-lock",
+    title: "Personal Data Protection Act (PDPA)",
+    details: [
+      {
+        label: "Scope",
+        text: "Organisations that collect, use or disclose personal data in Singapore",
+      },
+      {
+        label: "Administered by",
+        text: "Personal Data Protection Commission (PDPC)",
+      },
+      {
+        label: "Key expectations",
+        text: "Reasonable security arrangements, a data breach notification regime, accountability and data protection obligations",
+      },
+      {
+        label: "How we help",
+        text: "Testing the systems that hold personal data and documenting the evidence that your security arrangements were reasonable.",
+      },
+    ],
+  },
+  {
+    icon: "bi-credit-card-2-front",
+    title: "PCI DSS",
+    details: [
+      {
+        label: "Scope",
+        text: "Merchants, payment service providers and any business that stores, processes or transmits card data",
+      },
+      {
+        label: "Administered by",
+        text: "PCI Security Standards Council and card brands",
+      },
+      {
+        label: "Key expectations",
+        text: "Annual and change-driven penetration testing, network segmentation validation, vulnerability management",
+      },
+      {
+        label: "How we help",
+        text: "PCI DSS-related penetration testing with reports mapped to the testing requirements your QSA will review.",
+      },
+    ],
+  },
+];
+
+const frameworkComparisonRows = [
+  {
+    framework: "MAS TRM and notices",
+    appliesTo: "MAS-regulated financial institutions",
+    incidentReporting: "Commonly 1 hour from discovery for relevant incidents",
+    testingExpectation: "Regular VAPT of critical systems",
+  },
+  {
+    framework: "Cybersecurity Act",
+    appliesTo: "CII owners; licensable service providers",
+    incidentReporting: "Short, prescribed windows for defined incidents",
+    testingExpectation: "Audits and risk assessments; supplier assurance",
+  },
+  {
+    framework: "PDPA",
+    appliesTo: "Organisations handling personal data",
+    incidentReporting:
+      "PDPC within 3 calendar days of assessing a notifiable breach",
+    testingExpectation: "Reasonable security arrangements",
+  },
+  {
+    framework: "PCI DSS",
+    appliesTo: "Card data environments",
+    incidentReporting: "Per card brand and acquirer rules",
+    testingExpectation: "Annual and after significant change",
+  },
+];
+
+const singaporeIncidentTimelines = [
+  {
+    icon: "bi-bank2",
+    iconColor: "text-[#FBBF24]",
+    title: "MAS-regulated incidents",
+    details: [
+      {
+        label: "Window",
+        text: "commonly one hour from discovery for relevant incidents",
+      },
+      {
+        label: "Recipient",
+        text: "Monetary Authority of Singapore",
+      },
+      {
+        label: "Follow-up",
+        text: "root cause and impact analysis, typically within weeks",
+      },
+      {
+        label: "Key point",
+        text: "the clock is too short to design a process during an incident, so escalation paths must exist beforehand.",
+      },
+    ],
+  },
+  {
+    icon: "bi-shield-lock",
+    iconColor: "text-[#FF6B6B]",
+    title: "Critical information infrastructure",
+    details: [
+      {
+        label: "Window",
+        text: "short, prescribed periods for defined incident types",
+      },
+      {
+        label: "Recipient",
+        text: "Cyber Security Agency of Singapore",
+      },
+      {
+        label: "Applies to",
+        text: "owners of designated CII, and their incident processes",
+      },
+      {
+        label: "Key point",
+        text: "third-party suppliers are often pulled into the investigation.",
+      },
+    ],
+  },
+  {
+    icon: "bi-file-lock",
+    iconColor: "text-[#22D3EE]",
+    title: "PDPA data breach",
+    details: [
+      {
+        label: "Window",
+        text: "PDPC within 3 calendar days of assessing a breach as notifiable",
+      },
+      {
+        label: "Threshold",
+        text: "likely significant harm, or 500 or more individuals",
+      },
+      {
+        label: "Individuals",
+        text: "notified as soon as practicable where significant harm is likely",
+      },
+      {
+        label: "Key point",
+        text: "the assessment itself must be prompt and documented.",
+      },
+    ],
+  },
+  {
+    icon: "bi-credit-card",
+    iconColor: "text-[#2F7BFF]",
+    title: "Payment card incidents",
+    details: [
+      {
+        label: "Window",
+        text: "set by your acquirer and card brand rules",
+      },
+      {
+        label: "Recipient",
+        text: "acquirer, card brands and forensic investigators where required",
+      },
+      {
+        label: "Key point",
+        text: "evidence preservation and an incident response plan are PCI DSS requirements.",
+      },
+    ],
+  },
+];
+
+const singaporeIncidentResponseSteps = [
+  {
+    lead: "Within the first hour",
+    text: "escalate internally and assess whether a MAS-reportable incident has occurred",
+  },
+  {
+    lead: "Within three calendar days",
+    text: "complete the PDPA notifiability assessment and notify the PDPC if required",
+  },
+  {
+    lead: "In parallel",
+    text: "preserve evidence, inform the acquirer and card brands where required, and begin forensic work",
+  },
+  {
+    lead: "Afterwards",
+    text: "a penetration test and retest show the weakness is closed",
   },
 ];
 
@@ -476,15 +752,15 @@ function Page() {
             </div>
             <div className="flex flex-col">
               <h1>Penetration Testing Services in Singapore</h1>
-              <p className="mt-3 text-[13px] font-medium leading-[32px] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px] lg:max-w-[443px]">
+              <p className="mt-3 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px] lg:max-w-[440px]">
                 CREST-accredited VAPT for web, API, mobile, cloud and
                 infrastructure, aligned to MAS TRM, PDPA and PCI DSS
               </p>
 
-              <h3 className="mt-5 text-[15px] font-bold leading-[33px] text-white sm:text-[17px] 2xl:text-[18px] lg:max-w-[350px]">
+              <h3 className="mt-5 text-[15px] font-bold text-white sm:text-[17px] 2xl:text-[20px]">
                 Human-Led, AI-Assisted Testing That Finds What Scanners Miss
               </h3>
-              <p className="mt-3 text-[13px] font-medium leading-[32px] text-[#B9C3D2] sm:text-[15px] 2xl:text-[18px] lg:max-w-[443px]">
+              <p className="mt-1 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px] lg:max-w-[440px]">
                 ISECURION provides penetration testing and vulnerability
                 assessment services for businesses in Singapore, including
                 fintech companies, SaaS providers, payment organisations and
@@ -493,7 +769,7 @@ function Page() {
                 infrastructure.
               </p>
 
-              <p className="mt-3 text-[13px] font-medium leading-[32px] text-[#B9C3D2] sm:text-[15px] 2xl:text-[18px] lg:max-w-[443px]">
+              <p className="mt-1 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px] lg:max-w-[440px]">
                 We combine automated tools with manual security testing to
                 identify exploitable vulnerabilities, assess business impact and
                 provide practical remediation guidance. As a CREST-accredited
@@ -503,16 +779,16 @@ function Page() {
                 Explore our full VAPT services.
               </p>
 
-              <h3 className="mt-5 text-[14px] font-bold leading-[19px] text-white sm:text-[17px] 2xl:text-[20px]">
+              <h3 className="mt-5 text-[14px] font-bold text-white sm:text-[17px] 2xl:text-[20px]">
                 Our services include:
               </h3>
               <ul className="mt-4 space-y-3">
                 {reasons.map((reason) => (
                   <li
                     key={reason}
-                    className="flex items-center gap-2 text-[12px] leading-[28px] text-[#9AA6CB] sm:text-[16px]"
+                    className="flex items-start gap-2 text-[12px] leading-[1.6] text-[#BEC8D6] sm:text-[14px]"
                   >
-                    <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#8DBA47] text-[8px] font-bold text-[#0B1005]">
+                    <span className="mt-1 flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-[#8DBA47] text-[8px] font-bold text-[#0B1005]">
                       ✓
                     </span>
                     {reason}
@@ -1051,503 +1327,81 @@ function Page() {
           </div>
         </section>
 
-        {/* <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="max-w-[620px] text-[20px] font-medium sm:leading-[57px] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
-            What US Rules and Standards
-            <br />
-            Actually Say About Testing
-          </h2>
-          <p className="mt-2 space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
-            The wording matters, because a test that satisfies one framework may
-            not satisfy another. This summary shows the testing language in the
-            frameworks US teams meet most. Confirm how each applies to you with
-            your counsel or assessor.
-          </p>
-          <div className="mt-8 space-y-3 lg:hidden">
-            {standardsRows.map((row) => (
-              <article
-                key={row.name}
-                className="rounded-md border border-[#172333] bg-[#090B21] p-4"
-              >
-                <h3 className="text-[14px] font-semibold leading-[1.4] text-white">
-                  {row.name}
-                </h3>
-                <div className="mt-3 space-y-3">
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AEB8D0]">
-                      What it says about testing
-                    </p>
-                    <p className="mt-1 text-[12px] leading-[1.6] text-[#9AA6CB]">
-                      {row.expectation}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AEB8D0]">
-                      Who it reaches
-                    </p>
-                    <p className="mt-1 text-[12px] leading-[1.6] text-[#9AA6CB]">
-                      {row.reaches}
-                    </p>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-8 hidden overflow-x-auto rounded-md border border-[#172333] lg:block">
-            <table className="w-full min-w-[690px] border-collapse text-left">
-              <thead className="bg-[#7C5CFF29] text-[#ECE8FF]">
-                <tr>
-                  <th className="w-[18%] px-3 py-3 text-[11px] font-semibold sm:px-4 sm:py-[14px] sm:text-[14px] 2xl:px-[24px] 2xl:text-[17px]">
-                    Framework
-                  </th>
-                  <th className="w-[58%] px-3 py-3 text-[11px] font-semibold sm:px-3 sm:py-[14px] sm:text-[14px] 2xl:px-[13px] 2xl:text-[17px]">
-                    What it says about testing
-                  </th>
-                  <th className="w-[24%] px-3 py-3 text-[11px] font-semibold sm:px-3 sm:py-[14px] sm:text-[14px] 2xl:px-[13px] 2xl:text-[17px]">
-                    Who it reaches
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {standardsRows.map((row) => (
-                  <tr
-                    key={row.name}
-                    className="border-t border-[#192536] bg-[#090B21] align-top even:bg-[#090B21]"
-                  >
-                    <th className="px-3 py-3 text-[12px] font-semibold leading-[1.5] text-white sm:px-5 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[24px] 2xl:py-[18px] 2xl:text-[19px] 2xl:leading-[31px]">
-                      {row.name}
-                    </th>
-                    <td className="px-3 py-3 text-[12px] leading-[1.5] text-[#9AA6CB] sm:px-3 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[13px] 2xl:py-[14px] 2xl:text-[19px] 2xl:leading-[31px]">
-                      {row.expectation}
-                    </td>
-                    <td className="px-3 py-3 text-[12px] leading-[1.5] text-[#9AA6CB] sm:px-3 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[13px] 2xl:py-[14px] 2xl:text-[19px] 2xl:leading-[31px]">
-                      {row.reaches}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="mt-8 flex items-start gap-3 rounded-md border-l-[3px] border-[#32C7D0] bg-[#0A191F] px-[14px] py-[13px] text-[12px] leading-[1.7] text-[#C8D1E0] sm:text-[13px] 2xl:text-[14px]">
-            <Icon
-              icon="bi:lightbulb-fill"
-              aria-hidden="true"
-              className="mt-0.5 h-[14px] w-[14px] shrink-0 text-[#32C7D0]"
-            />
-            <p>
-              <strong className="font-semibold text-white">
-                Practical tip:
-              </strong>{" "}
-              scope one annual test to satisfy the strictest framework you face,
-              then reuse the report for the others. We help you write the scope
-              so a single engagement answers your auditor, your bank partner and
-              your largest customer.
+        <section className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pb-[116px] sm:pt-20 lg:px-8">
+          <div className="mt-9 rounded-[16px] bg-black px-4 py-7 text-center sm:mt-[52px] sm:px-6 sm:py-8 lg:px-8">
+            <h3 className="text-[16px] font-semibold leading-6 text-white sm:text-[17px] 2xl:text-[19px]">
+              Not Sure Which Test You Need?
+            </h3>
+            <p className="mx-auto mt-4 max-w-[1000px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:mt-5 sm:text-[15px] 2xl:text-[15px]">
+              Tell us what you run and which regulations apply. We will
+              recommend a scope and a sensible order of testing.
             </p>
-          </div>
-
-          <div className="mt-8 flex items-start gap-3 rounded-md border-l-[3px] border-[#D9A441] bg-[#191716] px-[14px] py-[13px] text-[12px] leading-[1.7] text-[#C8D1E0] sm:text-[13px] 2xl:text-[14px]">
-            <Icon
-              icon="bi:exclamation-triangle-fill"
-              aria-hidden="true"
-              className="mt-0.5 h-[14px] w-[14px] shrink-0 text-[#D9A441]"
-            />
-            <p>
-              <strong className="font-semibold text-white">
-                Federal programmes:
-              </strong>{" "}
-              FedRAMP and similar assessments are carried out by accredited
-              third-party assessors. If you are heading there, tell us what
-              readiness testing we can and cannot cover.
-            </p>
-          </div>
-        </section> */}
-
-        {/* <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[20px] font-normal sm:leading-[57px] text-white text-center sm:text-[32px] 2xl:text-[36px]">
-            What We Can Test
-          </h2>
-          <p className="mt-2 text-[12px] text-[#D1D1D1] text-center  sm:text-[13px] sm:leading-[31px] 2xl:text-[14px]">
-            Open any item to see what the work covers and what usually turns up.
-          </p>
-          <div className="mx-auto mt-10 max-w-[970px] space-y-[20px] text-left">
-            {testAreas.map((area) => (
-              <details
-                key={area.title}
-                className="group rounded-[7px] border border-[#182636] bg-[#0B1422] px-[12px] sm:px-[16px]"
-              >
-                <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between gap-4 py-3 text-[12px] font-semibold text-[#E5EAF2] marker:hidden sm:text-[13px] 2xl:text-[14px]">
-                  {area.title}
-                  <span className="text-[16px] font-normal text-[#54D0D9] transition-transform group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="max-w-4xl pb-4 pr-7 text-[12px] leading-[1.6] text-[#AAB6C7] sm:text-[13px]">
-                  {area.text}
-                </p>
-              </details>
-            ))}
-          </div>
-          <p className="mx-auto mt-10 text-[12px] leading-[1.7] text-[#D1D1D1] text-center sm:text-[15px] 2xl:text-[18px]">
-            Unsure how much to tell us up front? Black box simulates an
-            outsider, grey box (test accounts and documentation) is the best
-            value for most applications, and white box (architecture and source)
-            gives the deepest coverage for critical systems.
-          </p>
-        </section> */}
-
-        {/* <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[20px] font-medium sm:leading-[57px] text-white sm:text-[32px] 2xl:text-[38px]">
-            Three Ways to Engage
-          </h2>
-          <p className="mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
-            Pick the model that matches how often you need evidence.
-          </p>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {engagementWays.map((item, index) => (
-              <article
-                key={item.title}
-                className="min-h-[230px] rounded-[19px] border border-[#182636] bg-[#0B1422] p-4 sm:p-5 lg:min-h-[270px] lg:p-[20px]"
-              >
-                <span
-                  className={`flex h-[44px] w-[44px] items-center justify-center rounded-[8px] ${
-                    index === 0
-                      ? "bg-[#2D56C7] text-white"
-                      : index === 1
-                        ? "bg-[#39A7F5] text-white"
-                        : "bg-[#A6CA38] text-[#08111F]"
-                  }`}
-                  aria-hidden="true"
-                >
-                  <Icon icon={item.icon} width={22} height={22} />
-                </span>
-                <p className="mt-[16px] text-[11px] font-semibold uppercase tracking-[0.8px] leading-[17px] text-[#48C7D3] sm:text-[12px] 2xl:text-[13px]">
-                  {item.label}
-                </p>
-                <h3 className="mt-[8px] text-[15px] font-semibold leading-[1.35] text-white sm:text-[16px] 2xl:text-[19px]">
-                  {item.title}
-                </h3>
-                <p className="mt-[10px] text-[12px] leading-[1.65] text-[#AEB8C8] sm:text-[14px] 2xl:text-[16px]">
-                  {item.text}
-                </p>
-                <p className="mt-[12px] text-[12px] leading-[1.6] text-[#7F8DA2] sm:text-[13px] 2xl:text-[15px]">
-                  {item.detail}
-                </p>
-              </article>
-            ))}
-          </div>
-          <div className="mt-[22px] rounded-[9px] border border-[#182636] bg-[#0B1422] px-4 py-5 sm:px-6 sm:py-6 lg:px-[30px] lg:py-[25px]">
-            <div className="mb-8 flex items-center gap-3">
-              <span className="h-px w-[35px] shrink-0 bg-[#0FEADB]" />
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] leading-[1.4] text-[#0FEADB] sm:text-[12px] 2xl:text-[14px]">
-                What the Final Package Contains
-              </p>
-            </div>
-            <ul className="mt-[12px] space-y-[8px] text-[12px] leading-[1.6] text-[#AEB8C8] sm:text-[13px]">
-              {[
-                [
-                  "Leadership summary",
-                  "overall risk and what to do first, in plain language",
-                ],
-                [
-                  "Technical findings",
-                  "evidence, reproduction steps, CVSS-based ratings and fix guidance",
-                ],
-                [
-                  "Retest report",
-                  "each issue marked open or closed, ready to hand to an auditor",
-                ],
-                [
-                  "Findings walkthrough",
-                  "a live session so engineers can ask questions",
-                ],
-              ].map(([title, text]) => (
-                <li
-                  key={title}
-                  className="flex gap-[8px] text-[13px] leading-[1.6] sm:text-[14px] 2xl:text-[15px]"
-                >
-                  <span className="mt-[9px] h-[4px] w-[4px] shrink-0 rounded-full bg-white" />
-                  <p className="text-[#D1D1D1]">
-                    <strong className="font-semibold text-white">
-                      {title}
-                    </strong>
-                    {" - "}
-                    {text}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section> */}
-
-        {/* <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[20px] font-medium text-[#FEFEFE] text-center sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
-            AI in Penetration Testing: Two Sides of the{" "}
-            <br className="hidden sm:block" />
-            Same Work
-          </h2>
-          <p className="mx-auto mt-2 max-w-[911px] text-center text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
-            US teams ask us about AI in two ways. They want to know whether we
-            use it, and they want us to test the AI they are shipping.
-          </p>
-
-          <div className="mx-auto mt-[36px] grid gap-[40px] md:grid-cols-2">
-            <article className="rounded-[9px] border border-[#18242F] bg-[#0E1623] px-4 py-5 sm:px-6 sm:py-6 lg:px-[30px] lg:py-[25px]">
-              <div className="flex items-center">
-                <span className="mr-[16px] h-[2px] w-[36px] shrink-0 bg-[#16C1BE]" />
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#16C1BE] sm:text-[12px] 2xl:text-[13px]">
-                  AI-assisted testing by our team
-                </h3>
-              </div>
-              <p className="mt-[24px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[14px] sm:leading-[1.75] 2xl:text-[16px]">
-                We use AI to speed up the repetitive parts: mapping large
-                applications, sorting scanner output and drafting write-ups.
-                Testers verify every finding by hand, nothing is reported on AI
-                output alone, and AI activity stays within the agreed scope.
-              </p>
-              <p className="mt-[24px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[14px] sm:leading-[1.75] 2xl:text-[16px]">
-                How AI tooling may handle your data is written into the rules of
-                engagement before work starts.
-              </p>
-            </article>
-
-            <article className="rounded-[9px] border border-[#18242F] bg-[#0E1623] px-4 py-5 sm:px-6 sm:py-6 lg:px-[30px] lg:py-[25px]">
-              <div className="flex items-center">
-                <span className="mr-[16px] h-[2px] w-[36px] shrink-0 bg-[#16C1BE]" />
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#16C1BE] sm:text-[12px] 2xl:text-[13px]">
-                  Testing the AI you build
-                </h3>
-              </div>
-              <p className="mt-[24px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[14px] sm:leading-[1.75] 2xl:text-[16px]">
-                LLM features, retrieval pipelines, agents and MCP servers are
-                tested for prompt injection, unsafe tool calls, data leakage and
-                excessive permissions, using the OWASP Top 10 for LLM
-                Applications as a reference point.
-              </p>
-              <p className="mt-[24px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[14px] sm:leading-[1.75] 2xl:text-[16px]">
-                Findings arrive with fixes your product team can apply before
-                launch.
-              </p>
-            </article>
-          </div>
-        </section> */}
-
-        {/* <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[20px] font-medium text-[#FEFEFE] sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
-            Reporting Clocks US Companies <br className="hidden sm:block" />
-            Should Know
-          </h2>
-          <p className="mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
-            After a serious incident, several deadlines can run at once, and
-            each starts from a different trigger. Use this as a planning aid and
-            confirm the current rule for your situation with counsel.
-          </p>
-          <div className="mt-8 space-y-3 lg:hidden">
-            {reportRows.map((row) => (
-              <article
-                key={row.name}
-                className="rounded-[12px] border border-[#182636] bg-[#0C1422] p-4"
-              >
-                <h3 className="text-[14px] font-semibold leading-[1.4] text-white">
-                  {row.name}
-                </h3>
-                <div className="mt-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AEB8D0]">
-                    Deadline
-                  </p>
-                  <p className="mt-1 text-[12px] leading-[1.6] text-[#9AA8BA]">
-                    {row.deadline}
-                  </p>
-                </div>
-                <div className="mt-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#AEB8D0]">
-                    Trigger
-                  </p>
-                  <p className="mt-1 text-[12px] leading-[1.6] text-[#9AA8BA]">
-                    {row.trigger}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-8 hidden overflow-x-auto rounded-[22px] border border-[#182636] lg:block">
-            <table className="w-full min-w-[650px] border-collapse text-left">
-              <thead className="h-[56px] bg-[#7C5CFF29] text-[#ECE8FF] sm:h-[70px]">
-                <tr>
-                  <th className="w-[18%] px-3 py-3 text-[11px] font-semibold sm:px-4 sm:py-[14px] sm:text-[14px] 2xl:px-[24px] 2xl:text-[17px]">
-                    Rule
-                  </th>
-                  <th className="w-[24%] px-3 py-3 text-[11px] font-semibold sm:px-3 sm:py-[14px] sm:text-[14px] 2xl:px-[13px] 2xl:text-[17px]">
-                    Deadline
-                  </th>
-                  <th className="w-[58%] px-3 py-3 text-[11px] font-semibold sm:px-3 sm:py-[14px] sm:text-[14px] 2xl:px-[13px] 2xl:text-[17px]">
-                    Trigger
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {reportRows.map((row) => (
-                  <tr
-                    key={row.name}
-                    className="border-t border-[#192536] bg-[#0C1422] align-top even:bg-[#0A111E]"
-                  >
-                    <th className="px-3 py-3 text-[12px] font-semibold leading-[1.5] text-white sm:px-5 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[24px] 2xl:py-[18px] 2xl:text-[19px] 2xl:leading-[31px]">
-                      {row.name}
-                    </th>
-                    <td className="px-3 py-3 text-[12px] leading-[1.5] text-[#9AA8BA] sm:px-3 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[13px] 2xl:py-[14px] 2xl:text-[19px] 2xl:leading-[31px]">
-                      {row.deadline}
-                    </td>
-                    <td className="px-3 py-3 text-[12px] leading-[1.5] text-[#9AA8BA] sm:px-3 sm:py-4 sm:text-[15px] sm:leading-[1.7] 2xl:px-[13px] 2xl:py-[14px] 2xl:text-[19px] 2xl:leading-[31px]">
-                      {row.trigger}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="mt-8 flex items-start gap-3 rounded-md border-l-[3px] border-[#C8912A] bg-[#FBBF2412] px-[14px] py-[13px] text-[12px] leading-[1.7] text-[#C8D1E0] sm:text-[14px] 2xl:text-[16px]">
-            <span
-              aria-hidden="true"
-              className="mt-0.5 text-[14px] leading-none text-[#D9A441]"
+            <a
+              href="#quote-form"
+              className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-white px-5 text-[14px] font-medium text-[#31435C] transition-colors hover:bg-[#DCE8F7] sm:mt-8 sm:px-6 2xl:text-[15px]"
             >
-              &#9888;
-            </span>
-            <p>
-              <strong className="font-semibold text-white">
-                Watch CIRCIA.
-              </strong>{" "}
-              CISA&apos;s incident reporting rule for critical infrastructure
-              had been expected to be finalised in autumn 2026. Check its
-              current status before you plan around it, because scope and dates
-              depend on the final text.
-            </p>
+              Explore VAPT Services <span className="ml-1">→</span>
+            </a>
           </div>
-          <div className="mt-6 flex items-start gap-3 rounded-md border-l-[3px] border-[#0FEADB] bg-[#22D3EE12] px-[14px] py-[13px] text-[12px] leading-[1.7] text-[#C8D1E0] sm:text-[14px] 2xl:text-[16px]">
-            <p>
-              Need help in a live incident? Our incident response and DFIR
-              service and managed security monitoring can support your team.
-            </p>
-          </div>
-        </section> */}
+        </section>
 
-        {/* <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[20px] font-medium text-[#FEFEFE] sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
-            Where We Test Most Often in the <br className="hidden sm:block" />
-            US
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
+          <h2 className="max-w-[692px]">
+            How a Penetration Test Runs: Our 7-Stage Methodology
           </h2>
-          <p className="mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
-            Six kinds of organisation account for most of our US conversations.
-            Each tends to arrive with a different trigger.
+
+          <p className="mt-2 space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
+            Our testing follows recognised approaches such as OWASP, PTES and
+            NIST SP 800-115, adapted to your scope. Every stage produces
+            something you can use.
           </p>
-          <div className="mt-[42px] grid gap-x-[28px] gap-y-[32px] sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-[42px]">
-            {usLocations.map((location) => (
-              <article
-                key={location.title}
-                className="relative min-h-[150px] rounded-[8px] border border-[#0B15301F] self-stretch p-4 sm:p-5 lg:p-[20px] bg-[#66666614]"
+
+          <ol className="relative mx-auto mt-14 w-full max-w-[920px] before:absolute before:bottom-8 before:left-[13px] before:top-0 before:w-px before:bg-[#164B4A] md:mt-16 md:before:bottom-0 md:before:left-1/2 md:before:-translate-x-1/2">
+            {engagementPhases.map((item, index) => (
+              <li
+                key={item.phase}
+                className="relative grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 pb-8 last:pb-0 md:min-h-[141px] md:grid-cols-[minmax(0,1fr)_48px_minmax(0,1fr)] md:gap-x-0 md:pb-0"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="-ml-4 border-l-[3px] border-[#0FEADB] pl-4 text-[12px] font-medium leading-[1.4] text-white sm:-ml-5 sm:pl-5 sm:text-[15px] sm:leading-[27px] 2xl:text-[18px] lg:-ml-[20px] lg:pl-[20px]">
-                    {location.title}
+                <span className="z-10 col-start-1 row-start-1 flex h-[28px] w-[28px] items-center justify-center border border-[#087D76] bg-[#050B16] text-[13px] font-medium text-[#10C9C0] md:col-start-2 md:justify-self-center">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div
+                  className={`col-start-2 row-start-1 ${
+                    index % 2 === 0
+                      ? "md:col-start-1 md:pr-7 md:text-right"
+                      : "md:col-start-3 md:pl-7 md:text-left"
+                  }`}
+                >
+                  <p className="text-[12px] font-semibold tracking-[0.12em] text-[#10C9C0] sm:text-[15px]">
+                    {item.phase}
+                  </p>
+                  <h3 className="mt-1 text-[16px] font-medium leading-[1.35] text-[#F5F6FA] sm:text-[23px]">
+                    {item.title}
                   </h3>
-                  <Icon
-                    icon={location.icon}
-                    className="mt-[-1px] shrink-0 text-[22px] text-[#0FEADB] sm:text-[25px] 2xl:text-[30px]"
-                  />
+                  <p className="mt-2 text-[12px] leading-[1.65] text-[#B8BEC9] sm:text-[15px] sm:leading-[1.6]">
+                    {item.description}
+                  </p>
                 </div>
-                <p className="mt-[18px] text-[12px] leading-[1.65] text-[#D1D1D1] sm:text-[13px] 2xl:text-[14px]">
-                  {location.text}
-                </p>
-              </article>
+              </li>
             ))}
-          </div>
-        </section> */}
+          </ol>
+        </section>
 
-        {/* <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[20px] font-medium text-[#FEFEFE] sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
-            Scoping Tips by Audit Type
-          </h2>
-          <p className="mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
-            A short scoping conversation prevents the most common surprise:
-            finishing a test that does not cover what the auditor wanted.
-          </p>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
-            {auditTips.map((tip) => (
-              <article
-                key={tip.title}
-                className="rounded-[8px] border border-[#1A2534] bg-[#0D1522] p-5 sm:p-6"
-              >
-                <div className="flex items-center gap-[10px]">
-                  <span
-                    aria-hidden="true"
-                    className="h-[2px] w-[28px] shrink-0 bg-[#168A88]"
-                  />
-                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0FEADB] sm:text-[12px] 2xl:text-[14px]">
-                    {tip.title}
-                  </h3>
-                </div>
-                <ul className="mt-5 space-y-3">
-                  {tip.tips.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-[12px] leading-[1.6] text-[#C2C7D0] sm:text-[13px] 2xl:text-[14px]"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-[3px] flex size-[16px] shrink-0 items-center justify-center rounded-full bg-[#A4C75F] text-[14px] leading-none text-[#0D1522]"
-                      >
-                        ✓
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section> */}
-
-        {/* <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[20px] text-center font-medium text-[#FEFEFE] sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
-            Where We Work
-          </h2>
-          <p className="mx-auto mt-2 max-w-[997px] text-center text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
-            We support US companies nationwide, including teams in New York, the
-            San Francisco Bay Area, Austin, Dallas, Houston, Boston, Chicago,
-            Seattle, Atlanta, Washington DC, Los Angeles, Miami, Denver and
-            Charlotte. Testing is delivered remotely, and we join kick-off
-            calls, readouts and tabletop exercises by video.
-          </p>
-          <div className="mx-auto mt-10 flex max-w-full flex-wrap justify-center gap-2">
-            {serviceAreas.map((area) => (
-              <span
-                key={area}
-                className="rounded-full border border-[#3A3A6B] bg-[#12152A] px-3 py-1.5 text-[11px] leading-[18px] text-[#D2D8E9] sm:px-4 sm:py-2 sm:text-[12px] 2xl:text-[14px]"
-              >
-                {area}
-              </span>
-            ))}
-          </div>
-        </section> */}
-
-        {/* <section
-          id="related-services"
-          className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8"
-        >
-          <h2 className="text-[20px] font-medium text-[#FEFEFE] sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
-            Related ISECURION Services
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
+          <h2 className="max-w-[819px]">
+            AI-Based Penetration Testing: Faster Coverage, Human Judgement
           </h2>
           <p className="mx-auto mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
-            Testing sits alongside monitoring, response and compliance work.
-            These are the services US clients most often add.
+            ISECURION performs AI-assisted penetration testing for Singapore
+            organisations. AI speeds up the repetitive work, so our testers
+            spend more of the engagement on the logic flaws, attack chains and
+            business impact that decide your real risk.
           </p>
-          <div className="mt-11 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-            {relatedServices.map((service) => (
+          <div className="mt-11 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5">
+            {aiBasedPt.map((service) => (
               <article
                 key={service.title}
-                className="rounded-[16px] border border-[#1B2940] bg-[#070D1A] p-4 sm:p-5 lg:p-6"
+                className="rounded-[16px] border border-[#1B2940] bg-[#0C1422] p-4 sm:p-5 lg:p-6"
               >
                 <span
                   className={`flex h-[42px] w-[42px] items-center justify-center rounded-[12px] bg-gradient-to-br ${service.gradient}`}
@@ -1567,35 +1421,518 @@ function Page() {
               </article>
             ))}
           </div>
-        </section> */}
 
-        {/* <section className="mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 sm:pb-[116px] sm:pt-20 lg:px-8">
-          <h2 className="text-center text-[20px] font-medium tracking-[-0.02em] text-[#FEFEFE] sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
-            For US Service Providers
+          <div className="mt-6 rounded-[8px] border border-[#1B2940] bg-[#0F1724] p-5 sm:p-6 lg:p-7">
+            <h3 className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0FEADB] sm:text-[14px]">
+              <span
+                className="h-px w-8 shrink-0 bg-[#0FEADB]"
+                aria-hidden="true"
+              />
+              Our Approach: AI-Assisted, Human-Led
+            </h3>
+            <ul className="mt-5 list-disc space-y-3 pl-5 text-[12px] leading-[23px] text-[#D1D1D1] marker:text-white sm:mt-6 sm:space-y-3.5 sm:text-[14px]">
+              <li>
+                <strong className="font-semibold text-white">
+                  Testers stay accountable
+                </strong>{" "}
+                - findings are confirmed and exploited by qualified people,
+                never reported on AI output alone
+              </li>
+              <li>
+                <strong className="font-semibold text-white">
+                  Business logic is tested manually
+                </strong>{" "}
+                - authorisation, payment flows and multi-step abuse cases need
+                human judgement
+              </li>
+              <li>
+                <strong className="font-semibold text-white">
+                  Safe by design
+                </strong>{" "}
+                - AI-driven actions stay inside the agreed scope, rules of
+                engagement and testing windows
+              </li>
+              <li>
+                <strong className="font-semibold text-white">
+                  Data handling is agreed up front
+                </strong>{" "}
+                - how AI tooling may process your data is settled in writing
+                during scoping
+              </li>
+              <li>
+                <strong className="font-semibold text-white">
+                  Own an AI product?
+                </strong>{" "}
+                We also test LLM applications and MCP servers for prompt
+                injection, tool abuse and data leakage (see test type 12 above)
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
+          <h2 className="max-w-[819px]">
+            Singapore Cybersecurity & Data Protection Frameworks Explained
           </h2>
+          <p className="mx-auto mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
+            Singapore has no single cybersecurity rulebook. Financial
+            regulators, a national cybersecurity agency, a data protection
+            authority and industry standards all apply, depending on your
+            licence, your customers and the data you hold. The practical answer
+            is one control set and one testing programme, mapped to each
+            framework, rather than a separate project for each.
+          </p>
+          <div className="mt-8 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+            {singaporeFrameworkCards.map((framework) => (
+              <article
+                key={framework.title}
+                className="min-w-0 rounded-[20px] border border-[#202B42] bg-gradient-to-br from-[#101724] to-[#0A101C] p-5 sm:p-6 lg:p-7"
+              >
+                <h3 className="flex items-start gap-2.5 break-words text-[15px] font-bold leading-[1.4] text-[#FFFFFF] sm:text-[19px]">
+                  <Icon
+                    icon={framework.icon}
+                    className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#22D3EE]"
+                    aria-hidden="true"
+                  />
+                  {framework.title}
+                </h3>
+                <div className="mt-2.5 space-y-2.5 text-[13px] leading-[1.7] text-[#9AA8C7] sm:text-[15px]">
+                  {framework.details.map((detail) => (
+                    <p key={detail.label} className="break-words">
+                      <strong className="font-semibold text-[#D9DFEC]">
+                        {detail.label}:
+                      </strong>{" "}
+                      {detail.text}
+                    </p>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mt-14">
+            <h3 className="text-center text-[18px] font-bold leading-[1.4] text-white sm:text-[20px]">
+              Framework Comparison Matrix
+            </h3>
+            <div className="mx-auto mt-7 grid max-w-[1080px] grid-cols-1 gap-3 lg:hidden">
+              {frameworkComparisonRows.map((row) => (
+                <article
+                  key={row.framework}
+                  className="min-w-0 rounded-[16px] border border-[#202342] bg-[#090D20] p-4 sm:p-5"
+                >
+                  <h4 className="break-words text-[14px] font-semibold text-white sm:text-[15px]">
+                    {row.framework}
+                  </h4>
+                  <dl className="mt-3 space-y-3 text-[12px] leading-[1.65] text-[#929DBB] sm:text-[13px]">
+                    <div>
+                      <dt className="font-semibold text-[#D8DDF0]">
+                        Applies to
+                      </dt>
+                      <dd className="mt-0.5 break-words">{row.appliesTo}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-semibold text-[#D8DDF0]">
+                        Incident reporting
+                      </dt>
+                      <dd className="mt-0.5 break-words">
+                        {row.incidentReporting}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-semibold text-[#D8DDF0]">
+                        Testing expectation
+                      </dt>
+                      <dd className="mt-0.5 break-words">
+                        {row.testingExpectation}
+                      </dd>
+                    </div>
+                  </dl>
+                </article>
+              ))}
+            </div>
+            <div className="mx-auto mt-7 hidden max-w-[1080px] overflow-x-auto rounded-[20px] border border-[#202342] bg-[#090D20] lg:block">
+              <table className="w-full min-w-[880px] table-fixed border-collapse text-left">
+                <thead className="bg-[#7C5CFF29] text-[#FFFFFF]">
+                  <tr>
+                    <th
+                      scope="col"
+                      className="w-[17%] px-4 py-4 text-[13px] font-semibold sm:px-5 sm:text-[15px]"
+                    >
+                      Framework
+                    </th>
+                    <th
+                      scope="col"
+                      className="w-[23%] px-4 py-4 text-[13px] font-semibold sm:px-5 sm:text-[15px]"
+                    >
+                      Applies to
+                    </th>
+                    <th
+                      scope="col"
+                      className="w-[30%] px-4 py-4 text-[13px] font-semibold sm:px-5 sm:text-[15px]"
+                    >
+                      Incident reporting
+                    </th>
+                    <th
+                      scope="col"
+                      className="w-[30%] px-4 py-4 text-[13px] font-semibold sm:px-5 sm:text-[15px]"
+                    >
+                      Testing expectation
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {frameworkComparisonRows.map((row) => (
+                    <tr
+                      key={row.framework}
+                      className="border-t border-[#7C5CFF29] align-top"
+                    >
+                      <th
+                        scope="row"
+                        className="break-words px-4 py-4 text-[13px] font-bold leading-[1.65] text-white sm:px-5 sm:text-[15px]"
+                      >
+                        {row.framework}
+                      </th>
+                      <td className="break-words px-4 py-4 text-[13px] leading-[1.65] text-[#9AA6CB] sm:px-5 sm:text-[14px]">
+                        {row.appliesTo}
+                      </td>
+                      <td className="break-words px-4 py-4 text-[13px] leading-[1.65] text-[#9AA6CB] sm:px-5 sm:text-[14px]">
+                        {row.incidentReporting}
+                      </td>
+                      <td className="break-words px-4 py-4 text-[13px] leading-[1.65] text-[#9AA6CB] sm:px-5 sm:text-[14px]">
+                        {row.testingExpectation}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="mx-auto mt-10 flex items-start gap-3 rounded-[14px] border-l-[3px] border-[#C8912A] bg-[#17191D] px-4 py-4 text-[12px] leading-[1.7] text-[#D0D1D5] sm:mt-16 sm:px-5 sm:py-5 sm:text-[14px]">
+              <Icon
+                icon="bi:exclamation-triangle-fill"
+                aria-hidden="true"
+                className="mt-1 h-[17px] w-[17px] shrink-0 text-[#FBBF24]"
+              />
+              <p className="min-w-0 break-words">
+                <strong className="font-semibold text-white">
+                  Multi-Framework Reality:
+                </strong>{" "}
+                A licensed payment company that processes card data and personal
+                data may answer to MAS for technology risk, the PDPC for a
+                breach, and its acquirer for card data in the same incident.
+                Confirm which notices apply to your licence with your compliance
+                team and legal advisers, and build one response plan that lists
+                every clock.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
+          <h2 className="max-w-[779px]">
+            Incident & Breach Reporting Timelines in Singapore
+          </h2>
+          <p className="mx-auto mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
+            Reporting duties differ by regulator and sector, and they start at
+            different moments. Treat the windows below as orientation and
+            confirm the current wording of each notice before you rely on it.
+          </p>
+          <div className="mt-8 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+            {singaporeIncidentTimelines.map((timeline) => (
+              <article
+                key={timeline.title}
+                className="min-w-0 rounded-[16px] border border-[#1B2940] bg-gradient-to-br from-[#101724] to-[#0A101C] p-4 sm:p-5"
+              >
+                <h3 className="flex items-start gap-2 break-words text-[14px] font-bold leading-[1.4] text-white sm:text-[15px] 2xl:text-[19px]">
+                  <Icon
+                    icon={timeline.icon}
+                    className={`mt-0.5 h-[15px] w-[15px] shrink-0 ${timeline.iconColor}`}
+                    aria-hidden="true"
+                  />
+                  {timeline.title}
+                </h3>
+                <div className="mt-2 space-y-2 text-[12px] leading-[1.65] text-[#9AA6CB] sm:text-[13px] 2xl:text-[15px]">
+                  {timeline.details.map((detail) => (
+                    <p key={detail.label} className="break-words">
+                      <strong className="font-semibold text-[#E3EAFF]">
+                        {detail.label}:
+                      </strong>{" "}
+                      {detail.text}
+                    </p>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 rounded-[10px] border border-[#182536] bg-[#0F1724] p-4 sm:p-5">
+            <h3 className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0FEADB] sm:text-[14px]">
+              <span
+                className="h-px w-7 shrink-0 bg-[#0FEADB]"
+                aria-hidden="true"
+              />
+              Example: A payments platform suffers an API breach
+            </h3>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-[12px] leading-[23px] text-[#D1D1D1] marker:text-white sm:mt-5 sm:space-y-2.5 sm:text-[14px] 2xl:text-[15px]">
+              {singaporeIncidentResponseSteps.map((step) => (
+                <li key={step.lead} className="break-words">
+                  <strong className="font-semibold text-white">
+                    {step.lead}:
+                  </strong>{" "}
+                  {step.text}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-6 rounded-[9px] border-l-[3px] border-[#0FEADB] bg-[#22D3EE12] px-4 py-4 text-[12px] leading-[1.7] text-[#D1D9E1] sm:px-5 sm:py-5 sm:text-[14px] 2xl:text-[16px]">
+            <p className="break-words">
+              <strong className="font-semibold text-white">
+                Responding to an incident?
+              </strong>{" "}
+              See our{" "}
+              <a
+                // href="/services/vciso"
+                className="text-[#0F66EA] underline decoration-[#0F66EA]/60 underline-offset-2 hover:text-[#63B3FF]"
+              >
+                incident response and DFIR services
+              </a>
+              , or talk to us about{" "}
+              <a
+                // href="/services/managed-security-services"
+                className="text-[#0F66EA] underline decoration-[#0F66EA]/60 underline-offset-2 hover:text-[#63B3FF]"
+              >
+                24/7 managed security monitoring
+              </a>
+              .
+            </p>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
+          <h2 className="max-w-[692px]">Who We Serve in Singapore</h2>
+          <p className="mt-2 space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
+            ISECURION works directly with regulated and technology-led
+            organisations, and as a delivery partner to firms that sell security
+            services.
+          </p>
+
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+            {sectorCards.map((sector) => (
+              <article
+                key={sector.title}
+                className="overflow-hidden rounded-[16px] border border-[#1B2940] bg-[#0C1422]"
+              >
+                <div
+                  className={`flex min-h-[52px] items-center gap-2.5 bg-gradient-to-r ${sector.gradient} px-4 py-3.5 sm:px-5`}
+                >
+                  <Icon
+                    icon={sector.icon}
+                    className="shrink-0 text-[18px] text-white"
+                    aria-hidden="true"
+                  />
+                  <h3 className="text-[13px] font-bold leading-[1.4] text-white sm:text-[15px] lg:text-[18px]">
+                    {sector.title}
+                  </h3>
+                </div>
+
+                <div className="p-4 sm:px-5.5 sm:py-5.5">
+                  <div className="space-y-2 text-[12px] leading-[1.65] text-[#9AA6CB] sm:text-[13px] lg:text-[16px]">
+                    <p>
+                      <strong className="font-semibold text-[#FFFFFF]">
+                        Regulatory focus:
+                      </strong>{" "}
+                      {sector.regulatoryFocus}
+                    </p>
+                    <p>
+                      <strong className="font-semibold text-[#FFFFFF]">
+                        Who we serve:
+                      </strong>{" "}
+                      {sector.whoWeServe}
+                    </p>
+                  </div>
+                  <ul className="mt-4 space-y-2.5">
+                    {sector.points.map((point) => (
+                      <li
+                        key={point.label}
+                        className="flex items-start gap-2.5 text-[12px] leading-[1.6] text-[#C3CCE6] sm:text-[13px] lg:text-[16px]"
+                      >
+                        <Icon
+                          icon="bi:check-circle-fill"
+                          className="mt-0.5 shrink-0 text-[13px] text-[#A4C75F] sm:text-[14px]"
+                          aria-hidden="true"
+                        />
+                        <span className="break-words">
+                          <strong className="font-semibold text-[#FFFFFF]">
+                            {point.label}:
+                          </strong>{" "}
+                          {point.text}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
+          <h2>Preparing for a Test and Reading the Report</h2>
+          <div className="mt-7 space-y-4 sm:mt-8">
+            <div className="rounded-[8px] border border-[#182536] bg-[#0F1724] p-5 sm:p-6">
+              <h3 className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0FEADB] sm:text-[14px]">
+                <span
+                  className="h-px w-7 shrink-0 bg-[#0FEADB]"
+                  aria-hidden="true"
+                />
+                Before the test
+              </h3>
+              <ul className="mt-4 list-disc space-y-2.5 pl-5 text-[12px] leading-[1.65] text-[#D1D1D1] marker:text-white sm:mt-5 sm:text-[13px] 2xl:text-[15px]">
+                <li>
+                  <strong className="font-semibold text-white">
+                    List critical assets
+                  </strong>{" "}
+                  - systems holding regulated data or processing payments
+                </li>
+                <li>
+                  <strong className="font-semibold text-white">
+                    Choose the approach
+                  </strong>{" "}
+                  - black, grey or white box, with test accounts and
+                  documentation
+                </li>
+                <li>
+                  <strong className="font-semibold text-white">
+                    Agree the window
+                  </strong>{" "}
+                  - timing, rate limits, and whether production or staging is in
+                  scope
+                </li>
+                <li>
+                  <strong className="font-semibold text-white">
+                    Plan for fixes
+                  </strong>{" "}
+                  - reserve engineering time for remediation and a retest
+                </li>
+              </ul>
+            </div>
+            <div className="rounded-[8px] border border-[#182536] bg-[#0F1724] p-5 sm:p-6">
+              <h3 className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0FEADB] sm:text-[14px]">
+                <span
+                  className="h-px w-7 shrink-0 bg-[#0FEADB]"
+                  aria-hidden="true"
+                />
+                What a good report contains
+              </h3>
+              <ul className="mt-4 list-disc space-y-2.5 pl-5 text-[12px] leading-[1.65] text-[#D1D1D1] marker:text-white sm:mt-5 sm:text-[13px] 2xl:text-[15px]">
+                <li>
+                  <strong className="font-semibold text-white">
+                    Executive summary
+                  </strong>{" "}
+                  - overall risk and business impact in plain language
+                </li>
+                <li>
+                  <strong className="font-semibold text-white">
+                    Evidence and reproduction steps
+                  </strong>{" "}
+                  - what an engineer needs to verify and fix each finding
+                </li>
+                <li>
+                  <strong className="font-semibold text-white">
+                    Severity and remediation guidance
+                  </strong>{" "}
+                  - risk ratings and practical steps to resolve each finding
+                </li>
+                <li>
+                  <strong className="font-semibold text-white">
+                    Retest results
+                  </strong>{" "}
+                  - proof that fixed issues are closed, for auditors and
+                  customers
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-[140px]">
+          <h2 className="text-center">Areas Served</h2>
+          <p className="mt-2 mx-auto max-w-[984px] text-center space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
+            We serve organisations across Singapore, including the Central
+            Business District around Marina Bay, Raffles Place and Shenton Way,
+            the one-north technology district, Jurong, Changi Business Park and
+            Tampines. Testing is delivered remotely, and we can attend board
+            sessions, workshops and tabletop exercises in person where needed.
+          </p>
+
+          <ul
+            aria-label="Australian service areas"
+            className="mt-9 flex flex-wrap items-center justify-center gap-2"
+          >
+            {serviceAreas.map((area) => (
+              <li
+                key={area}
+                className="rounded-full border border-[#34416A] bg-[#111A35] px-3 py-1.5 text-[10px] leading-4 text-[#D4DCEC] sm:text-[13px]"
+              >
+                {area}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-[140px]">
+          <h2>Related ISECURION Services</h2>
+          <p className="mt-2 space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
+            Penetration testing works best alongside detection, response,
+            governance and compliance. Explore the services our Singapore
+            clients combine with it.
+          </p>
+
+          <div className="mt-11 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            {relatedServiceCards.map((service) => (
+              <article
+                key={service.title}
+                className="rounded-[16px] border border-[#1B2940] bg-[#0C1422] p-4 sm:p-5 lg:p-6"
+              >
+                <span
+                  className={`flex h-[42px] w-[42px] items-center justify-center rounded-[12px] bg-gradient-to-br ${service.gradient}`}
+                >
+                  <Icon
+                    icon={service.icon}
+                    className={`text-[22px] ${service.iconColor}`}
+                    aria-hidden="true"
+                  />
+                </span>
+                <h3 className="mt-4 text-[14px] font-extrabold leading-[1.4] text-white sm:text-[16px] 2xl:text-[19px]">
+                  {service.title}
+                </h3>
+                <p className="mt-2 text-[12px] leading-[1.65] text-[#9AA6CB] sm:text-[14px] 2xl:text-[16px]">
+                  {service.text}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 sm:pb-[116px] sm:pt-20 lg:px-8">
+          <h2 className="text-center">For Consultancies and MSSPs</h2>
           <div className="mt-9 rounded-[16px] bg-black px-4 py-7 text-center sm:mt-[52px] sm:px-6 sm:py-8 lg:px-8">
             <h3 className="text-[16px] font-semibold leading-6 text-white sm:text-[17px] 2xl:text-[19px]">
-              Short on testers or need a specialist?
+              Looking for a Penetration-Testing Delivery Partner?
             </h3>
             <p className="mx-auto mt-4 max-w-[1000px] text-[13px] leading-[1.7] text-[#D1D1D1] sm:mt-5 sm:text-[15px] 2xl:text-[15px]">
-              Our Bengaluru team can take overflow or specialist engagements and
-              report to your template under your brand, where your customer
-              agreements allow.
+              Our Bengaluru team can deliver testing and reporting to your
+              template, under your branding where agreed, subject to licensing
+              and client requirements.
             </p>
             <a
               href="#quote-form"
               className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-white px-5 text-[14px] font-medium text-[#31435C] transition-colors hover:bg-[#DCE8F7] sm:mt-8 sm:px-6 2xl:text-[15px]"
             >
-              Start a Conversation <span className="ml-1">→</span>
+              Discuss a Partnership <span className="ml-1">→</span>
             </a>
           </div>
-        </section> */}
+        </section>
 
-        {/* <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[20px] font-medium sm:leading-[57px] text-[#FEFEFE] sm:text-[30px] 2xl:text-[38px]">
-            Frequently Asked Questions:
-            <br />
-            Penetration Testing in the US
+        <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
+          <h2 className="max-w-[682px]">
+            Frequently Asked Questions: Penetration Testing in Singapore
           </h2>
           <div className="mt-8 space-y-[15px]">
             {faqs.map((faq) => (
@@ -1619,12 +1956,12 @@ function Page() {
               </details>
             ))}
           </div>
-        </section> */}
+        </section>
       </div>
 
       <InsightCTA
-        heading="Book Your US Penetration Test Before the Audit Does It for You"
-        paragraph="CREST accredited for penetration testing, CERT-In empanelled and ISO 27001:2022 certified. Share your framework and deadline, and we will return a scope and a schedule."
+        heading="Ready to Test With a CREST Accredited Partner?"
+        paragraph="CERT-In empanelled. ISO 27001:2022 certified. Human-led penetration testing across web, API, infrastructure, cloud and AI systems, with reports your regulators, auditors and customers can use."
         buttons={[
           {
             href: "/company/contact",

@@ -361,18 +361,16 @@ function page() {
             <InsightBreadcrumb currentPage="Penetration Testing Services in Australia" />
           </div>
           <div className="flex flex-col">
-            <h1 className="text-[28px] font-semibold leading-[1.2] text-white sm:text-[34px] 2xl:text-[40px] lg:max-w-[440px]">
-              Penetration Testing Services in Australia
-            </h1>
-            <p className="mt-3 text-[13px] leading-[1.7] text-[#C1CBDA] sm:text-[15px] 2xl:text-[18px] lg:max-w-[440px]">
+            <h1>Penetration Testing Services in Australia</h1>
+            <p className="mt-3 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px] lg:max-w-[440px]">
               CREST-accredited testing for Australian organisations answering to
               APRA, the SOCI Act, the Privacy Act and demanding customers
             </p>
 
-            <h2 className="mt-5 text-[15px] font-bold text-white sm:text-[17px] 2xl:text-[20px]">
+            <h3 className="mt-5 text-[15px] font-bold text-white sm:text-[17px] 2xl:text-[20px]">
               Regulator-Ready Reports, Delivered Within Your Business Day
-            </h2>
-            <p className="mt-1 text-[13px] leading-[1.7] text-[#B9C3D2] sm:text-[15px] 2xl:text-[18px] lg:max-w-[440px]">
+            </h3>
+            <p className="mt-1 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px] lg:max-w-[440px]">
               Directors and regulators across Australia want cyber resilience
               demonstrated, not described. ISECURION tests web applications,
               APIs, mobile apps, cloud estates and networks, and writes up the
@@ -380,7 +378,7 @@ function page() {
               work from.
             </p>
 
-            <p className="mt-1 text-[13px] leading-[1.7] text-[#B9C3D2] sm:text-[15px] 2xl:text-[18px] lg:max-w-[440px]">
+            <p className="mt-1 text-[13px] leading-[1.7] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px] lg:max-w-[440px]">
               Experienced consultants run every test hands-on, with automation
               and AI widening what they can cover. ISECURION holds CREST
               accreditation for penetration testing and is CERT-In empanelled.
@@ -450,12 +448,12 @@ function page() {
 
           <div
             id="quote-form"
-            className="h-fit rounded-xl border border-white/5 bg-[#171B22] p-4 shadow-[0_20px_55px_rgba(0,0,0,0.38)] sm:p-5"
+            className="h-fit rounded-xl border border-white/5 bg-[#202123] p-4 shadow-[0_20px_55px_rgba(0,0,0,0.38)] sm:p-5"
           >
-            <h2 className="text-[16px] font-semibold text-white sm:text-[18px] 2xl:text-[22px]">
+            <h3 className="text-[16px] leading-[22px] font-semibold text-white sm:text-[18px] 2xl:text-[22px]">
               Request a Penetration Testing Proposal
-            </h2>
-            <p className="mt-1 text-[12px] leading-5 text-[#BCC4D1] sm:text-[13px] 2xl:text-[15px]">
+            </h3>
+            <p className="mt-3 text-[12px] font-medium leading-[32px] text-[#D9D9D9] sm:text-[13px] 2xl:text-[18px]">
               Tell us what you need and when. We reply within one working day.
             </p>
             <form className="mt-8 space-y-3">
@@ -735,7 +733,7 @@ function page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="max-w-[716px] text-[20px] font-medium sm:leading-[57px] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
+          <h2 className="max-w-[716px]">
             Why Australian Organisations Commission Penetration Tests
           </h2>
           <div className="mt-2 space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
@@ -784,7 +782,7 @@ function page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="max-w-[692px] text-[20px] font-medium sm:leading-[57px] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
+          <h2 className="max-w-[692px]">
             What CREST Accreditation Means for an Australian Buyer
           </h2>
           <p className="mt-2 space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
@@ -847,7 +845,7 @@ function page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="max-w-[620px] text-[20px] font-medium sm:leading-[57px] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
+          <h2 className="max-w-[620px] ">
             How Australian Frameworks Connect to Testing
           </h2>
           <p className="mt-2 space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
@@ -935,7 +933,7 @@ function page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="max-w-[692px] text-[20px] font-medium sm:leading-[57px] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
+          <h2 className="max-w-[692px]">
             Questions a Penetration Test Answers
           </h2>
           <p className="mx-auto mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
@@ -976,7 +974,7 @@ function page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="max-w-[692px] text-[20px] font-medium sm:leading-[57px] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
+          <h2 className="max-w-[692px]">
             How We Run an Engagement With Australian Clients
           </h2>
 
@@ -1012,9 +1010,7 @@ function page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="max-w-[620px] text-[20px] font-medium sm:leading-[57px] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
-            Where AI Fits in Our Testing
-          </h2>
+          <h2 className="">Where AI Fits in Our Testing</h2>
 
           <p className="mt-2 space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             We use AI where it saves time on repetitive work and leave the
@@ -1071,9 +1067,7 @@ function page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="max-w-[620px] text-[20px] font-medium sm:leading-[57px] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
-            Reporting Duties at a Glance
-          </h2>
+          <h2>Reporting Duties at a Glance</h2>
 
           <p className="mt-2 space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             Each regime has its own trigger and its own clock, and one incident
@@ -1167,14 +1161,14 @@ function page() {
               </strong>{" "}
               Our{" "}
               <a
-                href="/services/vciso"
+                // href="/services/vciso"
                 className="text-[#168BFF] underline decoration-[#168BFF]/60 underline-offset-2 hover:text-[#63B3FF]"
               >
                 incident response and DFIR team
               </a>{" "}
               can help, and our{" "}
               <a
-                href="/services/managed-security-services"
+                // href="/services/managed-security-services"
                 className="text-[#168BFF] underline decoration-[#168BFF]/60 underline-offset-2 hover:text-[#63B3FF]"
               >
                 managed security service
@@ -1185,9 +1179,7 @@ function page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="max-w-[620px] text-[20px] font-medium sm:leading-[57px] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
-            Sectors We Test For in Australia
-          </h2>
+          <h2>Sectors We Test For in Australia</h2>
           <p className="mt-2 space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             Each sector arrives with a different regulator, a different risk and
             a different kind of audience for the report.
@@ -1238,9 +1230,7 @@ function page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="max-w-[620px] text-[20px] font-medium sm:leading-[57px] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
-            Get the Most From Your Test
-          </h2>
+          <h2>Get the Most From Your Test</h2>
           <p className="mt-2 space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             A little preparation shortens the engagement and sharpens the
             report.
@@ -1277,9 +1267,7 @@ function page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-[140px]">
-          <h2 className="text-center text-[20px] font-medium sm:leading-[57px] tracking-[-0.02em] text-white sm:text-[32px] 2xl:text-[38px]">
-            Where We Work
-          </h2>
+          <h2 className="text-center">Where We Work</h2>
           <p className="mt-2 mx-auto max-w-[984px] text-center space-y-5 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             We support organisations across every state and territory, including
             Sydney, Melbourne, Brisbane, Perth, Adelaide, Canberra, the Gold
@@ -1303,9 +1291,7 @@ function page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="max-w-[692px] text-[20px] font-medium sm:leading-[57px] text-[#FEFEFE] sm:text-[32px] 2xl:text-[38px]">
-            Related ISECURION Services
-          </h2>
+          <h2>Related ISECURION Services</h2>
           <p className="mx-auto mt-2 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             Testing usually sits alongside monitoring, response and governance
             work. These are the services Australian clients most often combine
@@ -1338,7 +1324,7 @@ function page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 sm:pb-[116px] sm:pt-20 lg:px-8">
-          <h2 className="text-center text-[20px] font-medium tracking-[-0.02em] text-[#FEFEFE] sm:text-[32px] sm:leading-[57px] 2xl:text-[38px]">
+          <h2 className="text-center ">
             For Australian Consultancies and MSPs
           </h2>
           <div className="mt-9 rounded-[16px] bg-black px-4 py-7 text-center sm:mt-[52px] sm:px-6 sm:py-8 lg:px-8">
@@ -1359,7 +1345,7 @@ function page() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-14 lg:px-8">
-          <h2 className="text-[20px] font-medium text-[#FEFEFE] sm:text-[30px] sm:leading-[57px] 2xl:text-[38px]">
+          <h2>
             Frequently Asked Questions:
             <br />
             Penetration Testing in Australia
