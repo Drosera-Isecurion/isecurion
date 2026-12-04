@@ -8,8 +8,12 @@ import penetrationtestingusa from "../../assets/insights/penetration-testing-ser
 import penetrationtestinguk from "../../assets/insights/penetration-testing-services-uk.jpg";
 import penetrationtestinggcc from "../../assets/insights/penetration-testing-services-gcc.jpg";
 import penetrationtestingaustralia from "../../assets/insights/penetration-testing-services-australia.jpg";
+import mastrmcomplianceservicesinsingapore from "../../assets/insights/mas-trm-compliance-services-singapore.jpg";
+import penetrationtestingservicesinsingapore from "../../assets/insights/penetration-testing-services-singapore.jpg";
+import cresraccreditedforpenetrationtesting from "../../assets/insights/crest-penetration-testing.png";
 
 const insights = [
+  // 1
   {
     img: mcpserver,
     datePublished: "November 18, 2026",
@@ -19,6 +23,7 @@ const insights = [
       "A practical guide for engineering, security and compliance teams on securing Model Context Protocol (MCP) servers, the privileged interfaces that let AI assistants and agents read files, query databases, call APIs and trigger workflows. Covers the main MCP risks, how an MCP server penetration test works, what Indian regulations and global standards expect, and how to prepare, from ISECURION, a CREST-accredited and CERT-In empanelled team.",
     url: "mcp-server-penetration-testing-india",
   },
+  // 2
   {
     img: penetrationtestingusa,
     datePublished: "November 12, 2026",
@@ -28,6 +33,7 @@ const insights = [
       "CREST-accredited testing for US companies that must hand an auditor, a regulator or a customer a dated, credible report. ISECURION tests web apps, APIs, mobile apps, cloud accounts and networks, then writes findings your engineers can act on and your SOC 2 auditors, bank partners and enterprise buyers can accept.",
     url: "penetration-testing-vapt-services-usa",
   },
+  // 3
   {
     img: penetrationtestinguk,
     datePublished: "November 12, 2026",
@@ -37,6 +43,7 @@ const insights = [
       "CREST-accredited penetration testing for UK firms that must satisfy regulators, auditors and enterprise customers. ISECURION tests web applications, APIs, mobile apps, cloud estates and networks, with hands-on testers supported by tooling and AI, and gives engineers findings they can reproduce and fix.",
     url: "/penetration-testing-vapt-services-uk",
   },
+  // 4
   {
     img: penetrationtestinggcc,
     datePublished: "November 11, 2026",
@@ -45,6 +52,7 @@ const insights = [
       "CREST-accredited penetration testing for organisations in Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Oman, scoped one country at a time. Covers which regulator applies, whether a provider may deliver from outside the country, where test data is allowed to live, and how ISECURION tests applications, APIs, cloud and networks to the standard your regulator and customers expect.",
     url: "penetration-testing-vapt-services-gcc",
   },
+  // 5
   {
     img: penetrationtestingaustralia,
     datePublished: "November 10, 2026",
@@ -53,6 +61,36 @@ const insights = [
     description:
       "CREST-accredited testing for Australian organisations answering to APRA, the SOCI Act, the Privacy Act and demanding customers. ISECURION tests web applications, APIs, mobile apps, cloud estates and networks, with hands-on consultants and results written for risk, audit and engineering teams.",
     url: "penetration-testing-vapt-services-australia",
+  },
+  // 6
+  {
+    img: mastrmcomplianceservicesinsingapore,
+    datePublished: "November 6, 2026",
+    title:
+      "MAS TRM Compliance Services in Singapore: Gap Assessment, Testing and Evidence",
+    description:
+      "Gap assessments, CREST-accredited penetration testing and audit-ready evidence mapped to the MAS Technology Risk Management Guidelines and Cyber Hygiene requirements. Helps banks, insurers, capital markets firms, payment institutions and fintechs in Singapore find the gaps that matter, fix them and prove it to boards, auditors and supervisors, with incident response readiness and remediation tracking.",
+    url: "mas-trm-compliance-services-singapore",
+  },
+  // 7
+  {
+    img: penetrationtestingservicesinsingapore,
+    datePublished: "November 5, 2026",
+    title:
+      "Penetration Testing Services in Singapore: CREST-Accredited VAPT for Web, API, Mobile, Cloud & Infrastructure",
+    description:
+      "ISECURION provides penetration testing and vulnerability assessment for fintech companies, SaaS providers, payment organisations and enterprises in Singapore. This guide covers web application, API, mobile, cloud and internal and external infrastructure testing, how manual testing is combined with automated tools, regulatory expectations including MAS TRM, PDPA and PCI DSS, and how to choose a CREST-accredited provider.",
+    url: "/penetration-testing-vapt-services-singapore",
+  },
+  // 8
+  {
+    img: cresraccreditedforpenetrationtesting,
+    datePublished: "October 30, 2026",
+    title:
+      "ISECURION Is CREST Accredited for Penetration Testing: What It Means and Why It Matters",
+    description:
+      "A complete guide to CREST accreditation for penetration testing – what it is, why it matters for procurement, audits and customer security reviews, and how it is recognised globally. Covers ISECURION’s expert-led approach to web application, mobile application, API, network, cloud and red team testing, how CREST complements CERT-In empanelment, common myths about accreditation, and how to verify a CREST accredited company – supporting organisations in the US, UK, Singapore, Malaysia, Japan, South Korea, Australia, New Zealand, Canada, the GCC, MENA and APAC.",
+    url: "/crest-accreditation-penetration-testing",
   },
 ];
 const blogPost = [
@@ -1517,14 +1555,16 @@ function Insights() {
               >
                 {/* Featured Image */}
                 <div className="relative w-full h-[250px] overflow-hidden">
-                  <Image
-                    src={item.img}
-                    width={500}
-                    height={300}
-                    alt={item.title}
-                    className="w-full h-full transition-transform duration-500 hover:scale-105"
-                    unoptimized
-                  />
+                  <Link href={`/insights/${item.url}`}>
+                    <Image
+                      src={item.img}
+                      width={500}
+                      height={300}
+                      alt={item.title}
+                      className="w-full h-full transition-transform duration-500 hover:scale-105"
+                      unoptimized
+                    />
+                  </Link>
                 </div>
 
                 {/* Card Content */}

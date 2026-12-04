@@ -32,6 +32,8 @@ import {
   marketSocSebiEndpoint,
   penetrationTestingVaptServicesAustraliaEndpoint,
   penetrationTestingVaptServicesGccEndpoint,
+  crestAccrediationPenetrationTestingEndpoint,
+  penetrationTestingVaptServicesSingaporeEndpoint,
 } from './app/api/contact/contact.endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -68,6 +70,8 @@ export default buildConfig({
     marketSocSebiEndpoint,
     penetrationTestingVaptServicesAustraliaEndpoint,
     penetrationTestingVaptServicesGccEndpoint,
+    crestAccrediationPenetrationTestingEndpoint,
+    penetrationTestingVaptServicesSingaporeEndpoint,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

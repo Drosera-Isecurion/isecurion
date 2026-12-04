@@ -127,7 +127,7 @@ function CaseStudies() {
             </div>
           </div>
           {/* cards  */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mt-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
             {isLoading ? (
               <div
                 className="col-span-full flex flex-col items-center justify-center gap-4 py-16 text-[#D1D1D1]"

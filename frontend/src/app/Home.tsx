@@ -73,7 +73,6 @@ import { title } from "node:process";
 import { link } from "node:fs";
 import mapBackground from "../assets/home/mapBackground.png";
 
-
 const containerVariants = {
   hidden: {},
   visible: {
@@ -618,13 +617,7 @@ export default function Home() {
               accredited for Penetration Testing. We are fully compliant with
               India's Digital Personal Data Protection (DPDP) Act, 2023,
               providing outstanding service quality, innovation and research in
-              the field of Information Security and Consultancy. ISECURION is a
-              CERT-In empanelled and ISO 27001:2022 certified information
-              security consulting company and a CREST Member, accredited for
-              Penetration Testing. We are fully compliant with India's Digital
-              Personal Data Protection (DPDP) Act, 2023, providing outstanding
-              service quality, innovation and research in the field of
-              Information Security and Consultancy.
+              the field of Information Security and Consultancy.
             </p>
           </div>
 
@@ -1410,8 +1403,9 @@ export default function Home() {
                 <AnimatedCard
                   key={index}
                   delay={index * 0.1}
-                  className={`mx-auto px-14 text-center ${index !== 4 ? "lg:border-r lg:border-[#888888]" : ""
-                    }`}
+                  className={`mx-auto px-14 text-center ${
+                    index !== 4 ? "lg:border-r lg:border-[#888888]" : ""
+                  }`}
                 >
                   <h3 className="text-[16px] font-normal text-white sm:text-3xl">
                     {item.value}
@@ -1486,7 +1480,6 @@ export default function Home() {
             </div>
           </div>
 
-
           {/* Right Map + Always Visible Country Labels */}
           <div className="relative mt-8 aspect-[16/9] w-full overflow-visible lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:h-full lg:w-[62%] lg:aspect-auto xl:w-[68%]">
             <Image
@@ -1497,7 +1490,6 @@ export default function Home() {
               sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 62vw, 68vw"
               className="object-contain object-center"
             />
-
 
             {mapMarkers.map((marker) => (
               <div
@@ -1512,16 +1504,17 @@ export default function Home() {
                   aria-expanded={activeMarker === marker.id}
                   onClick={() =>
                     setActiveMarker((prev) =>
-                      prev === marker.id ? null : marker.id
+                      prev === marker.id ? null : marker.id,
                     )
                   }
                   className="relative grid place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                 >
                   <span
-                    className={`block rounded-full ${marker.type === "blue"
+                    className={`block rounded-full ${
+                      marker.type === "blue"
                         ? "h-3.5 w-3.5 bg-[#2563EB] shadow-[0_0_12px_5px_#2563EB80]"
                         : "h-2.5 w-2.5 bg-[#EF5350] shadow-[0_0_8px_3px_#EF535080]"
-                      }`}
+                    }`}
                   />
                 </button>
 
@@ -1532,18 +1525,17 @@ export default function Home() {
 
                 {/* Mobile + Tablet: Tap tooltip */}
                 <div
-                  className={`pointer-events-none absolute bottom-full left-1/2 z-30 mb-3 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-[#121828] px-3 py-2 text-xs font-medium text-white shadow-xl transition-all duration-200 lg:hidden ${activeMarker === marker.id
+                  className={`pointer-events-none absolute bottom-full left-1/2 z-30 mb-3 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-[#121828] px-3 py-2 text-xs font-medium text-white shadow-xl transition-all duration-200 lg:hidden ${
+                    activeMarker === marker.id
                       ? "visible translate-y-0 opacity-100"
                       : "invisible translate-y-1 opacity-0"
-                    }`}
+                  }`}
                 >
                   {marker.country}
                 </div>
               </div>
             ))}
-
           </div>
-
         </div>
       </section>
 
