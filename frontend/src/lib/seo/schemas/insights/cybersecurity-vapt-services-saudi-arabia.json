@@ -1,0 +1,235 @@
+[
+    {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://isecurion.com/#organization",
+  "name": "ISECURION",
+  "legalName": "ISECURION Technology & Consulting Pvt. Ltd.",
+  "url": "https://isecurion.com",
+  "logo": "https://isecurion.com/images/isecurion1.png",
+  "description": "CERT-In empanelled cybersecurity consulting company offering VAPT, compliance audits, incident response and managed SOC services across India, UAE, Qatar, Saudi Arabia and the wider GCC.",
+  "email": "info@isecurion.com",
+  "telephone": "+91-8861201570",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2nd Floor, #670, 6th Main Road, RBI Layout, JP Nagar 7th Phase",
+    "addressLocality": "Bengaluru",
+    "addressRegion": "Karnataka",
+    "postalCode": "560078",
+    "addressCountry": "IN"
+  },
+  "areaServed": [
+    { "@type": "Country", "name": "Saudi Arabia" },
+    { "@type": "Country", "name": "India" },
+    { "@type": "Country", "name": "United Arab Emirates" },
+    { "@type": "Country", "name": "Qatar" },
+    { "@type": "AdministrativeArea", "name": "Riyadh" },
+    { "@type": "AdministrativeArea", "name": "Jeddah" },
+    { "@type": "AdministrativeArea", "name": "Dammam" },
+    { "@type": "AdministrativeArea", "name": "Khobar" },
+    { "@type": "AdministrativeArea", "name": "NEOM" },
+    { "@type": "AdministrativeArea", "name": "Mecca" },
+    { "@type": "AdministrativeArea", "name": "Medina" }
+  ],
+  "knowsAbout": [
+    "VAPT", "Vulnerability Assessment and Penetration Testing", "Incident Response", "Digital Forensics",
+    "Managed SOC", "ISO 27001", "SOC 2", "PDPL Saudi Arabia", "NCA Essential Cybersecurity Controls",
+    "ECC 2:2024", "SAMA Cyber Security Framework", "SDAIA", "National Data Management Office",
+    "Red Team Assessment", "Purple Team Testing", "OT/ICS Security", "Cloud Security Assessment",
+    "Ransomware Response", "vCISO Advisory"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/isecurion"
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://isecurion.com/insights/cybersecurity-vapt-services-saudi-arabia",
+  "headline": "Complete Guide to VAPT, Cybersecurity Compliance, Incident Response & Data Protection in Saudi Arabia 2026",
+  "description": "Complete guide to VAPT, cybersecurity compliance audits, incident response, breach notification and critical infrastructure protection for Saudi Arabia organizations. Covers NCA Essential Cybersecurity Controls (ECC-2:2024), SAMA Cyber Security Framework and PDPL.",
+  "image": "https://isecurion.com/images/isecurion1.png",
+  "datePublished": "2026-07-13",
+  "dateModified": "2026-07-13",
+  "inLanguage": "en-SA",
+  "author": {
+    "@type": "Organization",
+    "name": "ISECURION Security Team",
+    "url": "https://isecurion.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ISECURION",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://isecurion.com/images/isecurion1.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://isecurion.com/insights/cybersecurity-vapt-services-saudi-arabia"
+  },
+  "about": [
+    { "@type": "Thing", "name": "Vulnerability Assessment and Penetration Testing" },
+    { "@type": "Thing", "name": "Cybersecurity Compliance" },
+    { "@type": "Thing", "name": "Incident Response" },
+    { "@type": "Thing", "name": "Data Protection" }
+  ],
+  "keywords": "VAPT company Saudi Arabia, cybersecurity compliance Saudi Arabia, incident response Saudi Arabia, penetration testing Riyadh, NCA Essential Cybersecurity Controls, ECC 2:2024, National Cybersecurity Authority, NCNICC-1:2025, SAMA Cyber Security Framework, PDPL Saudi Arabia, SDAIA, National Data Management Office, DFIR forensics, ransomware response, managed SOC services, ISO 27001 certification, SOC 2 compliance, vCISO services, cybersecurity audit, security testing, web application penetration testing, network security assessment, cloud security testing, OT security, industrial control systems, red team exercise, purple team testing, VAPT company Riyadh, VAPT company Jeddah, penetration testing company Saudi Arabia, cybersecurity audit firm Saudi Arabia, CERT-In empanelled security company, cybersecurity Saudization, digital forensics Saudi Arabia, DFIR company Saudi Arabia, ransomware recovery Saudi Arabia, managed detection and response Saudi Arabia, MDR services Saudi Arabia, XDR services Saudi Arabia, 24/7 SOC Saudi Arabia, cyber incident response retainer, breach notification services Saudi Arabia, ISO 27001 certification Saudi Arabia, SOC 2 audit Saudi Arabia, vCISO services Saudi Arabia, government contractor cybersecurity Saudi Arabia, fintech security testing Saudi Arabia, healthcare cybersecurity Saudi Arabia, banking cybersecurity Saudi Arabia, energy sector cybersecurity Saudi Arabia, Vision 2030 cybersecurity, NEOM cybersecurity"
+},
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com" },
+    { "@type": "ListItem", "position": 2, "name": "Insights", "item": "https://isecurion.com/insights" },
+    { "@type": "ListItem", "position": 3, "name": "Saudi Arabia VAPT, Compliance & Incident Response", "item": "https://isecurion.com/insights/cybersecurity-vapt-services-saudi-arabia" }
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "VAPT, Cybersecurity Compliance Audits, Incident Response & Managed SOC",
+  "provider": { "@id": "https://isecurion.com/#organization" },
+  "areaServed": [
+    { "@type": "Country", "name": "Saudi Arabia" },
+    { "@type": "City", "name": "Riyadh" },
+    { "@type": "City", "name": "Jeddah" },
+    { "@type": "City", "name": "Dammam" },
+    { "@type": "City", "name": "Khobar" },
+    { "@type": "City", "name": "Mecca" },
+    { "@type": "City", "name": "Medina" },
+    { "@type": "AdministrativeArea", "name": "NEOM" }
+  ],
+  "audience": {
+    "@type": "BusinessAudience",
+    "audienceType": "Government entities, banks, healthcare providers, energy and Aramco-linked operators, giga-project developers, fintech and enterprise organizations in Saudi Arabia"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Saudi Arabia Cybersecurity Services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vulnerability Assessment & Penetration Testing (VAPT)" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Application Penetration Testing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobile Application Penetration Testing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Network Penetration Testing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "API Security Testing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cloud Security Assessment" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "OT/ICS Security Testing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Red Team & Purple Team Assessment" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Incident Response & DFIR" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Breach Notification & Regulatory Reporting" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ransomware Negotiation & Recovery" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Managed SOC / MDR / XDR" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ISO 27001 Certification Support" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SOC 2 Compliance" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "PDPL Data Protection Compliance" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "NCA Essential Cybersecurity Controls (ECC) Readiness" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SAMA Cyber Security Framework Compliance Audits" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Virtual CISO (vCISO) Advisory" } }
+    ]
+  }
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between a vulnerability assessment and a penetration test?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A vulnerability assessment uses automated tools to identify known flaws with severity ratings and remediation guidance, typically in 1-2 days. Penetration testing has security professionals simulate real-world attacks to demonstrate actual exploitability, including business-logic flaws, and typically takes 1-3 weeks. NCA ECC and SAMA CSF both require annual independent penetration testing, not just automated assessment. Best practice is quarterly vulnerability scanning on critical systems plus annual penetration testing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My organization processes personal data in Saudi Arabia. What is PDPL and what are my obligations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PDPL (Royal Decree No. M/19 of 2021) is Saudi Arabia's comprehensive data privacy law, fully enforced since 14 September 2024. It applies to any organization processing personal data of individuals in the Kingdom, regardless of where the organization is headquartered. Obligations include a lawful processing basis (typically explicit consent), technical and organizational safeguards, data subject rights (access, correction, deletion, portability), controller registration on SDAIA's National Data Governance Platform where thresholds apply, and notification to SDAIA within 72 hours of becoming aware of a breach that may harm data subjects, with no materiality threshold for withholding notification. Administrative fines reach up to SAR 5 million per violation, doubling for repeat offenses, with criminal penalties of up to two years' imprisonment for intentional disclosure of sensitive data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the NCA Essential Cybersecurity Controls (ECC) framework and does it apply to my organization?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Essential Cybersecurity Controls (ECC), issued by Saudi Arabia's National Cybersecurity Authority (NCA), is the Kingdom's baseline cybersecurity framework. The current version, ECC-2:2024, is organized into 4 domains, 28 subdomains and roughly 110 controls. It applies in tiers: all government entities; private-sector organizations operating Critical National Infrastructure (energy, water, telecom, healthcare, transport, banking infrastructure); and, following NCNICC-1:2025, effectively every private-sector company operating in the Kingdom at a baseline level, regardless of CNI designation. ECC-2:2024 also introduced a cybersecurity Saudization requirement, mandating that cybersecurity roles be filled by qualified Saudi nationals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My bank or fintech operates under SAMA. What does the Cyber Security Framework require?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The SAMA Cyber Security Framework (CSF), issued by the Saudi Central Bank, applies to all SAMA-regulated entities - banks, insurers, finance companies, credit bureaus, payment service providers and fintechs. It is organized around four domains (Leadership and Governance, Risk Management and Compliance, Operations and Technology, and Third-Party Cyber Security) using a five-level maturity model, with Level 3 (Defined) as the mandatory minimum. Requirements include a named CISO reporting to the CEO or board, an annual documented risk assessment, a tested Cyber Incident Response Plan, quarterly vulnerability scans on critical systems, annual third-party penetration testing, and notification to SAMA within 72 hours for major incidents affecting financial services or customer data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My organization operates under multiple Saudi frameworks (e.g., PDPL, NCA ECC, SAMA CSF). How do I coordinate compliance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most Saudi organizations in regulated sectors sit under two or more overlapping frameworks simultaneously. A bank, for example, answers to SAMA CSF (financial regulation), PDPL (personal customer data), and likely NCA ECC baseline expectations given its status as financial infrastructure. Best practice is building an ISO 27001-aligned ISMS as a shared control foundation, since NCA ECC and SAMA CSF both draw substantially from ISO 27001, NIST CSF and related standards, then layering Saudi-specific evidence for data residency, breach notification timelines and sector-specific controls on top."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is NCNICC-1:2025 and how does it change compliance obligations for private companies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NCNICC-1:2025, released by the NCA in January 2026, extends baseline mandatory cybersecurity controls to essentially every private-sector company operating in Saudi Arabia, regardless of whether they are formally designated as Critical National Infrastructure. This represents a significant expansion of NCA's regulatory reach beyond government entities and CNI operators, meaning SMEs and startups that previously considered NCA frameworks optional now fall within scope of baseline requirements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I structure my incident response team to meet Saudi Arabia's regulatory timelines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because PDPL's 72-hour SDAIA notification window and SAMA's 72-hour major-incident reporting requirement both demand round-the-clock detection capability, most organizations use a managed SOC for continuous monitoring paired with an internal on-call incident response lead, supplemented by an external incident response retainer for surge capacity, rather than maintaining a full in-house team."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a VAPT engagement typically take and what is involved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Timelines vary by scope: a single web application typically takes 5-7 business days, a mobile app 3-5 days, a mid-size enterprise engagement 2-3 weeks, and a full red team exercise 3-4 weeks. Engagements include scoping, vulnerability discovery, exploitation and business impact assessment, technical and executive reporting, remediation guidance, and retesting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can ISO 27001 certification alone satisfy my Saudi regulatory requirements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. ISO 27001 forms a strong shared foundation, since both NCA ECC and SAMA CSF explicitly reference ISO 27001, NIST CSF and related international standards during development. However, ISO 27001 alone does not address Saudi-specific requirements such as ECC's cybersecurity Saudization mandate, NCA's data residency and cloud audit-rights expectations, SAMA's specific maturity-level scoring and quarterly vulnerability scan cadence, or PDPL's 72-hour breach notification and cross-border transfer restrictions. Organizations typically pursue ISO 27001 certification as a foundation, then add Saudi-specific compliance layers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What penalties apply for cybersecurity and data protection non-compliance in Saudi Arabia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PDPL violations carry administrative fines up to SAR 5 million per violation, doubling for repeat offenses, with criminal penalties of up to two years' imprisonment and fines up to SAR 3 million for unauthorized disclosure of sensitive personal data. SDAIA issued 48 enforcement decisions in a single recent review cycle. NCA ECC non-compliance can result in regulatory sanctions, restrictions from government contracts and mandated remediation with escalating enforcement. SAMA has fined and restricted onboarding for regulated fintechs found lacking effective incident response capability. Beyond financial penalties, non-compliance carries reputational damage and loss of government or regulated-sector contract eligibility."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you provide VAPT services across Riyadh, Jeddah and the rest of Saudi Arabia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. VAPT and compliance services are delivered across Riyadh, Jeddah, Dammam, Khobar, Mecca, Medina and the Eastern Province, as well as giga-project developments such as NEOM, using a mix of remote testing for web/API/cloud assets and onsite testing for network, wireless, OT and physical security."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why choose ISECURION as a Saudi Arabia cybersecurity partner?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ISECURION has completed 500+ VAPT and compliance engagements with hands-on experience across NCA ECC, SAMA CSF and PDPL requirements, offers in-house incident response and managed SOC capability, delivers regulator-ready reporting, and provides free retesting after remediation, with delivery experience across Saudi Arabia and the wider GCC."
+      }
+    }
+  ]
+}
+]

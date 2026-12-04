@@ -1,0 +1,48 @@
+[
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://isecurion.com/insights/phishing-simulation-complete-guide",
+        "headline": "Phishing Simulation: The Complete Guide to Types of Phishing, Attacker Tactics and Prevention",
+        "description": "A complete guide to phishing simulation covering types of phishing, how attackers operate, prevention steps, multilingual security awareness training and the Drosera LMS, delivered by ISECURION.",
+        "keywords": "phishing simulation, phishing simulation services, phishing simulation platform, phishing simulation India, types of phishing, types of phishing attacks, spear phishing, whaling, clone phishing, business email compromise, smishing, vishing, quishing, QR code phishing, callback phishing, adversary-in-the-middle phishing, MFA fatigue attack, deepfake phishing, credential harvesting, social engineering, how attackers use phishing, phishing attack lifecycle, how to prevent phishing attacks, phishing prevention, phishing red flags, DMARC, phishing-resistant MFA, phishing incident response, security awareness training, multilingual security awareness training, security awareness LMS, human risk management, human firewall, security culture, phishing click rate, phishing reporting rate, Drosera, Drosera ISECURION, ISECURION, CERT-In empanelled, ISO 27001 awareness training, RBI cybersecurity guidelines, DPDP Act 2023, GDPR, NIST CSF, SOC 2, MAS TRM, NESA, SAMA, cyber insurance, BFSI, healthcare",
+        "author": { "@type": "Organization", "name": "ISECURION Technology & Consulting Pvt. Ltd.", "url": "https://isecurion.com" },
+        "publisher": { "@type": "Organization", "name": "ISECURION", "logo": { "@type": "ImageObject", "url": "https://isecurion.com/images/isecurion1.png", "width": 160, "height": 50 } },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://isecurion.com/insights/phishing-simulation-complete-guide" },
+        "datePublished": "2026-10-15",
+        "dateModified": "2026-10-15",
+        "articleSection": "Cybersecurity Insights",
+        "inLanguage": "en",
+        "about": [
+          { "@type": "Thing", "name": "Phishing Simulation" },
+          { "@type": "Thing", "name": "Types of Phishing" },
+          { "@type": "Thing", "name": "Security Awareness Training" },
+          { "@type": "Thing", "name": "Learning Management System" }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com"},
+          {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://isecurion.com/insights"},
+          {"@type": "ListItem", "position": 3, "name": "Phishing Simulation: The Complete Guide", "item": "https://isecurion.com/insights/phishing-simulation-complete-guide"}
+        ]
+      }
+    ]
+  },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is phishing simulation?", "acceptedAnswer": { "@type": "Answer", "text": "Phishing simulation is the practice of sending controlled, realistic fake phishing messages to employees to measure how they respond. Results such as clicks, credential submissions and reports are scored and used to assign targeted training and track human risk over time." } },
+      { "@type": "Question", "name": "How often should an organization run phishing simulations?", "acceptedAnswer": { "@type": "Answer", "text": "Most mature programs run simulations at least monthly or quarterly, varying templates, difficulty and target groups. Continuous, smaller campaigns produce better behavior change than a single large annual test." } },
+      { "@type": "Question", "name": "What is a good phishing click rate?", "acceptedAnswer": { "@type": "Answer", "text": "Baselines vary by industry and template difficulty, so the trend matters more than any single number. A healthy program shows falling click and credential-submission rates and a rising reporting rate over successive campaigns." } },
+      { "@type": "Question", "name": "Does Drosera support multilingual security awareness training?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Drosera supports multilingual security awareness training and phishing simulation so employees can learn and be tested in a language they understand. Contact ISECURION to confirm the languages available for your workforce." } },
+      { "@type": "Question", "name": "Will phishing simulation get employees into trouble?", "acceptedAnswer": { "@type": "Answer", "text": "It should not. Well-run programs are built on learning, not punishment. Employees who click receive immediate, relevant guidance, and the focus is on building a culture where reporting suspicious messages is rewarded." } },
+      { "@type": "Question", "name": "How do I get started with Drosera and ISECURION?", "acceptedAnswer": { "@type": "Answer", "text": "Book a free demo on drosera.ai or contact ISECURION. A typical engagement begins with a baseline phishing simulation to establish your current human risk score, followed by targeted training and recurring campaigns." } }
+    ]
+  }
+
+]

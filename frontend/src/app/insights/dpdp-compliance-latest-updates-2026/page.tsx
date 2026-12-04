@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
+import FAQSection from "../../../components/sections/FAQSection";
 
 const DPDP_SERVICE = "/services/dpdp-compliance";
 
@@ -1130,36 +1131,13 @@ function Page() {
           </p>
         </section>
 
-        {/* FAQ */}
-        <section className={`${sectionClass} pb-16 sm:pb-24`}>
-          <h2 className={h2Class}>
-            Frequently Asked Questions:
-            <br />
-            DPDP Compliance Updates
-          </h2>
-          <div className="mt-10 space-y-[22px]">
-            {faqs.map((faq) => (
-              <details
-                key={faq.question}
-                className="group overflow-hidden rounded-[6px] border border-[#17252E] bg-[#070D1A]"
-              >
-                <summary className="flex min-h-[76px] cursor-pointer list-none items-stretch justify-between text-[12px] font-medium text-[#E4E9F1] marker:hidden [&::-webkit-details-marker]:hidden">
-                  <span className="flex min-w-0 flex-1 items-center px-4 py-3 text-[13px] font-medium sm:px-6 sm:text-[17px] 2xl:text-[18px]">
-                    {faq.question}
-                  </span>
-                  <span className="flex w-12 shrink-0 items-center justify-center bg-[#191F2A] text-[24px] font-light text-[#D8DBE1] sm:w-[88px]">
-                    <span className="text-[28px] transition-transform group-open:rotate-45">
-                      +
-                    </span>
-                  </span>
-                </summary>
-                <p className="border-t border-[#17252E] px-4 py-4 text-[13px] leading-[1.7] text-[#AAB5C5] sm:px-6 sm:text-[14px] 2xl:text-[16px]">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+        
+        <FAQSection
+                variant="insight"
+                // eyebrow="FAQ'S"
+                title="Frequently Asked Questions: DPDP Compliance Updates"
+                faqs={faqs}
+            />
       </div>
     </main>
   );

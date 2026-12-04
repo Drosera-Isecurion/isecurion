@@ -7,6 +7,7 @@ import { toast } from "react-toastify";
 import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import InsightCTA from "../../../components/ui/InsightCTA";
 import { contactForm } from "../../../services/api/contact";
+import FAQSection from "../../../components/sections/FAQSection";
 
 interface SaudiFormData {
   email: string;
@@ -1110,9 +1111,8 @@ function Page() {
                 className={`px-3 py-2 sm:px-5 ${index > 1 ? "border-t border-white/10 lg:border-t-0" : ""}`}
               >
                 <p
-                  className={`text-[24px] font-medium sm:text-[30px] 2xl:text-[42px] ${
-                    ["text-[#0F66EA]", "text-[#C8912A]", "text-[#3B9E6A]", "text-[#E24B4A]"][index]
-                  }`}
+                  className={`text-[24px] font-medium sm:text-[30px] 2xl:text-[42px] ${["text-[#0F66EA]", "text-[#C8912A]", "text-[#3B9E6A]", "text-[#E24B4A]"][index]
+                    }`}
                 >
                   {value}
                 </p>
@@ -1582,37 +1582,15 @@ function Page() {
           </Callout>
         </section>
 
-        {/* FAQ */}
-        <section className={`${sectionClass} pb-16 sm:pb-24`}>
-          <h2 className={h2Class}>
-            Frequently Asked Questions:
-            <br />
-            VAPT, Compliance & Incident Response in Saudi Arabia
-          </h2>
-          <div className="mt-10 space-y-[22px]">
-            {faqs.map((faq) => (
-              <details
-                key={faq.question}
-                className="group overflow-hidden rounded-[6px] border border-[#17252E] bg-[#070D1A]"
-              >
-                <summary className="flex min-h-[76px] cursor-pointer list-none items-stretch justify-between marker:hidden [&::-webkit-details-marker]:hidden">
-                  <span className="flex min-w-0 flex-1 items-center px-4 py-3 text-[13px] font-medium text-[#E4E9F1] sm:px-6 sm:text-[17px] 2xl:text-[18px]">
-                    {faq.question}
-                  </span>
-                  <span className="flex w-12 shrink-0 items-center justify-center bg-[#191F2A] text-[#D8DBE1] sm:w-[88px]">
-                    <span className="text-[28px] font-light transition-transform group-open:rotate-45">
-                      +
-                    </span>
-                  </span>
-                </summary>
-                <p className="border-t border-[#17252E] px-4 py-4 text-[13px] leading-[1.7] text-[#AAB5C5] sm:px-6 sm:text-[14px] 2xl:text-[16px]">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+
       </div>
+
+      <FAQSection
+        variant="insight"
+        // eyebrow="FAQ'S"
+        title="Frequently Asked Questions: VAPT, Compliance & Incident Response in Saudi Arabia"
+        faqs={faqs}
+      />
 
       <InsightCTA
         heading="Is Your Saudi Arabia Organization Ready for 2026's Cybersecurity Enforcement?"
