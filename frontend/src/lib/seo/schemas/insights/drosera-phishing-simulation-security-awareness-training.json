@@ -1,0 +1,532 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://isecurion.com/insights/drosera-phishing-simulation-security-awareness-training#article",
+        "headline": "Drosera: Building the Human Firewall Your Organization Actually Needs",
+        "description": "An in-depth look at Drosera, a cybersecurity awareness and phishing simulation platform now part of ISECURION's portfolio - covering phishing simulation, Security Awareness Training Content, LMS, compliance drivers, and global applicability.",
+        "keywords": "Drosera, phishing simulation, Security Awareness Training Content, human risk management, security awareness LMS, learning management system, employee cybersecurity training, simulated phishing attacks, cyber resilience, ISO 27001 awareness training, CERT-In empanelled, RBI cybersecurity guidelines, DPDP Act 2023, GDPR security awareness, MAS TRM training, NESA compliance UAE, SAMA cybersecurity framework, BFSI phishing simulation, healthcare security awareness, ISECURION Drosera",
+        "author": {
+          "@type": "Organization",
+          "name": "ISECURION Technology & Consulting Pvt. Ltd.",
+          "url": "https://isecurion.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ISECURION",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://isecurion.com/images/isecurion1.png",
+            "width": 160,
+            "height": 50
+          }
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://isecurion.com/insights/drosera-phishing-simulation-security-awareness-training"
+        },
+        "datePublished": "2026-09-18",
+        "dateModified": "2026-09-18",
+        "articleSection": "Cybersecurity Insights",
+        "inLanguage": "en",
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "Phishing Simulation"
+          },
+          {
+            "@type": "Thing",
+            "name": "Security Awareness Training Content"
+          },
+          {
+            "@type": "Thing",
+            "name": "Human Risk Management"
+          },
+          {
+            "@type": "Thing",
+            "name": "Learning Management System"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://isecurion.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Insights",
+            "item": "https://isecurion.com/insights"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Drosera: Phishing Simulation & Security Awareness Training Content",
+            "item": "https://isecurion.com/insights/drosera-phishing-simulation-security-awareness-training"
+          }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://isecurion.com/#website",
+        "url": "https://isecurion.com",
+        "name": "ISECURION - CERT-In Empanelled Cybersecurity Firm",
+        "description": "India's leading CERT-In empanelled and ISO 27001:2022 certified cybersecurity firm providing Incident Response, DFIR, VAPT, Red Team, MSSP, vCISO, and human risk management services (Drosera) across India and globally.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://isecurion.com/?s={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://isecurion.com/#organization",
+    "name": "ISECURION Technology & Consulting Pvt. Ltd.",
+    "alternateName": "ISECURION",
+    "url": "https://isecurion.com",
+    "logo": "https://isecurion.com/images/isecurion1.png",
+    "description": "CERT-In empanelled and ISO 27001:2022 certified cybersecurity firm providing Incident Response, DFIR, VAPT, Red Team Assessment, Breach Attack Simulation, Phishing Simulation, Security Awareness Training Content (Drosera), Managed Security Services (MSSP), and vCISO services.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2nd Floor, #670, 6th Main Road, RBI Layout, Opposite Elita Promenade, J P Nagar 7th Phase",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560078",
+      "addressCountry": "IN"
+    },
+    "telephone": "+91-88612-01570",
+    "email": "info@isecurion.com",
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+91-88612-01570",
+        "contactType": "sales",
+        "availableLanguage": [
+          "English",
+          "Hindi"
+        ]
+      },
+      {
+        "@type": "ContactPoint",
+        "email": "info@isecurion.com",
+        "contactType": "customer service"
+      }
+    ],
+    "areaServed": [
+      {
+        "@type": "Country",
+        "name": "India"
+      },
+      {
+        "@type": "Country",
+        "name": "United Arab Emirates"
+      },
+      {
+        "@type": "Country",
+        "name": "United States"
+      },
+      {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      {
+        "@type": "Country",
+        "name": "Singapore"
+      },
+      {
+        "@type": "Country",
+        "name": "Australia"
+      },
+      {
+        "@type": "Country",
+        "name": "Saudi Arabia"
+      },
+      {
+        "@type": "Country",
+        "name": "Qatar"
+      },
+      {
+        "@type": "Country",
+        "name": "Bahrain"
+      },
+      {
+        "@type": "Country",
+        "name": "Kuwait"
+      },
+      {
+        "@type": "Country",
+        "name": "Oman"
+      },
+      {
+        "@type": "Country",
+        "name": "Germany"
+      },
+      {
+        "@type": "Country",
+        "name": "Ireland"
+      },
+      {
+        "@type": "Country",
+        "name": "Netherlands"
+      },
+      {
+        "@type": "City",
+        "name": "Bengaluru"
+      },
+      {
+        "@type": "City",
+        "name": "Mumbai"
+      },
+      {
+        "@type": "City",
+        "name": "Delhi"
+      },
+      {
+        "@type": "City",
+        "name": "Hyderabad"
+      },
+      {
+        "@type": "City",
+        "name": "Chennai"
+      },
+      {
+        "@type": "City",
+        "name": "Pune"
+      },
+      {
+        "@type": "City",
+        "name": "Kolkata"
+      },
+      {
+        "@type": "City",
+        "name": "Ahmedabad"
+      },
+      {
+        "@type": "City",
+        "name": "Noida"
+      },
+      {
+        "@type": "City",
+        "name": "Gurugram"
+      },
+      {
+        "@type": "City",
+        "name": "Dubai"
+      },
+      {
+        "@type": "City",
+        "name": "Abu Dhabi"
+      },
+      {
+        "@type": "City",
+        "name": "Riyadh"
+      },
+      {
+        "@type": "City",
+        "name": "Doha"
+      },
+      {
+        "@type": "City",
+        "name": "New York"
+      },
+      {
+        "@type": "City",
+        "name": "San Francisco"
+      },
+      {
+        "@type": "City",
+        "name": "London"
+      },
+      {
+        "@type": "City",
+        "name": "Manchester"
+      },
+      {
+        "@type": "City",
+        "name": "Sydney"
+      },
+      {
+        "@type": "City",
+        "name": "Melbourne"
+      },
+      {
+        "@type": "City",
+        "name": "Singapore"
+      }
+    ],
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "CERT-In Empanelled Information Security Auditing Organisation",
+        "credentialCategory": "Government Empanelment",
+        "recognizedBy": {
+          "@type": "Organization",
+          "name": "Indian Computer Emergency Response Team (CERT-In)",
+          "url": "https://cert-in.org.in"
+        }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "ISO 27001:2022 Certified",
+        "credentialCategory": "International Standard Certification"
+      }
+    ],
+    "sameAs": [
+      "https://twitter.com/isecurion",
+      "https://www.linkedin.com/company/isecurion"
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "ISECURION Cybersecurity Services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Phishing Simulation & Security Awareness Training Content Content (Drosera)"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Incident Response & DFIR"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Vulnerability Assessment & Penetration Testing (VAPT)"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Red Team Assessment"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Managed Security Services (MSSP)"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Virtual CISO (vCISO)"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://isecurion.com/services/phishing-simulation#service",
+    "name": "Phishing Simulation & Security Awareness Training Content (Drosera)",
+    "alternateName": [
+      "Drosera",
+      "Phishing Simulation",
+      "Security Awareness Training Content",
+      "Human Risk Management"
+    ],
+    "description": "Drosera is a cybersecurity awareness and phishing simulation platform, offered through ISECURION, designed to strengthen the human layer of cybersecurity. It combines realistic phishing simulation campaigns, continuous Security Awareness Training Content, and an integrated learning management system to measure and reduce human risk across an organization.",
+    "url": "https://isecurion.com/services/phishing-simulation",
+    "provider": {
+      "@id": "https://isecurion.com/#organization"
+    },
+    "areaServed": [
+      {
+        "@type": "Country",
+        "name": "India"
+      },
+      {
+        "@type": "Country",
+        "name": "United Arab Emirates"
+      },
+      {
+        "@type": "Country",
+        "name": "United States"
+      },
+      {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      {
+        "@type": "Country",
+        "name": "Singapore"
+      },
+      {
+        "@type": "Country",
+        "name": "Australia"
+      },
+      {
+        "@type": "Country",
+        "name": "Saudi Arabia"
+      },
+      {
+        "@type": "Country",
+        "name": "Qatar"
+      },
+      {
+        "@type": "Country",
+        "name": "Germany"
+      },
+      {
+        "@type": "Country",
+        "name": "Netherlands"
+      }
+    ],
+    "serviceType": "Phishing Simulation and Security Awareness Training Content",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Drosera Platform Capabilities",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Phishing Simulation Campaigns"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Security Awareness Training Content"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Security Awareness Learning Management System (LMS)"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Drosera",
+    "url": "https://drosera.ai/",
+    "applicationCategory": "SecurityApplication",
+    "applicationSubCategory": "Security Awareness Training Content Software",
+    "operatingSystem": "Web-based",
+    "description": "Drosera is a cybersecurity awareness and phishing simulation platform designed to strengthen the human layer of cybersecurity, combining phishing simulation, Security Awareness Training Content, and an integrated learning management system.",
+    "featureList": [
+      "Phishing Simulation Campaigns",
+      "Security Awareness Training Content",
+      "Security Awareness Learning Management System (LMS)",
+      "Real-time Organization Risk Score",
+      "User Risk Profiles",
+      "Department-level Risk Reporting",
+      "AI Template Creator",
+      "Landing Pages and Email Templates",
+      "IAM Directory Integration",
+      "SMTP Integration"
+    ],
+    "provider": {
+      "@type": "Organization",
+      "name": "ISECURION Technology & Consulting Pvt. Ltd.",
+      "url": "https://isecurion.com"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Drosera and how does it work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Drosera is a cybersecurity awareness and phishing simulation platform designed to strengthen the human layer of security. It works as a continuous loop: realistic phishing simulations are sent to employees, results are measured and scored, employees who need it are routed into targeted Security Awareness Training Content through an integrated LMS, and leadership gets real-time reporting on organizational human risk over time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is Drosera different from a one-time phishing test?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A one-time phishing test only shows a snapshot of vulnerability at a single moment. Drosera is built for continuous, ongoing measurement - tracking click rates, reporting behavior, and risk scores across repeated campaigns over time, so organizations can prove whether their workforce is genuinely becoming more resilient rather than just completing a compliance exercise once a year."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Drosera support compliance requirements like ISO 27001, RBI, DPDP, or GDPR?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Recurring phishing simulation and Security Awareness Training Content, backed by reporting and completion records, is commonly recognized as supporting evidence for frameworks such as ISO 27001, RBI cybersecurity guidelines, India's DPDP Act 2023, GDPR, and similar regional frameworks in the GCC, US, UK, Singapore, and Australia. ISECURION helps map Drosera's reporting output to the specific compliance framework your organization follows."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Drosera simulate phishing attacks specific to my industry or region?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Drosera's template library and AI Template Creator allow security teams to build phishing scenarios relevant to their industry, region, and current threat trends - from finance-specific invoice fraud to region-specific impersonation tactics - rather than relying only on generic, one-size-fits-all templates."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is human risk measured on the Drosera platform?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Drosera measures human risk through metrics such as organization-wide risk score, phishing reporting rate, click-through rate before versus after training, department-level risk severity, and individual user risk profiles. These metrics are tracked over time so organizations can see whether risk is trending up or down across campaigns."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Drosera suitable for small and mid-sized businesses, or only large enterprises?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Drosera is built as a centralized, scalable platform suitable for organizations of varying sizes - from mid-sized enterprises and MSMEs running their first structured awareness program to larger enterprises looking to consolidate multiple point tools into a single connected system."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does ISECURION support organizations using Drosera?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "As a CERT-In empanelled and ISO 27001:2022 certified cybersecurity firm, ISECURION helps organizations design phishing simulation and awareness training programs using Drosera, interpret risk reporting for leadership and board communication, and align the program with applicable compliance frameworks - alongside ISECURION's broader portfolio of VAPT, Red Team, MSSP, and incident response services."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I get started with Drosera?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can book a demo directly through Drosera's website or reach out to the ISECURION team to discuss how Drosera fits into your existing security program. A typical engagement starts with a baseline phishing simulation to establish your current human risk score, followed by tailored training and recurring campaigns."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ISECURION and Drosera serve companies outside India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ISECURION delivers Drosera-powered phishing simulation and Security Awareness Training Content to organizations across India (Bengaluru, Mumbai, Delhi NCR, Hyderabad, Chennai, Pune, Kolkata), the UAE and wider GCC, the United States, United Kingdom, the European Union, Singapore, and Australia."
+        }
+      }
+    ]
+  }
+]

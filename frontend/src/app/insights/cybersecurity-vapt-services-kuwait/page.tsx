@@ -1305,7 +1305,7 @@ function Page() {
             <InsightBreadcrumb currentPage="Kuwait VAPT, Compliance & Incident Response" />
           </div>
           <div className="flex flex-col">
-            <h1 className="text-[28px] font-semibold leading-[1.3] text-white sm:text-[36px] 2xl:text-[42px]">
+            <h1 className="font-semibold leading-[1.3] text-white ">
               From Prevention to Response: Complete Security Maturity for Kuwait
               Organizations
             </h1>

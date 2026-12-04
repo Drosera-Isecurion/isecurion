@@ -718,7 +718,7 @@ function Page() {
                         id="quote-form"
                         className="h-fit min-w-0 scroll-mt-24 rounded-2xl border border-white/5 bg-[#212224] p-3.5 shadow-[0_20px_55px_rgba(0,0,0,0.38)] sm:p-6"
                     >
-                        <h2 className="font-semibold text-white ">
+                        <h2 className="sm:text-[20px] text-[22px] font-semibold text-white ">
                             Request a MAS TRM Proposal
                         </h2>
                         <p className="mt-2 text-[12px] leading-5 text-[#BCC4D1] sm:text-[13px] 2xl:text-[15px]">
@@ -1197,7 +1197,7 @@ function Page() {
 
             <section className="w-full bg-[#060D1B] py-12 sm:py-14 lg:py-[40px]">
                 <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[27px]">
-                    <h2 className="mb-5 max-w-[540px] font-normal leading-[1.45] text-white ">
+                    <h2 className="mb-5 max-w-[590px] font-normal leading-[1.45] text-white ">
                         Reporting and Availability Expectations to Plan Around
                     </h2>
 
