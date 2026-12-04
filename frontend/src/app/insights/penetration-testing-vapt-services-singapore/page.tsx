@@ -673,34 +673,6 @@ const singaporeIncidentResponseSteps = [
 const fieldClassName =
   "h-12 w-full rounded-[10px] border border-[#29292C] bg-[#090708] px-2.5 text-xs text-white outline-none placeholder:text-[#858585] focus:border-[#527FC5]";
 
-function SectionHeading({
-  eyebrow,
-  title,
-  description,
-}: {
-  eyebrow?: string;
-  title: string;
-  description?: string;
-}) {
-  return (
-    <div className="mx-auto mb-7 max-w-3xl text-center sm:mb-9">
-      {eyebrow && (
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#48C7D3]">
-          {eyebrow}
-        </p>
-      )}
-      <h2 className="text-xl font-semibold leading-tight text-white sm:text-2xl">
-        {title}
-      </h2>
-      {description && (
-        <p className="mt-3 text-xs leading-6 text-[#AEB7C7] sm:text-sm">
-          {description}
-        </p>
-      )}
-    </div>
-  );
-}
-
 function Page() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [loading, setLoading] = useState(false);
