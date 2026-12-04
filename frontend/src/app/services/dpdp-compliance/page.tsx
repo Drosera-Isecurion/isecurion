@@ -1031,7 +1031,7 @@ function DpdpCompliance() {
       </section>
 
       {/* SECURITY CONTROLS  */}
-      <section className="w-full py-14">
+      <section id="security-controls" className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           {/* heading  */}
           <div className="max-w-2xl mx-auto lg:mx-0 space-y-4 text-center lg:text-left">

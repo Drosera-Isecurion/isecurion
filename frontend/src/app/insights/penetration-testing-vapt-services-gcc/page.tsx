@@ -645,7 +645,7 @@ function PenetrationTestingUK() {
     } catch (error) {
       toast.error(
         error.response?.data?.message ||
-          "Something went wrong. Please try again.",
+        "Something went wrong. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -794,9 +794,8 @@ function PenetrationTestingUK() {
                           message: "Please enter a valid email address",
                         },
                       })}
-                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${
-                        errors.workEmail ? "border-red-500" : ""
-                      }`}
+                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${errors.workEmail ? "border-red-500" : ""
+                        }`}
                     />
 
                     {errors.workEmail && (
@@ -826,9 +825,8 @@ function PenetrationTestingUK() {
                           message: "Please enter a valid company name",
                         },
                       })}
-                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${
-                        errors.company ? "border-red-500" : ""
-                      }`}
+                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${errors.company ? "border-red-500" : ""
+                        }`}
                     />
 
                     {errors.company && (
@@ -866,9 +864,8 @@ function PenetrationTestingUK() {
                           message: "Enter a valid phone number",
                         },
                       })}
-                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${
-                        errors.phone ? "border-red-500" : ""
-                      }`}
+                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${errors.phone ? "border-red-500" : ""
+                        }`}
                     />
 
                     {errors.phone && (
@@ -891,9 +888,8 @@ function PenetrationTestingUK() {
                       {...register("country", {
                         required: "Please select your country",
                       })}
-                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${
-                        errors.country ? "border-red-500" : ""
-                      }`}
+                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${errors.country ? "border-red-500" : ""
+                        }`}
                     >
                       <option value="">Country</option>
                       <option value="Saudi Arabia">Saudi Arabia</option>
@@ -969,9 +965,8 @@ function PenetrationTestingUK() {
                       {...register("testReason", {
                         required: "Please select what is driving the test",
                       })}
-                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${
-                        errors.testReason ? "border-red-500" : ""
-                      }`}
+                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${errors.testReason ? "border-red-500" : ""
+                        }`}
                     >
                       <option value="">What is driving the test?</option>
                       <option value="NCA ECC / CCC">NCA ECC / CCC</option>
@@ -1015,9 +1010,8 @@ function PenetrationTestingUK() {
                       {...register("testingType", {
                         required: "Please select the type of testing required",
                       })}
-                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${
-                        errors.testingType ? "border-red-500" : ""
-                      }`}
+                      className={`text-[13px] font-normal px-4 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.14px] border-[#262D3D] placeholder:text-[#D1D1D1] ${errors.testingType ? "border-red-500" : ""
+                        }`}
                     >
                       <option value="">Type of testing required</option>
                       <option value="web">Web application</option>
@@ -1087,9 +1081,8 @@ function PenetrationTestingUK() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className={`flex w-full items-center justify-center gap-2 rounded-[10px] border-[2px] border-[#3263B1] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] py-3 text-base font-semibold text-white ${
-                    loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"
-                  }`}
+                  className={`flex w-full items-center justify-center gap-2 rounded-[10px] border-[2px] border-[#3263B1] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] py-3 text-base font-semibold text-white ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"
+                    }`}
                 >
                   <span>
                     {loading ? "Requesting..." : "Request a Scoping Call "}
@@ -1794,38 +1787,31 @@ function PenetrationTestingUK() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
+          <div className="mt-20">
+            <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[27px]">
+              <h2 className="mb-9 text-center text-[26px] font-normal leading-[1.35] text-white sm:mb-10 sm:text-[32px] lg:mb-[40px] lg:text-[34px]">
+                For Licensed Local Firms and Integrators
+              </h2>
+            </div>
 
-      {/* LOCAL FIRMS & INTEGRATORS SECTION */}
-      <section className="w-full bg-[#060B17] py-12 sm:py-16 lg:py-[64px]">
-        {/* SECTION HEADING */}
-        <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[27px]">
-          <h2 className="mb-9 text-center text-[26px] font-normal leading-[1.35] text-white sm:mb-10 sm:text-[32px] lg:mb-[40px] lg:text-[34px]">
-            For Licensed Local Firms and Integrators
-          </h2>
-        </div>
-
-        {/* FULL-WIDTH BLACK CTA */}
-        <div className="w-full bg-black px-5 py-8 text-center sm:px-8 sm:py-9 lg:px-10 lg:py-[27px]">
-          <h3 className="mb-3 text-[16px] font-semibold leading-[1.5] text-white sm:text-[17px]">
-            Hold the licence but need testing capacity?
-          </h3>
-
-          <p className="mx-auto max-w-[900px] text-[13px] leading-[1.8] text-[#C2C2C2] sm:text-[14px] sm:leading-[1.9]">
-            If you are a licensed Gulf security firm or systems integrator, our
-            Bengaluru team can supply testers and reporting behind your brand,
-            within the limits of your licence and your customer contracts.
-          </p>
-
-          <div className="mt-6 sm:mt-7">
-            <a
-              href="/company/contact"
-              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[9px] bg-white px-5 py-3 text-[13px] font-medium text-[#18202D] transition-colors duration-300 hover:bg-[#E5E7EB] sm:min-h-[44px] sm:px-6"
-            >
-              Discuss a Partnership
-              <Icon icon="mdi:arrow-right" className="h-4 w-4" aria-hidden />
-            </a>
+            <div className="flex flex-col items-center  py-10 px-10 space-y-4 rounded-2xl bg-[#000000]">
+              <h3 className="text-lg font-semibold text-[#FFFFFF]">
+                Hold the licence but need testing capacity?
+              </h3>
+              <p className="mt-2 text-[15px] font-normal text-center text-[#D1D1D1]">
+                If you are a licensed Gulf security firm or systems integrator, 
+                our Bengaluru team can supply testers and reporting behind your brand, 
+                within the limits of your licence and your customer contracts.
+              </p>
+              <Link href="/company/contact">
+              <button className="mt-2 flex gap-2 items-center px-4 py-2.5 rounded-[10px] bg-[#FFFFFF] cursor-pointer">
+                Discuss a Partnership{" "}
+                <span className="flex">
+                  <Icon icon="akar-icons:arrow-right" />
+                </span>
+              </button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

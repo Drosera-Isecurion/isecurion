@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "./buildMetadata";
 import { absoluteUrl, schemaId, siteConfig } from "./site.config";
 import { caseStudySeo } from "./caseStudySeo";
+import { resolveMediaPath } from "../mediaPath";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -12,7 +13,7 @@ export type CaseStudySeo = {
   heading?: string;
   description?: string;
   faqs?: { question: string; answer: string }[];
-  featuredImage?: { imageData?: string; alt?: string };
+  featuredImage?: { filePath?: string };
   createdAt?: string;
   updatedAt?: string;
 };
@@ -25,6 +26,18 @@ export const getCaseStudyBySlug = cache(async (slug: string) => {
   return (json.data as CaseStudySeo[] | undefined)?.find((x) => x.slug === slug);
 });
 
+function getCaseStudyImageUrl(filePath?: string): string | undefined {
+  if (!filePath) return undefined;
+
+  const resolvedImage = resolveMediaPath(filePath);
+  if (!resolvedImage) return undefined;
+
+  const imagePath =
+    typeof resolvedImage === "string" ? resolvedImage : resolvedImage.src;
+
+  return /^https?:\/\//i.test(imagePath) ? imagePath : absoluteUrl(imagePath);
+}
+
 const clip = (t: string, max = 160) => {
   const s = t.replace(/\s+/g, " ").trim();
   return s.length <= max ? s : s.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
@@ -34,10 +47,10 @@ export async function caseStudyMetadata(slug: string): Promise<Metadata> {
   const cs = await getCaseStudyBySlug(slug);
   if (!cs) return {};
   const seo = caseStudySeo[slug];
-  const apiImg = cs.featuredImage?.imageData;
+  const apiImg = getCaseStudyImageUrl(cs.featuredImage?.filePath);
   const image =
     seo?.image ??
-    (apiImg && /^https?:\/\//.test(apiImg) ? { url: apiImg, alt: cs.featuredImage?.alt || cs.title } : undefined);
+    (apiImg ? { url: apiImg, alt: cs.title } : undefined);
   const keywords = seo?.keywords;
 
   const md = buildMetadata({
@@ -77,7 +90,7 @@ export function caseStudySchema(cs: CaseStudySeo) {
   const published = seo?.publishedTime ?? cs.createdAt;
   const modified = seo?.modifiedTime ?? cs.updatedAt ?? published;
   const url = absoluteUrl(`/case-studies/${cs.slug}`);
-  const img = cs.featuredImage?.imageData;
+  const img = getCaseStudyImageUrl(cs.featuredImage?.filePath);
   const graph: Record<string, unknown>[] = [
     {
       "@type": "Article",
@@ -86,7 +99,7 @@ export function caseStudySchema(cs: CaseStudySeo) {
       description: clip(cs.description || cs.heading || cs.title, 300),
       url,
       mainEntityOfPage: url,
-      ...(img && /^https?:\/\//.test(img) ? { image: img } : {}),
+      ...(img ? { image: img } : {}),
       ...(published ? { datePublished: published } : {}),
       ...(modified ? { dateModified: modified } : {}),
       ...(seo?.section ? { articleSection: seo.section } : {}),
