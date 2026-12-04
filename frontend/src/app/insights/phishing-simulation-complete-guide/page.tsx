@@ -830,9 +830,9 @@ function Page() {
             id="quote-form"
             className="h-fit min-w-0 scroll-mt-24 rounded-2xl border border-white/5 bg-[#1F2022] p-3.5 shadow-[0_20px_55px_rgba(0,0,0,0.38)] sm:p-6"
           >
-            <h2 className="font-semibold text-white ">
+            <h3 className="text-base sm:text-lg  font-semibold text-white ">
               Test Your Team Before Attackers Do
-            </h2>
+            </h3>
             <p className="mt-2 text-[12px] leading-5 text-[#BCC4D1] sm:text-[14px] 2xl:text-[16px]">
               Talk to ISECURION about tailored phishing simulations &amp;
               security awareness.
@@ -875,19 +875,24 @@ function Page() {
                   <label htmlFor="company-name" className={labelClassName}>
                     Company Name
                   </label>
+
                   <input
                     id="company-name"
                     type="text"
                     placeholder="Company name"
                     autoComplete="organization"
-                    className={getFieldClassName(!!errors.companyname)}
                     {...register("companyname", {
+                      required: "Company name is required",
                       pattern: {
                         value: /^[a-zA-Z0-9\s&.,'-]+$/,
                         message: "Please enter a valid company name",
                       },
                     })}
+                    className={`${getFieldClassName(false)} ${
+                      errors.companyname ? "!border-red-500" : ""
+                    }`}
                   />
+
                   {errors.companyname && (
                     <p className="mt-1 text-xs text-red-500">
                       {errors.companyname.message}

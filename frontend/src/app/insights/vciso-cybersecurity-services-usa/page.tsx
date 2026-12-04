@@ -899,7 +899,7 @@ function Page() {
                   <input
                     id="vc-phone"
                     type="tel"
-                    placeholder="+1..."
+                    placeholder="+91..."
                     autoComplete="tel"
                     {...register("phonenumber", {
                       required: "Phone number is required",

@@ -1447,7 +1447,7 @@ function Page() {
                   <input
                     id="sa-phone"
                     type="tel"
-                    placeholder="+966..."
+                    placeholder="+91..."
                     autoComplete="tel"
                     {...register("phonenumber", {
                       required: "Phone number is required",

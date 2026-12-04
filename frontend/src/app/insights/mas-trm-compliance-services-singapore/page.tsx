@@ -6,7 +6,10 @@ import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import { masTrmComplianceServicesSingapore } from "../../../services/api/contact";
+import {
+  masTrmComplianceServicesSingapore,
+  penetrationTestingVaptServicesAustralia,
+} from "../../../services/api/contact";
 import Link from "next/link";
 import WordReveal, {
   Animation,
@@ -691,9 +694,9 @@ function Page() {
               Guidelines and Cyber Hygiene requirements.
             </p>
 
-            <h2 className="mt-4 leading-[1.6] text-white lg:max-w-[348px]">
+            <p className="mt-4 leading-[1.6] text-white lg:max-w-[308px] text-base sm:text-lg">
               Turn MAS Technology Risk Expectations into Evidence
-            </h2>
+            </p>
             <p className="mt-3 text-[13px] leading-[1.8] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
               ISECURION helps banks, insurers, capital markets firms, payment
               institutions and fintechs in Singapore understand where they stand
@@ -709,16 +712,6 @@ function Page() {
               only review the policies.
             </p>
           </div>
-                        <p className="mt-4 leading-[1.6] text-white lg:max-w-[308px] text-base sm:text-lg">
-                            Turn MAS Technology Risk Expectations into Evidence
-                        </p>
-                        <p className="mt-3 text-[13px] leading-[1.8] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
-                            ISECURION helps banks, insurers, capital markets firms, payment institutions and fintechs in Singapore understand where they stand against MAS technology risk expectations, fix the gaps that matter and prove it with evidence your board, auditors and supervisors can review.
-                        </p>
-                        <p className="mt-3 text-[13px] leading-[1.8] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
-                            We combine a structured gap assessment with hands-on penetration testing, incident response readiness and remediation tracking. As a CREST-accredited company for penetration testing and a CERT-In empanelled auditing organisation, we test the controls rather than only review the policies.
-                        </p>
-                    </div>
 
           {/* Form */}
           <div
@@ -855,7 +848,7 @@ function Page() {
 
                 <div className="min-w-0 sm:col-span-2">
                   <label htmlFor="type-test" className={labelClassName}>
-                    What do you need? *<span className="text-[#EF5555]">*</span>
+                    What do you need? <span className="text-[#EF5555]">*</span>
                   </label>
                   <div className="relative">
                     <select
@@ -982,7 +975,7 @@ function Page() {
             className="flex flex-row mt-6 text-center lg:text-left animate-hero-reveal gap-3"
             style={{ animationDelay: "780ms" }}
           >
-            <Link href="tel:+918861201570" target="_blank">
+            <Link href="/company/contact">
               <button
                 type="button"
                 className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3] cursor-pointer"
@@ -993,32 +986,11 @@ function Page() {
                 </span>
               </button>
             </Link>
-                    <div
-                        className="flex flex-row mt-6 text-center lg:text-left animate-hero-reveal gap-3"
-                        style={{ animationDelay: "780ms" }}
-                    >
-                        <Link href="/company/contact">
-                            <button
-                                type="button"
-                                className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3] cursor-pointer"
-                            >
-                                Request a scoping call {""}
-                                <span className="ml-1.5 text-[17px] leading-none text-[#31435C]">
-                                    <Icon icon="mdi:arrow-right"></Icon>
-                                </span>
-                            </button>
-                        </Link>
 
-            <button className="text-[15px] font-medium  py-3 px-4 rounded-lg  cursor-pointer  text-[#FFFFFF] border border-[#FFFFFF29]">
-              See our MAS TRM services
-            </button>
-          </div>
-                        {/* <button className="text-[15px] font-medium  py-3 px-4 rounded-lg  cursor-pointer  text-[#FFFFFF] border border-[#FFFFFF29]">
+            {/* <button className="text-[15px] font-medium  py-3 px-4 rounded-lg  cursor-pointer  text-[#FFFFFF] border border-[#FFFFFF29]">
                             See our MAS TRM services
                         </button> */}
-
-
-                    </div>
+          </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-2.5">
             <span className="mr-1 text-[#9AA6CB] sm:text-[13px] 2xl:text-[14px]">
@@ -1376,12 +1348,14 @@ function Page() {
               See how our human-led VAPT programme supports the cyber assessment
               expectations in the Guidelines.
             </p>
-            <button className="flex items-center px-4 py-2.5 rounded-[10px] bg-[#FFFFFF]">
-              Explore VAPT Services{" "}
-              <span>
-                <Icon icon="akar-icons:arrow-right" />
-              </span>
-            </button>
+            <Link href="/services/vulnerability-assessment-penetration-testing">
+              <button className="flex items-center px-4 py-2.5 rounded-[10px] bg-[#FFFFFF] cursor-pointer">
+                Explore VAPT Services{" "}
+                <span>
+                  <Icon icon="akar-icons:arrow-right" />
+                </span>
+              </button>
+            </Link>
           </div>
         </div>
       </section>
