@@ -5,9 +5,10 @@ import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import InsightCTA from "../../../components/ui/InsightCTA";
 import { useForm } from "react-hook-form";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
-import { usa } from "../../../services/api/contact";
+import { penetrationTestingVaptServicesSingapore } from "../../../services/api/contact";
 import { toast } from "react-toastify";
 import heroBackground from "../../../assets/insights/penetration-testing-vapt-services-singapore/Background.png";
+import Link from "next/link";
 
 const reasons = [
   "Web application and API penetration testing",
@@ -21,9 +22,9 @@ interface ContactFormData {
   email: string;
   companyname: string;
   phonenumber: string;
-  need: string;
   testingType: string;
-  targetReportDate?: string;
+  country: string;
+  consent: boolean;
   turnstileToken: string;
 }
 
@@ -717,7 +718,10 @@ function Page() {
   const submit = async (data: ContactFormData) => {
     setLoading(true);
     try {
-      const response = await usa({ ...data, turnstileToken });
+      const response = await penetrationTestingVaptServicesSingapore({
+        ...data,
+        turnstileToken,
+      });
       if (response.status === 200) {
         toast.success(response.message);
         reset();
@@ -847,16 +851,31 @@ function Page() {
                       htmlFor="company-name"
                       className="mb-1.5 block font-medium text-[12px] text-[#FEFEFE] sm:text-[13px] 2xl:text-[15px]"
                     >
-                      Company Name
+                      Company Name <span className="text-[#EF5555]">*</span>
                     </label>
                     <input
                       id="company-name"
                       type="text"
                       placeholder="Company name"
                       autoComplete="organization"
-                      {...register("companyname")}
-                      className={fieldClassName}
+                      {...register("companyname", {
+                        required: "Companyname is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
+                      })}
+                      className={`${fieldClassName} ${
+                        errors.companyname
+                          ? "border border-[#EF5555] focus:border-[#EF5555]"
+                          : ""
+                      }`}
                     />
+                    {errors.companyname && (
+                      <p className="mt-1 text-[11px] text-[#EF5555]">
+                        {errors.companyname.message}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -874,6 +893,10 @@ function Page() {
                       autoComplete="tel"
                       {...register("phonenumber", {
                         required: "Phone number is required",
+                        pattern: {
+                          value: /^[0-9]+$/,
+                          message: "Only numbers are allowed",
+                        },
                         minLength: {
                           value: 7,
                           message: "Enter a valid phone number",
@@ -905,8 +928,14 @@ function Page() {
                         id="testing-type"
                         name="testingType"
                         defaultValue=""
-                        required
-                        className={`${fieldClassName} appearance-none pr-10`}
+                        {...register("testingType", {
+                          required: "Please select a testing type",
+                        })}
+                        className={`${fieldClassName}${
+                          errors.testingType
+                            ? "border border-[#EF5555] focus:border-[#EF5555]"
+                            : ""
+                        } appearance-none pr-10`}
                       >
                         <option value="">Type of testing required</option>
                         <option value="web-application">Web application</option>
@@ -932,6 +961,11 @@ function Page() {
                         aria-hidden="true"
                         className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#E1E4EA]"
                       />
+                      {errors.testingType && (
+                        <p className="mt-1 text-[11px] text-[#EF5555]">
+                          {errors.testingType.message}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -946,6 +980,7 @@ function Page() {
                       <select
                         name=""
                         id="country"
+                        {...register("country")}
                         className={`${fieldClassName} appearance-none pr-10`}
                       >
                         <option value="">Select your country / region</option>
@@ -980,22 +1015,33 @@ function Page() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2 pt-2">
-                  <input
-                    id="consent"
-                    type="checkbox"
-                    required
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#4D78C4]"
-                  />
-                  <label
-                    htmlFor="consent"
-                    className="text-[10px] leading-[1.6] text-[#AEB7C7] sm:text-[11px] 2xl:text-[12px]"
-                  >
-                    By clicking submit below, you agree to our Terms of Use and
-                    Privacy Policy. You consent to ISECURION Technology &
-                    Consulting Pvt. Ltd. storing and processing the information
-                    submitted above to provide the requested content.
-                  </label>
+                <div>
+                  <div className="flex items-start gap-2 pt-2">
+                    <input
+                      id="consent"
+                      type="checkbox"
+                      {...register("consent", {
+                        required:
+                          "Please accept the Terms of Use and Privacy Policy",
+                      })}
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#4D78C4]"
+                    />
+                    <label
+                      htmlFor="consent"
+                      className="text-[10px] leading-[1.6] text-[#AEB7C7] sm:text-[11px] 2xl:text-[12px]"
+                    >
+                      By clicking submit below, you agree to our Terms of Use
+                      and Privacy Policy. You consent to ISECURION Technology &
+                      Consulting Pvt. Ltd. storing and processing the
+                      information submitted above to provide the requested
+                      content.
+                    </label>
+                  </div>
+                  {errors.consent && (
+                    <p className="mt-1 text-[11px] text-[#EF5555]">
+                      {errors.consent.message}
+                    </p>
+                  )}
                 </div>
 
                 <button
@@ -1336,12 +1382,12 @@ function Page() {
               Tell us what you run and which regulations apply. We will
               recommend a scope and a sensible order of testing.
             </p>
-            <a
-              href="#quote-form"
+            <Link
+              href="/services/vulnerability-assessment-penetration-testing"
               className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-white px-5 text-[14px] font-medium text-[#31435C] transition-colors hover:bg-[#DCE8F7] sm:mt-8 sm:px-6 2xl:text-[15px]"
             >
               Explore VAPT Services <span className="ml-1">→</span>
-            </a>
+            </Link>
           </div>
         </section>
 
@@ -1686,16 +1732,9 @@ function Page() {
               <strong className="font-semibold text-white">
                 Responding to an incident?
               </strong>{" "}
-              See our{" "}
+              See our incident response and DFIR services , or talk to us about{" "}
               <a
-                // href="/services/vciso"
-                className="text-[#0F66EA] underline decoration-[#0F66EA]/60 underline-offset-2 hover:text-[#63B3FF]"
-              >
-                incident response and DFIR services
-              </a>
-              , or talk to us about{" "}
-              <a
-                // href="/services/managed-security-services"
+                href="/services/managed-security-services"
                 className="text-[#0F66EA] underline decoration-[#0F66EA]/60 underline-offset-2 hover:text-[#63B3FF]"
               >
                 24/7 managed security monitoring
@@ -1921,12 +1960,12 @@ function Page() {
               template, under your branding where agreed, subject to licensing
               and client requirements.
             </p>
-            <a
-              href="#quote-form"
+            <Link
+              href="/company/contact"
               className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-white px-5 text-[14px] font-medium text-[#31435C] transition-colors hover:bg-[#DCE8F7] sm:mt-8 sm:px-6 2xl:text-[15px]"
             >
               Discuss a Partnership <span className="ml-1">→</span>
-            </a>
+            </Link>
           </div>
         </section>
 
@@ -1979,7 +2018,7 @@ function Page() {
               "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
           },
           {
-            href: "/services/vulnerability-assessment-penetration-testing",
+            href: "/company/contact",
             content: "Request a Sample Report",
             className:
               "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",

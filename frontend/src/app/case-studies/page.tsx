@@ -127,7 +127,7 @@ function CaseStudies() {
             </div>
           </div>
           {/* cards  */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mt-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
             {isLoading ? (
               <div
                 className="col-span-full flex flex-col items-center justify-center gap-4 py-16 text-[#D1D1D1]"
@@ -146,14 +146,14 @@ function CaseStudies() {
                   className="relative flex flex-col overflow-hidden rounded-xl"
                 >
                   {/* Featured Image */}
-                  <div className="relative w-full h-[300px] aspect-[4/3] overflow-hidden">
+                  <div className="relative w-full  overflow-hidden">
                     {item.featuredImage?.url && (
                       <Image
                         src={`${API_URL}${item.featuredImage.url}`}
                         width={500}
                         height={300}
                         alt={item.featuredImage.alt || item.title}
-                        className="w-full h-full  transition-transform duration-500 hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                         unoptimized
                       />
                     )}

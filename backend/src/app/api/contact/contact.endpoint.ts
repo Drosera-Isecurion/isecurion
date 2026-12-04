@@ -22,6 +22,8 @@ import {
   marketScoSebi,
   penetrationTestingVaptServicesAustralia,
   penetrationTestingVaptServicesGcc,
+  crestAccrediationPenetrationTesting,
+  penetrationTestingVaptServicesSingapore,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -152,4 +154,15 @@ export const penetrationTestingVaptServicesGccEndpoint: Endpoint = {
   path: '/penetration-testing-vapt-services-gcc',
   method: 'post',
   handler: penetrationTestingVaptServicesGcc,
+}
+export const crestAccrediationPenetrationTestingEndpoint: Endpoint = {
+  path: '/crest-accreditation-penetration-testing',
+  method: 'post',
+  handler: crestAccrediationPenetrationTesting,
+}
+
+export const penetrationTestingVaptServicesSingaporeEndpoint: Endpoint = {
+  path: '/penetration-testing-vapt-services-singapore',
+  method: 'post',
+  handler: penetrationTestingVaptServicesSingapore,
 }

@@ -175,6 +175,21 @@ interface VaptServicesGcc {
   testingType: string
   turnstileToken: string
 }
+interface CrestAccrediationPenetrationTesting {
+  email: string
+  companyname: string
+  assementtype: string
+  turnstileToken: string
+}
+
+interface PenetrationTestingVaptServicesSingapore {
+  email: string
+  companyname: string
+  phonenumber: string
+  testingType: string
+  country: string
+  turnstileToken: string
+}
 
 function containsHTML(value: string): boolean {
   return /<[^>]*>/i.test(value)
@@ -2259,6 +2274,175 @@ export async function penetrationTestingVaptServicesGcc(request: PayloadRequest)
     return Response.json(
       {
         success: false,
+        message: 'Unable to send your message. Please try again later.',
+      },
+      { status: 500 },
+    )
+  }
+}
+
+export async function crestAccrediationPenetrationTesting(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, assementtype, turnstileToken } = body as Record<string, unknown>
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof assementtype !== 'string' ||
+      typeof turnstileToken !== 'string'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (!email.trim() || !companyname.trim() || !assementtype.trim() || !turnstileToken.trim()) {
+      return Response.json({ message: 'All fields are required' }, { status: 400 })
+    }
+
+    if (email.length > 254 || companyname.length > 100 || assementtype.length > 200) {
+      return Response.json({ message: 'Input exceeds allowed length' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Invalid email address' }, { status: 400 })
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken)
+
+    if (!isVerified) {
+      return Response.json(
+        {
+          message: 'CAPTCHA verification failed. Please try again.',
+        },
+        { status: 400 },
+      )
+    }
+
+    const validatedData: CrestAccrediationPenetrationTesting = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      assementtype: assementtype.trim(),
+      turnstileToken,
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'CREST Accreditation Penetration Testing',
+      fields: {
+        Email: validatedData.email,
+        Company: validatedData.companyname,
+        'Assessment Type': validatedData.assementtype,
+      },
+    })
+
+    return Response.json(
+      {
+        message: 'Your message has been sent successfully.',
+      },
+      { status: 200 },
+    )
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ success: false, message: 'Invalid request body.' }, { status: 400 })
+    }
+    return Response.json(
+      {
+        message: 'Unable to send your message. Please try again later.',
+      },
+      { status: 500 },
+    )
+  }
+}
+
+export async function penetrationTestingVaptServicesSingapore(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, phonenumber, testingType, country, turnstileToken } =
+      body as Record<string, unknown>
+
+    if (!email || !companyname || !phonenumber || !testingType) {
+      return Response.json(
+        { message: 'Email, company name, phone number and testing type are required' },
+        { status: 400 },
+      )
+    }
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof phonenumber !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      typeof country !== 'string' ||
+      typeof testingType !== 'string' ||
+      typeof turnstileToken !== 'string'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Invalid email address' }, { status: 400 })
+    }
+    if (!/^\d+$/.test(phonenumber.trim())) {
+      return Response.json({ message: 'Only numbers are allowed in phone number' }, { status: 400 })
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken)
+
+    if (!isVerified) {
+      return Response.json(
+        {
+          message: 'CAPTCHA verification failed. Please try again.',
+        },
+        { status: 400 },
+      )
+    }
+
+    const validatedData: PenetrationTestingVaptServicesSingapore = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      phonenumber: phonenumber.trim(),
+      testingType: testingType.trim(),
+      country: country.trim(),
+      turnstileToken: turnstileToken.trim(),
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'Penetration Testing VAPT Services Singapore',
+      fields: {
+        Email: validatedData.email,
+        Company: validatedData.companyname,
+        Country: validatedData.country,
+        PhoneNumber: validatedData.phonenumber,
+        'Type of Testing': validatedData.testingType,
+      },
+    })
+
+    return Response.json(
+      {
+        message: 'Your message has been sent successfully.',
+      },
+      { status: 200 },
+    )
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ success: false, message: 'Invalid request body.' }, { status: 400 })
+    }
+    return Response.json(
+      {
         message: 'Unable to send your message. Please try again later.',
       },
       { status: 500 },
