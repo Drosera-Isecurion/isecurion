@@ -443,13 +443,13 @@ const globalStandards = [
 const globalMarkets = [
   {
     title: "United States",
-    body: "Enterprise security reviews, SOC 2 and NIST AI RMF alignment drive most requests for AI integration evidence. See SOC 2 compliance.",
+    body: (<>Enterprise security reviews, SOC 2 and NIST AI RMF alignment drive most requests for AI integration evidence. See <Link href="/services/soc-2-compliance" className="text-[#0F66EA] underline">SOC 2 compliance</Link>.</>),
     gradient: "from-[#7C5CFF] to-[#2F7BFF]",
     icon: "bi-flag-fill",
   },
   {
     title: "European Union and UK",
-    body: "GDPR, DORA for financial entities and the EU AI Act's risk management expectations make independent testing evidence valuable. See GDPR and DORA.",
+    body: (<>GDPR, DORA for financial entities and the EU AI Act's risk management expectations make independent testing evidence valuable. See <Link href="/services/gdpr" className="text-[#0F66EA] underline">GDPR</Link> and <Link href="/services/dora-compliance" className="text-[#0F66EA] underline">DORA</Link>.</>),
     gradient: "from-[#2F7BFF] to-[#22D3EE]",
     icon: "bi-globe-europe-africa",
   },
@@ -1244,9 +1244,9 @@ export default function McpPentestHero() {
 
           <div className="mt-10 rounded-[12px] border-l-[3px] border-l-[#22D3EE] bg-[#0a1a26] px-4 py-5 text-[14px] leading-[1.6] text-white sm:px-[17px] sm:text-[15px] lg:mt-[60px]">
             Want the service view instead of the guide? See{" "}
-            <a href="" className="text-[#0F66EA] hover:underline">
+            
               ISECURION&apos;s MCP server pentesting and AI security services
-            </a>{" "}
+            
             for scope, deliverables and FAQs.
           </div>
         </div>
@@ -2060,12 +2060,12 @@ export default function McpPentestHero() {
               </>
             ),
           },
-          {
-            href: "/services/vulnerability-assessment-penetration-testing",
-            content: "View MCP Pentesting Service",
-            className:
-              "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
-          },
+          // {
+          //   href: "/services/vulnerability-assessment-penetration-testing",
+          //   content: "View MCP Pentesting Service",
+          //   className:
+          //     "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
+          // },
         ]}
       />
     </div>

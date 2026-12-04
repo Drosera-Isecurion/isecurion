@@ -10,6 +10,7 @@ import { AnimatedCard } from "../../../components/ui/Animation";
 import FAQSection from "../../../components/sections/FAQSection";
 import { toast } from "react-toastify";
 import { penetrationTestingServiceUk } from "../../../services/api/contact";
+import InsightCTA from "../../../components/ui/InsightCTA";
 
 interface ContactFormData {
   email: string;
@@ -1847,6 +1848,34 @@ function PenetrationTestingUK() {
         title="Frequently Asked Questions: Penetration Testing in the UK"
         faqs={faqs}
       />
+
+      <InsightCTA
+              heading="Get a UK Penetration Test Scoped This Week"
+              paragraph="CREST accredited for penetration testing, CERT-In empanelled and ISO 27001:2022 certified. Tell us what you run and what you must prove, and we will propose a plan."
+              buttons={[
+                {
+                  href: "/company/contact",
+                  content: (
+                    <>
+                      Request a Scoping Call
+                      <Icon icon="ep:right" width={20} aria-hidden="true" />
+                    </>
+                  ),
+                },
+                {
+                  href: "/services/vulnerability-assessment-penetration-testing",
+                  content: "Explore VAPT services",
+                  className:
+                    "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
+                },
+                {
+                  href: "/company/contact",
+                  content: "Request a Sample Report",
+                  className:
+                    "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
+                },
+              ]}
+            ></InsightCTA>
     </div>
   );
 }

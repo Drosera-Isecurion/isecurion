@@ -497,7 +497,7 @@ function Page() {
               supports Indian businesses through readiness assessments, policy
               development, consent architecture, and audit preparation. For our
               complete service offering, visit our dedicated{" "}
-              <Link href={DPDP_SERVICE} className={linkClass}>
+              <Link href="/services/dpdp-compliance" className={linkClass}>
                 DPDP Compliance service page.
               </Link>
             </p>
@@ -596,20 +596,17 @@ function Page() {
           <p className="mt-10 text-[13px] text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             See how ISECURION maps each measure to technical controls and testing
             in the{" "}
-            <Link href={`${DPDP_SERVICE}#security-controls`} className={linkClass}>
+            <Link href="/services/dpdp-compliance" className={linkClass}>
               DPDP security controls table
             </Link>
             , or review the{" "}
-            <Link href={DPDP_SERVICE} className={linkClass}>
+            
               current status on our service page
-            </Link>
+          
             . Breach playbooks are built with our{" "}
-            <Link
-              href="/services/managed-security-services"
-              className={linkClass}
-            >
+            
               incident response team
-            </Link>
+            
             , and the controls are tested through{" "}
             <Link
               href="/services/vulnerability-assessment-penetration-testing"

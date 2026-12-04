@@ -1575,7 +1575,7 @@ function Page() {
         paragraph="From CITRA's 24-hour breach notification window to CBK's new CORF requirements - ISECURION helps you meet every regulatory requirement while genuinely reducing cyber risk."
         buttons={[
           {
-            href: "#assessment-form",
+            href: "/company/contact",
             content: "Get Your Free Security Assessment",
           },
         ]}

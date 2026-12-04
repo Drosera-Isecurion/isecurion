@@ -702,9 +702,9 @@ function Page() {
                             Gap assessments, CREST-accredited penetration testing and audit-ready evidence mapped to the MAS Technology Risk Management Guidelines and Cyber Hygiene requirements.
                         </p>
 
-                        <h2 className="mt-4 leading-[1.6] text-white lg:max-w-[348px]">
+                        <p className="mt-4 leading-[1.6] text-white lg:max-w-[308px] text-base sm:text-lg">
                             Turn MAS Technology Risk Expectations into Evidence
-                        </h2>
+                        </p>
                         <p className="mt-3 text-[13px] leading-[1.8] text-[#D1D1D1] sm:text-[15px] 2xl:text-[18px]">
                             ISECURION helps banks, insurers, capital markets firms, payment institutions and fintechs in Singapore understand where they stand against MAS technology risk expectations, fix the gaps that matter and prove it with evidence your board, auditors and supervisors can review.
                         </p>
@@ -957,7 +957,7 @@ function Page() {
                         className="flex flex-row mt-6 text-center lg:text-left animate-hero-reveal gap-3"
                         style={{ animationDelay: "780ms" }}
                     >
-                        <Link href="tel:+918861201570" target="_blank">
+                        <Link href="/company/contact">
                             <button
                                 type="button"
                                 className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3] cursor-pointer"
@@ -969,9 +969,9 @@ function Page() {
                             </button>
                         </Link>
 
-                        <button className="text-[15px] font-medium  py-3 px-4 rounded-lg  cursor-pointer  text-[#FFFFFF] border border-[#FFFFFF29]">
+                        {/* <button className="text-[15px] font-medium  py-3 px-4 rounded-lg  cursor-pointer  text-[#FFFFFF] border border-[#FFFFFF29]">
                             See our MAS TRM services
-                        </button>
+                        </button> */}
 
 
                     </div>
@@ -1317,12 +1317,14 @@ function Page() {
                         <p className="text-[15px] font-normal text-center text-[#D1D1D1]">
                           See how our human-led VAPT programme supports the cyber assessment expectations in the Guidelines.
                         </p>
-                        <button className="flex items-center px-4 py-2.5 rounded-[10px] bg-[#FFFFFF]">
+                        <Link href="/services/vulnerability-assessment-penetration-testing">
+                        <button className="flex items-center px-4 py-2.5 rounded-[10px] bg-[#FFFFFF] cursor-pointer">
                           Explore VAPT Services{" "}
                           <span>
                             <Icon icon="akar-icons:arrow-right" />
                           </span>
                         </button>
+                        </Link>
                       </div>
                 </div>
                 

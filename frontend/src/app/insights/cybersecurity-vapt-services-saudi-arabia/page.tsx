@@ -1597,7 +1597,7 @@ function Page() {
         paragraph="From NCNICC-1:2025 baseline compliance to NCA ECC, SAMA CSF and PDPL requirements - ISECURION helps you meet every regulatory requirement while genuinely reducing cyber risk."
         buttons={[
           {
-            href: "#assessment-form",
+            href: "/company/contact",
             content: "Get Your Free Security Assessment",
           },
         ]}

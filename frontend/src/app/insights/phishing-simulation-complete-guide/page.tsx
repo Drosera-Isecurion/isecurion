@@ -28,7 +28,7 @@ interface ContactFormData {
 
 const links = {
     drosera: "https://drosera.ai/",
-    phishingSimulation: "/services/phisihing-simulation",
+    phishingSimulation: "https://drosera.ai/phishing-simulation",
     awarenessTraining: "https://drosera.ai/security-awareness-lms",
     lms: "https://lms.drosera.ai/",
 };
@@ -232,9 +232,9 @@ const preventionControls = [
                 block macros from the internet, restrict script execution and patch
                 promptly, so that a click does not automatically become a compromise.
                 Continuously monitor through a{" "}
-                <span className="text-[#0F66EA] underline underline-offset-2">
+                <Link href="/services/managed-security-services" className="text-[#0F66EA] underline underline-offset-2">
                     managed SOC / MSSP
-                </span>{" "}
+                </Link>{" "}
                 that shortens the time to detect and contain.
             </>,
             <>
@@ -264,16 +264,16 @@ const preventionControls = [
                 what happens when someone clicks: isolate the device, reset
                 credentials, revoke sessions, hunt for the same message elsewhere.
                 Rehearse it. Our{" "}
-                <span className="text-[#0F66EA] underline underline-offset-2">
+                {/* <span className="text-[#0F66EA] underline underline-offset-2"> */}
                     Incident response and DFIR specialists
-                </span>{" "}
+                {/* </span>{" "} */}
                 help build and test these playbooks.
             </>,
             <>
                 <strong>Test your defences regularly.</strong> Periodic{" "}
-                <span className="text-[#0F66EA] underline underline-offset-2">
+                <Link href="/services/vulnerability-assessment-penetration-testing" className="text-[#0F66EA] underline underline-offset-2">
                     VAPT
-                </span>{" "}
+                </Link>{" "}
                 and attack simulations reveal whether filters, MFA and monitoring
                 behave as intended.
             </>,
@@ -555,20 +555,20 @@ const faqs = [
         answer: (
       <>
         Book a free demo on{" "}
-        <a
+        <Link
           href="https://drosera.ai/"
           className="text-primary underline"
           target="_blank"
           rel="noopener noreferrer"
         >
            drosera.ai
-        </a>{' '}or{' '}
-        <a href="/company/contact"
+        </Link>{' '}or{' '}
+        <Link href="/company/contact"
           className="text-primary underline"
           target="_blank"
           rel="noopener noreferrer">
             contact ISECURION.
-        </a>{' '}
+        </Link>{' '}
         A typical engagement begins with a baseline phishing simulation to establish your current human risk score, followed by targeted training and recurring campaigns.
       </>
     ),
@@ -1586,7 +1586,7 @@ function Page() {
                         </h2>
 
                         <p className="mt-3 text-[14px] leading-[1.8] text-[#D1D1D1] sm:text-[17px]">
-                            <span className="text-[#0F66EA]">Drosera</span> is a cybersecurity awareness and phishing simulation platform built to measure and reduce human risk.
+                            <Link href="https://drosera.ai" className="text-[#0F66EA] hover:underline">Drosera</Link> is a cybersecurity awareness and phishing simulation platform built to measure and reduce human risk.
                             ISECURION delivers it alongside its wider cybersecurity portfolio, so organizations get both the
                             platform and the expertise to run it well.
                         </p>
@@ -1741,7 +1741,7 @@ function Page() {
                             A platform delivers results only when someone designs the campaigns, interprets the data and
                             links findings to the rest of your security program. That is where ISECURION adds value beyond software. As a CERT-In empanelled and
                             ISO 27001:2022 certified firm, we help organizations plan, run and mature their programs end to
-                            end through our phishing simulation services.
+                            end through our <Link href="/services/phishing-simulation" className="text-[#0F66EA] underline">phishing simulation services.</Link>
                         </p>
                     </div>
 
@@ -1788,7 +1788,7 @@ function Page() {
                 paragraph="CERT-In empanelled. ISO 27001:2022 certified. Drosera phishing simulation, multilingual security awareness training and LMS, backed by ISECURION's full-lifecycle cybersecurity expertise."
                 buttons={[
                     {
-                        href: "/company/contact",
+                        href: "https://drosera.ai/book-demo",
                         content: (
                             <>
                                 Book a Free Drosera Demo

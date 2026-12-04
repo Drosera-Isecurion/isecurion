@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { usa } from "../../../services/api/contact";
 import { toast } from "react-toastify";
+import Link from "next/link";
 
 const reasons = [
   "What MCP is and why it changes your attack surface",
@@ -446,18 +447,17 @@ function Page() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-2">
-              <a
-                href="#quote-form"
+              <Link href="/company/contact"
                 className="inline-flex min-h-9 items-center rounded-md bg-white px-3 py-2.5 text-[12px] font-semibold text-[#17263B] transition hover:bg-[#DCE8F7] sm:text-[14px] 2xl:text-[15px]"
               >
                 Request a scoping call <span className="ml-1">→</span>
-              </a>
-              <a
-                href="#related-services"
+              </Link>
+              <Link
+                href="/services/vulnerability-assessment-penetration-testing"
                 className="inline-flex min-h-9 items-center rounded-md border border-white/15 px-3 py-2.5 text-[12px] text-white transition hover:bg-white/10 sm:text-[14px] 2xl:text-[15px]"
               >
                 Explore VAPT services
-              </a>
+              </Link>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-2.5">
@@ -1446,12 +1446,12 @@ function Page() {
               report to your template under your brand, where your customer
               agreements allow.
             </p>
-            <a
-              href="#quote-form"
+            <Link
+              href="/company/contact"
               className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-white px-5 text-[14px] font-medium text-[#31435C] transition-colors hover:bg-[#DCE8F7] sm:mt-8 sm:px-6 2xl:text-[15px]"
             >
               Start a Conversation <span className="ml-1">→</span>
-            </a>
+            </Link>
           </div>
         </section>
 
@@ -1506,7 +1506,7 @@ function Page() {
               "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",
           },
           {
-            href: "/services/vulnerability-assessment-penetration-testing",
+            href: "/company/contact",
             content: "Request a Sample Report",
             className:
               "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",

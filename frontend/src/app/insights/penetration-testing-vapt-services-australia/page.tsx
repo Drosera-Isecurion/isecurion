@@ -1321,17 +1321,17 @@ function page() {
               Our{" "}
               <a
                 // href="/services/vciso"
-                className="text-[#168BFF] underline decoration-[#168BFF]/60 underline-offset-2 hover:text-[#63B3FF]"
+                className=" "
               >
                 incident response and DFIR team
               </a>{" "}
               can help, and our{" "}
-              <a
-                // href="/services/managed-security-services"
-                className="text-[#168BFF] underline decoration-[#168BFF]/60 underline-offset-2 hover:text-[#63B3FF]"
+              <Link
+                href="/services/managed-security-services"
+                className="text-[#168BFF] underline decoration-[#168BFF]/60 underline-offset-2 hover:text-[#63B3FF] cursor-pointer"
               >
                 managed security service
-              </a>{" "}
+              </Link>{" "}
               watches your environment around the clock.
             </p>
           </div>
@@ -1494,12 +1494,12 @@ function page() {
               We can supply extra testers or niche skills, writing up results in
               your format and under your name wherever client contracts permit.
             </p>
-            <a
-              href="#quote-form"
+            <Link
+              href="/company/contact"
               className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-white px-5 text-[14px] font-medium text-[#31435C] transition-colors hover:bg-[#DCE8F7] sm:mt-8 sm:px-6 2xl:text-[15px]"
             >
               Talk to Us <span className="ml-1">→</span>
-            </a>
+            </Link>
           </div>
         </section>
 
