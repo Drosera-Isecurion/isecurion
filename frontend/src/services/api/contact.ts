@@ -744,8 +744,74 @@ export const penetrationTestingVaptServicesAustralia = async (data) => {
 };
 export const penetrationTestingVaptServicesGcc = async (data) => {
   try {
+    const response = await fetch(`${API_URL}/api/mas-trm-compliance-service`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        status: response.status,
+        message: result.message || "Failed to submit contact form.",
+      };
+    }
+    return {
+      status: response.status,
+      message:
+        result.message ||
+        "Thank you for contacting ISECURION! Our team will get back to you soon.",
+    };
+  } catch (error: unknown) {
+    return {
+      status: 500,
+      message:
+        error instanceof Error ? error.message : "Internal server error.",
+    };
+  }
+};
+// 6
+export const masTrmComplianceServicesSingapore = async (data) => {
+  try {
+    const response = await fetch(`${API_URL}/api/mas-trm-compliance-service`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        status: response.status,
+        message: result.message || "Failed to submit contact form.",
+      };
+    }
+    return {
+      status: response.status,
+      message:
+        result.message ||
+        "Thank you for contacting ISECURION! Our team will get back to you soon.",
+    };
+  } catch (error: unknown) {
+    return {
+      status: 500,
+      message:
+        error instanceof Error ? error.message : "Internal server error.",
+    };
+  }
+};
+// 7
+export const penetrationTestingVaptServicesSingapore = async (data) => {
+  try {
     const response = await fetch(
-      `${API_URL}/api/penetration-testing-vapt-services-gcc`,
+      `${API_URL}/api/penetration-testing-vapt-services-singapore`,
       {
         method: "POST",
         headers: {
@@ -754,6 +820,173 @@ export const penetrationTestingVaptServicesGcc = async (data) => {
         body: JSON.stringify(data),
       },
     );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        status: response.status,
+        message: result.message || "Failed to submit contact form.",
+      };
+    }
+    return {
+      status: response.status,
+      message:
+        result.message ||
+        "Thank you for contacting ISECURION! Our team will get back to you soon.",
+    };
+  } catch (error: unknown) {
+    return {
+      status: 500,
+      message:
+        error instanceof Error ? error.message : "Internal server error.",
+    };
+  }
+};
+// 8
+export const crestAccrediationPenetrationTesting = async (data) => {
+  try {
+    const response = await fetch(
+      `${API_URL}/api/crest-accreditation-penetration-testing`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      },
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        status: response.status,
+        message: result.message || "Failed to submit contact form.",
+      };
+    }
+    return {
+      status: response.status,
+      message:
+        result.message ||
+        "Thank you for contacting ISECURION! Our team will get back to you soon.",
+    };
+  } catch (error: unknown) {
+    return {
+      status: 500,
+      message:
+        error instanceof Error ? error.message : "Internal server error.",
+    };
+  }
+};
+// 11
+export const kuwaitVaptServices = async (data) => {
+  try {
+    const response = await fetch(`${API_URL}/api/kuwait-vapt-services`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        status: response.status,
+        message: result.message || "Failed to submit contact form.",
+      };
+    }
+    return {
+      status: response.status,
+      message:
+        result.message ||
+        "Thank you for contacting ISECURION! Our team will get back to you soon.",
+    };
+  } catch (error: unknown) {
+    return {
+      status: 500,
+      message:
+        error instanceof Error ? error.message : "Internal server error.",
+    };
+  }
+};
+
+export const saudiArabiaVaptServices = async (data) => {
+  try {
+    const response = await fetch(`${API_URL}/api/saudi-arabia-vapt-services`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        status: response.status,
+        message: result.message || "Failed to submit contact form.",
+      };
+    }
+    return {
+      status: response.status,
+      message:
+        result.message ||
+        "Thank you for contacting ISECURION! Our team will get back to you soon.",
+    };
+  } catch (error: unknown) {
+    return {
+      status: 500,
+      message:
+        error instanceof Error ? error.message : "Internal server error.",
+    };
+  }
+};
+
+export const vcisoServices = async (data) => {
+  try {
+    const response = await fetch(`${API_URL}/api/vcisoservices`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        status: response.status,
+        message: result.message || "Failed to submit contact form.",
+      };
+    }
+    return {
+      status: response.status,
+      message:
+        result.message ||
+        "Thank you for contacting ISECURION! Our team will get back to you soon.",
+    };
+  } catch (error: unknown) {
+    return {
+      status: 500,
+      message:
+        error instanceof Error ? error.message : "Internal server error.",
+    };
+  }
+};
+export const phishingSimulationGuide = async (data) => {
+  try {
+    const response = await fetch(`${API_URL}/api/phishingsimulation`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
 
     const result = await response.json();
 

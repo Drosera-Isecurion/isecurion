@@ -81,6 +81,12 @@ const locations = [
     icon: "basil:location-solid",
   },
   {
+    id: 4,
+    city: "Mumbai ",
+    area: "Millennial POD, A-203, A Wing, Boomerang, Chandivali Farm Road, Andheri East, Maharashtra 400072",
+    icon: "basil:location-solid",
+  },
+  {
     id: 5,
     city: "USA",
     area: "1014 N Plum Grove Rd, Schaumburg, IL 60173, United States",

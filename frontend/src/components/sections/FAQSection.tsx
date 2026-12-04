@@ -32,7 +32,7 @@ export default function FAQSection({
   };
 
   return (
-    <section className="bg-[#050B18]">
+    <section className="bg-[#060D1B]">
       <div
         className={`mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 ${
           isInsight ? "py-12 sm:py-16 lg:py-20" : "py-16 lg:py-20"

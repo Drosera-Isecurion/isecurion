@@ -8,8 +8,18 @@ import penetrationtestingusa from "../../assets/insights/penetration-testing-ser
 import penetrationtestinguk from "../../assets/insights/penetration-testing-services-uk.jpg";
 import penetrationtestinggcc from "../../assets/insights/penetration-testing-services-gcc.jpg";
 import penetrationtestingaustralia from "../../assets/insights/penetration-testing-services-australia.jpg";
+import mastrmcomplianceservicesinsingapore from "../../assets/insights/mas-trm-compliance-services-singapore.jpg";
+import penetrationtestingservicesinsingapore from "../../assets/insights/penetration-testing-services-singapore.jpg";
+import cresraccreditedforpenetrationtesting from "../../assets/insights/crest-penetration-testing.png";
+import vaptcompliancekuwait from "../../assets/insights/blog-vapt-compliance-kuwait.jpg";
+import phishingsimulationcompleteguide from "../../assets/insights/phishing-simulation-complete-guide.jpg";
+import droseraphishing from "../../assets/insights/drosera-phishing-simulation-security-awareness-training.jpg";
+import saudiarabia from "../../assets/insights/blog-vapt-compliance-saudi-arabia.jpg";
+import dpdpcomplicance from "../../assets/insights/blog-dpdp-compliance-updates-2026.jpg";
+import vcisousa from "../../assets/insights/blog-vciso-usa.jpg";
 
 const insights = [
+  // 1
   {
     img: mcpserver,
     datePublished: "November 18, 2026",
@@ -19,6 +29,7 @@ const insights = [
       "A practical guide for engineering, security and compliance teams on securing Model Context Protocol (MCP) servers, the privileged interfaces that let AI assistants and agents read files, query databases, call APIs and trigger workflows. Covers the main MCP risks, how an MCP server penetration test works, what Indian regulations and global standards expect, and how to prepare, from ISECURION, a CREST-accredited and CERT-In empanelled team.",
     url: "mcp-server-penetration-testing-india",
   },
+  // 2
   {
     img: penetrationtestingusa,
     datePublished: "November 12, 2026",
@@ -28,6 +39,7 @@ const insights = [
       "CREST-accredited testing for US companies that must hand an auditor, a regulator or a customer a dated, credible report. ISECURION tests web apps, APIs, mobile apps, cloud accounts and networks, then writes findings your engineers can act on and your SOC 2 auditors, bank partners and enterprise buyers can accept.",
     url: "penetration-testing-vapt-services-usa",
   },
+  // 3
   {
     img: penetrationtestinguk,
     datePublished: "November 12, 2026",
@@ -37,6 +49,7 @@ const insights = [
       "CREST-accredited penetration testing for UK firms that must satisfy regulators, auditors and enterprise customers. ISECURION tests web applications, APIs, mobile apps, cloud estates and networks, with hands-on testers supported by tooling and AI, and gives engineers findings they can reproduce and fix.",
     url: "/penetration-testing-vapt-services-uk",
   },
+  // 4
   {
     img: penetrationtestinggcc,
     datePublished: "November 11, 2026",
@@ -45,6 +58,7 @@ const insights = [
       "CREST-accredited penetration testing for organisations in Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Oman, scoped one country at a time. Covers which regulator applies, whether a provider may deliver from outside the country, where test data is allowed to live, and how ISECURION tests applications, APIs, cloud and networks to the standard your regulator and customers expect.",
     url: "penetration-testing-vapt-services-gcc",
   },
+  // 5
   {
     img: penetrationtestingaustralia,
     datePublished: "November 10, 2026",
@@ -53,6 +67,93 @@ const insights = [
     description:
       "CREST-accredited testing for Australian organisations answering to APRA, the SOCI Act, the Privacy Act and demanding customers. ISECURION tests web applications, APIs, mobile apps, cloud estates and networks, with hands-on consultants and results written for risk, audit and engineering teams.",
     url: "penetration-testing-vapt-services-australia",
+  },
+  // 6
+  {
+    img: mastrmcomplianceservicesinsingapore,
+    datePublished: "November 6, 2026",
+    title:
+      "MAS TRM Compliance Services in Singapore: Gap Assessment, Testing and Evidence",
+    description:
+      "Gap assessments, CREST-accredited penetration testing and audit-ready evidence mapped to the MAS Technology Risk Management Guidelines and Cyber Hygiene requirements. Helps banks, insurers, capital markets firms, payment institutions and fintechs in Singapore find the gaps that matter, fix them and prove it to boards, auditors and supervisors, with incident response readiness and remediation tracking.",
+    url: "mas-trm-compliance-services-singapore",
+  },
+  // 7
+  {
+    img: penetrationtestingservicesinsingapore,
+    datePublished: "November 5, 2026",
+    title:
+      "Penetration Testing Services in Singapore: CREST-Accredited VAPT for Web, API, Mobile, Cloud & Infrastructure",
+    description:
+      "ISECURION provides penetration testing and vulnerability assessment for fintech companies, SaaS providers, payment organisations and enterprises in Singapore. This guide covers web application, API, mobile, cloud and internal and external infrastructure testing, how manual testing is combined with automated tools, regulatory expectations including MAS TRM, PDPA and PCI DSS, and how to choose a CREST-accredited provider.",
+    url: "/penetration-testing-vapt-services-singapore",
+  },
+  // 8
+  {
+    img: cresraccreditedforpenetrationtesting,
+    datePublished: "October 30, 2026",
+    title:
+      "ISECURION Is CREST Accredited for Penetration Testing: What It Means and Why It Matters",
+    description:
+      "A complete guide to CREST accreditation for penetration testing – what it is, why it matters for procurement, audits and customer security reviews, and how it is recognised globally. Covers ISECURION’s expert-led approach to web application, mobile application, API, network, cloud and red team testing, how CREST complements CERT-In empanelment, common myths about accreditation, and how to verify a CREST accredited company – supporting organisations in the US, UK, Singapore, Malaysia, Japan, South Korea, Australia, New Zealand, Canada, the GCC, MENA and APAC.",
+    url: "/crest-accreditation-penetration-testing",
+  },
+  // 9
+  {
+    img: phishingsimulationcompleteguide,
+    datePublished: "October 15, 2026",
+    title:
+      "Phishing Simulation: The Complete Guide to Types of Phishing, Attacker Tactics & How to Stop Them",
+    description:
+      "Attackers don't break in - they get invited in. This guide covers 15 types of phishing, from spear phishing and BEC to smishing, vishing, quishing and deepfake voice fraud, walks through the step-by-step playbook attackers follow after a click, and sets out 12 practical steps to stop them. See how Drosera by ISECURION combines phishing simulation, multilingual security awareness training and an integrated LMS into one measurable human risk program.",
+    url: "/phishing-simulation-complete-guide",
+  },
+  // 10
+  // {
+  //   img: droseraphishing,
+  //   datePublished: "September 22, 2026",
+  //   title:
+  //     "Drosera: Building the Human Firewall Your Organization Actually Needs",
+  //   description:
+  //     "Firewalls and EDR stop malware, but they can't stop an employee from clicking a convincing link. Drosera is ISECURION's phishing simulation and security awareness training platform, built to turn your workforce from your weakest link into your strongest line of defense - through realistic phishing campaigns, behavior-based analytics, and continuous, role-specific training.",
+  //   url: "/drosera-phishing-simulation-security-awareness-training",
+  // },
+  // 11
+  {
+    img: vaptcompliancekuwait,
+    datePublished: "July 14, 2026",
+    title:
+      "Complete Guide to VAPT, Cybersecurity Compliance & Incident Response in Kuwait 2026",
+    description:
+      "A comprehensive guide for Kuwait organizations on VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, OT/ICS security testing, red team assessment, and multi-framework compliance across CITRA's Data Privacy Protection Regulation (DPPR), the Cloud Computing Regulatory Framework, Kuwait's National Cybersecurity Framework and the CBK's Cyber and Operational Resilience Framework (CORF) – delivered by ISECURION’s CERT-In empanelled team, serving Kuwait City, Hawalli, Ahmadi, Farwaniya, Jahra and Mubarak Al-Kabeer.",
+    url: "/cybersecurity-vapt-services-kuwait",
+  },
+  {
+    img: saudiarabia,
+    datePublished: "July 13, 2026",
+    title:
+      "Complete Guide to VAPT, Cybersecurity Compliance & Incident Response in Kuwait 2026",
+    description:
+      "A comprehensive guide for Kuwait organizations on VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, OT/ICS security testing, red team assessment, and multi-framework compliance across CITRA's Data Privacy Protection Regulation (DPPR), the Cloud Computing Regulatory Framework, Kuwait's National Cybersecurity Framework and the CBK's Cyber and Operational Resilience Framework (CORF) – delivered by ISECURION’s CERT-In empanelled team, serving Kuwait City, Hawalli, Ahmadi, Farwaniya, Jahra and Mubarak Al-Kabeer.",
+    url: "/cybersecurity-vapt-services-saudi-arabia",
+  },
+  {
+    img: dpdpcomplicance,
+    datePublished: "July 15, 2026",
+    title:
+      "DPDP Compliance Latest Updates 2026: Scope, Deliverables & How ISECURION Helps",
+    description:
+      "compliance updates for 2026 – the Data Protection Board of India’s formation, the Consent Manager framework rollout, and the May 2027 enforcement deadline. Covers the full scope of DPDP compliance, required deliverables including data inventories, consent artefacts and DPIA reports, Significant Data Fiduciary obligations, and a 5-phase compliance roadmap – delivered by ISECURION’s CERT-In empanelled team, serving Bengaluru, Mumbai, Delhi NCR, Pune, Hyderabad, Chennai, Kolkata and Ahmedabad.",
+    url: "/dpdp-compliance-latest-updates-2026",
+  },
+  {
+    img: vcisousa,
+    datePublished: "July 10, 2026",
+    title:
+      "vCISO Services USA - Virtual CISO, VAPT & Cybersecurity Compliance Guide 2026",
+    description:
+      "A complete guide for US organizations on Virtual CISO (vCISO) services, VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers vCISO engagement models and deliverables, SEC cybersecurity disclosure rules, NYDFS 23 NYCRR Part 500, the FTC Safeguards Rule (GLBA), HIPAA, state privacy laws (CCPA/CPRA and beyond), CMMC 2.0, NIST CSF 2.0, SOC 2 and PCI DSS – delivered by ISECURION’s CERT-In empanelled team, serving fintech, healthcare, SaaS, defense contractors and private equity portfolio companies nationwide across New York, California, Texas, Florida, Massachusetts, Illinois and Washington.",
+    url: "/vciso-cybersecurity-services-usa",
   },
 ];
 const blogPost = [
@@ -1517,14 +1618,16 @@ function Insights() {
               >
                 {/* Featured Image */}
                 <div className="relative w-full h-[250px] overflow-hidden">
-                  <Image
-                    src={item.img}
-                    width={500}
-                    height={300}
-                    alt={item.title}
-                    className="w-full h-full transition-transform duration-500 hover:scale-105"
-                    unoptimized
-                  />
+                  <Link href={`/insights/${item.url}`}>
+                    <Image
+                      src={item.img}
+                      width={500}
+                      height={300}
+                      alt={item.title}
+                      className="w-full h-full transition-transform duration-500 hover:scale-105"
+                      unoptimized
+                    />
+                  </Link>
                 </div>
 
                 {/* Card Content */}
