@@ -29,6 +29,7 @@ import {
   saudiVaptServices,
   vcisoServices,
   phishingSimulationGuide,
+  droseraphishing,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -197,4 +198,9 @@ export const phishingSimulationGuideEndpoint: Endpoint = {
   path: '/phishingsimulation',
   method: 'post',
   handler: phishingSimulationGuide,
+}
+export const droseraPhishingEndpoint: Endpoint = {
+  path: '/drosera-phishing',
+  method: 'post',
+  handler: droseraphishing,
 }

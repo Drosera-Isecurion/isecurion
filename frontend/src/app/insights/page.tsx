@@ -109,15 +109,24 @@ const insights = [
     url: "/phishing-simulation-complete-guide",
   },
   // 10
-  // {
-  //   img: droseraphishing,
-  //   datePublished: "September 22, 2026",
-  //   title:
-  //     "Drosera: Building the Human Firewall Your Organization Actually Needs",
-  //   description:
-  //     "Firewalls and EDR stop malware, but they can't stop an employee from clicking a convincing link. Drosera is ISECURION's phishing simulation and security awareness training platform, built to turn your workforce from your weakest link into your strongest line of defense - through realistic phishing campaigns, behavior-based analytics, and continuous, role-specific training.",
-  //   url: "/drosera-phishing-simulation-security-awareness-training",
-  // },
+  {
+    img: droseraphishing,
+    datePublished: "September 22, 2026",
+    title:
+      "Drosera: Building the Human Firewall Your Organization Actually Needs",
+    description:
+      "Firewalls and EDR stop malware, but they can't stop an employee from clicking a convincing link. Drosera is ISECURION's phishing simulation and security awareness training platform, built to turn your workforce from your weakest link into your strongest line of defense - through realistic phishing campaigns, behavior-based analytics, and continuous, role-specific training.",
+    url: "/drosera-phishing-simulation-security-awareness-training",
+  },
+  {
+    img: dpdpcomplicance,
+    datePublished: "July 15, 2026",
+    title:
+      "DPDP Compliance Latest Updates 2026: Scope, Deliverables & How ISECURION Helps",
+    description:
+      "compliance updates for 2026 – the Data Protection Board of India’s formation, the Consent Manager framework rollout, and the May 2027 enforcement deadline. Covers the full scope of DPDP compliance, required deliverables including data inventories, consent artefacts and DPIA reports, Significant Data Fiduciary obligations, and a 5-phase compliance roadmap – delivered by ISECURION’s CERT-In empanelled team, serving Bengaluru, Mumbai, Delhi NCR, Pune, Hyderabad, Chennai, Kolkata and Ahmedabad.",
+    url: "/dpdp-compliance-latest-updates-2026",
+  },
   // 11
   {
     img: vaptcompliancekuwait,
@@ -132,20 +141,12 @@ const insights = [
     img: saudiarabia,
     datePublished: "July 13, 2026",
     title:
-      "Complete Guide to VAPT, Cybersecurity Compliance & Incident Response in Kuwait 2026",
+      "Complete Guide to VAPT, Cybersecurity Compliance & Incident Response in Saudi Arabia 2026",
     description:
-      "A comprehensive guide for Kuwait organizations on VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, OT/ICS security testing, red team assessment, and multi-framework compliance across CITRA's Data Privacy Protection Regulation (DPPR), the Cloud Computing Regulatory Framework, Kuwait's National Cybersecurity Framework and the CBK's Cyber and Operational Resilience Framework (CORF) – delivered by ISECURION’s CERT-In empanelled team, serving Kuwait City, Hawalli, Ahmadi, Farwaniya, Jahra and Mubarak Al-Kabeer.",
+      "A comprehensive guide for Saudi Arabia organizations on VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, OT/ICS security testing, red team assessment, and multi-framework compliance across the NCA Essential Cybersecurity Controls (ECC-2:2024), NCNICC-1:2025, the SAMA Cyber Security Framework and PDPL – delivered by ISECURION’s CERT-In empanelled team, serving Riyadh, Jeddah, Dammam, Khobar, Mecca, Medina, NEOM and the wider Kingdom.",
     url: "/cybersecurity-vapt-services-saudi-arabia",
   },
-  {
-    img: dpdpcomplicance,
-    datePublished: "July 15, 2026",
-    title:
-      "DPDP Compliance Latest Updates 2026: Scope, Deliverables & How ISECURION Helps",
-    description:
-      "compliance updates for 2026 – the Data Protection Board of India’s formation, the Consent Manager framework rollout, and the May 2027 enforcement deadline. Covers the full scope of DPDP compliance, required deliverables including data inventories, consent artefacts and DPIA reports, Significant Data Fiduciary obligations, and a 5-phase compliance roadmap – delivered by ISECURION’s CERT-In empanelled team, serving Bengaluru, Mumbai, Delhi NCR, Pune, Hyderabad, Chennai, Kolkata and Ahmedabad.",
-    url: "/dpdp-compliance-latest-updates-2026",
-  },
+
   {
     img: vcisousa,
     datePublished: "July 10, 2026",

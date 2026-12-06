@@ -39,6 +39,7 @@ import {
   saudiarabiaEndpoint,
   vcisoServiceEndpoint,
   phishingSimulationGuideEndpoint,
+  droseraPhishingEndpoint,
 } from './app/api/contact/contact.endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -82,6 +83,7 @@ export default buildConfig({
     saudiarabiaEndpoint,
     vcisoServiceEndpoint,
     phishingSimulationGuideEndpoint,
+    droseraPhishingEndpoint,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

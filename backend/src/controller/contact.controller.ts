@@ -2966,3 +2966,98 @@ export async function phishingSimulationGuide(request: PayloadRequest) {
     )
   }
 }
+
+interface Drosera {
+  email: string
+  companyname: string
+  need: string
+  country?: string
+  turnstileToken: string
+}
+
+export async function droseraphishing(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, need, country, turnstileToken } = body as Record<string, unknown>
+
+    // Validate field types
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof need !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      (country !== undefined && country !== null && typeof country !== 'string')
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    // Validate required fields
+    if (!email.trim() || !companyname.trim() || !need.trim() || !turnstileToken.trim()) {
+      return Response.json({ message: 'Please fill in all required fields' }, { status: 400 })
+    }
+
+    // Validate HTML input
+    if (
+      containsHTML(email) ||
+      containsHTML(companyname) ||
+      containsHTML(need) ||
+      containsHTML(typeof country === 'string' ? country : '')
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    // Validate email
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Invalid email address' }, { status: 400 })
+    }
+
+    // Verify Cloudflare Turnstile
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isVerified) {
+      return Response.json(
+        { message: 'CAPTCHA verification failed. Please try again.' },
+        { status: 400 },
+      )
+    }
+
+    // Prepare validated data
+    const validatedData: Drosera = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      need: need.trim(),
+      country: typeof country === 'string' ? country.trim() : undefined,
+      turnstileToken: turnstileToken.trim(),
+    }
+
+    // Send email
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'Drosera Services',
+      fields: {
+        Email: validatedData.email,
+        Company: validatedData.companyname,
+        'Type of Need': validatedData.need,
+        Country: validatedData.country || 'Not provided',
+      },
+    })
+
+    return Response.json({ message: 'Your message has been sent successfully.' }, { status: 200 })
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ success: false, message: 'Invalid request body.' }, { status: 400 })
+    }
+
+    return Response.json(
+      { message: 'Unable to send your message. Please try again later.' },
+      { status: 500 },
+    )
+  }
+}

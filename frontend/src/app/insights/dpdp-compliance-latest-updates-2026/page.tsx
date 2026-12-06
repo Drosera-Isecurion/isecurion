@@ -442,7 +442,7 @@ function Page() {
         />
         <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 py-12 text-center sm:px-6 sm:py-16 lg:px-8">
           <InsightBreadcrumb currentPage="DPDP Compliance Latest Updates 2026" />
-          <h1 className="mt-8 text-[28px] font-semibold leading-[1.3] text-white sm:text-[36px] 2xl:text-[42px]">
+          <h1 className="mt-8 font-semibold leading-[1.3] text-white ">
             DPDP Compliance Latest Updates 2026: Scope, Deliverables & How
             ISECURION Helps
           </h1>

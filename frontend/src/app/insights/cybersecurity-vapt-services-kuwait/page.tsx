@@ -1305,7 +1305,7 @@ function Page() {
             <InsightBreadcrumb currentPage="Kuwait VAPT, Compliance & Incident Response" />
           </div>
           <div className="flex flex-col">
-            <h1 className="text-[28px] font-semibold leading-[1.3] text-white sm:text-[36px] 2xl:text-[42px]">
+            <h1 className="font-semibold leading-[1.3] text-white ">
               From Prevention to Response: Complete Security Maturity for Kuwait
               Organizations
             </h1>
@@ -1408,7 +1408,7 @@ function Page() {
                   <input
                     id="kw-phone"
                     type="tel"
-                    placeholder="+965..."
+                    placeholder="+91..."
                     autoComplete="tel"
                     {...register("phonenumber", {
                       required: "Phone number is required",
@@ -1439,7 +1439,7 @@ function Page() {
                       })}
                       className={`${fieldClassName} appearance-none pr-10 ${errors.need ? "border-[#EF5555]" : ""}`}
                     >
-                      <option value="">Primary Need *</option>
+                      <option value="">Select Need </option>
                       {needOptions.map((o) => (
                         <option key={o} value={o}>
                           {o}
@@ -1473,7 +1473,7 @@ function Page() {
                       })}
                       className={`${fieldClassName} appearance-none pr-10 ${errors.location ? "border-[#EF5555]" : ""}`}
                     >
-                      <option value="">Location *</option>
+                      <option value="">Select location</option>
                       {locationOptions.map((o) => (
                         <option key={o} value={o}>
                           {o}
