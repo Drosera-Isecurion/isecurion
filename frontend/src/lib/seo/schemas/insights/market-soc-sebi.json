@@ -1,0 +1,134 @@
+[
+    {
+    "@context":"https://schema.org",
+    "@type":"Service",
+    "name":"Market SOC (MSOC) Services for SEBI-Regulated Entities",
+    "url":"https://isecurion.com/insights/market-soc-sebi",
+    "description":"ISECURION provides end-to-end Market SOC (MSOC) cybersecurity services for SEBI-regulated entities including stock brokers, depositories, clearing corporations, AMCs, RTAs, KRAs, and other market intermediaries. Services cover SEBI CSCRF compliance, VAPT, log management, SOC implementation, incident response readiness, DR/BCP audit, third-party risk management, and ongoing cyber resilience advisory.",
+    "provider": {
+      "@type":"Organization",
+      "name":"ISECURION",
+      "url":"https://isecurion.com",
+      "logo":"https://isecurion.com/images/isecurion1.png",
+      "contactPoint": {
+        "@type":"ContactPoint",
+        "telephone":"+918861201570",
+        "contactType":"customer service"
+      },
+      "sameAs":[
+        "https://www.facebook.com/ISECURION/",
+        "https://twitter.com/ISECURION",
+        "https://www.linkedin.com/company/isecurion"
+      ]
+    },
+    "serviceType":["Market SOC","MSOC Compliance","SEBI Cybersecurity Audit","SEBI CSCRF","Capital Market Cybersecurity","Stock Broker Security Audit"],
+    "keywords":[
+      "Market SOC SEBI","MSOC compliance","SEBI cybersecurity audit","SEBI CSCRF","SEBI cyber resilience framework","stock broker cyber audit","depository cybersecurity","clearing corporation security","AMC cyber audit","market intermediary cybersecurity","SEBI empaneled auditor","SEBI incident reporting","SEBI log retention","SEBI VAPT","trading platform security audit","NSE BSE cybersecurity compliance","capital market cybersecurity India","SEBI registered entity audit","SEBI circular cybersecurity","SEBI IT audit","broker dealer cybersecurity India","regulated entity security audit","financial market infrastructure security","SEBI RTA cybersecurity","SEBI KRA cybersecurity","Bengaluru SEBI cybersecurity","Mumbai SEBI compliance","SEBI SOC audit India","SEBI cyber audit 2025","Market SOC implementation","MSOC gap assessment","SEBI third party risk management","SEBI vendor risk audit","SEBI DR BCP audit","SEBI network security","SEBI data protection","trading system security","algo trading security audit","SEBI cloud security guidelines","SEBI endpoint security","privileged access management SEBI","SEBI patch management audit","SEBI vulnerability management","SEBI penetration testing","SEBI security operations center","SEBI cyber threat intelligence","SEBI secure SDLC","SEBI application security","SEBI mobile app security","SEBI API security","SEBI dark web monitoring","SEBI red team exercise","SOC 2 for SEBI entities","ISO 27001 SEBI","SEBI compliance Bengaluru","SEBI compliance Mumbai","SEBI compliance New Delhi"
+    ],
+    "areaServed": [
+      { "@type":"Country", "name":"India" },
+      { "@type":"State", "name":"Karnataka" },
+      { "@type":"State", "name":"Maharashtra" },
+      { "@type":"City", "name":"Mumbai" },
+      { "@type":"City", "name":"Bengaluru" },
+      { "@type":"City", "name":"New Delhi" },
+      { "@type":"City", "name":"Hyderabad" },
+      { "@type":"City", "name":"Chennai" },
+      { "@type":"City", "name":"Kolkata" },
+      { "@type":"City", "name":"Pune" },
+      { "@type":"City", "name":"Ahmedabad" },
+      { "@type":"City", "name":"Gurgaon" }
+    ],
+    "offers": {
+      "@type":"Offer",
+      "url":"https://isecurion.com/insights/market-soc-sebi",
+      "availability":"https://schema.org/InStock"
+    }
+  },
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {
+        "@type":"Question",
+        "name":"What is Market SOC (MSOC)?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"Market SOC (MSOC) is a SEBI-mandated Security Operations Center framework for SEBI-regulated entities. It requires qualifying intermediaries - including stock brokers, depositories, clearing corporations, AMCs, and RTAs - to establish and operate a Security Operations Center that continuously monitors, detects, and responds to cybersecurity threats, aligned with SEBI's Cyber Security and Cyber Resilience Framework (CSCRF)."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"Which entities are required to implement Market SOC under SEBI?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"SEBI's CSCRF applies to all SEBI-regulated entities including stock brokers, sub-brokers, depository participants, clearing members, AMCs/mutual funds, portfolio managers, investment advisers, RTAs, KRAs, research analysts, and other market intermediaries. The compliance tier and specific MSOC requirements vary by entity size and criticality."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"What does SEBI's CSCRF require from regulated entities?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"SEBI's CSCRF mandates: SOC implementation and monitoring, VAPT at defined intervals, log management with defined retention periods, cyber incident reporting, DR/BCP testing, third-party risk management, secure SDLC, endpoint and network security controls, privileged access management, and annual cyber resilience assessments."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"What is included in ISECURION's MSOC compliance service?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"ISECURION provides: MSOC gap assessment, SEBI CSCRF control mapping, VAPT of trading platforms, APIs, and infrastructure, SOC setup advisory, log management review, incident response readiness, DR/BCP audit, third-party vendor risk review, cloud and network security assessment, and ongoing vCISO support for regulatory compliance maintenance."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"How often must SEBI-regulated entities conduct VAPT?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"SEBI's CSCRF mandates VAPT at least annually for all regulated entities. Entities with internet-facing systems, trading platforms, or critical infrastructure are expected to conduct VAPT more frequently, especially after significant changes. ISECURION provides rapid, SEBI-aligned VAPT cycles with clear remediation reports."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"What is the SEBI cyber incident reporting timeline?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"SEBI requires regulated entities to report cybersecurity incidents to SEBI within defined timelines - typically within 6 hours of detection of a critical incident, with a detailed incident report to follow. ISECURION helps entities build incident response playbooks and reporting workflows aligned with SEBI's requirements."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"Does ISECURION help with SEBI DR/BCP audit requirements?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"Yes. ISECURION reviews and validates DR/BCP policies, conducts tabletop exercises, and assesses RTO/RPO targets against SEBI's resilience requirements. We verify that failover mechanisms, backup systems, and recovery procedures meet SEBI's cyber resilience standards."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"How long does an MSOC compliance engagement take?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"A typical MSOC gap assessment and VAPT cycle can be completed in 2 to 4 weeks depending on the entity's size, infrastructure complexity, and evidence readiness. Full CSCRF compliance implementation support may span 6 to 12 weeks for larger intermediaries."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"Does ISECURION provide ongoing MSOC support after the initial audit?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"Yes. ISECURION offers vCISO services, quarterly VAPT cycles, continuous compliance monitoring, regulatory update tracking, and annual SEBI cyber resilience assessment support to ensure sustained MSOC compliance."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"How do we start with ISECURION's MSOC services?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"Contact ISECURION via the snapshot form on this page or email info@isecurion.com to schedule a discovery call. We will scope your entity's infrastructure, map applicable SEBI CSCRF controls, and provide a customised timeline and Statement of Work."
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+[
+   {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://isecurion.com/insights/red-team-assessments-for-cybersecurity"
+  },
+  "headline": "Red Team Assessments for Cybersecurity - ISECURION",
+  "description": "Discover how ISECURION’s Red Team Assessments simulate real-world attacks to test your defenses, uncover vulnerabilities, and strengthen your overall security posture.",
+  "image": "https://isecurion.com/assets/images/blog-red-team.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "ISECURION",
+    "url": "https://isecurion.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ISECURION",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://isecurion.com/assets/images/isecurion1.png"
+    }
+  },
+  "datePublished": "2025-09-25",
+  "dateModified": "2025-09-25",
+  "keywords": [
+    "Red Team Assessment",
+    "Red Teaming Services",
+    "Cybersecurity Assessment",
+    "Advanced Persistent Threat Simulation",
+    "Penetration Testing",
+    "Vulnerability Assessment",
+    "ISECURION Red Team",
+    "Attack Simulation",
+    "Security Posture Testing",
+    "APT Red Teaming",
+    "Cybersecurity Services India",
+    "Enterprise Security Testing",
+    "NIST Cybersecurity Framework",
+    "ISO 27001 Red Team",
+    "Offensive Security Testing"
+  ]
+} 
+]

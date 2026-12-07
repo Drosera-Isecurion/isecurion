@@ -29,6 +29,13 @@ import {
   saudiVaptServices,
   vcisoServices,
   phishingSimulationGuide,
+  droseraphishing,
+  bestAiRedTeamingServices,
+  dataProtectionDpoComplianceMauritius,
+  certInEmpanelement,
+  sebiCscrfAudit,
+  redTeamAssessmentServices,
+  certInEmpanelmentService,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -197,4 +204,43 @@ export const phishingSimulationGuideEndpoint: Endpoint = {
   path: '/phishingsimulation',
   method: 'post',
   handler: phishingSimulationGuide,
+}
+export const droseraPhishingEndpoint: Endpoint = {
+  path: '/drosera-phishing',
+  method: 'post',
+  handler: droseraphishing,
+}
+
+export const bestRedteamingEndpoint: Endpoint = {
+  path: '/best-ai-red-teaming',
+  method: 'post',
+  handler: bestAiRedTeamingServices,
+}
+export const dataProtectionDpoComplianceMauritiusEndpoint: Endpoint = {
+  path: '/data-protection-dpo-compliance',
+  method: 'post',
+  handler: dataProtectionDpoComplianceMauritius,
+}
+
+export const certInEmpanelementEndpoint: Endpoint = {
+  path: '/certin-empanelment',
+  method: 'post',
+  handler: certInEmpanelement,
+}
+
+export const sebiCscrfAuditEndpoint: Endpoint = {
+  path: '/sebi-cscrf-audit-cert-in-empanelled-firm',
+  method: 'post',
+  handler: sebiCscrfAudit,
+}
+export const redTeamAssessmentServicesEndpoint: Endpoint = {
+  path: '/red-team-assessment-services',
+  method: 'post',
+  handler: redTeamAssessmentServices,
+}
+
+export const certInEmpanelmentEndpoint: Endpoint = {
+  path: '/cert-in-empanelment',
+  method: 'post',
+  handler: certInEmpanelmentService,
 }

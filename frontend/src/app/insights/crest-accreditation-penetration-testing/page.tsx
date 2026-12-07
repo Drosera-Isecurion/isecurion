@@ -738,12 +738,12 @@ function CrestAccrediationPenetrationTesting() {
             </div>
             <div className="flex flex-wrap gap-3">
               <Link href="/company/contact">
-              <button className="text-[15px] font-medium flex items-center gap-3 px-4 py-3 rounded-[10px] cursor-pointer text-[#31435C] bg-[#FFFFFF]">
-                Get a Free Quote{" "}
-                <span>
-                  <Icon icon="akar-icons:arrow-right" />
-                </span>
-              </button>
+                <button className="text-[15px] font-medium flex items-center gap-3 px-4 py-3 rounded-[10px] cursor-pointer text-[#31435C] bg-[#FFFFFF]">
+                  Get a Free Quote{" "}
+                  <span>
+                    <Icon icon="akar-icons:arrow-right" />
+                  </span>
+                </button>
               </Link>
               <Link
                 href="/services/vulnerability-assessment-penetration-testing"

@@ -1,0 +1,217 @@
+[
+  {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://isecurion.com/#organization",
+  "name": "ISECURION",
+  "legalName": "ISECURION Technology & Consulting Pvt. Ltd.",
+  "url": "https://isecurion.com",
+  "logo": "https://isecurion.com/images/isecurion1.png",
+  "description": "CERT-In empanelled cybersecurity consulting company offering Data Protection Officer (DPO) services, VAPT, compliance audits, incident response and managed SOC services across Mauritius, India, UAE, Qatar and the wider GCC.",
+  "email": "info@isecurion.com",
+  "telephone": "+91-8861201570",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2nd Floor, #670, 6th Main Road, RBI Layout, JP Nagar 7th Phase",
+    "addressLocality": "Bengaluru",
+    "addressRegion": "Karnataka",
+    "postalCode": "560078",
+    "addressCountry": "IN"
+  },
+  "areaServed": [
+    { "@type": "Country", "name": "Mauritius" },
+    { "@type": "Country", "name": "India" },
+    { "@type": "Country", "name": "United Arab Emirates" },
+    { "@type": "Country", "name": "Qatar" },
+    { "@type": "Country", "name": "United States" },
+    { "@type": "AdministrativeArea", "name": "Port Louis" },
+    { "@type": "AdministrativeArea", "name": "Ebene" },
+    { "@type": "AdministrativeArea", "name": "Grand Baie" },
+    { "@type": "AdministrativeArea", "name": "Quatre Bornes" },
+    { "@type": "AdministrativeArea", "name": "Curepipe" }
+  ],
+  "knowsAbout": [
+    "Data Protection Act 2017 Mauritius", "Data Protection Officer", "DPO Regulations 2026",
+    "Data Protection Office Mauritius", "VAPT", "Vulnerability Assessment and Penetration Testing",
+    "Incident Response", "Digital Forensics", "Managed SOC", "ISO 27001", "SOC 2",
+    "Cross-Border Data Transfer", "Data Protection Impact Assessment", "GDPR",
+    "Global Business Company Compliance", "FSC Mauritius Compliance"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/isecurion"
+  ]
+},
+  {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://isecurion.com/insights/data-protection-dpo-compliance-mauritius",
+  "headline": "Mauritius' New DPO Regulations Change the Rules by 1 January 2027 - A Compliance Guide to the DPA 2017 & DPO Regulations 2026",
+  "description": "Mauritius' new Data Protection Officer Regulations 2026 take effect 1 January 2027, requiring an in-house, certified DPO for every controller - with no small-business exemption. See how ISECURION helps organizations register with the Data Protection Office, appoint and train a compliant DPO, and build a DPA 2017-aligned security and compliance program.",
+  "image": "https://isecurion.com/images/isecurion1.png",
+  "datePublished": "2026-08-04",
+  "dateModified": "2026-08-04",
+  "inLanguage": "en-US",
+  "author": {
+    "@type": "Organization",
+    "name": "ISECURION Security Team",
+    "url": "https://isecurion.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ISECURION",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://isecurion.com/images/isecurion1.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://isecurion.com/insights/data-protection-dpo-compliance-mauritius"
+  },
+  "about": [
+    { "@type": "Thing", "name": "Data Protection Officer Services" },
+    { "@type": "Thing", "name": "Data Protection Act 2017 Compliance" },
+    { "@type": "Thing", "name": "Vulnerability Assessment and Penetration Testing" },
+    { "@type": "Thing", "name": "Compliance Audits" }
+  ],
+  "keywords": "data protection Mauritius, DPO Mauritius, Data Protection Act 2017, DPO Regulations 2026, Data Protection Office registration, DPO training and certification, compliance audit Mauritius, VAPT Mauritius, personal data breach notification, cross-border data transfer, GBC compliance Mauritius, FSC Mauritius cybersecurity"
+},
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com" },
+    { "@type": "ListItem", "position": 2, "name": "Insights", "item": "https://isecurion.com/insights" },
+    { "@type": "ListItem", "position": 3, "name": "Data Protection & DPO Compliance Mauritius", "item": "https://isecurion.com/insights/data-protection-dpo-compliance-mauritius" }
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Data Protection Officer (DPO) Services, Data Protection Compliance, VAPT & Security Assessments, Compliance Audits",
+  "provider": { "@id": "https://isecurion.com/#organization" },
+  "areaServed": [
+    { "@type": "Country", "name": "Mauritius" },
+    { "@type": "AdministrativeArea", "name": "Port Louis" },
+    { "@type": "AdministrativeArea", "name": "Ebene" },
+    { "@type": "AdministrativeArea", "name": "Grand Baie" },
+    { "@type": "AdministrativeArea", "name": "Quatre Bornes" },
+    { "@type": "AdministrativeArea", "name": "Curepipe" }
+  ],
+  "audience": {
+    "@type": "BusinessAudience",
+    "audienceType": "Global Business Companies, financial services firms, banks, insurers, healthcare providers, hospitality groups, BPO/ICT companies, SMEs and public sector bodies in Mauritius"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Mauritius Data Protection & Cybersecurity Services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Data Protection Officer (DPO) Services" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "DPO Training & Certification" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Data Protection Office Registration Support" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Data Protection Impact Assessment (DPIA)" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Compliance Audits" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vulnerability Assessment & Penetration Testing (VAPT)" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Personal Data Breach Response & Notification" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cross-Border Data Transfer Assessment" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ISO 27001 Certification Support" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ongoing Advisory & Support" } }
+    ]
+  }
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Data Protection Act 2017 and who does it apply to in Mauritius?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Data Protection Act 2017 (DPA 2017) is Mauritius' primary data protection law, in force since 15 January 2018, replacing the Data Protection Act 2004 and aligning Mauritius with the EU GDPR and Council of Europe Convention 108+. It applies to every data controller established in Mauritius, including Global Business Companies licensed under the Financial Services Act, and to entities that use equipment located in Mauritius to process personal data. The Act is administered by the Data Protection Office, headed by the Data Protection Commissioner, who is appointed by the President on the advice of the Prime Minister."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are Mauritius' new DPO Regulations 2026 and when do they take effect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Data Protection (Designation, Tasks and Position of Data Protection Officers) Regulations 2026, made under section 55 of the DPA 2017 on 17 June 2026, convert the previously high-level DPO obligation into a detailed, enforceable framework. They come into operation on 1 January 2027, with a six-month moratorium for organizations to adjust. From that date, the DPO must be designated from among an organization's own staff, controllers must notify the Data Protection Office within 14 days of appointment, and the DPO's contact details must be published on the organization's website and premises. There is no exemption for small businesses or sole traders."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we still use an external or outsourced DPO after 1 January 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Regulation 3(1) of the DPO Regulations 2026 requires the Data Protection Officer to be designated from among the organization's own staff members from 1 January 2027, reversing the earlier practice under 2023 guidelines that permitted an external or outsourced individual to hold the role. Organizations that currently rely on an outsourced DPO need to identify and train a suitable internal staff member before the deadline, while external advisors can continue to support DPO training, upskilling and ongoing compliance work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do we need to register with the Data Protection Office, and how long does registration last?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Under section 30 of the DPA 2017, every data controller (and, where applicable, processor) established in Mauritius must register with the Data Protection Office before processing personal data. Registration is valid for three years, in line with section 16(2) of the Act, and must be renewed before expiry. Fees for registration, renewal and certified copies of register entries are set out in the Data Protection (Fees) Regulations 2020. Processing personal data without being registered, or failing to renew registration, is an offence punishable by a fine of up to MUR 200,000 and imprisonment for up to five years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if we suffer a personal data breach in Mauritius?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A data controller must notify the Data Protection Commissioner without undue delay and, where feasible, no later than 72 hours after becoming aware of a personal data breach. Where a processor becomes aware of a breach, it must notify the controller without undue delay. If the breach is likely to result in a high risk to the rights and freedoms of affected individuals, the controller must also notify those data subjects. Notifications should describe the nature of the breach, the categories and approximate number of affected data subjects, and the measures taken or proposed to address it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the penalties for non-compliance under the DPA 2017 and DPO Regulations 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Penalties vary by offence. Processing personal data without registration carries a fine of up to MUR 200,000 and imprisonment of up to five years. Failing to comply with an enforcement notice, or providing false or misleading information to the Commissioner, carries a fine of up to MUR 50,000 and imprisonment of up to two years. Under the new DPO Regulations 2026, breaching the DPO notification or publication duties is itself an offence carrying a fine of up to MUR 100,000 and imprisonment of up to five years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the DPA 2017 restrict transferring personal data outside Mauritius?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Cross-border transfers of personal data are restricted to countries the Commissioner recognizes as providing an adequate level of protection, or transfers made subject to approved safeguards such as binding contractual clauses. This is a significant consideration for Global Business Companies and outsourcing operations that route data processing, storage, or support functions through group entities or vendors outside Mauritius."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a DPO actually do under Mauritius law?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Data Protection Officer is responsible for advising the organization on its DPA 2017 obligations, monitoring compliance, coordinating personal data breach response and notification, acting as the contact point for the Data Protection Office and for data subjects, and supporting data protection impact assessments for high-risk processing. Under the DPO Regulations 2026, the role also requires structural independence, a direct reporting line to the highest level of management, adequate resourcing, and ongoing training - the DPO cannot simply be a title added to an unrelated job description."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Our organization is a Global Business Company (GBC). Does the DPA 2017 still apply to us?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. GBCs licensed under the Financial Services Act and administered by a management company in Mauritius are generally treated as data controllers where decision-making power over processing rests with their board, and must register accordingly. GBCs also need to determine who acts as data processor where a management company or administrator processes data on their behalf, and who is designated as DPO - a decision now shaped by the DPO Regulations 2026's in-house staff requirement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does ISECURION help organizations in Mauritius prepare for the 1 January 2027 deadline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ISECURION supports organizations across Mauritius with Data Protection Office registration and renewal, DPO training and certification for the internal staff member who will hold the role from 1 January 2027, compliance audits against the DPA 2017 and DPO Regulations 2026, VAPT and security assessments to demonstrate the technical safeguards the Act requires, and ongoing advisory support so the DPO function remains resourced and independent rather than becoming a compliance formality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a small business exemption from the DPO requirement in Mauritius?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The DPO Regulations 2026 contain no general de minimis exemption for small businesses, micro-enterprises, or low-volume processing. The rules apply to any entity that determines the purposes and means of processing personal data, including sole traders and very small organizations, meaning the appointment and training obligations reach far beyond large regulated institutions."
+      }
+    }
+  ]
+}
+
+]

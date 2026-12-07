@@ -1,0 +1,37 @@
+[
+   {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "name":"CERT-In Empanelled VAPT Providers & Cybersecurity Services",
+    "url":"https://isecurion.com/insights/certin-empanelled-vapt-providers",
+    "description":"What is CERT-In, advantages, how to get empanelled, and why ISECURION-a CERT-In empanelled company-delivers trusted VAPT and compliance audits in India.",
+    "publisher":{
+      "@type":"Organization",
+      "name":"ISECURION",
+      "url":"https://isecurion.com",
+      "logo":{"@type":"ImageObject","url":"https://isecurion.com/images/isecurion1.png"},
+      "sameAs":[
+        "https://www.linkedin.com/company/isecurion",
+        "https://twitter.com/isecurion"
+      ]
+    },
+    "breadcrumb":{
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://isecurion.com"},
+        {"@type":"ListItem","position":2,"name":"CERT-In Empanelled VAPT Providers","item":"https://isecurion.com/insights/certin-empanelled-vapt-providers"}
+      ]
+    }
+  },
+   {
+    "@context":"https://schema.org",
+    "@type":"BlogPosting",
+    "headline":"CERT-In Empanelled VAPT Providers & Cybersecurity Services | ISECURION",
+    "description":"Everything you need to know about CERT-In, its advantages, the empanelment process, and ISECURION's CERT-In empanelled services.",
+    "author":{"@type":"Organization","name":"ISECURION"},
+    "publisher":{"@type":"Organization","name":"ISECURION","logo":{"@type":"ImageObject","url":"https://isecurion.com/images/isecurion1.png"}},
+    "datePublished":"2025-08-19",
+    "dateModified":"2026-03-31",
+    "mainEntityOfPage":"https://isecurion.com/insights/certin-empanelled-vapt-providers"
+  }
+]

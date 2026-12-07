@@ -1,0 +1,240 @@
+[
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://isecurion.com/sebi-cscrf-audit-cert-in-empanelled-firm.html#article",
+        "headline": "A Complete Guideline & Checklist for Choosing a CERT-In Empanelled Firm for SEBI CSCRF Audit in India",
+        "alternativeHeadline": "SEBI CSCRF Compliance Audit by CERT-In Empanelled Firm – Full Guide for Stock Brokers, AMCs, Fintech & All SEBI-Regulated Entities in India 2026",
+        "description": "Comprehensive guide and checklist for SEBI-regulated entities on selecting a CERT-In empanelled cybersecurity auditor for CSCRF compliance. Covers the five CSCRF pillars, VAPT requirements, audit methodology, common mistakes, and a 10-point auditor evaluation checklist.",
+        "keywords": [
+          "SEBI CSCRF audit", "CERT-In empanelled firm", "CSCRF compliance checklist",
+          "SEBI cybersecurity audit India", "CERT-In empanelled auditor Mumbai",
+          "CERT-In auditor Bengaluru", "CERT-In auditor Delhi NCR",
+          "CERT-In auditor Hyderabad", "CERT-In auditor Chennai", "CERT-In auditor Pune",
+          "SEBI cybersecurity framework 2026", "CSCRF audit checklist 2026",
+          "stock broker cybersecurity audit", "AMC cybersecurity compliance India",
+          "fintech SEBI audit", "VAPT SEBI", "capital markets cybersecurity",
+          "SEBI CSCRF identify pillar", "SEBI CSCRF protect pillar",
+          "SEBI CSCRF detect pillar", "SEBI CSCRF respond pillar",
+          "SEBI CSCRF recover pillar",
+          "depository cybersecurity audit", "portfolio manager SEBI CSCRF",
+          "AIF SEBI cybersecurity", "RTA cybersecurity audit",
+          "WealthTech SEBI compliance", "MeitY cybersecurity empanelled firm",
+          "SEBI CSCRF SIEM requirement", "SEBI CSCRF MFA requirement",
+          "SEBI CSCRF third party vendor risk", "SEBI CSCRF cloud security",
+          "SEBI CSCRF log retention", "SEBI CSCRF business continuity",
+          "cyber resilience framework SEBI", "SEBI breach notification",
+          "SEBI cybersecurity incident reporting", "CERT-In audit report SEBI submission",
+          "ISO 27001 SEBI CSCRF cross compliance", "SOC 2 SEBI compliance",
+          "RBI cybersecurity SEBI CSCRF", "ISECURION SEBI audit",
+          "CERT-In empanelled information security audit organisation",
+          "annual SEBI cybersecurity audit", "CSCRF gap assessment India",
+          "capital markets VAPT India", "penetration testing SEBI regulated entity",
+          "SEBI CSCRF risk register", "SEBI CSCRF remediation roadmap",
+          "cyber resilience SEBI capital markets 2026",
+          "SEBI CSCRF Bengaluru", "SEBI CSCRF Mumbai", "SEBI CSCRF Delhi",
+          "SEBI CSCRF Hyderabad", "SEBI CSCRF Chennai", "SEBI CSCRF Pune",
+          "SEBI CSCRF Kolkata", "SEBI CSCRF Ahmedabad",
+          "algorithmic trading cybersecurity audit", "OMS security SEBI",
+          "API security SEBI", "FIX protocol security audit",
+          "best CERT-In empanelled firm India", "cybersecurity audit NSE BSE broker"
+        ],
+        "author": {
+          "@type": "Organization",
+          "name": "ISECURION Technology & Consulting Pvt. Ltd.",
+          "url": "https://isecurion.com",
+          "logo": { "@type": "ImageObject", "url": "https://isecurion.com/assets/images/logo.png" },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "info@isecurion.com",
+            "contactType": "Customer Service",
+            "areaServed": "IN",
+            "availableLanguage": "en"
+          }
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ISECURION",
+          "logo": { "@type": "ImageObject", "url": "https://isecurion.com/assets/images/logo.png" }
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://isecurion.com/sebi-cscrf-audit-cert-in-empanelled-firm.html"
+        },
+        "datePublished": "2026-01-15",
+        "dateModified": "2026-06-01",
+        "articleSection": "Cybersecurity Compliance",
+        "inLanguage": "en-IN",
+        "about": [
+          {"@type": "Thing", "name": "SEBI CSCRF", "description": "Cybersecurity and Cyber Resilience Framework mandated by SEBI for all registered entities in India's capital markets"},
+          {"@type": "Thing", "name": "CERT-In Empanelment", "description": "Indian Computer Emergency Response Team formal recognition of cybersecurity auditors"},
+          {"@type": "Thing", "name": "Cybersecurity Audit", "description": "Annual mandatory cybersecurity compliance audit for SEBI-regulated entities"},
+          {"@type": "Thing", "name": "Capital Markets Security", "description": "Cybersecurity for stock brokers, AMCs, depositories and other capital markets participants"},
+          {"@type": "Thing", "name": "VAPT", "description": "Vulnerability Assessment and Penetration Testing"},
+          {"@type": "Thing", "name": "Fintech Compliance", "description": "Regulatory compliance for financial technology companies registered with SEBI"},
+          {"@type": "Thing", "name": "SIEM", "description": "Security Information and Event Management systems"},
+          {"@type": "Thing", "name": "Business Continuity Planning", "description": "BCP and DR planning requirements under SEBI CSCRF Recover pillar"}
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": [
+            "Chief Information Security Officers (CISOs)",
+            "Compliance Officers",
+            "Chief Executive Officers (CEOs)",
+            "Chief Technology Officers (CTOs)",
+            "Chief Financial Officers (CFOs)",
+            "IT Managers",
+            "Risk Officers",
+            "Stock Brokers",
+            "Asset Management Companies (AMCs)",
+            "Fintech Startups",
+            "WealthTech Platforms",
+            "Portfolio Managers",
+            "Alternative Investment Funds (AIFs)",
+            "Depositories",
+            "Clearing Corporations",
+            "Registrar and Transfer Agents (RTAs)",
+            "SEBI Registered Entities",
+            "NSE and BSE registered members"
+          ]
+        },
+        "areaServed": [
+          {"@type": "Country", "name": "India"},
+          {"@type": "City", "name": "Mumbai", "containedInPlace": {"@type": "State", "name": "Maharashtra"}},
+          {"@type": "City", "name": "Bengaluru", "containedInPlace": {"@type": "State", "name": "Karnataka"}},
+          {"@type": "City", "name": "Delhi", "containedInPlace": {"@type": "AdministrativeArea", "name": "Delhi NCR"}},
+          {"@type": "City", "name": "Gurugram"},
+          {"@type": "City", "name": "Noida"},
+          {"@type": "City", "name": "Hyderabad", "containedInPlace": {"@type": "State", "name": "Telangana"}},
+          {"@type": "City", "name": "Chennai", "containedInPlace": {"@type": "State", "name": "Tamil Nadu"}},
+          {"@type": "City", "name": "Pune", "containedInPlace": {"@type": "State", "name": "Maharashtra"}},
+          {"@type": "City", "name": "Ahmedabad", "containedInPlace": {"@type": "State", "name": "Gujarat"}},
+          {"@type": "City", "name": "Kolkata", "containedInPlace": {"@type": "State", "name": "West Bengal"}},
+          {"@type": "City", "name": "Chandigarh"},
+          {"@type": "City", "name": "Jaipur"},
+          {"@type": "City", "name": "Kochi"},
+          {"@type": "City", "name": "Surat"}
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://isecurion.com/sebi-cscrf-audit-cert-in-empanelled-firm.html#service",
+        "name": "SEBI CSCRF Cybersecurity Audit",
+        "alternateName": ["CSCRF Compliance Audit", "SEBI Cybersecurity Compliance", "CERT-In Empanelled SEBI Audit"],
+        "description": "CERT-In empanelled cybersecurity audit service for SEBI-regulated entities covering all five CSCRF pillars - Identify, Protect, Detect, Respond, Recover - including VAPT, gap assessment, risk register, remediation roadmap, and SEBI-ready audit report.",
+        "provider": {
+          "@type": "Organization",
+          "name": "ISECURION Technology & Consulting Pvt. Ltd.",
+          "url": "https://isecurion.com"
+        },
+        "serviceType": [
+          "SEBI CSCRF Audit",
+          "CERT-In Empanelled Cybersecurity Audit",
+          "Vulnerability Assessment and Penetration Testing (VAPT)",
+          "Gap Assessment",
+          "Compliance Consulting",
+          "Risk Assessment",
+          "Incident Response Planning",
+          "Business Continuity Review",
+          "Vendor Risk Assessment",
+          "Cloud Security Assessment"
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "SEBI-Regulated Entities, Stock Brokers, AMCs, Fintech Companies, Depositories, Portfolio Managers, AIFs, RTAs"
+        },
+        "areaServed": {"@type": "Country", "name": "India"},
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "serviceUrl": "https://isecurion.com/contact-us.html",
+          "servicePhone": "+918861201570",
+          "serviceEmail": "info@isecurion.com"
+        },
+        "termsOfService": "https://isecurion.com/privacy-policy.html",
+        "offers": {
+          "@type": "Offer",
+          "description": "Free initial SEBI CSCRF gap assessment consultation",
+          "price": "0",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com"},
+          {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://isecurion.com/insights.html"},
+          {"@type": "ListItem", "position": 3, "name": "SEBI CSCRF Audit – CERT-In Empanelled Firm Checklist", "item": "https://isecurion.com/sebi-cscrf-audit-cert-in-empanelled-firm.html"}
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://isecurion.com/#organization",
+        "name": "ISECURION Technology & Consulting Pvt. Ltd.",
+        "url": "https://isecurion.com",
+        "logo": "https://isecurion.com/images/isecurion1.png",
+        "description": "CERT-In empanelled information security audit organisation offering SEBI CSCRF audits, VAPT, ISO 27001, SOC 2, and compliance consulting services across India.",
+        "foundingLocation": {"@type": "Place", "name": "Bengaluru, Karnataka, India"},
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2nd Floor, #670, 6th Main Road, RBI Layout, Opposite Elita Promenade, J P Nagar 7th Phase",
+          "addressLocality": "Bengaluru",
+          "addressRegion": "Karnataka",
+          "postalCode": "560078",
+          "addressCountry": "IN"
+        },
+        "contactPoint": [
+          {"@type": "ContactPoint", "telephone": "+91-8861201570", "contactType": "customer service", "areaServed": "IN", "availableLanguage": "en"},
+          {"@type": "ContactPoint", "email": "info@isecurion.com", "contactType": "customer service"}
+        ],
+        "sameAs": ["https://wa.me/918861201570"],
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "CERT-In Empanelment",
+          "recognizedBy": {"@type": "Organization", "name": "CERT-In (Indian Computer Emergency Response Team)", "url": "https://cert-in.org.in"},
+          "description": "Formally empanelled by CERT-In / MeitY as an authorised Information Security Auditing Organisation"
+        },
+        "serviceArea": [
+          {"@type": "City", "name": "Mumbai"},
+          {"@type": "City", "name": "Bengaluru"},
+          {"@type": "City", "name": "Delhi NCR"},
+          {"@type": "City", "name": "Hyderabad"},
+          {"@type": "City", "name": "Chennai"},
+          {"@type": "City", "name": "Pune"},
+          {"@type": "City", "name": "Ahmedabad"},
+          {"@type": "City", "name": "Kolkata"},
+          {"@type": "Country", "name": "India"}
+        ],
+        "knowsAbout": [
+          "SEBI CSCRF", "CERT-In Empanelment", "VAPT", "ISO 27001", "SOC 2",
+          "RBI Cybersecurity Framework", "Capital Markets Cybersecurity",
+          "Fintech Compliance", "Penetration Testing", "Cloud Security"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "name": "SEBI CSCRF Audit & CERT-In Empanelled Firm – Frequently Asked Questions",
+    "mainEntity": [
+      {"@type":"Question","name":"What is the SEBI CSCRF and who does it apply to?","acceptedAnswer":{"@type":"Answer","text":"CSCRF (Cybersecurity and Cyber Resilience Framework) is SEBI's mandatory compliance framework applicable to all SEBI-registered entities including stock brokers, AMCs, depositories, portfolio managers, AIFs, RTAs, and fintech platforms. There are no exemptions based on size, age, or stage of business."}},
+      {"@type":"Question","name":"Why must the SEBI CSCRF audit be conducted by a CERT-In empanelled firm?","acceptedAnswer":{"@type":"Answer","text":"SEBI's circulars explicitly require that cybersecurity audit reports submitted for regulatory compliance be produced by CERT-In empanelled auditors. Reports from non-empanelled providers are not accepted for SEBI compliance submissions regardless of the provider's reputation or other credentials."}},
+      {"@type":"Question","name":"How often is the SEBI CSCRF audit required?","acceptedAnswer":{"@type":"Answer","text":"SEBI mandates an annual cybersecurity audit under CSCRF for all registered entities. Significant cyber incidents may trigger unscheduled audits. Begin planning at least 3-4 months before your compliance deadline."}},
+      {"@type":"Question","name":"Is VAPT mandatory under SEBI CSCRF?","acceptedAnswer":{"@type":"Answer","text":"Yes. Vulnerability Assessment and Penetration Testing (VAPT) is mandatory under SEBI CSCRF. It must cover network infrastructure, web applications, mobile applications, APIs, and trading system components. VAPT findings must be integrated into the overall CSCRF audit report."}},
+      {"@type":"Question","name":"What happens if a SEBI-regulated entity fails the CSCRF audit?","acceptedAnswer":{"@type":"Answer","text":"Failure can result in financial penalties, heightened supervisory scrutiny, operational restrictions, mandatory corrective action orders, and in serious cases, suspension of SEBI registration. SEBI has progressively increased enforcement activity around cybersecurity compliance."}},
+      {"@type":"Question","name":"How long does a SEBI CSCRF audit take from start to final report?","acceptedAnswer":{"@type":"Answer","text":"Typically 3-4 weeks for mid-sized entities such as registered stock brokers or AMCs. Large or complex entities may require 6-8 weeks. Allow an additional 3-6 weeks for remediation and re-validation before final submission."}},
+      {"@type":"Question","name":"Do vendors and third-party service providers fall within CSCRF audit scope?","acceptedAnswer":{"@type":"Answer","text":"Yes. Third-party and vendor risk management is an explicit requirement under the CSCRF Protect pillar. Cloud service providers, technology platform vendors, and data processing partners are commonly in scope."}},
+      {"@type":"Question","name":"What is the log retention requirement under SEBI CSCRF?","acceptedAnswer":{"@type":"Answer","text":"SEBI CSCRF requires a minimum of two years of log retention for all critical systems, stored in a tamper-proof centralised manner with access controls."}},
+      {"@type":"Question","name":"Are fintech startups and new SEBI-registered entities exempt from CSCRF?","acceptedAnswer":{"@type":"Answer","text":"No. All SEBI-registered entities including recently registered fintech startups, new-age brokers, and first-time AMC licensees must comply with CSCRF and undergo annual audits by CERT-In empanelled firms."}},
+      {"@type":"Question","name":"How can I verify that an audit firm is genuinely CERT-In empanelled?","acceptedAnswer":{"@type":"Answer","text":"Visit cert-in.org.in, search for the firm's legal registered name, confirm the empanelment number and validity period, and request a copy of the empanelment certificate. Beware of firms claiming to be 'affiliated with' an empanelled auditor - only direct empanelment is accepted."}},
+      {"@type":"Question","name":"Does CSCRF require Business Continuity and Disaster Recovery testing?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Recover pillar requires documented BCP and DRP with defined RTOs and RPOs for critical systems, plus evidence of annual drill execution with results reported to board."}},
+      {"@type":"Question","name":"Will the CSCRF audit disrupt our trading or operational systems?","acceptedAnswer":{"@type":"Answer","text":"No. ISECURION follows strictly controlled testing methodologies. Intrusive penetration testing is scheduled during approved maintenance windows or in staging environments to ensure zero disruption to trading or operational services."}},
+      {"@type":"Question","name":"What is the SEBI breach notification requirement under CSCRF?","acceptedAnswer":{"@type":"Answer","text":"SEBI requires regulated entities to notify SEBI of cybersecurity incidents within defined timelines. Entities must have a documented breach notification process, designated regulatory liaison contacts, and forensic evidence preservation procedures."}},
+      {"@type":"Question","name":"Can ISECURION help with both SEBI CSCRF and ISO 27001 or SOC 2 compliance simultaneously?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION specialises in cross-framework compliance mapping, addressing CSCRF, ISO 27001, SOC 2, and RBI Cybersecurity Framework requirements in a unified, efficient engagement. This significantly reduces duplication of effort and total cost of compliance."}},
+      {"@type":"Question","name":"How do I engage ISECURION for a SEBI CSCRF audit?","acceptedAnswer":{"@type":"Answer","text":"Complete the quote form on this page, visit isecurion.com/contact-us.html, or email info@isecurion.com. We arrange a no-obligation scoping discussion and provide a customised proposal within 48 hours."}}
+    ]
+  }
+]
