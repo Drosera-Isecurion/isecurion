@@ -209,7 +209,7 @@ export default function HeroSection() {
           </h1>
 
           <p
-            className="animate-hero-reveal max-w-[520px] text-base leading-[1.65] text-[#B4BCCB] sm:text-[17px]"
+            className="mt-3 animate-hero-reveal max-w-[520px] text-base leading-[1.75] text-[#B4BCCB] sm:text-[17px]"
             style={{ animationDelay: "450ms" }}
           >
             From applications and cloud infrastructure to people and security
@@ -218,7 +218,7 @@ export default function HeroSection() {
           </p>
 
           <div
-            className="animate-hero-reveal flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
+            className="mt-3 animate-hero-reveal flex w-full flex-col gap-5 sm:w-auto sm:flex-row"
             style={{ animationDelay: "650ms" }}
           >
             <Link
@@ -251,7 +251,7 @@ export default function HeroSection() {
           </div>
 
           <ul
-            className="animate-hero-reveal flex flex-wrap justify-center gap-2 xl:justify-start"
+            className="mt-4 animate-hero-reveal flex flex-wrap justify-center gap-2 xl:justify-start"
             style={{ animationDelay: "850ms" }}
           >
             {badges.map((badge) => (
