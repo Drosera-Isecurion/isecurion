@@ -17,6 +17,11 @@ import droseraphishing from "../../assets/insights/drosera-phishing-simulation-s
 import saudiarabia from "../../assets/insights/blog-vapt-compliance-saudi-arabia.jpg";
 import dpdpcomplicance from "../../assets/insights/blog-dpdp-compliance-updates-2026.jpg";
 import vcisousa from "../../assets/insights/blog-vciso-usa.jpg";
+import vapservicesindia from "../../assets/insights/vapt-services-india.jpg";
+import vaptcompaniesindia from "../../assets/insights/blog-vapt-companies-india-2025.jpg";
+import sebicscrf2025 from "../../assets/insights/blog-sebi-cscrf-compliance.jpg";
+import bestredteaminindia from "../../assets/insights/best-ai-red-teaming-services-india.jpg";
+import mauritiusdpo from "../../assets/insights/mauritius-dpo-compliance-guide.jpg";
 
 const insights = [
   // 1
@@ -146,7 +151,6 @@ const insights = [
       "A comprehensive guide for Saudi Arabia organizations on VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, OT/ICS security testing, red team assessment, and multi-framework compliance across the NCA Essential Cybersecurity Controls (ECC-2:2024), NCNICC-1:2025, the SAMA Cyber Security Framework and PDPL – delivered by ISECURION’s CERT-In empanelled team, serving Riyadh, Jeddah, Dammam, Khobar, Mecca, Medina, NEOM and the wider Kingdom.",
     url: "/cybersecurity-vapt-services-saudi-arabia",
   },
-
   {
     img: vcisousa,
     datePublished: "July 10, 2026",
@@ -156,6 +160,50 @@ const insights = [
       "A complete guide for US organizations on Virtual CISO (vCISO) services, VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers vCISO engagement models and deliverables, SEC cybersecurity disclosure rules, NYDFS 23 NYCRR Part 500, the FTC Safeguards Rule (GLBA), HIPAA, state privacy laws (CCPA/CPRA and beyond), CMMC 2.0, NIST CSF 2.0, SOC 2 and PCI DSS – delivered by ISECURION’s CERT-In empanelled team, serving fintech, healthcare, SaaS, defense contractors and private equity portfolio companies nationwide across New York, California, Texas, Florida, Massachusetts, Illinois and Washington.",
     url: "/vciso-cybersecurity-services-usa",
   },
+  {
+    img: bestredteaminindia,
+    datePublished: "August 27, 2026",
+    title:
+      "Best AI Red Teaming Services in India: A Global Guide for Enterprises",
+    description:
+      "LLM chatbots, autonomous AI agents, and deepfake fraud have created attack paths that traditional VAPT and red teaming were never built to test. This comprehensive guide covers AI-Augmented Red Teaming, supply chain attack simulation, prompt injection testing, deepfake vishing simulation, and how enterprises across India, USA, EU, UK, GCC, Singapore, and Australia can close the AI security gap.",
+    url: "/best-ai-red-teaming-services-india",
+  },
+  {
+    img: vaptcompaniesindia,
+    datePublished: "August 6, 2025",
+    title: "Top 10 VAPT & Penetration Testing Companies in India [2025]",
+    description:
+      "A curated list of India’s leading VAPT firms offering manual and automated pentesting, audit support, and compliance expertise.",
+    url: "/top-vapt-companies-india-2025",
+  },
+
+  {
+    img: sebicscrf2025,
+    datePublished: "March 10, 2026",
+    title:
+      "SEBI CSCRF Framework 2025 - Complete Compliance Guide for Stock Brokers, Depositories & AMCs",
+    description:
+      "Everything India's capital market entities need to know about SEBI's Cybersecurity and Cyber Resilience Framework (CSCRF). This comprehensive guide covers who must comply, the five framework pillars - Identify, Protect, Detect, Respond, Recover - the annual audit process, CSCRF vs ISO 27001 vs CERT-In comparison, common compliance gaps, and how to choose a CERT-In empanelled auditor. Essential reading for stock brokers, AMCs, depositories, RTAs, KRAs, portfolio managers, and all SEBI regulated entities across India.",
+    url: "/sebi-cscrf-framework-2025-compliance-guide",
+  },
+  {
+    img: vapservicesindia,
+    datePublished: "January 30, 2026",
+    title:
+      "CERT-IN Empanelled VAPT Company India: Comprehensive Penetration Testing Services",
+    description:
+      "Discover how CERT-IN empanelled VAPT services protect organizations across India. This comprehensive insight covers vulnerability assessment methodologies, penetration testing best practices, regulatory compliance (RBI, SEBI, PCI DSS), industry-specific security testing, and city-wise VAPT services from Bangalore to Mumbai, Chennai, Hyderabad, and beyond.",
+    url: "/vapt-services-india",
+  },
+  // {
+  //   img: mauritiusdpo,
+  //   datePublished: "August 4, 2026",
+  //   title: "Mauritius' New DPO Regulations Change the Rules by 1 January 2027",
+  //   description:
+  //     "Mauritius has turned the Data Protection Act 2017's single-clause DPO requirement into a detailed, enforceable framework - one with no small-business exemption and a hard deadline. This guide covers Data Protection Office registration, the DPO Regulations 2026's in-house designation requirement, 72-hour breach notification, cross-border transfer rules, and how VAPT and compliance audits fit into a DPA 2017-aligned security program.",
+  //   url: "/data-protection-dpo-compliance-mauritius",
+  // },
 ];
 const blogPost = [
   {
