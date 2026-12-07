@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { usa } from "../../../services/api/contact";
 import { toast } from "react-toastify";
+import Link from "next/link";
 
 interface ContactFormData {
   email: string;
@@ -1383,9 +1384,9 @@ function page() {
 
           <p className="mt-3 text-[13px] leading-6 text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[18px]">
             ISECURION built its{" "}
-            <span className="text-[#0F66EA] underline">
+            <Link href="/services/ai-augmented-red-team" className="text-[#0F66EA] underline">
               AI-Augmented Red Team
-            </span>{" "}
+            </Link>{" "}
             service line specifically to close the gap this guide has described
             - and we believe it's currently the most differentiated addition to
             our RTaaS portfolio, in part because so few CERT-In empanelled firms
@@ -1418,9 +1419,9 @@ function page() {
             tool access, or an ML training pipeline - anywhere in the world -
             the honest starting point is a scoping conversation, not a generic
             proposal. Read the full service scope on our{" "}
-            <span className="text-[#0F66EA] underline">
+            <Link href="/services/ai-augmented-red-team" className="text-[#0F66EA] underline">
               AI-Augmented Red Team
-            </span>{" "}
+            </Link>{" "}
             services page, or use the form above to talk through your specific
             AI footprint.
           </p>
@@ -1460,7 +1461,7 @@ function page() {
         paragraph="From LLM/agent red teaming to AI supply chain testing, deepfake vishing simulation, and AI-accelerated recon benchmarking - ISECURION's AI-Augmented Red Team helps you find the gaps before an attacker does, anywhere in the world."
         buttons={[
           {
-            href: "/company/contact",
+            href: "/services/ai-augmented-red-team",
             content: <>View AI-Augmented Red Team Services</>,
           },
         ]}
