@@ -120,6 +120,28 @@ svg[style*="--icon-stroke"] {
     }
 }
 
+/* Home hero: floating layer stack */
+@keyframes hero-bob {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.hero-bob {
+    animation: hero-bob 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-bob {
+        animation: none;
+    }
+}
+
 @keyframes tcar03-scroll {
     from {
         transform: translateX(0);
