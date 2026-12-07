@@ -1,6 +1,5 @@
 "use client";
 import { Icon } from "@iconify/react";
-import herobackground from "../assets/home/heroBg.svg";
 import tokenvault from "../assets/home/client/tokenvault.png";
 import bookmyshow from "../assets/home/client/bookmyshow.png";
 import indegene from "../assets/home/client/indegene.png";
@@ -67,6 +66,7 @@ import healthcare from "../assets/home/health-care.png";
 import manufacturing from "../assets/home/manufacturingRight.png";
 import rightCircle from "../assets/home/rightCircle.png";
 import HomeCTA from "../components/home/HomeCTA";
+import HeroSection from "../components/home/HeroSection";
 import crestbackground from "../assets/home/certificationBackground.png";
 import crestcertificate from "../assets/home/auditorcertifications/crestcertificate.png";
 import { title } from "node:process";
@@ -590,77 +590,63 @@ export default function Home() {
   const [activeMarker, setActiveMarker] = useState<number | null>(null);
   return (
     <div className="w-full bg-[#060D1B]">
-      <section
-        className="flex w-full items-center bg-cover bg-center bg-no-repeat py-12 sm:py-14 lg:py-16 xl:min-h-[70vh] 2xl:min-h-[80vh]"
-        style={{ backgroundImage: `url(${herobackground.src})` }}
-      >
-        <div className="max-w-7xl w-full mx-auto px-6 sm:px-10">
-          <div className="space-y-5 text-center lg:text-left">
-            <p
-              className="text-sm sm:text-base font-semibold text-[#0F66EA] sectionheading animate-hero-reveal uppercase"
-              style={{ animationDelay: "150ms" }}
-            >
-              Build for Trust. Designed for Cyber Resilience.
-            </p>
-
-            <WordReveal
-              text="CREST Member & CERT-In Empanelled Cybersecurity Firm - ISECURION"
-              className="mx-auto max-w-[840px] bg-linear-to-r from-[#E5ECF7] via-[#8FB1F4] to-[#86D7E2] bg-clip-text font-bold text-transparent lg:mx-0"
-            ></WordReveal>
-
-            <p
-              className="mx-auto max-w-2xl text-sm sm:text-base lg:mx-0 lg:text-[17px] font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#ACAFEE] animate-hero-reveal"
-              style={{ animationDelay: "650ms" }}
-            >
-              ISECURION is a CERT-In empanelled, ISO 27001:2022 certified cybersecurity 
-              solutions provider and a CREST Member accredited for Penetration Testing. 
-              We leverage Agentic AI for autonomous security testing, intelligent attack-path 
-              discovery, and advanced threat simulation. Our expertise spans comprehensive 
-              security assessments, Vulnerability Assessment and Penetration Testing (VAPT), 
-              vulnerability research, and offensive security, helping organizations 
-              identify and mitigate evolving cyber threats.
-            </p>
-          </div>
-
-          {/* Buttons */}
-          <div className="mx-auto mt-5 flex w-full max-w-[360px] flex-col gap-3 py-4 sm:mx-0 sm:max-w-none sm:flex-row sm:justify-center lg:justify-start ">
-            {/* <Link
-              href="/company/contact"
-              className="animate-hero-reveal flex cursor-pointer items-center justify-center gap-3 rounded-[10px] border-2 border-[#3263B1] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] px-5 py-3 text-base font-medium text-white transition-all duration-200 hover:brightness-110"
-              style={{ animationDelay: "1200ms" }}
-            >
-              Schedule a Consultation
-              <Icon icon="mdi:arrow-right" width={20} />
-            </Link> */}
-            <div
-              className="animate-hero-reveal"
-              style={{ animationDelay: "1200ms" }}
-            >
-              <Link
-                href="/company/contact"
-                className="flex items-center justify-center gap-3 rounded-[10px] border-2 border-[#3263B1] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] px-5 py-3 text-base font-medium text-white transition-all duration-200 hover:brightness-120"
-              >
-                Schedule a Consultation
-                <Icon icon="mdi:arrow-right" width={20} />
-              </Link>
+      <HeroSection />
+      {/* TRUSTED BY LEADING ORGANIZATIONS */}
+      <div className="bg-[#060D1B]">
+        <div className="mx-auto max-w-7xl  py-14">
+          {/* Heading */}
+          <Animation>
+            <div className="px-6 sm:px-10 ">
+              <WordReveal
+                text="TRUSTED BY LEADING ORGANIZATIONS"
+                className="text-center text-[20px] font-medium leading-[27px] tracking-[1.3px] text-[#7E93B4] animate-hero-reveal"
+              ></WordReveal>
+            </div>
+          </Animation>
+        </div>
+        {/*logos */}
+        <div className="pb-10 overflow-hidden">
+          <div
+            className="flex w-max animate-tcar03-scroll"
+            style={{ animationDuration: `${trustedCompanies.length * 3}s` }}
+          >
+            {/* First set */}
+            <div className="flex shrink-0 items-center gap-16 pr-16">
+              {trustedCompanies.map((company, index) => (
+                <div
+                  key={index}
+                  className="flex h-12 w-35 shrink-0 items-center justify-center"
+                >
+                  <img
+                    src={company.src}
+                    alt={company.alt}
+                    className={`${company.className} object-contain brightness-0 invert opacity-80 transition-all duration-500 hover:brightness-100 hover:invert-0 hover:opacity-100`}
+                  />
+                </div>
+              ))}
             </div>
 
-            <button
-              type="button"
-              onClick={() =>
-                document
-                  .getElementById("services")
-                  ?.scrollIntoView({ behavior: "smooth", block: "start" })
-              }
-              className="animate-hero-reveal flex cursor-pointer items-center justify-center gap-3 rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white shadow-[0_6px_20px_rgba(45,100,180,0.25)] transition-all duration-200 hover:brightness-110"
-              style={{ animationDelay: "1800ms" }}
+            {/* Duplicate set */}
+            <div
+              className="flex shrink-0 items-center gap-16 pr-16"
+              aria-hidden="true"
             >
-              Explore services ›
-            </button>
+              {trustedCompanies.map((company, index) => (
+                <div
+                  key={`duplicate-${index}`}
+                  className="flex h-12 w-35 shrink-0 items-center justify-center"
+                >
+                  <img
+                    src={company.src}
+                    alt=""
+                    className={`${company.className} object-contain brightness-0 invert opacity-80 transition-all duration-500 hover:brightness-100 hover:invert-0 hover:opacity-100`}
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </section>
-
+      </div>
       {/* STATS SECTION */}
       <section className="w-full bg-[#01060E] shadow-[0_0_45px_rgba(15,102,234,0.20)]">
         <div className="max-w-7xl mx-auto">
@@ -755,62 +741,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TRUSTED BY LEADING ORGANIZATIONS */}
-      <div className="bg-[#060D1B]">
-        <div className="mx-auto max-w-7xl  py-14">
-          {/* Heading */}
-          <Animation>
-            <div className="px-6 sm:px-10 ">
-              <WordReveal
-                text="TRUSTED BY LEADING ORGANIZATIONS"
-                className="text-center text-[20px] font-medium leading-[27px] tracking-[1.3px] text-[#7E93B4] animate-hero-reveal"
-              ></WordReveal>
-            </div>
-          </Animation>
-        </div>
-        {/*logos */}
-        <div className="pb-10 overflow-hidden">
-          <div
-            className="flex w-max animate-tcar03-scroll"
-            style={{ animationDuration: `${trustedCompanies.length * 3}s` }}
-          >
-            {/* First set */}
-            <div className="flex shrink-0 items-center gap-16 pr-16">
-              {trustedCompanies.map((company, index) => (
-                <div
-                  key={index}
-                  className="flex h-12 w-35 shrink-0 items-center justify-center"
-                >
-                  <img
-                    src={company.src}
-                    alt={company.alt}
-                    className={`${company.className} object-contain brightness-0 invert opacity-80 transition-all duration-500 hover:brightness-100 hover:invert-0 hover:opacity-100`}
-                  />
-                </div>
-              ))}
-            </div>
 
-            {/* Duplicate set */}
-            <div
-              className="flex shrink-0 items-center gap-16 pr-16"
-              aria-hidden="true"
-            >
-              {trustedCompanies.map((company, index) => (
-                <div
-                  key={`duplicate-${index}`}
-                  className="flex h-12 w-35 shrink-0 items-center justify-center"
-                >
-                  <img
-                    src={company.src}
-                    alt=""
-                    className={`${company.className} object-contain brightness-0 invert opacity-80 transition-all duration-500 hover:brightness-100 hover:invert-0 hover:opacity-100`}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
 
       {/* WHY ORGANIZATIONS CHOOSE ISECURION */}
       <div className="bg-[#070D1A]  overflow-hidden">
@@ -1404,9 +1335,8 @@ export default function Home() {
                 <AnimatedCard
                   key={index}
                   delay={index * 0.1}
-                  className={`mx-auto px-14 text-center ${
-                    index !== 4 ? "lg:border-r lg:border-[#888888]" : ""
-                  }`}
+                  className={`mx-auto px-14 text-center ${index !== 4 ? "lg:border-r lg:border-[#888888]" : ""
+                    }`}
                 >
                   <h3 className="text-[16px] font-normal text-white sm:text-3xl">
                     {item.value}
@@ -1511,11 +1441,10 @@ export default function Home() {
                   className="relative grid place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                 >
                   <span
-                    className={`block rounded-full ${
-                      marker.type === "blue"
+                    className={`block rounded-full ${marker.type === "blue"
                         ? "h-3.5 w-3.5 bg-[#2563EB] shadow-[0_0_12px_5px_#2563EB80]"
                         : "h-2.5 w-2.5 bg-[#EF5350] shadow-[0_0_8px_3px_#EF535080]"
-                    }`}
+                      }`}
                   />
                 </button>
 
@@ -1526,11 +1455,10 @@ export default function Home() {
 
                 {/* Mobile + Tablet: Tap tooltip */}
                 <div
-                  className={`pointer-events-none absolute bottom-full left-1/2 z-30 mb-3 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-[#121828] px-3 py-2 text-xs font-medium text-white shadow-xl transition-all duration-200 lg:hidden ${
-                    activeMarker === marker.id
+                  className={`pointer-events-none absolute bottom-full left-1/2 z-30 mb-3 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-[#121828] px-3 py-2 text-xs font-medium text-white shadow-xl transition-all duration-200 lg:hidden ${activeMarker === marker.id
                       ? "visible translate-y-0 opacity-100"
                       : "invisible translate-y-1 opacity-0"
-                  }`}
+                    }`}
                 >
                   {marker.country}
                 </div>
