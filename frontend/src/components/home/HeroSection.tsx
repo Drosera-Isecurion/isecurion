@@ -155,13 +155,36 @@ export default function HeroSection() {
 
   return (
     <section className="relative isolate w-full overflow-hidden bg-[#070B16] text-white">
-      {/* Soft glow behind the stack */}
+      {/* Rotating radial lines, centred behind the stack */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
+        className="hero-radar pointer-events-none absolute left-1/2 top-[72%] -z-10 h-[2600px] w-[2600px] rounded-full xl:left-[62%] xl:top-1/2"
+        style={{
+          marginLeft: -1300,
+          marginTop: -1300,
+          background:
+            "repeating-conic-gradient(from 0deg, rgba(34,211,238,0.20) 0deg 0.18deg, transparent 0.18deg 0.9deg, rgba(148,180,255,0.11) 0.9deg 1.0deg, transparent 1.0deg 2.1deg)",
+          WebkitMaskImage:
+            "radial-gradient(circle, transparent 0, transparent 200px, #000 440px, rgba(0,0,0,0.55) 900px, transparent 1300px)",
+          maskImage:
+            "radial-gradient(circle, transparent 0, transparent 200px, #000 440px, rgba(0,0,0,0.55) 900px, transparent 1300px)",
+        }}
+      />
+      {/* Readability scrims + soft glow: left-to-right on desktop, top-to-bottom below xl */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 hidden xl:block"
         style={{
           background:
-            "radial-gradient(ellipse 30% 45% at 60% 50%, rgba(34,211,238,0.08), transparent 70%)",
+            "radial-gradient(ellipse 30% 45% at 62% 50%, rgba(34,211,238,0.08), transparent 70%), linear-gradient(90deg, #070B16 0%, rgba(7,11,22,0.85) 30%, rgba(7,11,22,0.1) 50%, rgba(7,11,22,0.1) 85%, rgba(7,11,22,0.6) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 xl:hidden"
+        style={{
+          background:
+            "radial-gradient(ellipse 60% 35% at 50% 72%, rgba(34,211,238,0.08), transparent 70%), linear-gradient(180deg, #070B16 0%, rgba(7,11,22,0.88) 30%, rgba(7,11,22,0.15) 55%, rgba(7,11,22,0.6) 100%)",
         }}
       />
 

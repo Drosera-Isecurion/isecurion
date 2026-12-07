@@ -120,7 +120,17 @@ svg[style*="--icon-stroke"] {
     }
 }
 
-/* Home hero: floating layer stack */
+/* Home hero: rotating radial lines + floating layer stack */
+@keyframes hero-radar-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.hero-radar {
+    animation: hero-radar-spin 240s linear infinite;
+}
+
 @keyframes hero-bob {
     0%,
     100% {
@@ -137,6 +147,7 @@ svg[style*="--icon-stroke"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .hero-radar,
     .hero-bob {
         animation: none;
     }
