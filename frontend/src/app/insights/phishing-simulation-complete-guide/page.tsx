@@ -832,7 +832,7 @@ function Page() {
           >
             <h2 className="text-[20px] sm:text-[22px] font-semibold text-white ">
               Test Your Team Before Attackers Do
-            </h3>
+            </h2>
             <p className="mt-2 text-[12px] leading-5 text-[#BCC4D1] sm:text-[14px] 2xl:text-[16px]">
               Talk to ISECURION about tailored phishing simulations &amp;
               security awareness.
