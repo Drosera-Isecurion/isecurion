@@ -150,7 +150,7 @@ function page() {
           />
           <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-9 sm:px-6 sm:py-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:px-8 lg:py-14">
             <div className="col-span-full">
-              <InsightBreadcrumb currentPage="Penetration Testing Services in Singapore" />
+              <InsightBreadcrumb currentPage="Drosera: Phishing Simulation & Security Awareness Training Content" />
             </div>
             <div className="flex flex-col">
               <h1>

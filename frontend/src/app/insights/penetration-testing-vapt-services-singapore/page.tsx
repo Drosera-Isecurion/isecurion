@@ -307,7 +307,7 @@ const engagementPhases = [
 const faqs = [
   {
     question:
-      "IWhy does CREST accreditation matter when I buy penetration testing in Singapore?",
+      "Why does CREST accreditation matter when I buy penetration testing in Singapore?",
     answer:
       "CREST independently assesses a company's testing methodology, data handling and tester competence, so you are not relying on a sales claim. Singapore's official buyer guidance encourages organisations to consider whether a provider is CREST accredited. ISECURION is a CREST-accredited company for penetration testing. Always check the accredited scope with CREST and ask any provider for its Singapore licensing position.",
   },
