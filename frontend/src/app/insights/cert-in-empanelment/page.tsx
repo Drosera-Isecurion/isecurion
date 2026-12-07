@@ -944,12 +944,12 @@ function Page() {
             stakeholder trust with a government-recognised cybersecurity
             partner.
           </p>
-          <a
-            href="#quote-form"
+          <Link
+            href="/company/contact"
             className="mt-8 rounded-[6px] bg-white px-7 py-3 text-[14px] font-medium text-[#1C2A4A] transition hover:bg-[#E6EEFF] sm:text-[16px]"
           >
             Request Your CERT-In Audit Quote →
-          </a>
+          </Link>
         </div>
       </section>
     </main>

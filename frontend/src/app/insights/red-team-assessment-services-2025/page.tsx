@@ -482,12 +482,12 @@ function Page() {
                 measuring, and getting ROI from enterprise Red Team Assessment
                 services.
               </p>
-              <a
-                href="#quote-form"
+              <Link
+                href="/company/contact"
                 className="mt-10 inline-block rounded-[6px] bg-white px-5 py-3 text-[14px] font-medium text-[#1C2A4A] transition hover:bg-[#E6EEFF] sm:text-[16px]"
               >
                 Book a Red Team Assessment →
-              </a>
+              </Link>
             </div>
 
             <div
@@ -935,7 +935,7 @@ function Page() {
       />
 
       {/* CTA */}
-      <section className="rounded-t-[40px] bg-[#111827]">
+      <section className="rounded-t-[40px] bg-[black]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <h2 className="max-w-[860px] text-[24px] font-semibold leading-[1.35] text-white sm:text-[42px]">
             Ready to run a Red Team assessment for your organization?
@@ -944,12 +944,12 @@ function Page() {
             Contact ISECURION to scope a Red Team assessment tailored to your
             risk profile, industry, and compliance needs.
           </p>
-          <a
-            href="#quote-form"
+          <Link
+            href="/company/contact"
             className="mt-10 inline-block rounded-md border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] px-5 py-3 text-[14px] font-medium text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition hover:brightness-110 sm:text-[16px]"
           >
             Request a Red Team Assessment →
-          </a>
+          </Link>
         </div>
       </section>
     </main>

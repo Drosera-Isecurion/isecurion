@@ -1158,7 +1158,7 @@ function Page() {
                 </ul>
               )}
               {item.redFlag && (
-                <p className="mt-6 text-[13px] leading-[1.75] text-[#E24B4A] sm:text-[18px]">
+                <p className="mt-6 text-[13px] leading-[1.75] text-[#DC3545] sm:text-[18px]">
                   <Icon
                     icon="mdi:alert"
                     aria-hidden="true"
@@ -1363,7 +1363,7 @@ function Page() {
       />
 
       {/* CTA */}
-      <section className="rounded-t-[40px] bg-[#111827]">
+      <section className="rounded-t-[40px] bg-[black]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <h2 className="max-w-[960px] text-[24px] font-semibold leading-[1.35] text-white sm:text-[42px]">
             Plan Your SEBI CSCRF Audit with ISECURION - India&apos;s Trusted
@@ -1375,12 +1375,12 @@ function Page() {
             assessment. SEBI-ready deliverables. Proposal in 48 hours.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <a
-              href="#quote-form"
+            <Link
+              href="/company/contact"
               className="rounded-md border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] px-7 py-3.5 text-center text-[14px] font-medium text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition hover:brightness-110 sm:text-[16px]"
             >
               Get Free CSCRF Gap Assessment
-            </a>
+            </Link>
             <Link
               href="/company/contact"
               className="rounded-md border border-[#3A4152] px-5 py-3.5 text-center text-[14px] font-medium text-white transition hover:bg-white/5 sm:text-[16px]"
