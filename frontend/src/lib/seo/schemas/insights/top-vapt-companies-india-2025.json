@@ -1,0 +1,26 @@
+[
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Top 10 VAPT & Penetration Testing Companies in India [2025]",
+  "image": "https://isecurion.com/assets/images/vulnytics-banner.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "ISECURION"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ISECURION",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://isecurion.com/assets/images/logo.png"
+    }
+  },
+  "datePublished": "2025-08-06",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://isecurion.com/insights/top-vapt-companies-india-2025"
+  },
+  "description": "Explore the top 10 VAPT and penetration testing companies in India for 2025. From manual pentesting to compliance support including ISO, SOC 2, RBI, and GDPR audits."
+}  
+]
