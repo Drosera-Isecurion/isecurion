@@ -29,6 +29,9 @@ import {
   saudiVaptServices,
   vcisoServices,
   phishingSimulationGuide,
+  droseraphishing,
+  bestAiRedTeamingServices,
+  dataProtectionDpoComplianceMauritius,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -197,4 +200,20 @@ export const phishingSimulationGuideEndpoint: Endpoint = {
   path: '/phishingsimulation',
   method: 'post',
   handler: phishingSimulationGuide,
+}
+export const droseraPhishingEndpoint: Endpoint = {
+  path: '/drosera-phishing',
+  method: 'post',
+  handler: droseraphishing,
+}
+
+export const bestRedteamingEndpoint: Endpoint = {
+  path: '/best-ai-red-teaming',
+  method: 'post',
+  handler: bestAiRedTeamingServices,
+}
+export const dataProtectionDpoComplianceMauritiusEndpoint: Endpoint = {
+  path: '/data-protection-dpo-compliance',
+  method: 'post',
+  handler: dataProtectionDpoComplianceMauritius,
 }

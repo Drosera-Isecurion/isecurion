@@ -830,7 +830,7 @@ function Page() {
             id="quote-form"
             className="h-fit min-w-0 scroll-mt-24 rounded-2xl border border-white/5 bg-[#1F2022] p-3.5 shadow-[0_20px_55px_rgba(0,0,0,0.38)] sm:p-6"
           >
-            <h2 className="text-[20px] sm:text-[22px] font-semibold text-white ">
+            <h3 className="text-base sm:text-lg  font-semibold text-white ">
               Test Your Team Before Attackers Do
             </h2>
             <p className="mt-2 text-[12px] leading-5 text-[#BCC4D1] sm:text-[14px] 2xl:text-[16px]">

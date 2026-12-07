@@ -1408,7 +1408,7 @@ function Page() {
                   <input
                     id="kw-phone"
                     type="tel"
-                    placeholder="+965..."
+                    placeholder="+91..."
                     autoComplete="tel"
                     {...register("phonenumber", {
                       required: "Phone number is required",
@@ -1439,7 +1439,7 @@ function Page() {
                       })}
                       className={`${fieldClassName} appearance-none pr-10 ${errors.need ? "border-[#EF5555]" : ""}`}
                     >
-                      <option value="">Primary Need *</option>
+                      <option value="">Select Need </option>
                       {needOptions.map((o) => (
                         <option key={o} value={o}>
                           {o}
@@ -1473,7 +1473,7 @@ function Page() {
                       })}
                       className={`${fieldClassName} appearance-none pr-10 ${errors.location ? "border-[#EF5555]" : ""}`}
                     >
-                      <option value="">Location *</option>
+                      <option value="">Select location</option>
                       {locationOptions.map((o) => (
                         <option key={o} value={o}>
                           {o}

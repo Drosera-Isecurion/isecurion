@@ -5,7 +5,7 @@ import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import InsightCTA from "../../../components/ui/InsightCTA";
 import { useForm } from "react-hook-form";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
-import { usa } from "../../../services/api/contact";
+import { droseraphishing, usa } from "../../../services/api/contact";
 import { toast } from "react-toastify";
 
 interface ContactFormData {
@@ -14,6 +14,7 @@ interface ContactFormData {
   need: string;
   country?: string;
   turnstileToken: string;
+  consent: boolean;
 }
 
 const reasons = [
@@ -122,7 +123,7 @@ function page() {
   const submit = async (data: ContactFormData) => {
     setLoading(true);
     try {
-      const response = await usa({ ...data, turnstileToken });
+      const response = await droseraphishing({ ...data, turnstileToken });
       if (response.status === 200) {
         toast.success(response.message);
         reset();
@@ -207,6 +208,7 @@ function page() {
 
               <form className="mt-8 space-y-3" onSubmit={handleSubmit(submit)}>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  {/* Work Email */}
                   <div>
                     <label
                       htmlFor="work-email"
@@ -239,23 +241,42 @@ function page() {
                     )}
                   </div>
 
+                  {/* Company Name */}
                   <div>
                     <label
                       htmlFor="company-name"
                       className="mb-1.5 block font-medium text-[12px] text-[#FEFEFE] sm:text-[13px] 2xl:text-[15px]"
                     >
-                      Company Name
+                      Company Name <span className="text-[#EF5555]">*</span>
                     </label>
                     <input
                       id="company-name"
                       type="text"
                       placeholder="Company name"
                       autoComplete="organization"
-                      {...register("companyname")}
-                      className={fieldClassName}
+                      {...register("companyname", {
+                        required: "Company name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
+                        validate: (value) =>
+                          value.trim() !== "" || "Company name is required",
+                      })}
+                      className={`${fieldClassName} ${
+                        errors.companyname
+                          ? "border border-[#EF5555] focus:border-[#EF5555]"
+                          : ""
+                      }`}
                     />
+                    {errors.companyname && (
+                      <p className="mt-1 text-[11px] text-[#EF5555]">
+                        {errors.companyname.message}
+                      </p>
+                    )}
                   </div>
 
+                  {/* What are you looking for? */}
                   <div>
                     <label
                       htmlFor="need"
@@ -276,9 +297,7 @@ function page() {
                           required: "Please select what you're looking for",
                         })}
                       >
-                        <option value="" disabled>
-                          What are you looking for?
-                        </option>
+                        <option value="">What are you looking for?</option>
                         <option value="phishing-simulation-program">
                           Phishing Simulation Program
                         </option>
@@ -309,22 +328,27 @@ function page() {
                     )}
                   </div>
 
+                  {/* Country */}
                   <div>
                     <label
                       htmlFor="country"
                       className="mb-1.5 block font-medium text-[12px] text-[#FEFEFE] sm:text-[13px] 2xl:text-[15px]"
                     >
-                      Country / region
+                      Country / region <span className="text-[#EF5555]">*</span>
                     </label>
                     <div className="relative">
                       <select
                         id="country"
-                        className={`${fieldClassName} appearance-none pr-10`}
-                        {...register("country")}
+                        className={`${fieldClassName} appearance-none pr-10 ${
+                          errors.country
+                            ? "border border-[#EF5555] focus:border-[#EF5555]"
+                            : ""
+                        }`}
+                        {...register("country", {
+                          required: "Please select your country / region",
+                        })}
                       >
-                        <option value="" disabled>
-                          Select your country / region
-                        </option>
+                        <option value="">Select your country / region</option>
                         <option value="india">India</option>
                         <option value="uae-gcc">UAE / GCC</option>
                         <option value="usa">USA</option>
@@ -341,9 +365,15 @@ function page() {
                         className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#E1E4EA]"
                       />
                     </div>
+                    {errors.country && (
+                      <p className="mt-1 text-[11px] text-[#EF5555]">
+                        {errors.country.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
+                {/* Turnstile */}
                 <div className="mt-7">
                   <div className="flex items-center gap-3">
                     <Turnstile
@@ -356,11 +386,15 @@ function page() {
                   </div>
                 </div>
 
+                {/* Consent */}
                 <div className="flex items-start gap-2 pt-2">
                   <input
-                    id="consent"
+                    id="kw-consent"
                     type="checkbox"
-                    required
+                    {...register("consent", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
                     className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#4D78C4]"
                   />
                   <label
@@ -373,7 +407,13 @@ function page() {
                     submitted above to provide the requested content.
                   </label>
                 </div>
+                {errors.consent && (
+                  <p className="mt-1 text-[11px] text-[#EF5555]">
+                    {errors.consent.message}
+                  </p>
+                )}
 
+                {/* Submit */}
                 <button
                   type="submit"
                   disabled={loading}

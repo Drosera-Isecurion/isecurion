@@ -5,16 +5,18 @@ import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import InsightCTA from "../../../components/ui/InsightCTA";
 import { useForm } from "react-hook-form";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
-import { usa } from "../../../services/api/contact";
+import { bestAiRedTeamingServices } from "../../../services/api/contact";
 import { toast } from "react-toastify";
 import Link from "next/link";
 
 interface ContactFormData {
   email: string;
   companyname: string;
+  phoneNumber: string;
   need: string;
   region?: string;
   turnstileToken: string;
+  conset: boolean;
 }
 
 const reasons = [
@@ -509,7 +511,10 @@ function page() {
   const submit = async (data: ContactFormData) => {
     setLoading(true);
     try {
-      const response = await usa({ ...data, turnstileToken });
+      const response = await bestAiRedTeamingServices({
+        ...data,
+        turnstileToken,
+      });
       if (response.status === 200) {
         toast.success(response.message);
         reset();
@@ -585,6 +590,7 @@ function page() {
 
               <form className="mt-8 space-y-3" onSubmit={handleSubmit(submit)}>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  {/* Work Email */}
                   <div>
                     <label
                       htmlFor="work-email"
@@ -617,23 +623,42 @@ function page() {
                     )}
                   </div>
 
+                  {/* Company Name */}
                   <div>
                     <label
                       htmlFor="company-name"
                       className="mb-1.5 block font-medium text-[12px] text-[#FEFEFE] sm:text-[13px] 2xl:text-[15px]"
                     >
-                      Company Name
+                      Company Name <span className="text-[#EF5555]">*</span>
                     </label>
                     <input
                       id="company-name"
                       type="text"
                       placeholder="Company name"
                       autoComplete="organization"
-                      {...register("companyname")}
-                      className={fieldClassName}
+                      {...register("companyname", {
+                        required: "Company name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
+                        validate: (value) =>
+                          value.trim() !== "" || "Company name is required",
+                      })}
+                      className={`${fieldClassName} ${
+                        errors.companyname
+                          ? "border border-[#EF5555] focus:border-[#EF5555]"
+                          : ""
+                      }`}
                     />
+                    {errors.companyname && (
+                      <p className="mt-1 text-[11px] text-[#EF5555]">
+                        {errors.companyname.message}
+                      </p>
+                    )}
                   </div>
 
+                  {/* Phone */}
                   <div>
                     <label
                       htmlFor="phone"
@@ -641,9 +666,35 @@ function page() {
                     >
                       Phone / WhatsApp <span className="text-[#EF5555]">*</span>
                     </label>
-                    <input id="phone" type="tel" className={fieldClassName} />
+                    <input
+                      id="phone"
+                      placeholder="+91..."
+                      type="tel"
+                      {...register("phoneNumber", {
+                        required: "Phone number is required",
+                        pattern: {
+                          value: /^[0-9]+$/,
+                          message: "Only numbers are allowed",
+                        },
+                        minLength: {
+                          value: 7,
+                          message: "Enter a valid phone number",
+                        },
+                      })}
+                      className={`${fieldClassName} ${
+                        errors.phoneNumber
+                          ? "border border-[#EF5555] focus:border-[#EF5555]"
+                          : ""
+                      }`}
+                    />
+                    {errors.phoneNumber && (
+                      <p className="mt-1 text-[11px] text-[#EF5555]">
+                        {errors.phoneNumber.message}
+                      </p>
+                    )}
                   </div>
 
+                  {/* Primary AI Footprint */}
                   <div>
                     <label
                       htmlFor="need"
@@ -664,9 +715,7 @@ function page() {
                           required: "Please select Primary AI Footprint",
                         })}
                       >
-                        <option value="" disabled>
-                          Primary AI Footprint
-                        </option>
+                        <option value="">Primary AI Footprint</option>
                         <option value="LLM-Powered Chatbot / Copilot">
                           LLM-Powered Chatbot / Copilot
                         </option>
@@ -700,6 +749,7 @@ function page() {
                     )}
                   </div>
 
+                  {/* Region */}
                   <div className="col-span-full">
                     <label
                       htmlFor="region"
@@ -710,12 +760,16 @@ function page() {
                     <div className="relative">
                       <select
                         id="region"
-                        className={`${fieldClassName} appearance-none pr-10`}
-                        {...register("region")}
+                        className={`${fieldClassName} appearance-none pr-10 ${
+                          errors.region
+                            ? "border border-[#EF5555] focus:border-[#EF5555]"
+                            : ""
+                        }`}
+                        {...register("region", {
+                          required: "Please select your region",
+                        })}
                       >
-                        <option value="" disabled>
-                          Region
-                        </option>
+                        <option value="">Region</option>
                         <option value="India">India</option>
                         <option value="United States">United States</option>
                         <option value="United Kingdom">United Kingdom</option>
@@ -734,9 +788,15 @@ function page() {
                         className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#E1E4EA]"
                       />
                     </div>
+                    {errors.region && (
+                      <p className="mt-1 text-[11px] text-[#EF5555]">
+                        {errors.region.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
+                {/* Turnstile */}
                 <div className="mt-7">
                   <div className="flex items-center gap-3">
                     <Turnstile
@@ -749,24 +809,39 @@ function page() {
                   </div>
                 </div>
 
+                {/* Consent */}
                 <div className="flex items-start gap-2 pt-2">
                   <input
                     id="consent"
                     type="checkbox"
-                    required
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#4D78C4]"
+                    {...register("conset", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
+                    className={`mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#4D78C4] ${
+                      errors.conset ? "outline outline-1 outline-[#EF5555]" : ""
+                    }`}
                   />
-                  <label
-                    htmlFor="consent"
-                    className="text-[10px] leading-[1.6] text-[#AEB7C7] sm:text-[11px] 2xl:text-[12px]"
-                  >
-                    By clicking submit below, you agree to our Terms of Use and
-                    Privacy Policy. You consent to ISECURION Technology &
-                    Consulting Pvt. Ltd. storing and processing the information
-                    submitted above to provide the requested content.
-                  </label>
+                  <div>
+                    <label
+                      htmlFor="consent"
+                      className="text-[10px] leading-[1.6] text-[#AEB7C7] sm:text-[11px] 2xl:text-[12px]"
+                    >
+                      By clicking submit below, you agree to our Terms of Use
+                      and Privacy Policy. You consent to ISECURION Technology &
+                      Consulting Pvt. Ltd. storing and processing the
+                      information submitted above to provide the requested
+                      content.
+                    </label>
+                    {errors.conset && (
+                      <p className="mt-1 text-[11px] text-[#EF5555]">
+                        {errors.conset.message}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
+                {/* Submit */}
                 <button
                   type="submit"
                   disabled={loading}
