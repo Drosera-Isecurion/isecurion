@@ -8,15 +8,16 @@ import { toast } from "react-toastify";
 import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import FAQSection from "../../../components/sections/FAQSection";
 // Same submission handler the SEBI CSCRF service page uses.
-import { irda as submitCscrfQuote } from "../../../services/api/contact";
+import { submitCscrfQuote } from "../../../services/api/contact";
 
 interface QuoteFormData {
   email: string;
-  companyName: string;
+  companyname: string;
   phone: string;
   entitytype: string;
   city: string;
   consent: boolean;
+  turnstileToken: string;
 }
 
 const entityOptions = [
@@ -58,7 +59,11 @@ const stats = [
   ["100%", "SEBI Report Acceptance Rate", "text-[#1F6BFF]"],
   ["CERT-In", "Formally Empanelled by CERT-In / MeitY", "text-[#C8912A]"],
   ["48 hrs", "Proposal Turnaround Time", "text-[#3B9E6A]"],
-  ["All India", "Mumbai · Bengaluru · Delhi · Hyderabad & More", "text-[#E24B4A]"],
+  [
+    "All India",
+    "Mumbai · Bengaluru · Delhi · Hyderabad & More",
+    "text-[#E24B4A]",
+  ],
 ];
 
 const pillarChips = [
@@ -245,11 +250,26 @@ const checklist: ChecklistItem[] = [
     intro:
       "A credible CSCRF auditor follows a documented, structured engagement process mapped to all five CSCRF pillars. If they cannot explain their methodology clearly, that is a significant concern.",
     labelled: [
-      ["Phase 1:", "Gap Assessment - pre-audit identification of gaps against CSCRF requirements across all five pillars"],
-      ["Phase 2:", "Documentation Review - policies, procedures, governance frameworks, board approvals"],
-      ["Phase 3:", "VAPT Execution - technical testing of infrastructure, applications, and APIs"],
-      ["Phase 4:", "Control Validation - testing implemented security controls (MFA, SIEM, PAM, DLP, BCP/DR)"],
-      ["Phase 5:", "Report Preparation - SEBI-ready audit report with risk register and remediation roadmap"],
+      [
+        "Phase 1:",
+        "Gap Assessment - pre-audit identification of gaps against CSCRF requirements across all five pillars",
+      ],
+      [
+        "Phase 2:",
+        "Documentation Review - policies, procedures, governance frameworks, board approvals",
+      ],
+      [
+        "Phase 3:",
+        "VAPT Execution - technical testing of infrastructure, applications, and APIs",
+      ],
+      [
+        "Phase 4:",
+        "Control Validation - testing implemented security controls (MFA, SIEM, PAM, DLP, BCP/DR)",
+      ],
+      [
+        "Phase 5:",
+        "Report Preparation - SEBI-ready audit report with risk register and remediation roadmap",
+      ],
     ],
     redFlag:
       "Auditors who jump directly to testing without a gap assessment, or cannot articulate how their methodology maps to the five CSCRF pillars.",
@@ -259,12 +279,30 @@ const checklist: ChecklistItem[] = [
     intro:
       "A SEBI CSCRF audit must produce a comprehensive set of deliverables. Incomplete deliverables will fail SEBI regulatory review - a compliance certificate alone is not sufficient.",
     labelled: [
-      ["CSCRF Audit Report", "- structured against all five framework pillars with evidence references"],
-      ["Risk Register", "- documented risks with likelihood, impact ratings, and ownership assignments"],
-      ["Gap Analysis Report", "- current state vs required state across all CSCRF controls"],
-      ["Remediation Roadmap", "- prioritised action plan with timelines and responsible owners"],
-      ["Evidence Pack", "- artefacts, screenshots, configurations, and test outputs for SEBI submission"],
-      ["VAPT Report", "- separate technical report with full vulnerability details and CVSS scores"],
+      [
+        "CSCRF Audit Report",
+        "- structured against all five framework pillars with evidence references",
+      ],
+      [
+        "Risk Register",
+        "- documented risks with likelihood, impact ratings, and ownership assignments",
+      ],
+      [
+        "Gap Analysis Report",
+        "- current state vs required state across all CSCRF controls",
+      ],
+      [
+        "Remediation Roadmap",
+        "- prioritised action plan with timelines and responsible owners",
+      ],
+      [
+        "Evidence Pack",
+        "- artefacts, screenshots, configurations, and test outputs for SEBI submission",
+      ],
+      [
+        "VAPT Report",
+        "- separate technical report with full vulnerability details and CVSS scores",
+      ],
     ],
     redFlag:
       'Auditors offering only a "compliance certificate" without detailed supporting documentation. SEBI inspectors review the full evidence pack.',
@@ -345,7 +383,11 @@ const checklist: ChecklistItem[] = [
   },
 ];
 
-const pillarTable: { pillar: string; color: string; rows: [string, ReactNode][] }[] = [
+const pillarTable: {
+  pillar: string;
+  color: string;
+  rows: [string, ReactNode][];
+}[] = [
   {
     pillar: "1. Identify",
     color: "text-[#1F6BFF]",
@@ -393,9 +435,10 @@ const pillarTable: { pillar: string; color: string; rows: [string, ReactNode][] 
       [
         "Log Management (2-Year Retention)",
         <>
-          Centralised log aggregation; <Strong>minimum 2-year log retention</Strong>{" "}
-          mandated by SEBI; tamper-proof log storage; log access controls and
-          regular log review procedures.
+          Centralised log aggregation;{" "}
+          <Strong>minimum 2-year log retention</Strong> mandated by SEBI;
+          tamper-proof log storage; log access controls and regular log review
+          procedures.
         </>,
       ],
       [
@@ -460,19 +503,49 @@ const mistakes: [string, ReactNode][] = [
     <>
       The initial audit produces findings requiring remediation and
       re-validation before a clean compliance report can be issued. Factor in{" "}
-      <Strong>4-6 additional weeks</Strong> for remediation and re-validation
-      in your annual SEBI CSCRF compliance calendar.
+      <Strong>4-6 additional weeks</Strong> for remediation and re-validation in
+      your annual SEBI CSCRF compliance calendar.
     </>,
   ],
 ];
 
 const comparison: [string, string, string, boolean][] = [
-  ["SEBI Report Acceptance", "Formally accepted by SEBI", "Not accepted for compliance submissions", true],
-  ["Government Recognition", "Formally recognised by CERT-In / MeitY", "No government-backed validation", true],
-  ["Evidence Handling Standards", "Chain-of-custody; regulator formats", "Varies; may not meet SEBI standards", false],
-  ["Periodic Quality Review", "Reassessed periodically by CERT-In", "No independent quality oversight", true],
-  ["Suitability for SEBI Inspections", "Reports defensible during SEBI inspections", "May be contested or disqualified", true],
-  ["Post-Incident Forensic Reports", "Accepted by national authorities", "Acceptance not guaranteed; re-investigation may be required", false],
+  [
+    "SEBI Report Acceptance",
+    "Formally accepted by SEBI",
+    "Not accepted for compliance submissions",
+    true,
+  ],
+  [
+    "Government Recognition",
+    "Formally recognised by CERT-In / MeitY",
+    "No government-backed validation",
+    true,
+  ],
+  [
+    "Evidence Handling Standards",
+    "Chain-of-custody; regulator formats",
+    "Varies; may not meet SEBI standards",
+    false,
+  ],
+  [
+    "Periodic Quality Review",
+    "Reassessed periodically by CERT-In",
+    "No independent quality oversight",
+    true,
+  ],
+  [
+    "Suitability for SEBI Inspections",
+    "Reports defensible during SEBI inspections",
+    "May be contested or disqualified",
+    true,
+  ],
+  [
+    "Post-Incident Forensic Reports",
+    "Accepted by national authorities",
+    "Acceptance not guaranteed; re-investigation may be required",
+    false,
+  ],
 ];
 
 const whyIsecurion: { icon: string; title: string; text: ReactNode }[] = [
@@ -510,8 +583,8 @@ const whyIsecurion: { icon: string; title: string; text: ReactNode }[] = [
           Mumbai, Bengaluru, Delhi NCR, Hyderabad, Chennai, Pune, Ahmedabad, and
           Kolkata
         </Strong>{" "}
-        Serving clients across with both on-site and remote engagement models
-        to match your operational requirements.
+        Serving clients across with both on-site and remote engagement models to
+        match your operational requirements.
       </>
     ),
   },
@@ -588,7 +661,8 @@ const faqs = [
       "The Cybersecurity and Cyber Resilience Framework (CSCRF) is SEBI's mandatory cybersecurity framework for regulated entities in India's capital markets. It applies to all SEBI-registered entities, including stock exchanges, clearing corporations, depositories, stock brokers, AMCs, portfolio managers, AIFs, RTAs, KRAs and regulated fintech platforms.",
   },
   {
-    question: "Why must the SEBI CSCRF audit be conducted by a CERT-In empanelled firm?",
+    question:
+      "Why must the SEBI CSCRF audit be conducted by a CERT-In empanelled firm?",
     answer:
       "SEBI requires cybersecurity audits to be performed by CERT-In empanelled auditors because empanelment confirms the firm's technical capability, methodology, ethics and evidence handling. Reports from non-empanelled providers are not accepted for formal SEBI compliance submissions.",
   },
@@ -608,12 +682,14 @@ const faqs = [
       "Non-compliance can lead to financial penalties, trading or operational restrictions, heightened SEBI inspections, mandatory corrective action orders and, in serious cases, suspension of SEBI registration.",
   },
   {
-    question: "How long does a SEBI CSCRF audit take from start to final report?",
+    question:
+      "How long does a SEBI CSCRF audit take from start to final report?",
     answer:
       "A typical CSCRF audit takes 3-4 weeks for mid-sized entities and 6-8 weeks for large or complex organisations. Plan an additional 4-6 weeks for remediation and re-validation before the final compliance report.",
   },
   {
-    question: "Do vendors and third-party service providers fall within the CSCRF audit scope?",
+    question:
+      "Do vendors and third-party service providers fall within the CSCRF audit scope?",
     answer:
       "Yes. CSCRF requires regulated entities to manage third-party and vendor risk, including contractual security obligations, vendor security assessments, ongoing monitoring and cloud service provider reviews. These controls are assessed during the audit.",
   },
@@ -623,22 +699,26 @@ const faqs = [
       "SEBI requires centralised log aggregation with a minimum log retention period of two years, supported by tamper-proof storage, access controls and regular log review procedures.",
   },
   {
-    question: "Are fintech startups and new SEBI-registered entities exempt from CSCRF?",
+    question:
+      "Are fintech startups and new SEBI-registered entities exempt from CSCRF?",
     answer:
       "No. CSCRF applies to all SEBI-registered entities with no exemptions based on size, age or revenue, although the depth of some requirements is proportionate to the entity's category.",
   },
   {
-    question: "How can I verify that an audit firm is genuinely CERT-In empanelled?",
+    question:
+      "How can I verify that an audit firm is genuinely CERT-In empanelled?",
     answer:
       "Check the firm's name on the official list of empanelled auditors at cert-in.org.in, confirm the empanelment number and validity period, request a copy of the current empanelment certificate, and verify that the scope covers the services you need.",
   },
   {
-    question: "Does CSCRF require Business Continuity and Disaster Recovery testing?",
+    question:
+      "Does CSCRF require Business Continuity and Disaster Recovery testing?",
     answer:
       "Yes. Under the Recover pillar, entities need a board-approved BCP and DRP with defined RTOs and RPOs, regular backup testing, and annual BCP/DR drills with documented results reported to the board.",
   },
   {
-    question: "Will the CSCRF audit disrupt our trading or operational systems?",
+    question:
+      "Will the CSCRF audit disrupt our trading or operational systems?",
     answer:
       "No. ISECURION plans testing around your trading hours and change windows, uses non-destructive techniques, and coordinates closely with your teams so that trading and operational systems are not disrupted.",
   },
@@ -648,7 +728,8 @@ const faqs = [
       "Entities must have a defined process for reporting cyber incidents to SEBI and CERT-In within the mandated timelines, along with notification templates, regulatory liaison contacts and forensic evidence preservation with chain-of-custody.",
   },
   {
-    question: "Can ISECURION help with SEBI CSCRF and ISO 27001 or SOC 2 compliance simultaneously?",
+    question:
+      "Can ISECURION help with SEBI CSCRF and ISO 27001 or SOC 2 compliance simultaneously?",
     answer:
       "Yes. ISECURION maps controls across CSCRF, ISO 27001, SOC 2, PCI-DSS and the RBI Cybersecurity Framework, so a single control set and evidence base can support multiple compliance programmes.",
   },
@@ -668,7 +749,11 @@ const fieldClass =
   "h-12 w-full rounded-[10px] border border-[#29292C] bg-[#0C0507] px-3.5 text-[14px] text-white outline-none placeholder:text-[#C2C2C2] focus:border-[#527FC5]";
 const labelClass = "mb-2 block text-[14px] text-white sm:text-[16px]";
 
-function EyebrowGrid({ cards }: { cards: { title: string; text: ReactNode }[] }) {
+function EyebrowGrid({
+  cards,
+}: {
+  cards: { title: string; text: ReactNode }[];
+}) {
   return (
     <div className="mt-10 grid gap-6 md:grid-cols-2 lg:gap-y-9">
       {cards.map((c) => (
@@ -677,7 +762,10 @@ function EyebrowGrid({ cards }: { cards: { title: string; text: ReactNode }[] })
           className="rounded-[6px] border border-[#1A2230] bg-[#0F1521] p-6 sm:p-7 sm:pb-10"
         >
           <h3 className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#19D3C5] sm:text-[15px]">
-            <span aria-hidden="true" className="h-px w-9 shrink-0 bg-[#19D3C5]" />
+            <span
+              aria-hidden="true"
+              className="h-px w-9 shrink-0 bg-[#19D3C5]"
+            />
             {c.title}
           </h3>
           <p className="mt-7 text-[13px] font-medium leading-[1.9] text-[#C2C9D6] sm:text-[17px] sm:leading-[33px]">
@@ -707,11 +795,17 @@ function IconCards({
               : "rounded-[8px] bg-[#0A0E1C]"
           }`}
         >
-          <Icon icon={c.icon} aria-hidden="true" className="text-[36px] text-[#1F6BFF]" />
+          <Icon
+            icon={c.icon}
+            aria-hidden="true"
+            className="text-[36px] text-[#1F6BFF]"
+          />
           <h3 className="mt-4 text-[19px] font-medium leading-[1.3] text-white sm:text-[24px]">
             {c.title}
           </h3>
-          <p className="mt-4 text-[13px] leading-[1.9] text-[#C2C9D6] sm:text-[15px]">{c.text}</p>
+          <p className="mt-4 text-[13px] leading-[1.9] text-[#C2C9D6] sm:text-[15px]">
+            {c.text}
+          </p>
         </article>
       ))}
     </div>
@@ -739,8 +833,12 @@ function Timeline({ steps }: { steps: string[][] }) {
               <p className="text-[13px] tracking-[0.12em] text-[#19D3B4] sm:text-[15px]">
                 Phase {num}
               </p>
-              <h3 className="mt-2 text-[18px] font-medium text-white sm:text-[22px]">{title}</h3>
-              <p className="mt-2 text-[13px] leading-[1.75] text-[#B9C1CF] sm:text-[15px]">{text}</p>
+              <h3 className="mt-2 text-[18px] font-medium text-white sm:text-[22px]">
+                {title}
+              </h3>
+              <p className="mt-2 text-[13px] leading-[1.75] text-[#B9C1CF] sm:text-[15px]">
+                {text}
+              </p>
             </div>
             <span
               aria-hidden="true"
@@ -823,7 +921,9 @@ function Page() {
         />
       </div>
       {errors[name] && (
-        <p className="mt-1 text-[11px] text-[#EF5555]">{errors[name]?.message}</p>
+        <p className="mt-1 text-[11px] text-[#EF5555]">
+          {errors[name]?.message}
+        </p>
       )}
     </div>
   );
@@ -848,9 +948,9 @@ function Page() {
                 India&apos;s capital markets ecosystem - stock brokers, AMCs,
                 depositories, portfolio managers, AIFs, RTAs and fintech
                 platforms - processes trillions of rupees daily. With this scale
-                comes heightened regulatory scrutiny. The Securities and Exchange
-                Board of India (SEBI) has made the Cybersecurity and Cyber
-                Resilience Framework (CSCRF) a mandatory annual compliance
+                comes heightened regulatory scrutiny. The Securities and
+                Exchange Board of India (SEBI) has made the Cybersecurity and
+                Cyber Resilience Framework (CSCRF) a mandatory annual compliance
                 requirement for all registered entities.
               </p>
               <p className="mt-5 text-[14px] leading-[1.9] text-[#C1CBDA] sm:text-[18px]">
@@ -880,7 +980,9 @@ function Page() {
                 ))}
               </ul>
               <div className="mt-10 flex flex-wrap items-center gap-2.5">
-                <span className="text-[14px] font-semibold text-white">Serving entities in:</span>
+                <span className="text-[14px] font-semibold text-white">
+                  Serving entities in:
+                </span>
                 {[...cities, "All India"].map((c) => (
                   <span
                     key={c}
@@ -902,7 +1004,11 @@ function Page() {
               <p className="mt-2 text-[13px] text-[#C9CED8] sm:text-[18px]">
                 Response within 1 business day. No obligation.
               </p>
-              <form className="mt-8 space-y-6" onSubmit={handleSubmit(submit)} noValidate>
+              <form
+                className="mt-8 space-y-6"
+                onSubmit={handleSubmit(submit)}
+                noValidate
+              >
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
                     <label htmlFor="cs-email" className={labelClass}>
@@ -923,35 +1029,45 @@ function Page() {
                       className={`${fieldClass} ${errors.email ? "border-[#EF5555]" : ""}`}
                     />
                     {errors.email && (
-                      <p className="mt-1 text-[11px] text-[#EF5555]">{errors.email.message}</p>
+                      <p className="mt-1 text-[11px] text-[#EF5555]">
+                        {errors.email.message}
+                      </p>
                     )}
                   </div>
                   <div>
                     <label htmlFor="cs-company" className={labelClass}>
-                      Company Name
+                      Company Name <span className="text-[#EF5555]">*</span>
                     </label>
                     <input
                       id="cs-company"
                       type="text"
                       placeholder="Company name"
                       autoComplete="organization"
-                      {...register("companyName", {
+                      {...register("companyname", {
+                        required: "Company name is required",
+                        validate: (value) =>
+                          value.trim() !== "" || "Company name is required",
                         pattern: {
                           value: /^[a-zA-Z0-9\s&.,'-]*$/,
                           message: "Please enter a valid company name",
                         },
                       })}
-                      className={`${fieldClass} ${errors.companyName ? "border-[#EF5555]" : ""}`}
+                      className={`${fieldClass} ${
+                        errors.companyname
+                          ? "!border-[#EF5555] focus:!border-[#EF5555]"
+                          : ""
+                      }`}
                     />
-                    {errors.companyName && (
+                    {errors.companyname && (
                       <p className="mt-1 text-[11px] text-[#EF5555]">
-                        {errors.companyName.message}
+                        {errors.companyname.message}
                       </p>
                     )}
                   </div>
                   <div>
                     <label htmlFor="cs-phone" className={labelClass}>
-                      Phone / WhatsApp number <span className="text-[#EF5555]">*</span>
+                      Phone / WhatsApp number{" "}
+                      <span className="text-[#EF5555]">*</span>
                     </label>
                     <input
                       id="cs-phone"
@@ -968,7 +1084,9 @@ function Page() {
                       className={`${fieldClass} ${errors.phone ? "border-[#EF5555]" : ""}`}
                     />
                     {errors.phone && (
-                      <p className="mt-1 text-[11px] text-[#EF5555]">{errors.phone.message}</p>
+                      <p className="mt-1 text-[11px] text-[#EF5555]">
+                        {errors.phone.message}
+                      </p>
                     )}
                   </div>
                   {selectField(
@@ -981,10 +1099,13 @@ function Page() {
                   )}
                 </div>
 
-                {selectField("cs-city", "city", "Select your city", "Select your city", [
-                  ...cities,
-                  "Other",
-                ])}
+                {selectField(
+                  "cs-city",
+                  "city",
+                  "Select your city",
+                  "Select your city",
+                  [...cities, "Other"],
+                )}
 
                 <Turnstile
                   ref={turnstileRef}
@@ -1000,7 +1121,8 @@ function Page() {
                       id="cs-consent"
                       type="checkbox"
                       {...register("consent", {
-                        required: "Please accept the Terms of Use and Privacy Policy",
+                        required:
+                          "Please accept the Terms of Use and Privacy Policy",
                       })}
                       className="mt-1 size-4 shrink-0 accent-[#4D78C4]"
                     />
@@ -1008,15 +1130,17 @@ function Page() {
                       htmlFor="cs-consent"
                       className="text-[11px] leading-[1.7] text-[#C9CED8] sm:text-[12px]"
                     >
-                      By clicking submit below, you agree to our Terms of Use and
-                      Privacy Policy. Additionally, you consent to allow ISECURION
-                      Technology &amp; Consulting Pvt. Ltd. to store and process
-                      the personal information submitted above to provide you the
-                      content requested.
+                      By clicking submit below, you agree to our Terms of Use
+                      and Privacy Policy. Additionally, you consent to allow
+                      ISECURION Technology &amp; Consulting Pvt. Ltd. to store
+                      and process the personal information submitted above to
+                      provide you the content requested.
                     </label>
                   </div>
                   {errors.consent && (
-                    <p className="mt-1 text-[11px] text-[#EF5555]">{errors.consent.message}</p>
+                    <p className="mt-1 text-[11px] text-[#EF5555]">
+                      {errors.consent.message}
+                    </p>
                   )}
                 </div>
 
@@ -1038,8 +1162,12 @@ function Page() {
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-4 px-4 py-6 sm:px-6 lg:grid-cols-4 lg:px-8">
           {stats.map(([value, label, color]) => (
             <div key={value} className="px-3 sm:px-6">
-              <p className={`text-[24px] font-medium sm:text-[42px] ${color}`}>{value}</p>
-              <p className="mt-1 text-[11px] leading-[1.6] text-[#B1B2B4] sm:text-[13px]">{label}</p>
+              <p className={`text-[24px] font-medium sm:text-[42px] ${color}`}>
+                {value}
+              </p>
+              <p className="mt-1 text-[11px] leading-[1.6] text-[#B1B2B4] sm:text-[13px]">
+                {label}
+              </p>
             </div>
           ))}
         </div>
@@ -1052,14 +1180,15 @@ function Page() {
           Entities
         </h2>
         <p className={leadClass}>
-          The Cybersecurity and Cyber Resilience Framework (CSCRF) is SEBI&apos;s
-          mandatory compliance framework for all registered entities operating
-          within India&apos;s capital markets ecosystem. It is not optional -
-          non-compliance can result in penalties, operational restrictions, and
-          board-level escalations. The framework is built around five
-          internationally recognised pillars that ensure full lifecycle
-          cybersecurity management for stock brokers, AMCs, depositories,
-          portfolio managers, AIFs, RTAs, fintech and WealthTech platforms.
+          The Cybersecurity and Cyber Resilience Framework (CSCRF) is
+          SEBI&apos;s mandatory compliance framework for all registered entities
+          operating within India&apos;s capital markets ecosystem. It is not
+          optional - non-compliance can result in penalties, operational
+          restrictions, and board-level escalations. The framework is built
+          around five internationally recognised pillars that ensure full
+          lifecycle cybersecurity management for stock brokers, AMCs,
+          depositories, portfolio managers, AIFs, RTAs, fintech and WealthTech
+          platforms.
         </p>
         <ul className="mt-8 flex flex-wrap gap-3">
           {pillarChips.map(([icon, label]) => (
@@ -1085,7 +1214,9 @@ function Page() {
 
       {/* WHY CERT-IN */}
       <section className={sectionClass}>
-        <h2 className={h2Class}>Why Only CERT-In Empanelled Auditors Are Accepted by SEBI</h2>
+        <h2 className={h2Class}>
+          Why Only CERT-In Empanelled Auditors Are Accepted by SEBI
+        </h2>
         <p className={leadClass}>
           CERT-In (Indian Computer Emergency Response Team) operates under MeitY
           as India&apos;s national cybersecurity authority. It maintains a
@@ -1152,7 +1283,10 @@ function Page() {
                 <ul className="mt-5 space-y-2 text-[13px] leading-[1.75] text-[#C9CED8] sm:text-[18px]">
                   {item.labelled.map(([label, text]) => (
                     <li key={label}>
-                      <strong className="font-semibold text-[#E4E9F1]">{label}</strong> {text}
+                      <strong className="font-semibold text-[#E4E9F1]">
+                        {label}
+                      </strong>{" "}
+                      {text}
                     </li>
                   ))}
                 </ul>
@@ -1164,7 +1298,8 @@ function Page() {
                     aria-hidden="true"
                     className="mr-1 inline -translate-y-0.5"
                   />
-                  <strong className="font-semibold">Red Flag:</strong> {item.redFlag}
+                  <strong className="font-semibold">Red Flag:</strong>{" "}
+                  {item.redFlag}
                 </p>
               )}
             </li>
@@ -1174,7 +1309,9 @@ function Page() {
 
       {/* PILLAR TABLE */}
       <section className={sectionClass}>
-        <h2 className={h2Class}>SEBI CSCRF Compliance Checklist - All Five Pillars</h2>
+        <h2 className={h2Class}>
+          SEBI CSCRF Compliance Checklist - All Five Pillars
+        </h2>
         <p className={leadClass}>
           Key control expectations under each CSCRF pillar. Use this to assess
           your current compliance posture and track remediation progress during
@@ -1183,13 +1320,22 @@ function Page() {
         {/* Mobile */}
         <div className="mt-10 space-y-5 lg:hidden">
           {pillarTable.map((p) => (
-            <article key={p.pillar} className="rounded-md border border-[#2A3040] bg-[#0A0D1E] p-4">
-              <h3 className={`text-[16px] font-semibold ${p.color}`}>{p.pillar}</h3>
+            <article
+              key={p.pillar}
+              className="rounded-md border border-[#2A3040] bg-[#0A0D1E] p-4"
+            >
+              <h3 className={`text-[16px] font-semibold ${p.color}`}>
+                {p.pillar}
+              </h3>
               <dl className="mt-3 space-y-4">
                 {p.rows.map(([area, req]) => (
                   <div key={area}>
-                    <dt className="text-[13px] font-semibold text-white">{area}</dt>
-                    <dd className="mt-1 text-[12px] leading-[1.7] text-[#C2C9D6]">{req}</dd>
+                    <dt className="text-[13px] font-semibold text-white">
+                      {area}
+                    </dt>
+                    <dd className="mt-1 text-[12px] leading-[1.7] text-[#C2C9D6]">
+                      {req}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -1201,7 +1347,11 @@ function Page() {
           <table className="w-full border-collapse bg-[#0A0D1E] text-center">
             <thead className="bg-[#3D9F6B] text-white">
               <tr>
-                {["CSCRF Pillar", "Control Area", "Key Requirements & Audit Focus"].map((h, i) => (
+                {[
+                  "CSCRF Pillar",
+                  "Control Area",
+                  "Key Requirements & Audit Focus",
+                ].map((h, i) => (
                   <th
                     key={h}
                     className={`border border-[#C9CED8]/60 px-4 py-5 text-[16px] font-semibold ${
@@ -1256,8 +1406,12 @@ function Page() {
               key={title}
               className="rounded-[10px] border border-[#3A404D] bg-[#0A0E15] px-6 py-8 text-center sm:px-10"
             >
-              <h3 className="text-[17px] font-semibold text-[#E24B4A] sm:text-[20px]">{title}</h3>
-              <p className="mt-4 text-[13px] leading-[1.9] text-[#C9CED8] sm:text-[16px]">{text}</p>
+              <h3 className="text-[17px] font-semibold text-[#E24B4A] sm:text-[20px]">
+                {title}
+              </h3>
+              <p className="mt-4 text-[13px] leading-[1.9] text-[#C9CED8] sm:text-[16px]">
+                {text}
+              </p>
             </article>
           ))}
         </div>
@@ -1294,7 +1448,11 @@ function Page() {
                     {criterion}
                   </th>
                   <td className="border-r border-[#3A4152] px-5 py-4 text-center text-[14px] text-[#2FB36B] sm:text-[17px]">
-                    <Icon icon="mdi:check-circle" aria-hidden="true" className="mr-1.5 inline -translate-y-0.5" />
+                    <Icon
+                      icon="mdi:check-circle"
+                      aria-hidden="true"
+                      className="mr-1.5 inline -translate-y-0.5"
+                    />
                     {yes}
                   </td>
                   <td
@@ -1303,7 +1461,11 @@ function Page() {
                     }`}
                   >
                     {flagged && (
-                      <Icon icon="mdi:close-circle" aria-hidden="true" className="mr-1.5 inline -translate-y-0.5" />
+                      <Icon
+                        icon="mdi:close-circle"
+                        aria-hidden="true"
+                        className="mr-1.5 inline -translate-y-0.5"
+                      />
                     )}
                     {no}
                   </td>
@@ -1322,7 +1484,9 @@ function Page() {
         </h2>
         <p className={leadClass}>
           ISECURION is a{" "}
-          <Strong>CERT-In Empanelled Information Security Auditing Organisation</Strong>{" "}
+          <Strong>
+            CERT-In Empanelled Information Security Auditing Organisation
+          </Strong>{" "}
           with deep specialisation in SEBI-regulated entities. Our combination
           of capital markets domain expertise, in-house VAPT capability, and
           end-to-end compliance support makes us a trusted partner for stock
@@ -1335,7 +1499,9 @@ function Page() {
 
       {/* PROCESS */}
       <section className={sectionClass}>
-        <h2 className={h2Class}>ISECURION&apos;s 7-Step SEBI CSCRF Audit Engagement Process</h2>
+        <h2 className={h2Class}>
+          ISECURION&apos;s 7-Step SEBI CSCRF Audit Engagement Process
+        </h2>
         <p className={leadClass}>
           Our structured engagement model ensures no gaps between audit phases
           and delivers a complete, SEBI-ready compliance package within agreed
@@ -1346,7 +1512,9 @@ function Page() {
 
       {/* CITIES */}
       <section className={sectionClass}>
-        <h2 className={h2Class}>SEBI CSCRF Audit Services - CERT-In Empanelled Firm Across India</h2>
+        <h2 className={h2Class}>
+          SEBI CSCRF Audit Services - CERT-In Empanelled Firm Across India
+        </h2>
         <p className={leadClass}>
           SEBI-regulated entities in India&apos;s major financial and technology
           cities face the highest audit volumes and most active SEBI regulatory

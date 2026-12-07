@@ -22,6 +22,11 @@ import vaptcompaniesindia from "../../assets/insights/blog-vapt-companies-india-
 import sebicscrf2025 from "../../assets/insights/blog-sebi-cscrf-compliance.jpg";
 import bestredteaminindia from "../../assets/insights/best-ai-red-teaming-services-india.jpg";
 import mauritiusdpo from "../../assets/insights/mauritius-dpo-compliance-guide.jpg";
+import certingempanelled from "../../assets/insights/blog-certin.jpg";
+import certinempanelment from "../../assets/insights/cert-in-empanelment-banner.jpg";
+import vcisovirtualservice from "../../assets/insights/blog-vciso-services.jpg";
+import sebicscrfaudit from "../../assets/insights/sebi-cscrf-audit-banner.jpg";
+import redteamassessmentservices from "../../assets/insights/red-team-assessment-guide-2025.jpg";
 
 const insights = [
   // 1
@@ -169,14 +174,6 @@ const insights = [
       "LLM chatbots, autonomous AI agents, and deepfake fraud have created attack paths that traditional VAPT and red teaming were never built to test. This comprehensive guide covers AI-Augmented Red Teaming, supply chain attack simulation, prompt injection testing, deepfake vishing simulation, and how enterprises across India, USA, EU, UK, GCC, Singapore, and Australia can close the AI security gap.",
     url: "/best-ai-red-teaming-services-india",
   },
-  {
-    img: vaptcompaniesindia,
-    datePublished: "August 6, 2025",
-    title: "Top 10 VAPT & Penetration Testing Companies in India [2025]",
-    description:
-      "A curated list of India’s leading VAPT firms offering manual and automated pentesting, audit support, and compliance expertise.",
-    url: "/top-vapt-companies-india-2025",
-  },
 
   {
     img: sebicscrf2025,
@@ -196,14 +193,66 @@ const insights = [
       "Discover how CERT-IN empanelled VAPT services protect organizations across India. This comprehensive insight covers vulnerability assessment methodologies, penetration testing best practices, regulatory compliance (RBI, SEBI, PCI DSS), industry-specific security testing, and city-wise VAPT services from Bangalore to Mumbai, Chennai, Hyderabad, and beyond.",
     url: "/vapt-services-india",
   },
-  // {
-  //   img: mauritiusdpo,
-  //   datePublished: "August 4, 2026",
-  //   title: "Mauritius' New DPO Regulations Change the Rules by 1 January 2027",
-  //   description:
-  //     "Mauritius has turned the Data Protection Act 2017's single-clause DPO requirement into a detailed, enforceable framework - one with no small-business exemption and a hard deadline. This guide covers Data Protection Office registration, the DPO Regulations 2026's in-house designation requirement, 72-hour breach notification, cross-border transfer rules, and how VAPT and compliance audits fit into a DPA 2017-aligned security program.",
-  //   url: "/data-protection-dpo-compliance-mauritius",
-  // },
+  {
+    img: mauritiusdpo,
+    datePublished: "August 4, 2026",
+    title: "Mauritius' New DPO Regulations Change the Rules by 1 January 2027",
+    description:
+      "Mauritius has turned the Data Protection Act 2017's single-clause DPO requirement into a detailed, enforceable framework - one with no small-business exemption and a hard deadline. This guide covers Data Protection Office registration, the DPO Regulations 2026's in-house designation requirement, 72-hour breach notification, cross-border transfer rules, and how VAPT and compliance audits fit into a DPA 2017-aligned security program.",
+    url: "/data-protection-dpo-compliance-mauritius",
+  },
+  {
+    img: certinempanelment,
+    datePublished: "October 30, 2025",
+    title:
+      "What Is CERT-In Empanelment and Why Choosing a CERT-In Empanelled Company Like ISECURION Matters",
+    description:
+      "Understand what CERT-In Empanelment means, why it’s essential for compliance and incident response, and how partnering with a CERT-In Empanelled company like ISECURION gives your organization a regulatory and security edge.",
+    url: "/cert-in-empanelment",
+  },
+  {
+    img: certingempanelled,
+    datePublished: "August 19, 2025",
+    title: "Why CERT-In Empanelled Security Providers Are Essential",
+    description:
+      "Learn why CERT-In empanelled cybersecurity companies are critical for regulatory compliance, VAPT, and enterprise security in India.",
+    url: "/certin-empanelled-vapt-providers",
+  },
+  {
+    img: vaptcompaniesindia,
+    datePublished: "January 20, 2026",
+    title: "Top 10 VAPT & Penetration Testing Companies in India [2025]",
+    description:
+      "A curated list of India’s leading VAPT firms offering manual and automated pentesting, audit support, and compliance expertise.",
+    url: "/top-vapt-companies-india-2025",
+  },
+  {
+    img: vcisovirtualservice,
+    datePublished: "January 20, 2026",
+    title:
+      "Virtual CISO Services: Strategic Cybersecurity Leadership for Modern Organizations",
+    description:
+      "As cyber threats intensify and compliance requirements grow, organizations need experienced security leadership without the cost of a full-time executive. This insight explores Virtual CISO (vCISO) services, engagement models, industry use cases, regulatory alignment, and how ISECURION delivers strategic, audit-ready cybersecurity leadership.",
+    url: "/virtual-ciso-services",
+  },
+  {
+    img: sebicscrfaudit,
+    datePublished: "April 23, 2026",
+    title:
+      "A Complete Guideline & Checklist for Choosing a CERT-In Empanelled Firm for SEBI CSCRF Audit in India",
+    description:
+      "A comprehensive guide for stock brokers, AMCs, depositories, portfolio managers, AIFs, RTAs, and fintech platforms on achieving SEBI Cybersecurity and Cyber Resilience Framework (CSCRF) compliance. Covers why only CERT-In empanelled auditors are accepted by SEBI, a 10-point auditor evaluation checklist, detailed compliance requirements across all five CSCRF pillars (Identify, Protect, Detect, Respond, Recover), mandatory VAPT scope, log retention requirements, SEBI breach notification obligations, and a city-by-city India context for Mumbai, Bengaluru, Delhi NCR, Hyderabad, Chennai, Pune, Ahmedabad, and Kolkata.",
+    url: "/sebi-cscrf-audit-cert-in-empanelled-firm",
+  },
+  {
+    img: redteamassessmentservices,
+    datePublished: "September 23, 2025",
+    title:
+      "Red Team Assessment Services in 2025 - Adversary Simulation, Breach & Attack Playbook",
+    description:
+      "Learn about ISECURION’s Red Team Assessment services in 2025, covering adversary simulation, breach & attack testing, social engineering, cloud security assessments, and Purple Team follow-ups.",
+    url: "/red-team-assessment-services-2025",
+  },
 ];
 const blogPost = [
   {

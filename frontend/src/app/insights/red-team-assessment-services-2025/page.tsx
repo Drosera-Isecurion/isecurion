@@ -7,13 +7,14 @@ import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { toast } from "react-toastify";
 import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import FAQSection from "../../../components/sections/FAQSection";
-import { redTeamAssessment } from "../../../services/api/contact";
+import { redTeanServices2025 } from "../../../services/api/contact";
 
 interface QuoteFormData {
   email: string;
   companyName: string;
   assessment: string;
   consent: boolean;
+  turnstileToken: string;
 }
 
 const assessmentOptions = [
@@ -201,8 +202,14 @@ const kpis = [
 type TileCard = { icon: string; color?: string; text: string };
 
 const roeItems: TileCard[] = [
-  { icon: "mdi:map-marker", text: "List of in-scope networks, IPs, domains, cloud tenants" },
-  { icon: "mdi:account-multiple", text: "People and roles eligible for social engineering tests" },
+  {
+    icon: "mdi:map-marker",
+    text: "List of in-scope networks, IPs, domains, cloud tenants",
+  },
+  {
+    icon: "mdi:account-multiple",
+    text: "People and roles eligible for social engineering tests",
+  },
   {
     icon: "mdi:close-circle",
     color: "text-[#E24B4A]",
@@ -229,10 +236,22 @@ const caseStudies = [
 
 const vendorChecks: TileCard[] = [
   { icon: "mdi:badge-account", text: "Enterprise references in your industry" },
-  { icon: "mdi:notebook-check-outline", text: "Sample reports and MITRE ATT&CK mapping examples" },
-  { icon: "mdi:shield-half-full", text: "Clear rules of engagement and safety processes" },
-  { icon: "mdi:sync", text: "Post-engagement Purple Teaming and remediation support" },
-  { icon: "mdi:infinity", text: "Options for continuous adversary simulation or retainers" },
+  {
+    icon: "mdi:notebook-check-outline",
+    text: "Sample reports and MITRE ATT&CK mapping examples",
+  },
+  {
+    icon: "mdi:shield-half-full",
+    text: "Clear rules of engagement and safety processes",
+  },
+  {
+    icon: "mdi:sync",
+    text: "Post-engagement Purple Teaming and remediation support",
+  },
+  {
+    icon: "mdi:infinity",
+    text: "Options for continuous adversary simulation or retainers",
+  },
 ];
 
 const pricingModels: AccentCard[] = [
@@ -257,7 +276,8 @@ const faqs = [
       "A Red Team assessment is a goal-oriented, full-scope adversary simulation in which skilled offensive security operators emulate the tactics, techniques and procedures of real threat actors to measure whether your people, processes and technology can detect and contain a realistic attack.",
   },
   {
-    question: "Red Team assessment vs penetration testing - what's the difference?",
+    question:
+      "Red Team assessment vs penetration testing - what's the difference?",
     answer:
       "Penetration testing aims to find and enumerate as many vulnerabilities as possible within a defined scope. A Red Team assessment is objective-driven and stealthy: it chains technical, human and physical weaknesses to achieve business-impact goals and tests your detection and response capability along the way.",
   },
@@ -287,7 +307,8 @@ const faqs = [
       "Typical deliverables include an executive summary, detailed attack chains, safe proof-of-concept artifacts, MITRE ATT&CK mapping, detection and remediation guidance, and Purple Team playbook sessions.",
   },
   {
-    question: "Will a Red Team assessment help with SOC 2, ISO 27001 or PCI DSS audits?",
+    question:
+      "Will a Red Team assessment help with SOC 2, ISO 27001 or PCI DSS audits?",
     answer:
       "Yes. Red Team assessment results provide evidence that security controls and detection capabilities are effective, which supports SOC 2, ISO 27001 and PCI DSS audits.",
   },
@@ -395,8 +416,12 @@ function OutlineGrid({ items }: { items: string[][] }) {
           key={title}
           className="rounded-[16px] border border-[#1C2638] bg-[#070C17] p-6 pb-10 sm:p-8 sm:pb-10"
         >
-          <h3 className="text-[16px] font-semibold text-white sm:text-[20px]">{title}</h3>
-          <p className="mt-2 text-[13px] leading-[1.75] text-[#9AA6BD] sm:text-[16px]">{text}</p>
+          <h3 className="text-[16px] font-semibold text-white sm:text-[20px]">
+            {title}
+          </h3>
+          <p className="mt-2 text-[13px] leading-[1.75] text-[#9AA6BD] sm:text-[16px]">
+            {text}
+          </p>
         </article>
       ))}
     </div>
@@ -443,7 +468,7 @@ function Page() {
     }
     setLoading(true);
     try {
-      const response = await redTeamAssessment({ ...data, turnstileToken });
+      const response = await redTeanServices2025({ ...data, turnstileToken });
       if (response.status === 200) {
         toast.success(response.message);
         reset();
@@ -500,7 +525,11 @@ function Page() {
               <p className="mt-2 text-[13px] text-[#C9CED8] sm:text-[18px]">
                 Get a customized assessment plan and timeline.
               </p>
-              <form className="mt-8 space-y-6" onSubmit={handleSubmit(submit)} noValidate>
+              <form
+                className="mt-8 space-y-6"
+                onSubmit={handleSubmit(submit)}
+                noValidate
+              >
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
                     <label htmlFor="rt-email" className={labelClass}>
@@ -521,12 +550,14 @@ function Page() {
                       className={`${fieldClass} ${errors.email ? "border-[#EF5555]" : ""}`}
                     />
                     {errors.email && (
-                      <p className="mt-1 text-[11px] text-[#EF5555]">{errors.email.message}</p>
+                      <p className="mt-1 text-[11px] text-[#EF5555]">
+                        {errors.email.message}
+                      </p>
                     )}
                   </div>
                   <div>
                     <label htmlFor="rt-company" className={labelClass}>
-                      Company Name
+                      Company Name <span className="text-[#EF5555]">*</span>
                     </label>
                     <input
                       id="rt-company"
@@ -534,12 +565,19 @@ function Page() {
                       placeholder="Company name"
                       autoComplete="organization"
                       {...register("companyName", {
+                        required: "Company name is required",
+                        validate: (value) =>
+                          value.trim() !== "" || "Company name is required",
                         pattern: {
                           value: /^[a-zA-Z0-9\s&.,'-]*$/,
                           message: "Please enter a valid company name",
                         },
                       })}
-                      className={`${fieldClass} ${errors.companyName ? "border-[#EF5555]" : ""}`}
+                      className={`${fieldClass} ${
+                        errors.companyName
+                          ? "!border-[#EF5555] focus:!border-[#EF5555]"
+                          : ""
+                      }`}
                     />
                     {errors.companyName && (
                       <p className="mt-1 text-[11px] text-[#EF5555]">
@@ -551,7 +589,8 @@ function Page() {
 
                 <div>
                   <label htmlFor="rt-type" className={labelClass}>
-                    Select Assessment Type <span className="text-[#EF5555]">*</span>
+                    Select Assessment Type{" "}
+                    <span className="text-[#EF5555]">*</span>
                   </label>
                   <div className="relative">
                     <select
@@ -577,7 +616,9 @@ function Page() {
                     />
                   </div>
                   {errors.assessment && (
-                    <p className="mt-1 text-[11px] text-[#EF5555]">{errors.assessment.message}</p>
+                    <p className="mt-1 text-[11px] text-[#EF5555]">
+                      {errors.assessment.message}
+                    </p>
                   )}
                 </div>
 
@@ -595,7 +636,8 @@ function Page() {
                       id="rt-consent"
                       type="checkbox"
                       {...register("consent", {
-                        required: "Please accept the Terms of Use and Privacy Policy",
+                        required:
+                          "Please accept the Terms of Use and Privacy Policy",
                       })}
                       className="mt-1 size-4 shrink-0 accent-[#4D78C4]"
                     />
@@ -603,15 +645,17 @@ function Page() {
                       htmlFor="rt-consent"
                       className="text-[11px] leading-[1.7] text-[#C9CED8] sm:text-[12px]"
                     >
-                      By clicking submit below, you agree to our Terms of Use and
-                      Privacy Policy. Additionally, you consent to allow ISECURION
-                      Technology &amp; Consulting Pvt. Ltd. to store and process
-                      the personal information submitted above to provide you the
-                      content requested.
+                      By clicking submit below, you agree to our Terms of Use
+                      and Privacy Policy. Additionally, you consent to allow
+                      ISECURION Technology &amp; Consulting Pvt. Ltd. to store
+                      and process the personal information submitted above to
+                      provide you the content requested.
                     </label>
                   </div>
                   {errors.consent && (
-                    <p className="mt-1 text-[11px] text-[#EF5555]">{errors.consent.message}</p>
+                    <p className="mt-1 text-[11px] text-[#EF5555]">
+                      {errors.consent.message}
+                    </p>
                   )}
                 </div>
 
@@ -632,7 +676,10 @@ function Page() {
       <section className={`${sectionClass} sm:pt-24`}>
         <h2 className={h2Class}>What is a Red Team Assessment?</h2>
         <p className={leadClass}>
-          A <strong className="font-semibold text-white">Red Team Assessment</strong>{" "}
+          A{" "}
+          <strong className="font-semibold text-white">
+            Red Team Assessment
+          </strong>{" "}
           is a goal-oriented, full-scope adversary simulation where skilled
           offensive security operators emulate the tactics, techniques, and
           procedures of real threat actors. A Red Team assessment is distinct
@@ -649,11 +696,20 @@ function Page() {
         </p>
         <div className="mt-14 grid gap-10 md:grid-cols-3">
           {pillars.map((p) => (
-            <div key={p.title} className="flex flex-col items-center text-center">
+            <div
+              key={p.title}
+              className="flex flex-col items-center text-center"
+            >
               <span className="flex size-[70px] items-center justify-center rounded-full bg-[#121826]">
-                <Icon icon={p.icon} aria-hidden="true" className="text-[30px] text-white" />
+                <Icon
+                  icon={p.icon}
+                  aria-hidden="true"
+                  className="text-[30px] text-white"
+                />
               </span>
-              <h3 className="mt-4 text-[19px] font-medium text-white sm:text-[22px]">{p.title}</h3>
+              <h3 className="mt-4 text-[19px] font-medium text-white sm:text-[22px]">
+                {p.title}
+              </h3>
               <p className="mt-2 max-w-[330px] text-[13px] leading-[1.7] text-[#C2C9D6] sm:text-[15px]">
                 {p.text}
               </p>
@@ -674,12 +730,14 @@ function Page() {
         <h2 className={h2Class}>Why Run a Red Team Assessment?</h2>
         <p className={leadClass}>
           Organizations choose to commission a Red Team assessment for many
-          reasons, including regulatory readiness, ransomware preparedness, M&amp;A
-          risk validation, and SOC maturity assessment. A Red Team assessment
-          provides evidence that controls and detection capabilities are
-          effective against advanced adversaries.
+          reasons, including regulatory readiness, ransomware preparedness,
+          M&amp;A risk validation, and SOC maturity assessment. A Red Team
+          assessment provides evidence that controls and detection capabilities
+          are effective against advanced adversaries.
         </p>
-        <h3 className={`${h3Class} mt-10`}>Top reasons to run a Red Team assessment</h3>
+        <h3 className={`${h3Class} mt-10`}>
+          Top reasons to run a Red Team assessment
+        </h3>
         <ul className="mt-6 space-y-5">
           {[
             [
@@ -711,7 +769,10 @@ function Page() {
                   <>
                     Use Red Team assessment results to evidence control
                     effectiveness for{" "}
-                    <Link href="/services/soc-2-compliance" className={linkClass}>
+                    <Link
+                      href="/services/soc-2-compliance"
+                      className={linkClass}
+                    >
                       SOC 2 Compliance
                     </Link>
                     ,{" "}
@@ -726,15 +787,17 @@ function Page() {
           ))}
         </ul>
         <p className={`${leadClass} mt-10`}>
-          In short: a Red Team assessment gives leadership the confidence to make
-          risk-informed decisions and helps security teams prioritize
+          In short: a Red Team assessment gives leadership the confidence to
+          make risk-informed decisions and helps security teams prioritize
           remediation based on business impact rather than raw CVSS scores.
         </p>
       </section>
 
       {/* METHODOLOGY */}
       <section className={sectionClass}>
-        <h2 className={h2Class}>Red Team Assessment - Methodology &amp; Detailed Process</h2>
+        <h2 className={h2Class}>
+          Red Team Assessment - Methodology &amp; Detailed Process
+        </h2>
         <p className={leadClass}>
           Below is a detailed Red Team assessment process flow you can use as a
           template when scoping your engagement or writing a statement of work.
@@ -759,7 +822,9 @@ function Page() {
                   <p className="text-[13px] tracking-[0.12em] text-[#19D3B4] sm:text-[15px]">
                     Phase {num}
                   </p>
-                  <h3 className="mt-2 text-[18px] font-medium text-white sm:text-[22px]">{title}</h3>
+                  <h3 className="mt-2 text-[18px] font-medium text-white sm:text-[22px]">
+                    {title}
+                  </h3>
                   <p className="mt-2 text-[13px] leading-[1.75] text-[#B9C1CF] sm:text-[15px]">
                     {text}
                   </p>
@@ -778,7 +843,9 @@ function Page() {
 
       {/* KEY ACTIVITIES */}
       <section className={sectionClass}>
-        <h2 className={h2Class}>Key activities during each Red Team assessment phase</h2>
+        <h2 className={h2Class}>
+          Key activities during each Red Team assessment phase
+        </h2>
         <OutlineGrid items={keyActivities} />
         <p className={`${leadClass} mt-10`}>
           Safety, legality, and minimal production impact are non-negotiable
@@ -791,7 +858,8 @@ function Page() {
       {/* TTPs */}
       <section className={sectionClass}>
         <h2 className={h2Class}>
-          Tactics, Techniques &amp; Procedures (TTPs) Used in Red Team Assessments
+          Tactics, Techniques &amp; Procedures (TTPs) Used in Red Team
+          Assessments
         </h2>
         <p className={leadClass}>
           Red Team assessment operators emulate TTPs observed in the wild. These
@@ -810,7 +878,9 @@ function Page() {
 
       {/* INDUSTRIES */}
       <section className={sectionClass}>
-        <h2 className={h2Class}>Industry-Specific Red Team Assessment Use Cases</h2>
+        <h2 className={h2Class}>
+          Industry-Specific Red Team Assessment Use Cases
+        </h2>
         <AccentGrid cards={industries} />
         <p className={`${leadClass} mt-10`}>
           Each industry requires uniquely tailored scenarios for a Red Team
@@ -822,7 +892,9 @@ function Page() {
 
       {/* TOOLS */}
       <section className={sectionClass}>
-        <h2 className={h2Class}>Tools, Frameworks &amp; Reporting in Red Team Assessments</h2>
+        <h2 className={h2Class}>
+          Tools, Frameworks &amp; Reporting in Red Team Assessments
+        </h2>
         <p className={leadClass}>
           A high-quality Red Team assessment blends disciplined frameworks with
           careful tooling and clear reporting. Vendors should map every
@@ -834,7 +906,9 @@ function Page() {
 
       {/* KPIs */}
       <section className={sectionClass}>
-        <h2 className={h2Class}>Measuring ROI &amp; KPIs for Red Team Assessment Programs</h2>
+        <h2 className={h2Class}>
+          Measuring ROI &amp; KPIs for Red Team Assessment Programs
+        </h2>
         <p className={leadClass}>
           To justify the cost of a Red Team assessment, measure technical and
           business KPIs both before and after the engagement. Track improvements
@@ -876,7 +950,8 @@ function Page() {
       {/* CASE STUDIES */}
       <section className={sectionClass}>
         <h2 className={h2Class}>
-          Anonymized Case Studies - Real Business Outcomes from Red Team Assessments
+          Anonymized Case Studies - Real Business Outcomes from Red Team
+          Assessments
         </h2>
         <div className="mt-12 space-y-10">
           {caseStudies.map(([title, text]) => (
@@ -907,7 +982,9 @@ function Page() {
 
       {/* PRICING */}
       <section className={sectionClass}>
-        <h2 className={h2Class}>Typical Pricing Models for Red Team Assessments</h2>
+        <h2 className={h2Class}>
+          Typical Pricing Models for Red Team Assessments
+        </h2>
         <p className={leadClass}>
           Red Team assessment pricing depends on scope, complexity, and required
           delivery. Common models include fixed-price for clearly defined

@@ -8,13 +8,14 @@ import { toast } from "react-toastify";
 import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import FAQSection from "../../../components/sections/FAQSection";
 // No CERT-In specific endpoint exists yet; this one accepts the same fields.
-import { crestAccrediationPenetrationTesting as submitQuote } from "../../../services/api/contact";
+import { certInEmpanelment } from "../../../services/api/contact";
 
 interface QuoteFormData {
   email: string;
   companyname: string;
   assementtype: string;
   consent: boolean;
+  turnstileToken: string;
 }
 
 const assessmentOptions = [
@@ -315,7 +316,8 @@ const faqs = [
       "Government departments, PSUs, e-governance and smart city projects, and regulated entities such as banks, NBFCs, insurers, stock brokers and exchanges, and healthcare organisations typically need audits by CERT-In empanelled auditors. Private organisations also use them for stronger assurance to customers and partners.",
   },
   {
-    question: "Are reports from empanelled auditors accepted by RBI, SEBI, and IRDAI?",
+    question:
+      "Are reports from empanelled auditors accepted by RBI, SEBI, and IRDAI?",
     answer:
       "Yes. Regulators such as RBI, SEBI and IRDAI often require or strongly prefer audits conducted by CERT-In empanelled auditors, and reports from empanelled firms are structured to meet their evidence and reporting expectations.",
   },
@@ -425,11 +427,18 @@ function IconCardGrid({ cards }: { cards: IconCard[] }) {
           }`}
         >
           <span className="flex size-[52px] items-center justify-center rounded-[10px] bg-gradient-to-br from-[#7C5CFF] to-[#2F7BFF] shadow-[0_6px_20px_rgba(90,90,255,0.35)]">
-            <Icon icon={c.icon} aria-hidden="true" className="text-[26px] text-white" />
+            <Icon
+              icon={c.icon}
+              aria-hidden="true"
+              className="text-[26px] text-white"
+            />
           </span>
           <h3 className="mt-5 text-[16px] font-semibold text-white sm:text-[20px]">
             {c.href ? (
-              <Link href={c.href} className="underline underline-offset-4 hover:text-[#6EA2FF]">
+              <Link
+                href={c.href}
+                className="underline underline-offset-4 hover:text-[#6EA2FF]"
+              >
                 {c.title}
               </Link>
             ) : (
@@ -445,7 +454,13 @@ function IconCardGrid({ cards }: { cards: IconCard[] }) {
   );
 }
 
-function LightTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
+function LightTable({
+  headers,
+  rows,
+}: {
+  headers: string[];
+  rows: string[][];
+}) {
   return (
     <>
       <div className="mt-8 space-y-3 lg:hidden">
@@ -458,7 +473,9 @@ function LightTable({ headers, rows }: { headers: string[]; rows: string[][] }) 
                   <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#A9C2FF]">
                     {headers[i + 1]}
                   </dt>
-                  <dd className="mt-0.5 text-[12px] leading-[1.6] text-[#D1D6E0]">{cell}</dd>
+                  <dd className="mt-0.5 text-[12px] leading-[1.6] text-[#D1D6E0]">
+                    {cell}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -514,7 +531,7 @@ function Page() {
     }
     setLoading(true);
     try {
-      const response = await submitQuote({ ...data, turnstileToken });
+      const response = await certInEmpanelment({ ...data, turnstileToken });
       if (response.status === 200) {
         toast.success(response.message);
         reset();
@@ -543,8 +560,8 @@ function Page() {
           <div className="mt-10 grid gap-10 lg:grid-cols-[0.75fr_1fr] lg:gap-12">
             <div>
               <h1 className="text-[28px] font-semibold leading-[1.4] text-white sm:text-[42px]">
-                What Is CERT-In Empanelment and Why Choosing a CERT-In Empanelled
-                Company Like ISECURION Matters
+                What Is CERT-In Empanelment and Why Choosing a CERT-In
+                Empanelled Company Like ISECURION Matters
               </h1>
               <p className="mt-6 text-[14px] leading-[1.9] text-[#C1CBDA] sm:text-[18px]">
                 Cybersecurity is no longer an optional investment - it&apos;s a
@@ -574,10 +591,14 @@ function Page() {
                 Request a CERT-In Audit Quote
               </h2>
               <p className="mt-2 text-[13px] text-[#C9CED8] sm:text-[18px]">
-                Get a customised, regulator-ready compliance &amp; security audit
-                plan.
+                Get a customised, regulator-ready compliance &amp; security
+                audit plan.
               </p>
-              <form className="mt-8 space-y-6" onSubmit={handleSubmit(submit)} noValidate>
+              <form
+                className="mt-8 space-y-6"
+                onSubmit={handleSubmit(submit)}
+                noValidate
+              >
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
                     <label htmlFor="ci-email" className={labelClass}>
@@ -598,12 +619,14 @@ function Page() {
                       className={`${fieldClass} ${errors.email ? "border-[#EF5555]" : ""}`}
                     />
                     {errors.email && (
-                      <p className="mt-1 text-[11px] text-[#EF5555]">{errors.email.message}</p>
+                      <p className="mt-1 text-[11px] text-[#EF5555]">
+                        {errors.email.message}
+                      </p>
                     )}
                   </div>
                   <div>
                     <label htmlFor="ci-company" className={labelClass}>
-                      Company Name
+                      Company Name <span className="text-[#EF5555]">*</span>
                     </label>
                     <input
                       id="ci-company"
@@ -611,12 +634,19 @@ function Page() {
                       placeholder="Company name"
                       autoComplete="organization"
                       {...register("companyname", {
+                        required: "Company name is required",
+                        validate: (value) =>
+                          value.trim() !== "" || "Company name is required",
                         pattern: {
                           value: /^[a-zA-Z0-9\s&.,'-]*$/,
                           message: "Please enter a valid company name",
                         },
                       })}
-                      className={`${fieldClass} ${errors.companyname ? "border-[#EF5555]" : ""}`}
+                      className={`${fieldClass} ${
+                        errors.companyname
+                          ? "!border-[#EF5555] focus:!border-[#EF5555]"
+                          : ""
+                      }`}
                     />
                     {errors.companyname && (
                       <p className="mt-1 text-[11px] text-[#EF5555]">
@@ -628,7 +658,8 @@ function Page() {
 
                 <div>
                   <label htmlFor="ci-type" className={labelClass}>
-                    Select Assessment Type <span className="text-[#EF5555]">*</span>
+                    Select Assessment Type{" "}
+                    <span className="text-[#EF5555]">*</span>
                   </label>
                   <div className="relative">
                     <select
@@ -674,7 +705,8 @@ function Page() {
                       id="ci-consent"
                       type="checkbox"
                       {...register("consent", {
-                        required: "Please accept the Terms of Use and Privacy Policy",
+                        required:
+                          "Please accept the Terms of Use and Privacy Policy",
                       })}
                       className="mt-1 size-4 shrink-0 accent-[#4D78C4]"
                     />
@@ -682,15 +714,17 @@ function Page() {
                       htmlFor="ci-consent"
                       className="text-[11px] leading-[1.7] text-[#C9CED8] sm:text-[12px]"
                     >
-                      By clicking submit below, you agree to our Terms of Use and
-                      Privacy Policy. Additionally, you consent to allow ISECURION
-                      Technology &amp; Consulting Pvt. Ltd. to store and process
-                      the personal information submitted above to provide you the
-                      content requested.
+                      By clicking submit below, you agree to our Terms of Use
+                      and Privacy Policy. Additionally, you consent to allow
+                      ISECURION Technology &amp; Consulting Pvt. Ltd. to store
+                      and process the personal information submitted above to
+                      provide you the content requested.
                     </label>
                   </div>
                   {errors.consent && (
-                    <p className="mt-1 text-[11px] text-[#EF5555]">{errors.consent.message}</p>
+                    <p className="mt-1 text-[11px] text-[#EF5555]">
+                      {errors.consent.message}
+                    </p>
                   )}
                 </div>
 
@@ -790,7 +824,9 @@ function Page() {
 
       {/* HOW COMPANIES HELP */}
       <section className={sectionClass}>
-        <h2 className={h2Class}>How CERT-In Empanelled Companies Help Businesses</h2>
+        <h2 className={h2Class}>
+          How CERT-In Empanelled Companies Help Businesses
+        </h2>
         <p className={leadClass}>
           Empanelled firms do more than test - they partner with organisations
           to reduce risk, meet compliance expectations, and embed security into
@@ -815,8 +851,8 @@ function Page() {
           ISECURION is among India&apos;s respected cybersecurity and compliance
           consultancies - proudly recognised as a CERT-In Empanelled Information
           Security Auditing Organisation. Our team combines offensive security
-          skills with governance expertise to deliver practical,
-          regulator-ready outcomes.
+          skills with governance expertise to deliver practical, regulator-ready
+          outcomes.
         </p>
         <AccentGrid cards={isecurionTrust} />
       </section>
@@ -846,7 +882,11 @@ function Page() {
         </p>
         <div className="mt-10 lg:rounded-[10px] lg:border lg:border-[#2A3040] lg:p-6">
           <LightTable
-            headers={["Sector", "Regulatory Requirement", "Role of CERT-In Empanelled Auditor"]}
+            headers={[
+              "Sector",
+              "Regulatory Requirement",
+              "Role of CERT-In Empanelled Auditor",
+            ]}
             rows={mandateRows}
           />
         </div>
@@ -860,7 +900,9 @@ function Page() {
 
       {/* MYTHS */}
       <section className={sectionClass}>
-        <h2 className={h2Class}>Common Myths About CERT-In Empanelment - Debunked</h2>
+        <h2 className={h2Class}>
+          Common Myths About CERT-In Empanelment - Debunked
+        </h2>
         <p className={leadClass}>
           There are several misconceptions about what empanelment means. We
           explain each myth and the reality to help procurement and security
@@ -869,12 +911,16 @@ function Page() {
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {myths.map((m) => (
             <article key={m.myth} className="rounded-[8px] bg-[#0E1522] p-6">
-              <p className="text-[17px] font-semibold text-[#E24B4A] sm:text-[19px]">Myth:</p>
+              <p className="text-[17px] font-semibold text-[#E24B4A] sm:text-[19px]">
+                Myth:
+              </p>
               <h3 className="mt-2 text-[14px] font-semibold text-white sm:text-[16px]">
                 {m.myth}
               </h3>
               <p className="mt-3 text-[13px] leading-[1.8] text-[#C2C9D6] sm:text-[15px]">
-                <strong className="font-semibold text-[#E4E9F1]">Reality:</strong>{" "}
+                <strong className="font-semibold text-[#E4E9F1]">
+                  Reality:
+                </strong>{" "}
                 {m.reality}
               </p>
             </article>
@@ -882,7 +928,11 @@ function Page() {
         </div>
         <div className="mt-14">
           <LightTable
-            headers={["Question", "Empanelled Auditor", "Non-Empanelled Provider"]}
+            headers={[
+              "Question",
+              "Empanelled Auditor",
+              "Non-Empanelled Provider",
+            ]}
             rows={comparisonRows}
           />
         </div>
@@ -918,7 +968,9 @@ function Page() {
               key={title}
               className="rounded-[16px] border border-[#1C2638] bg-[#070C17] p-6 pb-10 sm:p-8 sm:pb-12"
             >
-              <h3 className="text-[16px] font-semibold text-white sm:text-[20px]">{title}</h3>
+              <h3 className="text-[16px] font-semibold text-white sm:text-[20px]">
+                {title}
+              </h3>
               <p className="mt-2 text-[13px] leading-[1.75] text-[#9AA6BD] sm:text-[16px]">
                 {text}
               </p>
