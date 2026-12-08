@@ -337,7 +337,7 @@ function page() {
     reset,
     formState: { errors },
   } = useForm<ContactFormData>({
-    mode: "onSubmit",
+    mode: "onChange",
   });
   // this is the api calling
   const submit = async (data: ContactFormData) => {
