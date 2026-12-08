@@ -36,6 +36,7 @@ import {
   sebiCscrfAudit,
   redTeamAssessmentServices,
   certInEmpanelmentService,
+  marketSocServices,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -243,4 +244,10 @@ export const certInEmpanelmentEndpoint: Endpoint = {
   path: '/cert-in-empanelment',
   method: 'post',
   handler: certInEmpanelmentService,
+}
+
+export const marketSocSebiServicesEndpoint: Endpoint = {
+  path: '/market-soc-sebi-services',
+  method: 'post',
+  handler: marketSocServices,
 }
