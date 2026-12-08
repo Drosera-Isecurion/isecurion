@@ -3538,7 +3538,7 @@ export async function sebiCscrfAudit(request: PayloadRequest) {
 
 // 26
 
-interface MarketSocServices {
+interface MarketSocSebiServices {
   email: string
   companyname: string
   phoneNumber: string
@@ -3546,6 +3546,7 @@ interface MarketSocServices {
   message: string
   turnstileToken: string
 }
+
 export async function marketSocServices(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
@@ -3559,12 +3560,21 @@ export async function marketSocServices(request: PayloadRequest) {
       unknown
     >
 
+    console.log('BACKEND FIELD TYPES:', {
+      email: typeof email,
+      companyname: typeof companyname,
+      phoneNumber: typeof phoneNumber,
+      need: typeof need,
+      message: typeof message,
+      turnstileToken: typeof turnstileToken,
+    })
+
     if (
       typeof email !== 'string' ||
       typeof companyname !== 'string' ||
       typeof phoneNumber !== 'string' ||
       typeof need !== 'string' ||
-      (message !== undefined && message !== null && typeof message !== 'string') ||
+      (message !== undefined && typeof message !== 'string') ||
       typeof turnstileToken !== 'string'
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
@@ -3580,12 +3590,14 @@ export async function marketSocServices(request: PayloadRequest) {
       return Response.json({ message: 'Please fill in all required fields' }, { status: 400 })
     }
 
+    const messageValue = typeof message === 'string' ? message.trim() : ''
+
     if (
       containsHTML(email) ||
       containsHTML(companyname) ||
       containsHTML(phoneNumber) ||
       containsHTML(need) ||
-      (typeof message === 'string' && containsHTML(message))
+      containsHTML(messageValue)
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
@@ -3605,18 +3617,18 @@ export async function marketSocServices(request: PayloadRequest) {
       )
     }
 
-    const validatedData: MarketSocServices = {
+    const validatedData: MarketSocSebiServices = {
       email: email.trim(),
       companyname: companyname.trim(),
       phoneNumber: phoneNumber.trim(),
       need: need.trim(),
-      message: typeof message === 'string' ? message.trim() : '',
+      message: messageValue,
       turnstileToken: turnstileToken.trim(),
     }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: 'Managed SOC Services',
+      subject: 'Managed SOC SEBI Services',
       fields: {
         Email: validatedData.email,
         Company: validatedData.companyname,

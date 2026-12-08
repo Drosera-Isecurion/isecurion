@@ -45,6 +45,7 @@ import {
   sebiCscrfAuditEndpoint,
   redTeamAssessmentServicesEndpoint,
   certInEmpanelmentEndpoint,
+  marketSocSebiServicesEndpoint,
 } from './app/api/contact/contact.endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -94,6 +95,7 @@ export default buildConfig({
     sebiCscrfAuditEndpoint,
     redTeamAssessmentServicesEndpoint,
     certInEmpanelmentEndpoint,
+    marketSocSebiServicesEndpoint,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
