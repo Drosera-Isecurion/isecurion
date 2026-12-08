@@ -423,17 +423,19 @@ export default function HeroSection() {
                       </motion.li>
                     ))}
                   </ul>
-                  <Link
-                    href={cur.href}
-                    className="group mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#22D3EE] transition-colors hover:text-[#67E8F9]"
-                  >
-                    {cur.linkLabel}
-                    <Icon
-                      icon="mdi:arrow-right"
-                      width={15}
-                      className="transition-transform duration-300 group-hover:translate-x-1"
-                    />
-                  </Link>
+                  {cur.linkLabel && cur.href && (
+                    <Link
+                      href={cur.href}
+                      className="group mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#22D3EE] transition-colors hover:text-[#67E8F9]"
+                    >
+                      {cur.linkLabel}
+                      <Icon
+                        icon="mdi:arrow-right"
+                        width={15}
+                        className="transition-transform duration-300 group-hover:translate-x-1"
+                      />
+                    </Link>
+                  )}
                 </motion.div>
               </AnimatePresence>
             </div>
