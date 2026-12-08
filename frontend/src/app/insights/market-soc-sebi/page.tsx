@@ -6,7 +6,7 @@ import InsightCTA from "../../../components/ui/InsightCTA";
 import { useForm } from "react-hook-form";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { marketSocSebiServices } from "../../../services/api/contact";
-import { toast } from "react-toastify";
+import { useFormRedirect } from "../../../lib/formRedirect";
 import heroBackground from "../../../assets/insights/market-soc-sebi/Group.png";
 
 interface ContactFormData {
@@ -328,6 +328,7 @@ const faqs = [
 
 function page() {
   const [turnstileToken, setTurnstileToken] = useState("");
+  const { success, failure } = useFormRedirect();
   const [loading, setLoading] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
   const {
@@ -344,18 +345,15 @@ function page() {
     try {
       const response = await marketSocSebiServices({ ...data, turnstileToken });
       if (response.status === 200) {
-        toast.success(response.message);
+        success();
         reset();
         setTurnstileToken("");
         turnstileRef.current?.reset();
       } else {
-        toast.error(response.message);
+        failure();
       }
-    } catch (error) {
-      toast.error(
-        error.response?.data?.message ||
-          "Something went wrong. Please try again.",
-      );
+    } catch {
+      failure();
     } finally {
       setLoading(false);
     }

@@ -15,8 +15,8 @@ import {
   aiaugmented,
   breachAttackSimulation,
 } from "../../../services/api/contact";
-import { toast } from "react-toastify";
 import Link from "next/link";
+import { useFormRedirect } from "../../../lib/formRedirect";
 
 interface ContactFormData {
   email: string;
@@ -108,6 +108,7 @@ function ContinuousBreachAttackSimulation() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [loading, setLoading] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
+  const { success, failure } = useFormRedirect();
 
   const {
     register,
@@ -116,7 +117,7 @@ function ContinuousBreachAttackSimulation() {
     formState: { errors },
   } = useForm<ContactFormData>();
 
-  const submit = async (data: ContactFormData) => {
+    const submit = async (data: ContactFormData) => {
     setLoading(true);
     try {
       const response = await breachAttackSimulation({
@@ -124,17 +125,12 @@ function ContinuousBreachAttackSimulation() {
         turnstileToken,
       });
       if (response.status === 200) {
-        toast.success(response.message);
-        reset();
-        setTurnstileToken("");
-        turnstileRef.current?.reset();
+        success();
       } else {
-        toast.error(response.message);
+        failure();
       }
-    } catch (error) {
-      toast.error(error);
-    } finally {
-      setLoading(false);
+    } catch {
+      failure();
     }
   };
 

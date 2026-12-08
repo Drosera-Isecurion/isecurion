@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { useRef, useState } from "react";
 import { toast } from "react-toastify";
+import { useFormRedirect } from "../../../lib/formRedirect";
 import { crestAccrediationPenetrationTesting } from "../../../services/api/contact";
 import crestcertificate from "../../../assets/home/auditorcertifications/crestcertificate.png";
 import crest from "../../../assets/home/auditorcertifications/crest.svg";
@@ -651,6 +652,7 @@ const gridCols = "md:grid md:grid-cols-[1.1fr_1.3fr_1.6fr] md:gap-8";
 
 function CrestAccrediationPenetrationTesting() {
   const [turnstileToken, setTurnstileToken] = useState("");
+  const { success, failure } = useFormRedirect();
   const [loading, setLoading] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
   const {
@@ -673,18 +675,15 @@ function CrestAccrediationPenetrationTesting() {
         turnstileToken,
       });
       if (response.status === 200) {
-        toast.success(response.message);
+          success();
         reset();
         setTurnstileToken("");
         turnstileRef.current?.reset();
       } else {
-        toast.error(response.message);
+          failure();
       }
-    } catch (error) {
-      toast.error(
-        error.response?.data?.message ||
-          "Something went wrong. Please try again.",
-      );
+    } catch {
+      failure();
     } finally {
       setLoading(false);
     }

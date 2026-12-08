@@ -15,6 +15,7 @@ import FAQSection from "../../../components/sections/FAQSection";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
+import { useFormRedirect } from "../../../lib/formRedirect";
 import { useRef, useState } from "react";
 import { vcsio } from "../../../services/api/contact";
 import Link from "next/link";
@@ -538,6 +539,7 @@ function Vicso() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [loading, setLoading] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
+  const { success, failure } = useFormRedirect();
 
   const {
     register,
@@ -555,18 +557,15 @@ function Vicso() {
       }
       const response = await vcsio({ ...data, turnstileToken });
       if (response.status === 200) {
-        toast.success(response.message);
+        success();
         reset();
         setTurnstileToken("");
         turnstileRef.current?.reset();
       } else {
-        toast.error(response.message);
+        failure();
       }
-    } catch (error) {
-      toast.error(
-        error.response?.data?.message ||
-        "Something went wrong. Please try again.",
-      );
+    } catch {
+      failure();
     } finally {
       setLoading(false);
     }
