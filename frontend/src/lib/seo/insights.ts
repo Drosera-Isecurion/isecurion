@@ -124,6 +124,33 @@ export const insights: Record<string, InsightEntry> = {
       "SEC",
     ],
   },
+  "healthcare-vapt-compliance-india": {
+    title: "VAPT & Compliance for Healthcare and HealthTech Companies in India",
+    description:
+      "A complete guide to healthcare VAPT and compliance in India: threat landscape, types of VAPT for hospitals and HealthTech, ISECURION's six-phase methodology, HIPAA, ISO 27001, DPDP Act, GDPR, NIST and IT Act requirements, telemedicine, cloud and DevSecOps security.",
+    keywords: [
+      "healthcare VAPT India",
+      "VAPT for hospitals",
+      "HealthTech security testing",
+      "healthcare penetration testing India",
+      "HIPAA compliance India",
+      "ISO 27001 for hospitals",
+      "DPDP Act healthcare",
+      "telemedicine security testing",
+      "medical device security testing",
+      "healthcare cybersecurity Bangalore",
+    ],
+    ogTitle: "Healthcare VAPT & Compliance in India | ISECURION",
+    ogLocale: "en_IN",
+    ogSiteName: "ISECURION - CERT-In Empanelled Cybersecurity Firm",
+    author: "ISECURION Technology & Consulting Pvt. Ltd.",
+    language: "en",
+    geoRegion: "IN",
+    geoPlacename: "India",
+    hreflang: ["en-in"],
+    section: "Cybersecurity Insights",
+    tags: ["Healthcare", "HealthTech", "VAPT", "HIPAA", "Compliance"],
+  },
   "sebi-cscrf-audit-cert-in-empanelled-firm": {
     title: "SEBI CSCRF Audit | 10-Point Checklist for Choosing a CERT-In Empanelled Auditor",
     description:
