@@ -583,7 +583,7 @@ function page() {
       <div className="bg-[#060D1B] pt-10 sm:pt-20">
         <section className="mt-4 mx-auto max-w-7xl px-4 py-6 sm:mt-8 sm:px-6 sm:py-14 lg:px-8">
           <h2>Introduction</h2>
-          <p className="mt-4 text-[13px] leading-6 text-[#BFC4CE] sm:text-[15px] sm:leading-[31px] 2xl:text-[16px]">
+          <p className="mt-4 text-[13px] leading-6 text-[#D1D1D1] sm:text-[15px] sm:leading-[31px] 2xl:text-[16px]">
             India's capital markets ecosystem is undergoing a fundamental shift
             in its approach to cybersecurity. Stock brokers, depositories,
             clearing corporations, Asset Management Companies (AMCs), Registrar
