@@ -2,6 +2,7 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "../lib/seo/site.config";
 import { services } from "../lib/seo/services";
+import { insights } from "../lib/seo/insights";
 
 const serviceFolders = [
   "aadhar-audit",
@@ -46,6 +47,11 @@ const caseStudyPages = [
   "/case-studies/ai-voice-rekyc-red-team-case-study",
 ];
 
+const insightPages = Object.entries(insights).map(([slug, i]) => ({
+  path: `/insights/${slug}`,
+  lastModified: i.modifiedTime ?? i.publishedTime,
+}));
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const servicePaths = serviceFolders.map(
     (folder) => `/services/${folder}`
@@ -77,6 +83,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(path),
       changeFrequency: "yearly" as const,
       priority: 0.7,
+    })),
+        {
+      url: absoluteUrl("/insights"),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    },
+    ...insightPages.map((p) => ({
+      url: absoluteUrl(p.path),
+      ...(p.lastModified ? { lastModified: p.lastModified } : {}),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
   ];
 }

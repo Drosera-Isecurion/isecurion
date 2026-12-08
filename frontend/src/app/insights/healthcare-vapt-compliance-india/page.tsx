@@ -1207,7 +1207,7 @@ function Page() {
       />
 
       {/* CTA */}
-      <section className="mt-16 rounded-t-[40px] bg-[#111827]">
+      <section className="mt-16 rounded-t-[40px] bg-black">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <h2 className="max-w-[820px] text-[24px] font-semibold leading-[1.35] text-white sm:text-[42px]">
             Ready to Strengthen Your Healthcare Cybersecurity?
