@@ -1,276 +1,667 @@
 [
   {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "DPDP Compliance in India - Cybersecurity Audit & Technical Compliance Services",
-    "serviceType": "DPDP Cybersecurity Audit & Technical Compliance Services",
-    "serviceCategory": "Data Protection, Cybersecurity Audit, DPDP Act Technical Compliance, DPDP Compliance India",
-    "provider": {
-      "@type": "Organization",
-      "name": "ISECURION",
-      "url": "https://isecurion.com/services/dpdp-compliance",
-      "logo": "https://isecurion.com/images/isecurion1.png",
-      "description": "CERT-In empanelled and ISO 27001 certified cybersecurity company providing DPDP compliance in India, including DPDP Act technical security audit, VAPT on data-handling systems, security controls implementation, breach readiness and gap assessment services across India.",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+918861201570",
-        "contactType": "customer service",
-        "areaServed": "IN",
-        "availableLanguage": [
-          "en",
-          "hi"
-        ]
-      },
-      "sameAs": [
-        "https://www.linkedin.com/company/isecurion",
-        "https://www.facebook.com/ISECURION/",
-        "https://twitter.com/ISECURION"
-      ]
-    },
-    "areaServed": [
-      {
-        "@type": "Country",
-        "name": "India"
-      },
-      {
-        "@type": "City",
-        "name": "Bengaluru"
-      },
-      {
-        "@type": "City",
-        "name": "Mumbai"
-      },
-      {
-        "@type": "City",
-        "name": "Delhi"
-      },
-      {
-        "@type": "City",
-        "name": "Hyderabad"
-      },
-      {
-        "@type": "City",
-        "name": "Chennai"
-      },
-      {
-        "@type": "City",
-        "name": "Pune"
-      },
-      {
-        "@type": "City",
-        "name": "Kolkata"
-      },
-      {
-        "@type": "City",
-        "name": "Gurgaon"
-      },
-      {
-        "@type": "City",
-        "name": "Noida"
-      },
-      {
-        "@type": "City",
-        "name": "Ahmedabad"
-      },
-      {
-        "@type": "City",
-        "name": "Bhubaneswar"
-      },
-      {
-        "@type": "City",
-        "name": "Kochi"
-      },
-      {
-        "@type": "City",
-        "name": "Thiruvananthapuram"
-      },
-      {
-        "@type": "City",
-        "name": "Kozhikode"
-      },
-      {
-        "@type": "City",
-        "name": "Thrissur"
-      },
-      {
-        "@type": "City",
-        "name": "Kollam"
-      }
-    ],
-    "audience": [
-      {
-        "@type": "Audience",
-        "audienceType": "Fintech & BFSI Companies"
-      },
-      {
-        "@type": "Audience",
-        "audienceType": "Healthcare & HealthTech"
-      },
-      {
-        "@type": "Audience",
-        "audienceType": "SaaS & IT Companies"
-      },
-      {
-        "@type": "Audience",
-        "audienceType": "E-commerce & Retail"
-      },
-      {
-        "@type": "Audience",
-        "audienceType": "EdTech Platforms"
-      },
-      {
-        "@type": "Audience",
-        "audienceType": "Startups & Enterprises"
-      }
-    ],
-    "keywords": [
-      "DPDP compliance in India",
-      "DPDP compliance India",
-      "DPDP Act compliance services",
-      "DPDP cybersecurity audit India",
-      "DPDP security controls India",
-      "DPDP technical compliance India",
-      "DPDP VAPT India",
-      "DPDP data security audit India",
-      "Digital Personal Data Protection Act cybersecurity",
-      "CERT-In DPDP audit",
-      "DPDP compliance fintech India",
-      "DPDP compliance healthcare India",
-      "DPDP compliance SaaS India",
-      "DPDP breach notification India",
-      "significant data fiduciary security India",
-      "DPDP penalty India",
-      "DPDP consultants India",
-      "DPDP compliance checklist India",
-      "DPDP Act 2023 audit",
-      "Data Protection Board India compliance",
-      "DPDP compliance Bengaluru",
-      "DPDP compliance Mumbai",
-      "DPDP compliance Kerala",
-      "DPDP compliance Bhubaneswar",
-      "DPDP readiness assessment India",
-      "personal data protection audit India"
-    ]
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://isecurion.com/services/dpdp-compliance#service",
+  "name": "DPDP Compliance Services in India - DPDP Rules 2025 Security Audit, VAPT & Readiness",
+  "serviceType": "DPDP Compliance Services",
+  "serviceCategory": [
+    "Data Protection Compliance",
+    "Cybersecurity Audit",
+    "DPDP Act Technical Compliance",
+    "VAPT",
+    "DPDP Rules 2025 Readiness"
+  ],
+  "description": "CERT-In empanelled DPDP compliance services in India: security gap assessment against Rule 6 of the DPDP Rules 2025, VAPT of personal data systems, breach readiness for the 72-hour Board report, vendor assessments, DPIA and Significant Data Fiduciary audit support.",
+  "url": "https://isecurion.com/services/dpdp-compliance",
+  "provider": {
+    "@id": "https://isecurion.com/#organization"
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "ISECURION",
-    "url": "https://isecurion.com/",
-    "logo": "https://isecurion.com/images/isecurion1.png",
-    "description": "ISECURION is a CERT-In empanelled, ISO 27001 certified cybersecurity company offering DPDP compliance in India, VAPT, red teaming and regulatory compliance audit services.",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
-      "addressLocality": "Bengaluru",
-      "addressRegion": "Karnataka",
-      "postalCode": "560109",
-      "addressCountry": "IN"
+  "areaServed": [
+    {
+      "@type": "Country",
+      "name": "India"
     },
-    "contactPoint": [
-      {
-        "@type": "ContactPoint",
-        "telephone": "+91-88612-01570",
-        "contactType": "sales",
-        "areaServed": "IN",
-        "availableLanguage": [
-          "en",
-          "hi"
-        ]
-      }
-    ],
-    "sameAs": [
-      "https://www.linkedin.com/company/isecurion",
-      "https://www.facebook.com/ISECURION/",
-      "https://twitter.com/ISECURION"
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
+    {
+      "@type": "City",
+      "name": "Bengaluru"
+    },
+    {
+      "@type": "City",
+      "name": "Mumbai"
+    },
+    {
+      "@type": "City",
+      "name": "Delhi"
+    },
+    {
+      "@type": "City",
+      "name": "Gurugram"
+    },
+    {
+      "@type": "City",
+      "name": "Noida"
+    },
+    {
+      "@type": "City",
+      "name": "Kolkata"
+    },
+    {
+      "@type": "City",
+      "name": "Ahmedabad"
+    },
+    {
+      "@type": "City",
+      "name": "Pune"
+    },
+    {
+      "@type": "City",
+      "name": "Hyderabad"
+    },
+    {
+      "@type": "City",
+      "name": "Chennai"
+    },
+    {
+      "@type": "City",
+      "name": "Jaipur"
+    },
+    {
+      "@type": "City",
+      "name": "Chandigarh"
+    },
+    {
+      "@type": "City",
+      "name": "Lucknow"
+    },
+    {
+      "@type": "City",
+      "name": "Indore"
+    },
+    {
+      "@type": "City",
+      "name": "Bhopal"
+    },
+    {
+      "@type": "City",
+      "name": "Nagpur"
+    },
+    {
+      "@type": "City",
+      "name": "Surat"
+    },
+    {
+      "@type": "City",
+      "name": "Vadodara"
+    },
+    {
+      "@type": "City",
+      "name": "Coimbatore"
+    },
+    {
+      "@type": "City",
+      "name": "Kochi"
+    },
+    {
+      "@type": "City",
+      "name": "Thiruvananthapuram"
+    },
+    {
+      "@type": "City",
+      "name": "Kozhikode"
+    },
+    {
+      "@type": "City",
+      "name": "Thrissur"
+    },
+    {
+      "@type": "City",
+      "name": "Kollam"
+    },
+    {
+      "@type": "City",
+      "name": "Visakhapatnam"
+    },
+    {
+      "@type": "City",
+      "name": "Bhubaneswar"
+    },
+    {
+      "@type": "City",
+      "name": "Patna"
+    },
+    {
+      "@type": "City",
+      "name": "Guwahati"
+    },
+    {
+      "@type": "City",
+      "name": "Raipur"
+    },
+    {
+      "@type": "City",
+      "name": "Ranchi"
+    }
+  ],
+  "audience": [
+    {
+      "@type": "Audience",
+      "audienceType": "Fintech & BFSI Companies"
+    },
+    {
+      "@type": "Audience",
+      "audienceType": "Healthcare & HealthTech"
+    },
+    {
+      "@type": "Audience",
+      "audienceType": "SaaS & IT Companies"
+    },
+    {
+      "@type": "Audience",
+      "audienceType": "E-commerce & Retail"
+    },
+    {
+      "@type": "Audience",
+      "audienceType": "EdTech Platforms"
+    },
+    {
+      "@type": "Audience",
+      "audienceType": "Manufacturing & Enterprise"
+    },
+    {
+      "@type": "Audience",
+      "audienceType": "Startups & Enterprises"
+    },
+    {
+      "@type": "Audience",
+      "audienceType": "Significant Data Fiduciaries"
+    }
+  ],
+  "keywords": [
+    "DPDP compliance services India",
+    "DPDP compliance in India",
+    "DPDP Act compliance services",
+    "DPDP Act compliance consultants India",
+    "DPDP Rules 2025 compliance",
+    "DPDP Rules 2025 security safeguards",
+    "DPDP Rule 6 security safeguards",
+    "DPDP Rule 7 breach notification",
+    "DPDP 72 hour breach report",
+    "DPDP May 2027 deadline",
+    "DPDP compliance checklist 2026",
+    "DPDP gap assessment",
+    "DPDP readiness assessment India",
+    "DPDP audit services India",
+    "DPDP cybersecurity audit India",
+    "DPDP security audit",
+    "DPDP VAPT India",
+    "DPDP data security audit India",
+    "DPDP technical compliance India",
+    "DPDP security controls India",
+    "DPDP Act 2023 security requirements",
+    "Digital Personal Data Protection Act cybersecurity",
+    "CERT-In empanelled DPDP auditor",
+    "CERT-In DPDP audit",
+    "DPDP data protection impact assessment",
+    "DPDP RoPA data mapping",
+    "DPDP vendor risk assessment",
+    "DPDP consent manager",
+    "Data Protection Board of India",
+    "significant data fiduciary audit India",
+    "DPDP penalty India",
+    "DPDP compliance cost India",
+    "DPDP compliance for startups",
+    "DPDP children data compliance",
+    "DPDP and ISO 27001 alignment",
+    "outsourced DPO India",
+    "DPDP compliance fintech India",
+    "DPDP compliance healthcare India",
+    "DPDP compliance SaaS India",
+    "DPDP compliance e-commerce India",
+    "DPDP compliance edtech India",
+    "DPDP compliance BFSI",
+    "personal data protection audit India",
+    "DPDP compliance services Bengaluru",
+    "DPDP compliance services Bangalore",
+    "DPDP compliance services Mumbai",
+    "DPDP compliance services Delhi NCR",
+    "DPDP compliance services Delhi",
+    "DPDP compliance services Gurgaon",
+    "DPDP compliance services Noida",
+    "DPDP compliance services Kolkata",
+    "DPDP compliance services Ahmedabad",
+    "DPDP compliance services Pune",
+    "DPDP compliance services Hyderabad",
+    "DPDP compliance services Chennai",
+    "DPDP compliance services Jaipur",
+    "DPDP compliance services Chandigarh",
+    "DPDP compliance services Lucknow",
+    "DPDP compliance services Indore",
+    "DPDP compliance services Bhopal",
+    "DPDP compliance services Nagpur",
+    "DPDP compliance services Surat",
+    "DPDP compliance services Vadodara",
+    "DPDP compliance services Coimbatore",
+    "DPDP compliance services Kochi",
+    "DPDP compliance services Thiruvananthapuram",
+    "DPDP compliance services Visakhapatnam",
+    "DPDP compliance services Bhubaneswar",
+    "DPDP compliance services Patna",
+    "DPDP compliance services Guwahati",
+    "DPDP compliance services Raipur",
+    "DPDP compliance services Kerala",
+    "DPDP compliance services Odisha",
+    "DPDP compliance services Gujarat",
+    "DPDP compliance services Maharashtra",
+    "DPDP compliance services Karnataka",
+    "DPDP compliance services West Bengal"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "DPDP compliance services",
     "itemListElement": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://isecurion.com/"
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "DPDP security gap assessment (Rule 6)"
+        }
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Services",
-        "item": "https://isecurion.com/services/dpdp-compliance"
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "VAPT of personal data systems"
+        }
       },
       {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "DPDP Compliance in India",
-        "item": "https://isecurion.com/services/dpdp-compliance"
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Encryption and access control audit"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Breach detection and 72-hour notification readiness (Rule 7)"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Vendor and data processor security assessment"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "DPIA and Significant Data Fiduciary audit support"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Secure code review for data-handling modules"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Data inventory and flow mapping (RoPA)"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Ongoing DPDP compliance monitoring"
+        }
       }
     ]
-  },
+  }
+},
   {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "DPDP Compliance in India | Cybersecurity Audit Services | ISECURION",
-    "url": "https://isecurion.com/services/dpdp-compliance",
-    "description": "ISECURION provides CERT-In empanelled DPDP compliance in India, covering DPDP Act security audits, VAPT, gap assessments, DPIA and breach-readiness services for every state and major city in India.",
-    "inLanguage": "en-IN",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "ISECURION",
-      "url": "https://isecurion.com/"
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://isecurion.com/#organization",
+  "name": "ISECURION",
+  "url": "https://isecurion.com/",
+  "logo": "https://isecurion.com/images/isecurion1.png",
+  "description": "ISECURION is a CERT-In empanelled, ISO 27001 certified cybersecurity company offering DPDP compliance services in India, VAPT, red teaming and regulatory compliance audit services from offices in Bengaluru, Mumbai, Noida, Kolkata and Ahmedabad.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
+    "addressLocality": "Bengaluru",
+    "addressRegion": "Karnataka",
+    "postalCode": "560109",
+    "addressCountry": "IN"
+  },
+  "location": [
+    {
+      "@type": "Place",
+      "name": "ISECURION Bengaluru (Headquarters)",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "Karnataka",
+        "postalCode": "560109",
+        "addressCountry": "IN"
+      },
+      "telephone": "+91-88612-01570"
     },
-    "speakable": {
-      "@type": "SpeakableSpecification",
-      "cssSelector": [
-        ".answer-box",
-        "#overview p",
-        "h1"
+    {
+      "@type": "Place",
+      "name": "ISECURION Kolkata",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Arch Square, 8th Floor, Unit 809, Tower 1, Salt Lake City, Sector-V",
+        "addressLocality": "Kolkata",
+        "addressRegion": "West Bengal",
+        "postalCode": "700091",
+        "addressCountry": "IN"
+      },
+      "telephone": "+91-98305-54255"
+    },
+    {
+      "@type": "Place",
+      "name": "ISECURION Ahmedabad",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "GF-001 Mauryansh Elanza, Shyamal Cross Road, Nr. Parekh Hospital, Satellite",
+        "addressLocality": "Ahmedabad",
+        "addressRegion": "Gujarat",
+        "postalCode": "380015",
+        "addressCountry": "IN"
+      },
+      "telephone": "+91-88612-01570"
+    },
+    {
+      "@type": "Place",
+      "name": "ISECURION Mumbai",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Millennial POD, A-203, A Wing, Boomerang, Chandivali farm road, Andheri East",
+        "addressLocality": "Mumbai",
+        "addressRegion": "Maharashtra",
+        "postalCode": "400072",
+        "addressCountry": "IN"
+      },
+      "telephone": "+91-83560-80559"
+    },
+    {
+      "@type": "Place",
+      "name": "ISECURION Noida",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "5006, 5th Floor, Nukleus Tower, Plot No. 29, Sector 142",
+        "addressLocality": "Noida",
+        "addressRegion": "Uttar Pradesh",
+        "postalCode": "201305",
+        "addressCountry": "IN"
+      },
+      "telephone": "+91-88612-01570"
+    },
+    {
+      "@type": "Place",
+      "name": "ISECURION USA",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1014 N Plum Grove Road",
+        "addressLocality": "Schaumburg",
+        "addressRegion": "IL",
+        "postalCode": "60173",
+        "addressCountry": "US"
+      }
+    }
+  ],
+  "areaServed": {
+    "@type": "Country",
+    "name": "India"
+  },
+  "knowsAbout": [
+    "DPDP Act 2023",
+    "DPDP Rules 2025",
+    "Vulnerability assessment and penetration testing",
+    "ISO 27001",
+    "SOC 2",
+    "CERT-In directions",
+    "RBI IT governance",
+    "SEBI CSCRF",
+    "Data protection impact assessment"
+  ],
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+91-88612-01570",
+      "contactType": "sales",
+      "areaServed": "IN",
+      "availableLanguage": [
+        "en",
+        "hi"
       ]
+    }
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/isecurion",
+    "https://www.facebook.com/ISECURION/",
+    "https://twitter.com/ISECURION"
+  ]
+},
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://isecurion.com/services/dpdp-compliance#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://isecurion.com/"
     },
-    "about": {
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "DPDP Compliance Services in India",
+      "item": "https://isecurion.com/services/dpdp-compliance"
+    }
+  ]
+},
+  {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://isecurion.com/services/dpdp-compliance#webpage",
+  "name": "DPDP Compliance Services in India | DPDP Rules 2025 Audit, VAPT | ISECURION",
+  "url": "https://isecurion.com/services/dpdp-compliance",
+  "description": "ISECURION provides CERT-In empanelled DPDP compliance services in India: Rule 6 security gap assessments, VAPT, 72-hour breach readiness, DPIA and Significant Data Fiduciary audit support in Bengaluru, Mumbai, Delhi NCR, Kolkata, Ahmedabad, Pune and every major Indian city.",
+  "inLanguage": "en-IN",
+  "dateModified": "2026-11-20",
+  "lastReviewed": "2026-11-20",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "ISECURION",
+    "url": "https://isecurion.com/"
+  },
+  "breadcrumb": {
+    "@id": "https://isecurion.com/services/dpdp-compliance#breadcrumb"
+  },
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".answer-box",
+      "#latest-updates p",
+      "#overview p",
+      "h1"
+    ]
+  },
+  "about": [
+    {
       "@type": "Thing",
       "name": "DPDP compliance in India"
     },
-    "mainEntityOfPage": "https://isecurion.com/services/dpdp-compliance"
-  },
+    {
+      "@type": "Legislation",
+      "name": "Digital Personal Data Protection Act, 2023"
+    },
+    {
+      "@type": "Legislation",
+      "name": "Digital Personal Data Protection Rules, 2025"
+    }
+  ],
+  "mainEntityOfPage": "https://isecurion.com/services/dpdp-compliance"
+},
   {
     "@context": "https://schema.org",
     "@type": "HowTo",
     "name": "How ISECURION Delivers DPDP Compliance in India",
     "description": "A five-phase methodology used by ISECURION to help organizations achieve DPDP compliance in India, from data discovery to ongoing audit support.",
     "step": [
-      {
-        "@type": "HowToStep",
-        "position": 1,
-        "name": "Discovery & Data Mapping",
-        "text": "Identify personal data assets, data flows, processing activities, third-party processors, and existing security controls."
-      },
-      {
-        "@type": "HowToStep",
-        "position": 2,
-        "name": "Security Gap Analysis",
-        "text": "Map identified controls against DPDP's security obligations and produce a prioritized gap report with risk ratings and VAPT scope definition."
-      },
-      {
-        "@type": "HowToStep",
-        "position": 3,
-        "name": "VAPT & Technical Audit",
-        "text": "Execute penetration testing of personal data-handling systems and assess encryption, IAM, monitoring, secure code, and vendor security posture."
-      },
-      {
-        "@type": "HowToStep",
-        "position": 4,
-        "name": "Controls & Documentation",
-        "text": "Implement remediation, security controls, breach response playbooks, RoPA, DPIA (for SDFs) and compliance documentation."
-      },
-      {
-        "@type": "HowToStep",
-        "position": 5,
-        "name": "Audit Report & Ongoing Support",
-        "text": "Deliver a DPDP security audit report, train teams on breach notification obligations, and provide periodic re-assessment support."
-      }
+      { "@type": "HowToStep", "position": 1, "name": "Discovery & Data Mapping", "text": "Identify personal data assets, data flows, processing activities, third-party processors, and existing security controls." },
+      { "@type": "HowToStep", "position": 2, "name": "Security Gap Analysis", "text": "Map identified controls against DPDP's security obligations and produce a prioritized gap report with risk ratings and VAPT scope definition." },
+      { "@type": "HowToStep", "position": 3, "name": "VAPT & Technical Audit", "text": "Execute penetration testing of personal data-handling systems and assess encryption, IAM, monitoring, secure code, and vendor security posture." },
+      { "@type": "HowToStep", "position": 4, "name": "Controls & Documentation", "text": "Implement remediation, security controls, breach response playbooks, RoPA, DPIA (for SDFs) and compliance documentation." },
+      { "@type": "HowToStep", "position": 5, "name": "Audit Report & Ongoing Support", "text": "Deliver a DPDP security audit report, train teams on breach notification obligations, and provide periodic re-assessment support." }
     ]
-  }
+  },
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What do DPDP compliance services in India involve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DPDP compliance services cover the legal and privacy side (notices, consent, data principal rights, grievance redressal, records of processing) and the technical side under Section 8(5) of the DPDP Act 2023 and Rule 6 of the DPDP Rules, 2025: encryption, access control, logging and monitoring, backups, processor controls, VAPT and breach readiness. ISECURION focuses on the security and audit side and works alongside your legal team on the rest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the DPDP Act in force, and what is the compliance deadline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The DPDP Rules, 2025 were notified on 13 November 2025, which brought the Data Protection Board provisions and other institutional parts of the Act into force. The Consent Manager provisions (Rule 4) started on 13 November 2026. The main obligations - notice, consent, reasonable security safeguards, breach intimation, children's data, Significant Data Fiduciary duties and penalties - are scheduled to start on 13 May 2027 (some sources count this as 14 May). A proposal reported in January 2026 to shorten the period to 12 months had not been notified in the reports we reviewed (October 2026)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should we do now to be ready for 13 May 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the months before the deadline to build and test controls, because logging, backup and vendor changes take time. A practical sequence is: map personal data and processors, run a Rule 6 security gap assessment, perform VAPT on systems holding personal data, set up central logging with at least one year of retention, write and rehearse a breach playbook that meets the 72-hour Board report, update processor contracts, and check whether you could be designated a Significant Data Fiduciary. ISECURION's free gap assessment covers the first steps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What security safeguards does Rule 6 of the DPDP Rules require?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rule 6 sets minimum reasonable security safeguards, commonly summarised as eight measures: encryption of personal data, masking or pseudonymisation, access controls, logging and monitoring to detect unauthorised access, backup and recovery, retention of logs for at least one year, security obligations on data processors, and contractual terms that bind processors to those safeguards. Rule 6 is a floor, not a ceiling - the Data Protection Board can still look at whether your safeguards were reasonable for your risk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the breach notification timeline under the DPDP Rules?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under Section 8(6) and Rule 7, a Data Fiduciary must notify each affected Data Principal without delay and give the Data Protection Board an initial intimation without delay. A detailed report must follow within 72 hours of becoming aware of the breach, and the Board may allow more time on a written request. Separately, CERT-In's 2022 directions require specified cyber incidents to be reported within 6 hours, so most organizations need one playbook that satisfies both clocks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the DPDP Act require a VAPT or security audit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Act and Rules require reasonable security safeguards and do not name VAPT as a mandatory activity for every organization. VAPT is, however, the most direct evidence that your safeguards work, and the Board will look for evidence when assessing a breach. Significant Data Fiduciaries have explicit duties: an independent data auditor and a Data Protection Impact Assessment and audit once every twelve months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the penalty under the DPDP Act?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Schedule to the Act sets maximum penalties of up to ₹250 crore for failure to take reasonable security safeguards, up to ₹200 crore for failure to notify a personal data breach and for breaching children's data obligations, up to ₹150 crore for breaching Significant Data Fiduciary obligations, and up to ₹50 crore for other violations of the Act or Rules. The Data Protection Board decides the amount case by case. Penalty provisions start with the main obligations on 13 May 2027."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who needs to comply with the DPDP Act?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any organization that processes digital personal data of individuals in India - startups, enterprises, SaaS and fintech firms, healthcare providers, e-commerce platforms and government bodies - falls within the Act. Foreign companies offering goods or services to individuals in India are also covered. The Act has no general exemption based on company size or turnover."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a Significant Data Fiduciary (SDF) and what extra obligations apply?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Significant Data Fiduciary is notified by the Central Government based on the volume and sensitivity of data processed, risk to data principals and wider factors such as sovereignty and public order. SDFs must appoint an India-based Data Protection Officer and an independent data auditor, carry out a Data Protection Impact Assessment and audit every twelve months, and exercise due diligence on algorithmic software. They may also face additional transfer restrictions that the government notifies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does DPDP allow cross-border data transfers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Section 16 works as a negative list: transfers are permitted unless the Central Government restricts a country or territory. In the sources we reviewed, no country had been restricted yet, and Section 16 and Rule 15 start with the main provisions in May 2027. Sector rules, such as RBI payment data localisation, still apply, and Significant Data Fiduciaries may face additional notified restrictions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is DPDP different from ISO 27001 and CERT-In directions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ISO 27001:2022 is a voluntary information security management standard. CERT-In's 2022 directions are mandatory and cover incident reporting within 6 hours and log retention. The DPDP Act is India's data protection law and adds privacy duties on top of security: consent, data principal rights, breach intimation to the Board and individuals, and transfer rules. The security controls overlap heavily, so ISO 27001 and CERT-In work gives you a head start, but not full DPDP coverage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do we need a Data Protection Officer or an outsourced DPO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only Significant Data Fiduciaries must appoint an India-based Data Protection Officer. Every Data Fiduciary must still publish the business contact details of a person who can answer Data Principals' questions, and a grievance redressal process is required. Many organizations use an outsourced DPO to fill that role and to prepare for possible SDF designation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does DPDP apply to data collected offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If offline personal data is digitized and then processed digitally, it falls under the DPDP Act. This is particularly relevant for healthcare providers, banks and government agencies that collected data on paper but now digitize records."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Data Protection Board functioning yet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Board was established in law on 13 November 2025 with a Chairperson and four members. In the reports we reviewed (October 2026), no appointments had been announced and the Union told the Kerala High Court that the Board was yet to be made functional. The Consent Manager registration portal went live in November 2026. Adjudication of the main obligations is tied to the 13 May 2027 commencement, so check the latest status before relying on a date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a DPDP cybersecurity audit engagement take, and what does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A DPDP gap assessment and VAPT engagement typically takes 3-6 weeks depending on the size of the organization and the number of systems processing personal data. A full cycle including remediation, documentation and the final audit typically runs 8-16 weeks. Cost depends on the number of systems in scope, whether you may be designated a Significant Data Fiduciary and how much ISO 27001 or SOC 2 work already exists, so a scoped gap assessment is the fastest route to a quote. ISECURION offers a free initial gap assessment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer DPDP compliance services in Bengaluru, Mumbai, Delhi NCR, Kolkata, Pune and Ahmedabad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ISECURION has offices in Bengaluru (headquarters), Mumbai, Noida, Kolkata and Ahmedabad, and serves Pune, Hyderabad, Chennai, Jaipur, Chandigarh, Lucknow, Kochi, Bhubaneswar and every other major Indian city through remote assessments combined with on-site audits at your premises."
+      }
+    }
+  ]
+}
+
 ]

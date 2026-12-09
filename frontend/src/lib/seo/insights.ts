@@ -1900,9 +1900,48 @@ export const insights: Record<string, InsightEntry> = {
       "Expert Manufacturing and OT cybersecurity services: VAPT, compliance, ICS/SCADA security testing, and industrial protection for the manufacturing sector in India.",
     image: { url: "https://isecurion.com/assets/images/blog-manufacturing-vapt.jpg" },
   },
+    "maritime-cybersecurity-mass-india": {
+    title: "Cybersecurity Resilience for Autonomous Maritime Systems (MASS) | IMO MSC.428 + IACS UR E26/E27 | ISECURION India",
+    absoluteTitle: true,
+    description:
+      "Complete guide to cybersecurity resilience for Autonomous Maritime Systems (MASS) - covering IMO MSC.428(98), ISM Code, SOLAS, IACS UR E26 & E27. Expert maritime cyber services from ISECURION serving Mumbai, Chennai, Kochi, Visakhapatnam, and Kolkata.",
+    keywords: [
+      "maritime cybersecurity India",
+      "MASS cyber resilience",
+      "IMO MSC.428",
+      "ISM Code cybersecurity",
+      "SOLAS cyber risk",
+      "IACS UR E26",
+      "IACS UR E27",
+      "ship cybersecurity Mumbai",
+      "maritime cyber Chennai",
+      "autonomous ship security",
+      "OT IT security maritime",
+      "ISECURION maritime",
+      "cybersecurity Kochi",
+      "Visakhapatnam maritime cyber",
+      "Kolkata port cybersecurity",
+      "autonomous maritime systems security",
+      "ECDIS security",
+      "AIS security",
+      "VSAT cybersecurity",
+      "maritime OT security India",
+      "port cybersecurity India",
+      "offshore vessel cybersecurity",
+      "maritime penetration testing India",
+      "ship SMS cyber compliance",
+      "ISM Code audit cyber",
+      "maritime cyber assessment Bangalore",
+    ],
+    ogTitle: "Cybersecurity Resilience for Autonomous Maritime Systems (MASS) | ISECURION India",
+    ogDescription:
+      "How Indian maritime operators can achieve cyber resilience under IMO MSC.428(98), IACS UR E26 & E27, ISM Code and SOLAS - expert guidance from ISECURION.",
+    twitterTitle: "Maritime Cybersecurity Resilience for MASS | ISECURION India",
+    twitterDescription:
+      "IMO MSC.428(98) + IACS UR E26/E27 + SOLAS compliance for autonomous maritime systems. Expert services across Mumbai, Chennai, Kochi & beyond.",
+    image: { url: "https://isecurion.com/assets/images/blog-maritime-cyber.jpg" },
+  },
 };
-
-
 
 
 export function getInsight(slug: string): InsightEntry {

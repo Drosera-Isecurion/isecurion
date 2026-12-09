@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import InsightJsonLd from "../../../components/seo/InsightJsonLd";
 import { insightMetadata } from "../../../lib/seo/insightMetadata";
 
-const SLUG = "aerospace-vapt-compliance-india";
+const SLUG = "maritime-cybersecurity-mass-india";
 
 export const metadata = insightMetadata(SLUG);
 
