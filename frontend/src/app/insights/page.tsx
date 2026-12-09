@@ -350,7 +350,7 @@ const insights = [
       "How Automotive Companies in India Can Achieve Cybersecurity Compliance (ISO 21434, AIS 189, AIS 190, TISAX, R155 & R156)",
     description:
       "A comprehensive guide for automotive OEMs, Tier-1 suppliers, and EV manufacturers in India on achieving cybersecurity compliance. Covers India's AIS 189 (CSMS) and AIS 190 (SUMS) regulations, ISO/SAE 21434, UNECE R155 and R156, and TISAX assessment requirements. Learn how to implement a Cybersecurity Management System (CSMS), conduct Threat Analysis and Risk Assessment (TARA), secure OTA update infrastructure, and prepare homologation documentation for vehicle type approval across India and global markets.",
-    url: "/automotive-cybersecurity-compliance-india.",
+    url: "/automotive-cybersecurity-compliance-india",
   },
 
   // 34
@@ -371,7 +371,7 @@ const insights = [
       "IoT Penetration Testing Services in India : Secure Connected Devices with ISECURION",
     description:
       "A comprehensive guide to IoT penetration testing across India for startups, enterprises, manufacturers, and healthcare providers. Covers device firmware analysis, hardware interface security, communication protocol testing (MQTT, BLE, Zigbee), mobile app security, cloud and API backend assessment, and industrial IoT (IIoT) security. Includes the OWASP IoT Top 10, compliance frameworks, pan-India city coverage, and how ISECURION secures connected devices across Bangalore, Mumbai, Delhi, Hyderabad, Chennai, Pune, Kolkata, Ahmedabad, Noida, Gurugram and all major cities in India.",
-    url: "/ot-penetration-testing-india",
+    url: "/iot-penetration-testing-india",
   },
   // 36
   {
@@ -393,15 +393,15 @@ const insights = [
     url: "/unified-vulnerability-management",
   },
   // 38
-  {
-    img: vaptbangalore,
-    datePublished: "June 15, 2026",
-    title:
-      "Best VAPT & Penetration Testing Company in Bangalore - CERT-In Empanelled Cybersecurity Services",
-    description:
-      "A complete guide for Bangalore businesses on VAPT, penetration testing, and cybersecurity compliance in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, managed SOC services, and compliance audits including SOC 2, ISO 27001, DPDP Act, RBI IT Framework, SEBI CSCRF, PCI DSS, and UIDAI Aadhaar - delivered by ISECURION’s CERT-In empanelled team headquartered in JP Nagar, Bengaluru, serving Koramangala, Whitefield, Electronic City, Indiranagar, Hebbal, Outer Ring Road, and Manyata Tech Park.",
-    url: "/cybersecurity-vapt-services-bangalore",
-  },
+  // {
+  //   img: vaptbangalore,
+  //   datePublished: "June 15, 2026",
+  //   title:
+  //     "Best VAPT & Penetration Testing Company in Bangalore - CERT-In Empanelled Cybersecurity Services",
+  //   description:
+  //     "A complete guide for Bangalore businesses on VAPT, penetration testing, and cybersecurity compliance in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, managed SOC services, and compliance audits including SOC 2, ISO 27001, DPDP Act, RBI IT Framework, SEBI CSCRF, PCI DSS, and UIDAI Aadhaar - delivered by ISECURION’s CERT-In empanelled team headquartered in JP Nagar, Bengaluru, serving Koramangala, Whitefield, Electronic City, Indiranagar, Hebbal, Outer Ring Road, and Manyata Tech Park.",
+  //   url: "/cybersecurity-vapt-services-bangalore",
+  // },
 ];
 
 function Insights() {
