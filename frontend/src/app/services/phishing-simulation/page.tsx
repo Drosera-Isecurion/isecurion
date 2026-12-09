@@ -643,8 +643,6 @@ function PhishingSimulation() {
                 {/* Captcha */}
                 <div className="mt-7">
                   <div className="flex items-center gap-3">
-                  
-
                     <Turnstile
                       ref={turnstileRef}
                       siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}

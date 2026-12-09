@@ -3560,15 +3560,6 @@ export async function marketSocServices(request: PayloadRequest) {
       unknown
     >
 
-    console.log('BACKEND FIELD TYPES:', {
-      email: typeof email,
-      companyname: typeof companyname,
-      phoneNumber: typeof phoneNumber,
-      need: typeof need,
-      message: typeof message,
-      turnstileToken: typeof turnstileToken,
-    })
-
     if (
       typeof email !== 'string' ||
       typeof companyname !== 'string' ||

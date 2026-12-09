@@ -30,7 +30,10 @@ import redteamassessmentservices from "../../assets/insights/red-team-assessment
 import redteamassessmentforcybersecurity from "../../assets/insights/blog-red-team.jpg";
 import marketsocsebi from "../../assets/insights/blog-market-soc-sebi.jpg";
 import edtech from "../../assets/insights/blog-edtech-vapt.jpg";
-import automotive from "../../assets/insights/automotive-cybersecurity-compliance-india.svg";
+import sebiaivulnarabilityadvisorymythos from "../../assets/insights/sebi-ai-vulnerability-advisory-mythos.jpg";
+import fintechvaptcomplianceindia from "../../assets/insights/fintech-vapt-compliance-india.jpg";
+import healthcarevaptcomplianceindia from "../../assets/insights/healthcare-vapt-compliance-india.jpg";
+import aerospacevapt from "../../assets/insights/blog-aerospace-vapt.jpg";
 
 const insights = [
   // 1
@@ -285,14 +288,41 @@ const insights = [
     url: "/edtech-vapt-compliance-india",
   },
   {
-    img: automotive,
-    datePublished: "December 8, 2026",
+    img: sebiaivulnarabilityadvisorymythos,
+    datePublished: "May 7, 2026",
     title:
-      "How Automotive Companies in India Can Achieve Cybersecurity Compliance",
+      "SEBI Advisory on AI Vulnerability Detection Tools (Like Mythos) - Complete Guide for All Regulated Entities",
     description:
-      "A practical guide to connected vehicle risks, AIS-189 and AIS-190, global automotive standards, CSMS implementation and cybersecurity services for India’s automotive ecosystem.",
-    url: "automotive-cybersecurity-compliance-india",
+      "SEBI has issued a landmark advisory on emerging AI-driven vulnerability detection tools such as Mythos (Claude Mythos), constituting the cyber-suraksha.ai task force and issuing 10 immediate directives for all regulated entities. Covers immediate patch deployment, AI-enhanced VAPT, API security (inventory, rate limiting, whitelist), enhanced SOC monitoring with M-SOC onboarding, SBOM requirements, Zero Trust hardening, AI-inclusive risk assessments, and long-term AI security strategy obligations. Applies to stock exchanges, clearing corporations, depositories, stock brokers, AMCs, RTAs, KRAs, portfolio managers, and all other SEBI registered entities. ISECURION is CERT-In empanelled, serving regulated entities across Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, Pune and pan-India.",
+    url: "/sebi-ai-vulnerability-advisory-mythos-2026",
   },
+  {
+    img: fintechvaptcomplianceindia,
+    datePublished: "February 4, 2026",
+    title:
+      "Complete Cybersecurity Guide for Financial Technology Companies in India",
+    description:
+      "Discover how specialized VAPT and compliance services protect FinTech companies across India. This comprehensive guide covers digital payment security, banking app testing, API penetration testing, RBI compliance, PCI DSS requirements, cloud security audits, and regulatory frameworks for FinTech platforms from Bangalore to Mumbai, Delhi, Pune, and Hyderabad.",
+    url: "/fintech-vapt-compliance-india",
+  },
+  {
+    img: healthcarevaptcomplianceindia,
+    datePublished: "February 5, 2026",
+    title:
+      "VAPT & Compliance for Healthcare and HealthTech Companies in India: A Comprehensive Cybersecurity Insight",
+    description:
+      "Discover how specialized VAPT and compliance services protect healthcare organizations across India. This comprehensive guide covers patient data security, EHR system testing, telemedicine platform security, medical device testing, HIPAA compliance, ISO 27001 requirements, cloud security audits, and regulatory frameworks for hospitals, clinics, and HealthTech platforms from Bangalore to Mumbai, Delhi, and Hyderabad.",
+    url: "/healthcare-vapt-compliance-india",
+  },
+  // {
+  //   img: aerospacevapt,
+  //   datePublished: "February 3, 2026",
+  //   title:
+  //     "Aerospace VAPT & Cybersecurity Compliance: Securing Safety-Critical Systems in a Digital Era",
+  //   description:
+  //     "Explore how specialized VAPT and compliance services protect aerospace organizations across India. This comprehensive guide covers avionics security testing, embedded systems assessment, OT security, IT-OT convergence risks, regulatory compliance frameworks, and aerospace-focused cybersecurity services from Bangalore to Mumbai, Delhi, Pune, and Hyderabad.",
+  //   url: "/aerospace-vapt-compliance-india",
+  // },
 ];
 
 function Insights() {
