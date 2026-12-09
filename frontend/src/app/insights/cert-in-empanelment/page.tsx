@@ -5,6 +5,7 @@ import { Icon } from "@iconify/react";
 import { useForm } from "react-hook-form";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { toast } from "react-toastify";
+import { useFormRedirect } from "../../../lib/formRedirect";
 import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import FAQSection from "../../../components/sections/FAQSection";
 // No CERT-In specific endpoint exists yet; this one accepts the same fields.
@@ -515,6 +516,7 @@ function LightTable({
 
 function Page() {
   const [turnstileToken, setTurnstileToken] = useState("");
+  const { success, failure } = useFormRedirect();
   const [loading, setLoading] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
   const {
@@ -533,15 +535,15 @@ function Page() {
     try {
       const response = await certInEmpanelment({ ...data, turnstileToken });
       if (response.status === 200) {
-        toast.success(response.message);
+        success();
         reset();
         setTurnstileToken("");
         turnstileRef.current?.reset();
       } else {
-        toast.error(response.message);
+        failure();
       }
     } catch {
-      toast.error("Something went wrong. Please try again.");
+      failure();
     } finally {
       setLoading(false);
     }

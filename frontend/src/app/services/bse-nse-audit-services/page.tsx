@@ -15,6 +15,7 @@ import { useForm } from "react-hook-form";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { bseNseAudit, phishingSimulation } from "../../../services/api/contact";
 import { toast } from "react-toastify";
+import { useFormRedirect } from "../../../lib/formRedirect";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -491,6 +492,7 @@ function page() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [loading, setLoading] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
+  const { success, failure } = useFormRedirect();
 
   const {
     register,
@@ -509,18 +511,15 @@ function page() {
       }
       const response = await bseNseAudit({ ...data, turnstileToken });
       if (response.status === 200) {
-        toast.success(response.message);
+        success();
         reset();
         setTurnstileToken("");
         turnstileRef.current?.reset();
       } else {
-        toast.error(response.message);
+        failure();
       }
-    } catch (error) {
-      toast.error(
-        error.response?.data?.message ||
-          "Something went wrong. Please try again.",
-      );
+    } catch {
+      failure();
     } finally {
       setLoading(false);
     }

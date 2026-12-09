@@ -16,7 +16,7 @@ import FAQSection from "../../../components/sections/FAQSection";
 import SOC2_CTA from "../../../components/sections/SOC2_CTA";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
+import { useFormRedirect } from "../../../lib/formRedirect";
 import { mcpCompliance } from "../../../services/api/contact";
 
 import { motion } from "framer-motion";
@@ -672,6 +672,7 @@ function CheckIcon() {
 
 export default function McpPentestHero() {
   const [turnstileToken, setTurnstileToken] = useState("");
+  const { success, failure } = useFormRedirect();
   const [loading, setLoading] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
 
@@ -688,18 +689,15 @@ export default function McpPentestHero() {
     try {
       const response = await mcpCompliance({ ...data, turnstileToken });
       if (response.status === 200) {
-        toast.success(response.message);
+        success();
         reset();
         setTurnstileToken("");
         turnstileRef.current?.reset();
       } else {
-        toast.error(response.message);
+        failure();
       }
-    } catch (error) {
-      toast.error(
-        error.response?.data?.message ||
-          "Something went wrong. Please try again.",
-      );
+    } catch {
+      failure();
     } finally {
       setLoading(false);
     }

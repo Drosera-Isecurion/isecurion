@@ -6,7 +6,7 @@ import InsightCTA from "../../../components/ui/InsightCTA";
 import { useForm } from "react-hook-form";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { usa } from "../../../services/api/contact";
-import { toast } from "react-toastify";
+import { useFormRedirect } from "../../../lib/formRedirect";
 import Link from "next/link";
 
 const reasons = [
@@ -354,6 +354,7 @@ const fieldClassName =
 
 function Page() {
   const [turnstileToken, setTurnstileToken] = useState("");
+  const { success, failure } = useFormRedirect();
   const [loading, setLoading] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
   const {
@@ -370,18 +371,15 @@ function Page() {
     try {
       const response = await usa({ ...data, turnstileToken });
       if (response.status === 200) {
-        toast.success(response.message);
+        success();
         reset();
         setTurnstileToken("");
         turnstileRef.current?.reset();
       } else {
-        toast.error(response.message);
+        failure();
       }
-    } catch (error) {
-      toast.error(
-        error.response?.data?.message ||
-          "Something went wrong. Please try again.",
-      );
+    } catch {
+      failure();
     } finally {
       setLoading(false);
     }

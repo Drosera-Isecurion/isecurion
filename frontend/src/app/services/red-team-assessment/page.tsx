@@ -2,6 +2,7 @@
 import { Icon } from "@iconify/react";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { toast } from "react-toastify";
+import { useFormRedirect } from "../../../lib/formRedirect";
 import { useRef, useState } from "react";
 import attackSurfaceBackground from "../../../assets/services/attackSurfaceBackground.png";
 import redTeamHeroBackground from "../../../assets/services/Ellipse.png";
@@ -91,6 +92,7 @@ export default function RedTeamAssessmentPage() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [loading, setLoading] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
+  const { success, failure } = useFormRedirect();
 
   const {
     register,
@@ -109,15 +111,16 @@ export default function RedTeamAssessmentPage() {
       const response = await redTeamAssessment({ ...data, turnstileToken });
       console.log(data);
       if (response.status === 200) {
-        toast.success(response.message);
+        success();
         reset();
         setTurnstileToken("");
         turnstileRef.current?.reset();
         reset();
       } else {
-        toast.error(response.message);
+        failure();
       }
-    } catch (error) {
+    } catch {
+      failure();
     } finally {
       setLoading(false);
     }
