@@ -65,53 +65,102 @@ const benefits = [
 const faqs = [
   {
     question: "What is a Red Team Assessment?",
-    answer:
-      "A Red Team Assessment is a goal-driven, real-world attack simulation in which ethical hackers emulate advanced adversaries, including nation-state actors and APTs, using technical, social engineering and physical techniques to test how well your people, processes and technology detect and respond to an attack.",
+    answer: (
+      <>
+        A Red Team Assessment is a proactive security exercise that simulates
+        real-world cyber attacks to uncover vulnerabilities in systems,
+        processes, and human behavior.
+      </>
+    ),
   },
   {
     question: "How is it different from regular penetration testing?",
-    answer:
-      "Penetration testing aims to find as many vulnerabilities as possible within a defined scope over a short period. Red teaming is objective-based and stealthy: it chains together technical, human and process weaknesses across the whole organization to reach a goal, while also testing whether your security team can detect and respond.",
+    answer: (
+      <>
+        Unlike standard penetration tests, Red Team Assessments simulate
+        advanced persistent threats and attack scenarios without prior
+        knowledge, testing not just technical weaknesses but also human and
+        process vulnerabilities.
+      </>
+    ),
   },
   {
     question: "How long does a Red Team Assessment take?",
-    answer:
-      "Most engagements run between three and eight weeks, depending on objectives, scope, the size of the environment and whether social engineering or physical testing is included. Reporting and debrief sessions follow the active testing phase.",
+    answer: (
+      <>
+        The duration varies depending on the size and complexity of your
+        organization, but most engagements typically range from 2 to 6 weeks.
+      </>
+    ),
   },
   {
     question: "What industries benefit most from Red Teaming?",
-    answer:
-      "Any organization with valuable data or critical operations benefits, especially banking and fintech, healthcare, manufacturing, government, telecom, e-commerce and technology companies that face targeted threats and strict regulatory expectations.",
+    answer: (
+      <>
+        All industries benefit, but sectors like fintech, healthcare,
+        manufacturing, SaaS, and AI-driven companies gain maximum advantage due
+        to sensitive data and regulatory requirements.
+      </>
+    ),
   },
   {
     question: "Will Red Teaming disrupt my operations?",
-    answer:
-      "No. Engagements are carefully planned with agreed rules of engagement, safe techniques and a small group of trusted stakeholders, so business operations continue normally. Any high-risk action is coordinated in advance.",
+    answer: (
+      <>
+        No. All actions follow strict rules of engagement, are reversible, and
+        are designed to avoid business disruption while still providing
+        realistic insights.
+      </>
+    ),
   },
   {
     question: "What tools do ISECURION Red Team experts use?",
-    answer:
-      "Our experts combine industry-standard and custom tooling, including Maltego, Shodan, Amass, Cobalt Strike, Empire, Mimikatz and dnscat2, alongside custom scripts and payloads designed to emulate real adversary techniques.",
+    answer: (
+      <>
+        We use industry-standard tools like Maltego, Shodan, Cobalt Strike,
+        Empire, dnscat2, and custom scripts for reconnaissance, exploitation,
+        and exfiltration.
+      </>
+    ),
   },
   {
     question: "How does Red Teaming improve compliance?",
-    answer:
-      "Red teaming validates the effectiveness of controls required by frameworks such as NIST SP 800-53 and ISO 27001, exercises your incident response capability, and produces evidence that helps your organization demonstrate audit readiness and resilience.",
+    answer: (
+      <>
+        Red Team Assessments align with compliance frameworks such as NIST SP
+        800-53, ISO 27001, and SOC 2, helping your organization prepare for
+        audits and strengthen controls.
+      </>
+    ),
   },
   {
     question: "Can Red Teaming detect insider threats?",
-    answer:
-      "Yes. Assumed-breach and insider scenarios simulate a malicious employee or compromised account to reveal excessive privileges, weak access controls and monitoring gaps that insiders could exploit.",
+    answer: (
+      <>
+        Yes. By simulating attacks from internal and external perspectives, Red
+        Teaming can identify gaps in policies, access controls, and employee
+        awareness that could lead to insider breaches.
+      </>
+    ),
   },
   {
     question: "How often should Red Team Assessments be conducted?",
-    answer:
-      "Most organizations conduct a red team assessment at least once a year, and after major changes such as mergers, new infrastructure, significant application launches or a security incident.",
+    answer: (
+      <>
+        Ideally, at least once a year, or after major infrastructure changes,
+        mergers, or adoption of new technologies.
+      </>
+    ),
   },
   {
     question: "How do I get started with ISECURION Red Team Assessments?",
-    answer:
-      "Contact ISECURION through our Contact Us page or at info@isecurion.com. We will discuss your objectives, agree on scope and rules of engagement, and share a tailored proposal.",
+    answer: (
+      <>
+        Contact ISECURION through our website to schedule a consultation. We
+        will assess your needs, define the scope, and plan a Red Team engagement
+        tailored to your organization.
+      </>
+    ),
   },
 ];
 

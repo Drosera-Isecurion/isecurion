@@ -1,0 +1,124 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://isecurion.com/insights/automotive-cybersecurity-compliance-india#article",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://isecurion.com/insights/automotive-cybersecurity-compliance-india"
+        },
+        "headline": "How Automotive Companies in India Can Achieve Cybersecurity Compliance",
+        "description": "A practical guide to connected vehicle risks, AIS-189, AIS-190, global automotive standards, CSMS implementation and cybersecurity services for India’s automotive ecosystem.",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "author": {
+          "@type": "Organization",
+          "name": "ISECURION Technology & Consulting Pvt. Ltd."
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ISECURION",
+          "url": "https://isecurion.com"
+        },
+        "keywords": "automotive cybersecurity compliance India, AIS-189, AIS-190, CSMS, TARA, ISO/SAE 21434, connected vehicle security",
+        "inLanguage": "en-IN"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://isecurion.com/insights/automotive-cybersecurity-compliance-india#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://isecurion.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Insights",
+            "item": "https://isecurion.com/insights"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Automotive Cybersecurity Compliance in India",
+            "item": "https://isecurion.com/insights/automotive-cybersecurity-compliance-india"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://isecurion.com/insights/automotive-cybersecurity-compliance-india#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is automotive cybersecurity compliance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is the combination of governance, engineering and operational controls used to manage cybersecurity risks in vehicles and supporting services. The exact obligations depend on the vehicle, market and applicable rules."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are AIS-189 and AIS-190?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AIS-189 addresses vehicle cybersecurity and Cyber Security Management Systems, while AIS-190 addresses software updates and Software Update Management Systems. Confirm current versions and applicability for your vehicle category with the relevant authorised test agency."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do UN R155 and UN R156 relate to Indian requirements?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UN R155 and UN R156 are UNECE regulations covering vehicle cybersecurity and software updates. Indian requirements use related automotive standards, but organisations should verify the exact Indian notification, scope and implementation phase that applies to their products."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a CSMS do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A CSMS defines how an organisation identifies, assesses, treats and monitors cybersecurity risks across vehicle development, production and operation. It connects governance with engineering, supplier management, verification and incident response."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is TARA in automotive cybersecurity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Threat Analysis and Risk Assessment is a structured way to identify assets and threat scenarios, assess their risk and select security goals and treatments. It should be revisited as designs, threats and dependencies change."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ISO/SAE 21434 replace regulatory type approval?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ISO/SAE 21434 is an engineering standard that helps organisations manage cybersecurity through the vehicle lifecycle. It does not by itself replace applicable laws, homologation or type-approval requirements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which organisations should prepare for automotive cybersecurity requirements?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Vehicle manufacturers, component suppliers, software vendors, connected mobility providers and other organisations that develop or support in-scope vehicle systems should understand their responsibilities in the relevant supply chain."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can an organisation get started?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start by confirming applicability and scope, assigning accountable owners, mapping architectures and suppliers, and conducting a risk-based gap assessment. Then prioritise TARA, engineering controls, verification and lifecycle monitoring."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

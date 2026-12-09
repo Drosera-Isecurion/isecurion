@@ -269,109 +269,235 @@ const pricingModels: AccentCard[] = [
     text: "Fixed baseline + optional escalation add-ons for deeper exploit work during the Red Team assessment.",
   },
 ];
-
 const faqs = [
   {
-    question: "What is a Red Team assessment?",
-    answer:
-      "A Red Team assessment is a goal-oriented, full-scope adversary simulation in which skilled offensive security operators emulate the tactics, techniques and procedures of real threat actors to measure whether your people, processes and technology can detect and contain a realistic attack.",
+    question: "1. What is a Red Team assessment?",
+    answer: (
+      <>
+        A Red Team assessment is a full-scope adversary simulation that
+        emulates real-world attackers to test detection, response, and business
+        impact. A Red Team assessment blends technical exploitation, social
+        engineering, and physical security testing to provide realistic
+        validation of security posture.
+      </>
+    ),
   },
   {
     question:
-      "Red Team assessment vs penetration testing - what's the difference?",
-    answer:
-      "Penetration testing aims to find and enumerate as many vulnerabilities as possible within a defined scope. A Red Team assessment is objective-driven and stealthy: it chains technical, human and physical weaknesses to achieve business-impact goals and tests your detection and response capability along the way.",
+      "2. Red Team assessment vs penetration testing - what's the difference?",
+    answer: (
+      <>
+        Penetration testing focuses on discovery and exploitation of
+        vulnerabilities within a defined scope. A Red Team assessment uses
+        stealth, persistence, and multi-vector approaches targeted at achieving
+        business objectives to test detection and response beyond mere
+        vulnerability enumeration.
+      </>
+    ),
   },
   {
-    question: "What industries need a Red Team assessment?",
-    answer:
-      "Banking and financial services, fintech, healthcare, critical infrastructure and OT, government and defence, and retail and e-commerce benefit most, along with any organization that holds sensitive data or faces targeted threats.",
+    question: "3. What industries need a Red Team assessment?",
+    answer: (
+      <>
+        High-risk and regulated industries like banking, fintech, healthcare,
+        government, and critical infrastructure particularly benefit from Red
+        Team assessment services. However, any enterprise seeking realistic
+        validation of detection and response capabilities should consider a
+        Red Team assessment.
+      </>
+    ),
   },
   {
-    question: "Can Red Team assessments include social engineering?",
-    answer:
-      "Yes. When in scope, Red Team assessments include spear-phishing, vishing, pretexting and physical tests such as tailgating or badge cloning, all conducted under agreed rules of engagement.",
-  },
-  {
-    question: "Is a Red Team assessment safe to run against production?",
-    answer:
-      "Yes, when properly planned. A signed rules of engagement defines off-limits systems, non-destructive techniques, escalation contacts and rollback plans so the assessment can run against production with minimal risk.",
-  },
-  {
-    question: "How long does a Red Team assessment take?",
-    answer:
-      "Most Red Team assessments run for four to twelve weeks depending on objectives, scope and environment size, followed by reporting and Purple Team sessions. Continuous programs run on an ongoing retainer.",
-  },
-  {
-    question: "What deliverables come from a Red Team assessment?",
-    answer:
-      "Typical deliverables include an executive summary, detailed attack chains, safe proof-of-concept artifacts, MITRE ATT&CK mapping, detection and remediation guidance, and Purple Team playbook sessions.",
+    question: "4. Can Red Team assessments include social engineering?",
+    answer: (
+      <>
+        Yes. Social engineering (spear-phishing, vishing, pretexting) is
+        commonly included in Red Team assessment scopes to assess human risk
+        and the effectiveness of security awareness programs.
+      </>
+    ),
   },
   {
     question:
-      "Will a Red Team assessment help with SOC 2, ISO 27001 or PCI DSS audits?",
-    answer:
-      "Yes. Red Team assessment results provide evidence that security controls and detection capabilities are effective, which supports SOC 2, ISO 27001 and PCI DSS audits.",
+      "5. Is a Red Team assessment safe to run against production?",
+    answer: (
+      <>
+        When performed by experienced providers under a clear ROE and with
+        safety controls, a Red Team assessment can be safely executed in
+        production. The ROE specifies off-limits systems, escalation procedures,
+        and rollback plans to prevent harm.
+      </>
+    ),
   },
   {
-    question: "How do you measure success for a Red Team assessment?",
-    answer:
-      "Success is measured with KPIs such as mean time to detect (MTTD), mean time to respond (MTTR), percentage of critical findings closed, MITRE-mapped detection coverage and reduction in executive risk score.",
+    question: "6. How long does a Red Team assessment take?",
+    answer: (
+      <>
+        Durations vary: focused Red Team assessment engagements 2 to 4 weeks;
+        full-scope enterprise Red Team assessment engagements 6 to 12 weeks;
+        continuous adversary simulation is an ongoing model for mature
+        programs.
+      </>
+    ),
   },
   {
-    question: "What is adversary simulation vs breach & attack simulation?",
-    answer:
-      "Adversary simulation is a human-led, objective-based campaign that emulates a specific threat actor end to end. Breach and attack simulation (BAS) uses automated platforms to continuously run predefined attack scenarios against your controls. The two complement each other.",
+    question: "7. What deliverables come from a Red Team assessment?",
+    answer: (
+      <>
+        Deliverables typically include an executive summary, attack chains
+        mapped to MITRE ATT&CK, prioritized remediation, detection gaps, PoC
+        artifacts (safe), and a Purple Team remediation workshop to implement
+        improvements after the Red Team assessment.
+      </>
+    ),
   },
   {
-    question: "Are Red Team assessments legal?",
-    answer:
-      "Yes, when conducted with written authorization from the organization, a signed rules of engagement and appropriate legal sign-off. Professional providers never test without explicit permission.",
+    question:
+      "8. Will a Red Team assessment help with SOC 2, ISO 27001 or PCI DSS audits?",
+    answer: (
+      <>
+        Yes. Evidence from Red Team assessment engagements can support audit
+        readiness by demonstrating practical control effectiveness and SOC
+        capabilities for auditors of SOC 2, ISO 27001, and PCI DSS.
+      </>
+    ),
   },
   {
-    question: "What is included in a Red Team cloud security assessment?",
-    answer:
-      "A cloud Red Team assessment covers IAM abuse, excessive permissions, misconfigured roles and service principals, storage exposure and lateral movement across cloud services and tenants.",
+    question: "9. How do you measure success for a Red Team assessment?",
+    answer: (
+      <>
+        Measure improvements in MTTD, MTTR, number of critical findings
+        closed, detection coverage based on MITRE ATT&CK mapping, and
+        business-risk reduction after remediation from the Red Team assessment.
+      </>
+    ),
   },
   {
-    question: "Should I run Red Team assessment before or after VAPT?",
-    answer:
-      "Usually after. VAPT removes known and common vulnerabilities first; a Red Team assessment then tests how well your matured defenses detect and respond to a realistic, goal-driven attack.",
+    question:
+      "10. What is adversary simulation vs breach & attack simulation?",
+    answer: (
+      <>
+        Adversary simulation (Red Team assessment) is a human-led exercise
+        emulating specific threat actors. Breach and attack simulation often
+        refers to automated, continuous tools that emulate common techniques;
+        both are valuable components of a mature security program.
+      </>
+    ),
   },
   {
-    question: "Do Red Team assessments include Purple Team sessions?",
-    answer:
-      "They can and should. Post-engagement Purple Team sessions let the red team and your SOC work together to replay attacks, tune detections and validate remediation.",
+    question: "11. Are Red Team assessments legal?",
+    answer: (
+      <>
+        Yes, when authorized by the organization and governed by contracts and
+        ROE. Legal counsel should review high-risk tests and data privacy
+        implications prior to a Red Team assessment.
+      </>
+    ),
   },
   {
-    question: "What are realistic objectives for a Red Team assessment?",
-    answer:
-      "Common objectives include accessing sensitive customer data, obtaining domain or cloud administrator privileges, reaching payment or OT systems, or simulating exfiltration of crown-jewel data, all without being detected.",
+    question:
+      "12. What is included in a Red Team cloud security assessment?",
+    answer: (
+      <>
+        A Red Team cloud security assessment targets IAM misconfigurations,
+        insecure service principals, lateral movement across cloud services,
+        and exfiltration pathways via cloud storage, all mapped to
+        cloud-specific MITRE techniques.
+      </>
+    ),
   },
   {
-    question: "How much does a Red Team assessment cost?",
-    answer:
-      "Cost depends on scope, complexity, duration and whether social engineering or physical testing is included. Pricing is typically fixed-price, retainer-based or hybrid. Contact ISECURION for a tailored quote.",
+    question:
+      "13. Should I run Red Team assessment before or after VAPT?",
+    answer: (
+      <>
+        Both are complementary: VAPT helps identify surface vulnerabilities
+        that a Red Team assessment may leverage, while a Red Team assessment
+        validates detection and response. Many organizations run VAPT first,
+        then a Red Team assessment to measure real-world impact.
+      </>
+    ),
   },
   {
-    question: "What happens if the Red Team assessment causes an outage?",
-    answer:
-      "The rules of engagement include escalation contacts, production safety measures and rollback plans. Activity is paused immediately, the issue is escalated, and the team works with you to restore service.",
+    question:
+      "14. Do Red Team assessments include Purple Team sessions?",
+    answer: (
+      <>
+        Yes, a recommended model includes a Purple Team remediation and
+        detection tuning session after the Red Team assessment to operationalize
+        detections discovered during the exercise.
+      </>
+    ),
   },
   {
-    question: "Can my internal team run a Red Team assessment?",
-    answer:
-      "Mature organizations may have internal red teams, but an external provider brings an independent attacker perspective, fresh TTPs and objective reporting that internal teams and auditors often value.",
+    question:
+      "15. What are realistic objectives for a Red Team assessment?",
+    answer: (
+      <>
+        Examples: exfiltrate a subset of non-production data, escalate to a
+        domain admin account, simulate fraud via an API abuse vector, or
+        validate ransomware containment capabilities - objectives should
+        align to business risk and be approved in scope for the Red Team
+        assessment.
+      </>
+    ),
   },
   {
-    question: "What evidence should a Red Team assessment report contain?",
-    answer:
-      "The report should contain a timeline of activities, attack chains, screenshots and logs, safe PoC artifacts, MITRE ATT&CK mapping, detection gaps, business impact and prioritized remediation steps.",
+    question: "16. How much does a Red Team assessment cost?",
+    answer: (
+      <>
+        Costs depend on scope, duration, and complexity. Expect higher costs
+        for large enterprise environments, OT/ICS testing, or highly targeted
+        nation-state emulation. Ask vendors for fixed-price and retainer
+        options for Red Team assessment services.
+      </>
+    ),
   },
   {
-    question: "What are the next steps after a Red Team assessment?",
-    answer:
-      "Prioritize remediation, run a remediation workshop with SOC and engineering teams, hold Purple Team sessions to tune detections, and schedule follow-up tests or continuous adversary simulation.",
+    question:
+      "17. What happens if the Red Team assessment causes an outage?",
+    answer: (
+      <>
+        A robust ROE includes rollback plans and test windows. If an impact
+        occurs, the Red Team must immediately execute the escalation process
+        and remediate any unintended effects. Choose an experienced provider
+        to minimize such risks during a Red Team assessment.
+      </>
+    ),
+  },
+  {
+    question: "18. Can my internal team run a Red Team assessment?",
+    answer: (
+      <>
+        Internal red teams can run assessments but independent third-party
+        Red Team assessment vendors bring fresh adversary perspectives and
+        impartial reporting. Many mature organizations combine internal and
+        external Red Team assessment programs for continuous maturity.
+      </>
+    ),
+  },
+  {
+    question:
+      "19. What evidence should a Red Team assessment report contain?",
+    answer: (
+      <>
+        Evidence should include redacted PoC artifacts, log excerpts showing
+        attack paths, MITRE ATT&CK mapping, timestamps, and recommended
+        detection content for SIEM to validate remediation after the Red Team
+        assessment.
+      </>
+    ),
+  },
+  {
+    question: "20. What are the next steps after a Red Team assessment?",
+    answer: (
+      <>
+        Typical next steps: implement prioritized remediation tickets, run
+        Purple Team detection tuning, conduct a retest or follow-up Red Team
+        assessment, and consider continuous adversary simulation for ongoing
+        validation.
+      </>
+    ),
   },
 ];
 

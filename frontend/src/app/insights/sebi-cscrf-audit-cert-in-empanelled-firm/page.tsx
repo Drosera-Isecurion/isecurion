@@ -657,87 +657,281 @@ const cityCards = [
 
 const faqs = [
   {
-    question: "What is the SEBI CSCRF and who does it apply to?",
-    answer:
-      "The Cybersecurity and Cyber Resilience Framework (CSCRF) is SEBI's mandatory cybersecurity framework for regulated entities in India's capital markets. It applies to all SEBI-registered entities, including stock exchanges, clearing corporations, depositories, stock brokers, AMCs, portfolio managers, AIFs, RTAs, KRAs and regulated fintech platforms.",
+    question: "1. What is the SEBI CSCRF and who does it apply to?",
+    answer: (
+      <>
+        The{" "}
+        <strong>
+          Cybersecurity and Cyber Resilience Framework (CSCRF)
+        </strong>{" "}
+        is SEBI's mandatory compliance framework applicable to all
+        SEBI-registered entities including stock brokers, asset management
+        companies (AMCs), depositories, portfolio managers, alternative
+        investment funds (AIFs), registrar and transfer agents (RTAs), and
+        regulated fintech and WealthTech platforms. There are{" "}
+        <strong>no exemptions</strong> - all registered entities must comply
+        with CSCRF requirements and undergo annual audits by CERT-In
+        empanelled auditors.
+      </>
+    ),
   },
   {
     question:
-      "Why must the SEBI CSCRF audit be conducted by a CERT-In empanelled firm?",
-    answer:
-      "SEBI requires cybersecurity audits to be performed by CERT-In empanelled auditors because empanelment confirms the firm's technical capability, methodology, ethics and evidence handling. Reports from non-empanelled providers are not accepted for formal SEBI compliance submissions.",
+      "2. Why must the SEBI CSCRF audit be conducted by a CERT-In empanelled firm?",
+    answer: (
+      <>
+        SEBI's circulars explicitly require that cybersecurity audit reports
+        submitted for regulatory compliance be produced by{" "}
+        <strong>CERT-In empanelled auditors</strong>. CERT-In empanelment is the
+        Government of India's formal recognition that a firm meets the
+        technical standards, methodology requirements, and ethical standards
+        necessary to produce legally and regulatorily defensible audit outputs.
+        Reports from non-empanelled providers are not accepted for SEBI
+        compliance submissions regardless of the provider's reputation or
+        other credentials.
+      </>
+    ),
   },
   {
-    question: "How often is the SEBI CSCRF audit required?",
-    answer:
-      "A cybersecurity audit is required at least annually. Depending on the entity's category and criticality, SEBI may require more frequent audits, VAPT and compliance reporting.",
+    question: "3. How often is the SEBI CSCRF audit required?",
+    answer: (
+      <>
+        SEBI mandates an <strong>annual cybersecurity audit</strong> under
+        CSCRF for all registered entities. Additionally, if a significant
+        cybersecurity incident occurs, entities may be required to undergo an
+        unscheduled audit or provide forensic evidence. Begin planning for your
+        annual CSCRF audit at least{" "}
+        <strong>3–4 months before your compliance deadline</strong> to allow
+        adequate time for the audit process, remediation, re-validation, and
+        final report preparation.
+      </>
+    ),
   },
   {
-    question: "Is VAPT mandatory under SEBI CSCRF?",
-    answer:
-      "Yes. VAPT is mandatory under CSCRF and should cover network infrastructure, web and mobile applications, APIs and cloud environments. Findings should be integrated into the CSCRF audit report and remediated within prescribed timelines.",
+    question: "4. Is VAPT mandatory under SEBI CSCRF?",
+    answer: (
+      <>
+        Yes.{" "}
+        <strong>
+          Vulnerability Assessment and Penetration Testing (VAPT) is mandatory
+        </strong>{" "}
+        under SEBI CSCRF. VAPT must cover the entity's network infrastructure,
+        web applications, mobile applications, APIs, and trading system
+        components as applicable. The VAPT findings must be integrated into
+        the overall CSCRF audit report and remediation evidence provided as
+        part of the compliance submission. ISECURION conducts all VAPT
+        in-house, ensuring seamless integration with the CSCRF audit report -
+        no subcontracting.
+      </>
+    ),
   },
   {
-    question: "What are the penalties for SEBI CSCRF non-compliance?",
-    answer:
-      "Non-compliance can lead to financial penalties, trading or operational restrictions, heightened SEBI inspections, mandatory corrective action orders and, in serious cases, suspension of SEBI registration.",
+    question: "5. What are the penalties for SEBI CSCRF non-compliance?",
+    answer: (
+      <>
+        Failure to meet CSCRF requirements or submit an acceptable audit report
+        can result in: <strong>financial penalties</strong>, heightened
+        supervisory scrutiny,{" "}
+        <strong>trading and operational restrictions</strong>, mandatory
+        corrective action orders, and in serious cases,{" "}
+        <strong>suspension of SEBI registration</strong>. SEBI has progressively
+        increased enforcement activity around cybersecurity compliance, making
+        it essential that entities engage credible, experienced CERT-In
+        empanelled auditors who produce complete, regulator-ready submissions.
+      </>
+    ),
   },
   {
     question:
-      "How long does a SEBI CSCRF audit take from start to final report?",
-    answer:
-      "A typical CSCRF audit takes 3-4 weeks for mid-sized entities and 6-8 weeks for large or complex organisations. Plan an additional 4-6 weeks for remediation and re-validation before the final compliance report.",
+      "6. How long does a SEBI CSCRF audit take from start to final report?",
+    answer: (
+      <>
+        A typical CSCRF audit engagement for a mid-sized entity (e.g., a
+        registered stock broker or AMC) takes approximately{" "}
+        <strong>3–4 weeks</strong> from kickoff to draft report delivery. Large
+        or complex entities - depositories, clearing corporations, or
+        multi-product fintech platforms - may require{" "}
+        <strong>6–8 weeks</strong>. Following the draft report, allow an
+        additional <strong>3–6 weeks</strong> for remediation, re-validation,
+        and issuance of the final compliance report. Plan your annual SEBI
+        CSCRF compliance calendar accordingly - engage your auditor at least
+        3-4 months before your submission deadline.
+      </>
+    ),
   },
   {
     question:
-      "Do vendors and third-party service providers fall within the CSCRF audit scope?",
-    answer:
-      "Yes. CSCRF requires regulated entities to manage third-party and vendor risk, including contractual security obligations, vendor security assessments, ongoing monitoring and cloud service provider reviews. These controls are assessed during the audit.",
+      "7. Do vendors and third-party service providers fall within the CSCRF audit scope?",
+    answer: (
+      <>
+        Yes.{" "}
+        <strong>
+          Third-party and vendor risk management is an explicit requirement
+        </strong>{" "}
+        under the CSCRF Protect pillar. SEBI-regulated entities are expected to
+        assess the cybersecurity posture of their critical vendors, maintain
+        contractual security obligations, and demonstrate ongoing vendor
+        monitoring. Cloud service providers, technology platform vendors, and
+        data processing partners are commonly in scope. ISECURION includes
+        vendor risk assessment as part of our standard CSCRF engagement scope.
+      </>
+    ),
   },
   {
-    question: "What is the log retention requirement under SEBI CSCRF?",
-    answer:
-      "SEBI requires centralised log aggregation with a minimum log retention period of two years, supported by tamper-proof storage, access controls and regular log review procedures.",
-  },
-  {
-    question:
-      "Are fintech startups and new SEBI-registered entities exempt from CSCRF?",
-    answer:
-      "No. CSCRF applies to all SEBI-registered entities with no exemptions based on size, age or revenue, although the depth of some requirements is proportionate to the entity's category.",
-  },
-  {
-    question:
-      "How can I verify that an audit firm is genuinely CERT-In empanelled?",
-    answer:
-      "Check the firm's name on the official list of empanelled auditors at cert-in.org.in, confirm the empanelment number and validity period, request a copy of the current empanelment certificate, and verify that the scope covers the services you need.",
-  },
-  {
-    question:
-      "Does CSCRF require Business Continuity and Disaster Recovery testing?",
-    answer:
-      "Yes. Under the Recover pillar, entities need a board-approved BCP and DRP with defined RTOs and RPOs, regular backup testing, and annual BCP/DR drills with documented results reported to the board.",
-  },
-  {
-    question:
-      "Will the CSCRF audit disrupt our trading or operational systems?",
-    answer:
-      "No. ISECURION plans testing around your trading hours and change windows, uses non-destructive techniques, and coordinates closely with your teams so that trading and operational systems are not disrupted.",
-  },
-  {
-    question: "What is the SEBI breach notification requirement under CSCRF?",
-    answer:
-      "Entities must have a defined process for reporting cyber incidents to SEBI and CERT-In within the mandated timelines, along with notification templates, regulatory liaison contacts and forensic evidence preservation with chain-of-custody.",
+    question: "8. What is the log retention requirement under SEBI CSCRF?",
+    answer: (
+      <>
+        SEBI CSCRF requires a{" "}
+        <strong>minimum of two years of log retention</strong> for all critical
+        systems. Logs must be stored in a tamper-proof, centralised manner with
+        access controls to prevent unauthorised modification or deletion. Log
+        coverage should include network devices, servers, applications, user
+        access events, and security monitoring systems. During a CSCRF audit,
+        auditors verify both the existence of logs and the adequacy of the log
+        management infrastructure, including SIEM deployment and 24×7
+        monitoring capability.
+      </>
+    ),
   },
   {
     question:
-      "Can ISECURION help with SEBI CSCRF and ISO 27001 or SOC 2 compliance simultaneously?",
-    answer:
-      "Yes. ISECURION maps controls across CSCRF, ISO 27001, SOC 2, PCI-DSS and the RBI Cybersecurity Framework, so a single control set and evidence base can support multiple compliance programmes.",
+      "9. Are fintech startups and new SEBI-registered entities exempt from CSCRF?",
+    answer: (
+      <>
+        <strong>No.</strong> There are no exemptions based on entity size, age,
+        stage of business, or revenue. All SEBI-registered entities - including
+        recently registered fintech startups, new-age brokers, and first-time
+        AMC licensees - are subject to CSCRF compliance requirements and must
+        undergo annual audits by CERT-In empanelled firms. Newer entities often
+        benefit most from an early <strong>CSCRF gap assessment</strong> to
+        understand their compliance posture and prioritise investments before
+        their first formal audit cycle.
+      </>
+    ),
   },
   {
-    question: "How do I engage ISECURION for a SEBI CSCRF audit?",
-    answer:
-      "Fill in the quote form at the top of this page or contact us at info@isecurion.com. We will understand your entity type, scope and deadlines, and share a proposal and statement of work within 48 hours.",
+    question:
+      "10. How can I verify that an audit firm is genuinely CERT-In empanelled?",
+    answer: (
+      <>
+        To verify a firm's CERT-In empanelment status: (1) Visit the official
+        CERT-In website (<strong>cert-in.org.in</strong>) and navigate to the
+        empanelled auditors list. (2) Search for the firm's legal registered
+        name and confirm the empanelment number is listed. (3) Check the
+        validity period - empanelment is time-bound and must be{" "}
+        <em>active</em> at the time of engagement. (4) Request a copy of the
+        empanelment certificate directly from the firm and verify it matches
+        the CERT-In listing. (5) Confirm the scope of empanelment covers the
+        services you require.{" "}
+        <strong>
+          Beware of firms claiming to be "affiliated with" or "partnered with"
+          an empanelled auditor - only direct empanelment is accepted by SEBI.
+        </strong>
+      </>
+    ),
+  },
+  {
+    question:
+      "11. Does CSCRF require Business Continuity and Disaster Recovery testing?",
+    answer: (
+      <>
+        Yes. The <strong>Recover pillar of CSCRF</strong> explicitly requires
+        documented Business Continuity Plans (BCP) and Disaster Recovery Plans
+        (DRP) with defined Recovery Time Objectives (RTOs) and Recovery Point
+        Objectives (RPOs) for critical systems. Annual BCP/DR drills must be
+        conducted and results documented, with improvement actions tracked to
+        closure. Auditors review both the documentation quality and evidence
+        of actual drill execution - not just the existence of plans. ISECURION
+        assesses BCP/DR maturity as a core component of all CSCRF engagements.
+      </>
+    ),
+  },
+  {
+    question:
+      "12. Will the CSCRF audit disrupt our trading or operational systems?",
+    answer: (
+      <>
+        ISECURION follows strictly controlled testing methodologies designed to{" "}
+        <strong>minimise operational disruption</strong>. The majority of a
+        CSCRF audit - documentation review, governance assessment, log
+        analysis, non-intrusive scanning - is conducted without any impact on
+        live systems. For intrusive penetration testing, tests are scheduled
+        during approved maintenance windows or conducted in staging
+        environments after formal approval. All testing activities are
+        coordinated with your IT and security teams before execution to ensure
+        zero unexpected disruptions to trading or operational services.
+      </>
+    ),
+  },
+  {
+    question:
+      "13. What is the SEBI breach notification requirement under CSCRF?",
+    answer: (
+      <>
+        SEBI requires regulated entities to notify SEBI of cybersecurity
+        incidents within defined timelines. Entities must have a documented
+        breach notification process, designated regulatory liaison contacts,
+        and incident response plans that include specific steps for SEBI
+        communication. Forensic evidence must be preserved with chain-of-custody
+        to support regulatory investigations. ISECURION assists clients with
+        incident response planning and forensic readiness as part of post-audit
+        support.
+      </>
+    ),
+  },
+  {
+    question:
+      "14. Can ISECURION help with SEBI CSCRF and ISO 27001 or SOC 2 compliance simultaneously?",
+    answer: (
+      <>
+        Yes. ISECURION specialises in{" "}
+        <strong>cross-framework compliance mapping</strong>, allowing
+        SEBI-regulated entities to simultaneously address CSCRF,{" "}
+        <a
+          className="inline-link"
+          href="https://isecurion.com/services/iso-27001"
+        >
+          ISO 27001
+        </a>
+        ,{" "}
+        <a
+          className="inline-link"
+          href="https://isecurion.com/services/soc-2-compliance"
+        >
+          SOC 2
+        </a>
+        , and the RBI Cybersecurity Framework in a unified, efficient
+        engagement. Many controls overlap across these frameworks. By mapping
+        findings once and reporting against multiple frameworks, we
+        significantly reduce duplication of effort and total cost of compliance
+        - particularly valuable for fintech entities demonstrating compliance
+        to SEBI, enterprise clients, and international partners simultaneously.
+      </>
+    ),
+  },
+  {
+    question: "15. How do I engage ISECURION for a SEBI CSCRF audit?",
+    answer: (
+      <>
+        Engage ISECURION through three channels: (1) Complete the quote request
+        form on this page - our team responds within one business day. (2) Visit
+        our{" "}
+        <a
+          className="inline-link"
+          href="https://isecurion.com/company/contact"
+        >
+          Contact Us page
+        </a>{" "}
+        with your entity type and compliance requirements. (3) Email{" "}
+        <a className="inline-link" href="mailto:info@isecurion.com">
+          info@isecurion.com
+        </a>{" "}
+        with your organisation name, entity type, and audit timeline. We will
+        arrange a no-obligation scoping discussion and provide a customised
+        proposal covering audit scope, timeline, deliverables, and pricing{" "}
+        <strong>within 48 hours</strong>.
+      </>
+    ),
   },
 ];
 

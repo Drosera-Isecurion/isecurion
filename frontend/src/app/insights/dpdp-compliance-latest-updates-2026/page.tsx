@@ -360,67 +360,67 @@ const faqs = [
   {
     question: "What is the latest update on DPDP Act compliance (November 2026)?",
     answer:
-      "On November 13, 2026 the Consent Manager provisions commenced: Rule 4, Section 6(9) and Section 27(1)(d) came into effect and the Board's portal began accepting Consent Manager applications. In October 2026 MeitY also issued a Removal of Difficulties Order (S.O. 5458(E)) clarifying wording in Sections 9(1) and 10(2)(c)(ii) without changing commencement dates. The main obligations for data fiduciaries remain scheduled for May 13, 2027.",
+      "The most recent milestone is the start of the Consent Manager provisions on 13 November 2026 (Rule 4, Section 6(9) and Section 27(1)(d)), with the Board's portal accepting Consent Manager applications. The main obligations are still scheduled for 13 May 2027. In the reports we reviewed (October 2026), no notification had shortened that timeline, and a Removal of Difficulties Order issued that month changed wording in Sections 9(1) and 10(2)(c)(ii) without changing commencement dates.",
   },
   {
     question: "When will the DPDP Act be fully enforced in India?",
     answer:
-      "The main compliance obligations - notice and consent, security safeguards, breach intimation, children's data, DPIAs and audits - take effect on May 13, 2027 (some sources count 14 May), which is also when Board penalties become enforceable. MeitY consulted in January 2026 on shortening the timeline, but no notification has changed the commencement dates, so organisations should build to the May 2027 date.",
+      "The main obligations - notice and consent, Rule 6 security safeguards, Rule 7 breach intimation, children's data, Significant Data Fiduciary duties and Board penalties - are scheduled to start on 13 May 2027 (some sources count this as 14 May). MeitY consulted in January 2026 on shortening the period to 12 months, but that proposal had not been notified in the reports we reviewed, so organisations should plan to the May 2027 date and confirm with counsel.",
   },
   {
     question: "Has the Data Protection Board of India been formed and is it functioning?",
     answer:
-      "The Board was established in law on November 13, 2025. MeitY invited applications for the Chairperson and four Members in May 2026, but as of October 2026 reports no appointments had been announced, and the Union told the Kerala High Court that the Board was yet to be made functional. Once it is functional, it can inquire into breaches, issue remediation directions and impose monetary penalties.",
+      "The Board was established in law on 13 November 2025 with a Chairperson and four members. MeitY invited applications in May 2026, but in the reports we reviewed (October 2026) no appointments had been announced, and the Union told the Kerala High Court that the Board was yet to be made functional. Adjudication and penalties for the main obligations are tied to the 13 May 2027 commencement.",
   },
   {
     question: "What is the Consent Manager framework and is it live?",
     answer:
-      "A Consent Manager is a registered entity that lets data principals give, manage, review and withdraw consent through an interoperable platform. The provisions governing Consent Managers commenced on November 13, 2026 and the Board's portal is accepting applications, but we had not found a registered Consent Manager in the reports we reviewed. Organisations relying on consent-based processing should prepare their systems to integrate as registered Consent Managers appear.",
+      "Consent Managers are registered platforms that let individuals give, manage and withdraw consent across organisations from one interface. The registration provisions (Rule 4, Section 6(9) and Section 27(1)(d)) commenced on 13 November 2026 and the Board's portal accepts applications. In the reports we reviewed we had not found a registered Consent Manager, so integration work will follow as they appear. The date creates no new duty for organisations that are not applying to become Consent Managers.",
   },
   {
     question: "What should we do now to be ready for 13 May 2027?",
     answer:
-      "Complete a data inventory and map every processing activity, rewrite consent notices to be specific and standalone, appoint a grievance officer (and a DPO if you are a Significant Data Fiduciary), test compatibility with the Consent Manager framework, set up central logging with at least one year of retention, and rehearse a breach playbook that meets the 72-hour Board report. Treat 2026 as a build-and-test year rather than waiting for the deadline.",
+      "Map personal data and processors, run a security gap assessment against Rule 6, perform VAPT on systems holding personal data, set up central logging with at least one year of retention, rehearse a breach playbook that meets the 72-hour Board report, update processor contracts, rewrite notices and consent flows, and check whether you could be designated a Significant Data Fiduciary. Start now because logging, backup and vendor changes take months.",
   },
   {
     question: "Who needs to comply with the latest DPDP Rules?",
     answer:
-      "Any data fiduciary or data processor handling digital personal data of individuals in India, including data digitised from paper sources. The Act also applies to processing outside India where it relates to offering goods or services to individuals in India. Scope is not limited to tech companies - BFSI institutions, hospitals, schools, retailers, HR platforms and government contractors are all covered.",
+      "Any organisation processing digital personal data of individuals in India - including entities based outside India that offer goods or services to Indian residents. This spans startups, enterprises, BFSI, healthcare, EdTech, SaaS and e-commerce businesses acting as data fiduciaries or data processors. The Act has no general exemption based on company size or turnover.",
   },
   {
     question: "What are the penalties under the DPDP Act?",
     answer:
-      "The Act introduces graded penalties of up to ₹250 crore per violation, imposed by the Data Protection Board of India. Penalties become enforceable from May 13, 2027, once the main obligations take effect and the Board is functional.",
+      "The Schedule to the Act sets maximum penalties of up to ₹250 crore for failing to take reasonable security safeguards, up to ₹200 crore for failure to notify a personal data breach and for breaching children's data obligations, up to ₹150 crore for breaching Significant Data Fiduciary obligations, and up to ₹50 crore for other violations. The Board decides the amount case by case, and penalties start with the main obligations on 13 May 2027.",
   },
   {
     question: "What security safeguards does Rule 6 require?",
     answer:
-      "Rule 6 requires reasonable security safeguards including encryption, masking or pseudonymisation of personal data, access controls, logging and monitoring to detect unauthorised access, backup and recovery for continuity after a compromise, retention of logs for at least one year, and contract terms that bind data processors to the same safeguards.",
+      "Rule 6 sets minimum reasonable security safeguards, commonly summarised as: encryption, masking or pseudonymisation, access controls, logging and monitoring to detect unauthorised access, backup and recovery, retention of logs for at least one year, security obligations on data processors, and contract terms that bind processors to those safeguards.",
   },
   {
     question: "What is the breach notification timeline under Rule 7?",
     answer:
-      "Each affected data principal must be notified without delay in plain language, and the Board must receive an initial intimation without delay, followed by a detailed report within 72 hours of becoming aware of the breach (more time may be allowed on written request). This runs alongside CERT-In's separate 6-hour incident reporting requirement, so both clocks need to be built into your incident response.",
+      "A data fiduciary must notify each affected data principal without delay and give the Board an initial intimation without delay. A detailed report must follow within 72 hours of becoming aware of the breach, and the Board may allow more time on a written request. CERT-In's separate directions require specified cyber incidents to be reported within 6 hours.",
   },
   {
     question: "What deliverables are required to demonstrate DPDP compliance?",
     answer:
-      "Core deliverables include a data inventory and records of processing, privacy notices and consent artefacts, Consent Manager integration readiness documentation, a retention and deletion policy, a tested breach response and notification plan, vendor and data processor agreements, DPIA reports for Significant Data Fiduciaries, and training and audit records.",
+      "Core deliverables include a data inventory and records of processing, privacy notices and consent records, a retention and deletion policy, a breach response plan covering the 72-hour report, evidence of Rule 6 safeguards including one year of logs, vendor Data Processing Agreements, training records, and - for Significant Data Fiduciaries - DPIA reports and independent audit evidence.",
   },
   {
     question: "How is a Significant Data Fiduciary determined, and what extra duties apply?",
     answer:
-      "The government designates Significant Data Fiduciaries based on factors such as the volume and sensitivity of personal data processed and the risk to data principals. SDFs must appoint a Data Protection Officer based in India, conduct a DPIA and an independent audit every 12 months, carry out due diligence on algorithmic software, and may face additional cross-border transfer restrictions that the government notifies.",
+      "The Central Government notifies Significant Data Fiduciaries based on the volume and sensitivity of data processed, risk to data principals and wider factors such as sovereignty and public order. SDFs must appoint an India-based Data Protection Officer and an independent data auditor, carry out a DPIA and audit every twelve months, and exercise due diligence on algorithmic software. They may also face additional transfer restrictions that the government notifies.",
   },
   {
     question: "Does DPDP allow cross-border data transfers?",
     answer:
-      "Yes. The DPDP Act generally permits transfers of personal data outside India, except to countries or territories the government restricts by notification. Significant Data Fiduciaries may face additional restrictions on specified data, and sector regulators such as RBI may impose stricter localisation requirements, so transfers should be mapped and governed as part of your compliance programme.",
+      "Yes. Section 16 works as a negative list: transfers are permitted unless the Central Government restricts a country or territory. In the reports we reviewed no country had been restricted yet, and the transfer provisions start with the main obligations in May 2027. Sector rules such as RBI payment data localisation still apply.",
   },
   {
     question: "How can ISECURION help with DPDP compliance readiness, and where?",
     answer:
-      "ISECURION runs readiness assessments, data discovery, policy and consent framework design, security safeguards implementation, DPIA and SDF readiness, and continuous compliance monitoring. We have offices in Bengaluru (headquarters), Mumbai, Noida, Kolkata and Ahmedabad, and serve every other major Indian city through remote assessments combined with on-site audits.",
+      "ISECURION provides DPDP compliance services including readiness assessments, Rule 6 security gap assessments, VAPT of personal data systems, data discovery and mapping, policy and consent framework design, breach response planning for the 72-hour report, DPIA and SDF readiness support, training and continuous monitoring. We have offices in Bengaluru, Mumbai, Noida, Kolkata and Ahmedabad and serve Pune, Hyderabad, Chennai and other major cities remotely and on-site.",
   },
 ];
 

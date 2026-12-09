@@ -34,6 +34,13 @@ import sebiaivulnarabilityadvisorymythos from "../../assets/insights/sebi-ai-vul
 import fintechvaptcomplianceindia from "../../assets/insights/fintech-vapt-compliance-india.jpg";
 import healthcarevaptcomplianceindia from "../../assets/insights/healthcare-vapt-compliance-india.jpg";
 import aerospacevapt from "../../assets/insights/blog-aerospace-vapt.jpg";
+import maritimecybersecurity from "../../assets/insights/blog-maritime-cybersecurity.jpg";
+import manufacturingvapt from "../../assets/insights/blog-manufacturing-vapt.jpg";
+import automativecybersecurity from "../../assets/insights/blog-automotive-cybersecurity.jpg";
+import iotpentest from "../../assets/insights/blog-iot-pentest.jpg";
+import ptaas from "../../assets/insights/blog-ptaas.jpg";
+import blogvulnytics from "../../assets/insights/blog-vulnytics.jpg";
+import vaptbangalore from "../../assets/insights/blog-vapt-bangalore.jpg";
 
 const insights = [
   // 1
@@ -314,14 +321,86 @@ const insights = [
       "Discover how specialized VAPT and compliance services protect healthcare organizations across India. This comprehensive guide covers patient data security, EHR system testing, telemedicine platform security, medical device testing, HIPAA compliance, ISO 27001 requirements, cloud security audits, and regulatory frameworks for hospitals, clinics, and HealthTech platforms from Bangalore to Mumbai, Delhi, and Hyderabad.",
     url: "/healthcare-vapt-compliance-india",
   },
+
+  // 31
+  {
+    img: manufacturingvapt,
+    datePublished: "February 5, 2026",
+    title:
+      "VAPT & Cybersecurity Compliance for Manufacturing and OT Sector in India: A Comprehensive Guide for Industrial Security",
+    description:
+      "Explore specialized VAPT and compliance services for manufacturing and operational technology environments across India. This comprehensive guide covers industrial control systems security, SCADA testing, PLC security audits, IIoT penetration testing, smart factory cybersecurity, ransomware protection, IT-OT convergence security, ISO 27001 compliance, NIST framework implementation, and regulatory requirements for manufacturing plants from Bangalore to Pune, Chennai, and Mumbai.",
+    url: "/manufacturing-ot-vapt-compliance-india",
+  },
+  // 32
+  {
+    img: aerospacevapt,
+    datePublished: "February 3, 2026",
+    title:
+      "Aerospace VAPT & Cybersecurity Compliance: Securing Safety-Critical Systems in a Digital Era",
+    description:
+      "Explore how specialized VAPT and compliance services protect aerospace organizations across India. This comprehensive guide covers avionics security testing, embedded systems assessment, OT security, IT-OT convergence risks, regulatory compliance frameworks, and aerospace-focused cybersecurity services from Bangalore to Mumbai, Delhi, Pune, and Hyderabad.",
+    url: "/aerospace-vapt-compliance-india",
+  },
+  // 33
+  {
+    img: automativecybersecurity,
+    datePublished: "March 16, 2026",
+    title:
+      "How Automotive Companies in India Can Achieve Cybersecurity Compliance (ISO 21434, AIS 189, AIS 190, TISAX, R155 & R156)",
+    description:
+      "A comprehensive guide for automotive OEMs, Tier-1 suppliers, and EV manufacturers in India on achieving cybersecurity compliance. Covers India's AIS 189 (CSMS) and AIS 190 (SUMS) regulations, ISO/SAE 21434, UNECE R155 and R156, and TISAX assessment requirements. Learn how to implement a Cybersecurity Management System (CSMS), conduct Threat Analysis and Risk Assessment (TARA), secure OTA update infrastructure, and prepare homologation documentation for vehicle type approval across India and global markets.",
+    url: "/automotive-cybersecurity-compliance-india",
+  },
+
+  // 34
+  {
+    img: maritimecybersecurity,
+    datePublished: "March 17, 2026",
+    title:
+      "Cybersecurity Resilience for Autonomous Maritime Systems (MASS): IMO MSC.428(98), IACS UR E26 & E27, ISM Code & SOLAS : Complete Guide for Indian Shipping",
+    description:
+      "A comprehensive guide for Indian shipowners, port operators, fleet managers, and MASS developers on achieving maritime cybersecurity resilience. Covers IMO Resolution MSC.428(98) SMS integration, ISM Code cyber compliance, SOLAS XI obligations, and the landmark IACS Unified Requirements E26 (ship-level cyber resilience) and E27 (onboard system and equipment security). Includes OT/IT convergence architecture, GNSS spoofing and AIS manipulation threats, VSAT security, and a city-by-city India context for Mumbai, Chennai, Kochi, Visakhapatnam, and Kolkata.",
+    url: "/maritime-cybersecurity-mass-india",
+  },
+  // 35
+  {
+    img: iotpentest,
+    datePublished: "March 12, 2026",
+    title:
+      "IoT Penetration Testing Services in India : Secure Connected Devices with ISECURION",
+    description:
+      "A comprehensive guide to IoT penetration testing across India for startups, enterprises, manufacturers, and healthcare providers. Covers device firmware analysis, hardware interface security, communication protocol testing (MQTT, BLE, Zigbee), mobile app security, cloud and API backend assessment, and industrial IoT (IIoT) security. Includes the OWASP IoT Top 10, compliance frameworks, pan-India city coverage, and how ISECURION secures connected devices across Bangalore, Mumbai, Delhi, Hyderabad, Chennai, Pune, Kolkata, Ahmedabad, Noida, Gurugram and all major cities in India.",
+    url: "/iot-penetration-testing-india",
+  },
+  // 36
+  {
+    img: ptaas,
+    datePublished: "September 18, 2025",
+    title: "PTaaS - Modern Approach to VAPT Certification",
+    description:
+      "Explore how Pentest as a Service (PTaaS) helps organizations streamline vulnerability management, simplify audits, and achieve VAPT certification with ISECURION’s pentest management platform.",
+    url: "/penetration-testing-ptaas",
+  },
+  // 37
+  {
+    img: blogvulnytics,
+    datePublished: "August 29, 2025",
+    title:
+      "Vulnytics: Simplify Vulnerability Management with a Unified Command Center",
+    description:
+      "With Vulnytics, organizations can track, triage, and remediate vulnerabilities seamlessly, ensuring faster resolutions and improved security posture.",
+    url: "/unified-vulnerability-management",
+  },
+  // 38
   // {
-  //   img: aerospacevapt,
-  //   datePublished: "February 3, 2026",
+  //   img: vaptbangalore,
+  //   datePublished: "June 15, 2026",
   //   title:
-  //     "Aerospace VAPT & Cybersecurity Compliance: Securing Safety-Critical Systems in a Digital Era",
+  //     "Best VAPT & Penetration Testing Company in Bangalore - CERT-In Empanelled Cybersecurity Services",
   //   description:
-  //     "Explore how specialized VAPT and compliance services protect aerospace organizations across India. This comprehensive guide covers avionics security testing, embedded systems assessment, OT security, IT-OT convergence risks, regulatory compliance frameworks, and aerospace-focused cybersecurity services from Bangalore to Mumbai, Delhi, Pune, and Hyderabad.",
-  //   url: "/aerospace-vapt-compliance-india",
+  //     "A complete guide for Bangalore businesses on VAPT, penetration testing, and cybersecurity compliance in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, managed SOC services, and compliance audits including SOC 2, ISO 27001, DPDP Act, RBI IT Framework, SEBI CSCRF, PCI DSS, and UIDAI Aadhaar - delivered by ISECURION’s CERT-In empanelled team headquartered in JP Nagar, Bengaluru, serving Koramangala, Whitefield, Electronic City, Indiranagar, Hebbal, Outer Ring Road, and Manyata Tech Park.",
+  //   url: "/cybersecurity-vapt-services-bangalore",
   // },
 ];
 

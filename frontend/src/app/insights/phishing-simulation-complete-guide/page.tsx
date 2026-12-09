@@ -1316,16 +1316,15 @@ function Page() {
       <section className="relative w-full overflow-hidden bg-[#060D1B] py-14 sm:py-16 lg:pt-10 lg:pb-10">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
           {/* Heading */}
-          <div className="max-w-5xl space-y-4 text-center lg:text-left">
+          <div className="max-w-6xl space-y-4 text-center lg:text-left">
             <h2 className="text-[#FFFFFF] lg:max-w-[700px]">
-              How a MAS TRM Assessment Runs
+             What Attackers Actually Do: The Phishing Playbook
             </h2>
             <p
-              className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] opacity-0 animate-hero-reveal"
+              className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] opacity-0 animate-hero-reveal max-w-6xl"
               style={{ animationDelay: "650ms" }}
             >
-              A clear sequence keeps the work fast and the outputs usable. Each
-              step produces something your team can act on.
+              A phishing email is only the visible tip of a structured operation. Understanding the stages helps defenders decide where to place controls and where training matters most.
             </p>
           </div>
 

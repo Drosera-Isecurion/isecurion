@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="background" x1="30" y1="20" x2="1140" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102543"/>
+      <stop offset="1" stop-color="#050B16"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="668" y1="202" x2="1067" y2="514" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#32D4C7" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#1B79D8" stop-opacity=".02"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1200v630H0z"/>
+  <circle cx="934" cy="324" r="248" fill="url(#glow)"/>
+  <g stroke="#54DAD0" stroke-opacity=".48">
+    <path d="M716 247h104m80 0h87M686 391h92m116 0h111M852 177v53m0 328v-53"/>
+    <circle cx="699" cy="247" r="8" fill="#071321"/>
+    <circle cx="1001" cy="247" r="8" fill="#071321"/>
+    <circle cx="683" cy="391" r="8" fill="#071321"/>
+    <circle cx="1019" cy="391" r="8" fill="#071321"/>
+    <circle cx="852" cy="160" r="8" fill="#071321"/>
+    <circle cx="852" cy="575" r="8" fill="#071321"/>
+  </g>
+  <g stroke="#7BE7DF" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+    <path d="m728 343 32-76c8-20 27-33 49-33h117c22 0 41 13 50 33l31 76 27 15c12 7 19 20 19 34v65H686v-65c0-14 7-27 19-34l23-15Z" fill="#0A1A2B"/>
+    <path d="m785 272-22 60h207l-24-60c-5-12-17-20-30-20h-101c-13 0-25 8-30 20Z" fill="#142D44"/>
+    <path d="M725 353h282M738 420h-46v-30h54m254 30h46v-30h-54"/>
+    <path d="M755 422a29 29 0 1 0 58 0 29 29 0 0 0-58 0Zm180 0a29 29 0 1 0 58 0 29 29 0 0 0-58 0Z" fill="#071321"/>
+    <path d="M832 335v-45h68v45"/>
+  </g>
+  <g fill="#A8BBCF">
+    <circle cx="852" cy="342" r="6"/>
+    <circle cx="833" cy="342" r="5"/>
+    <circle cx="871" cy="342" r="5"/>
+  </g>
+  <text x="78" y="115" fill="#52DED4" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4">ISECURION INSIGHTS</text>
+  <text x="78" y="218" fill="#F5F8FC" font-family="Arial, sans-serif" font-size="54" font-weight="700">Automotive</text>
+  <text x="78" y="283" fill="#F5F8FC" font-family="Arial, sans-serif" font-size="54" font-weight="700">Cybersecurity</text>
+  <text x="78" y="346" fill="#F5F8FC" font-family="Arial, sans-serif" font-size="42" font-weight="600">Compliance in India</text>
+  <path d="M80 389h425" stroke="#52DED4" stroke-width="3"/>
+  <text x="80" y="434" fill="#BAC8D8" font-family="Arial, sans-serif" font-size="20">Connected vehicles • AIS-189 • AIS-190</text>
+  <text x="80" y="470" fill="#BAC8D8" font-family="Arial, sans-serif" font-size="20">CSMS • TARA • Vehicle lifecycle security</text>
+</svg>

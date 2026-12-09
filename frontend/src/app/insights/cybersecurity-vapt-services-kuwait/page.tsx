@@ -1011,76 +1011,64 @@ const timelineRows = [
 
 const faqs = [
   {
-    question:
-      "What is the difference between a vulnerability assessment and a penetration test?",
+    question: "What is the difference between a vulnerability assessment and a penetration test?",
     answer:
-      "A vulnerability assessment uses automated tools to scan systems, applications, networks and infrastructure for known security flaws and produces an inventory of weaknesses with severity ratings and remediation guidance. A penetration test goes further: professional ethical hackers manually simulate real-world attacks, with your permission, to demonstrate actual exploitability - including business logic flaws and chained low-severity issues that scanners miss. Most Kuwait organizations need both.",
+      "Vulnerability Assessment: Automated tools scan for known flaws. You get a list of weaknesses with severity ratings and remediation guidance. Typically completed in 1-2 days and costs less. Good for baseline identification and compliance evidence. Penetration Testing: Security professionals simulate real-world attacks, demonstrating actual exploitability. Goes beyond known flaws to find business-logic vulnerabilities, chain multiple issues, test detection and response. Takes 1-3 weeks and costs more. Essential for high-risk systems and regulatory assurance (CBK's CORF expects independent audits and testing, not just automated scanning). Best Practice: Use vulnerability assessment for continuous baseline monitoring (quarterly), penetration testing for annual compliance and pre-deployment validation.",
   },
   {
-    question:
-      "My organization is a CITRA licensee. What is the DPPR and what are my obligations?",
+    question: "My organization is a CITRA licensee. What is the DPPR and what are my obligations?",
     answer:
-      "The Data Privacy Protection Regulation (DPPR) applies to CITRA-licensed telecommunications and IT service providers that collect, process or store personal data. It requires explicit informed consent, transparency in English and Arabic, data minimization, cross-border transfer restrictions and retention limitation after the contract ends. Personal data breaches must be reported to CITRA within 24 hours, and non-compliance can lead to regulatory action tied to your licensing conditions.",
+      "DPPR (Data Privacy Protection Regulation): Issued under CITRA Decision No. 26 of 2024, replacing Regulation No. 42 of 2021, governing how CITRA-licensed telecommunications and IT service providers handle personal data. Your Key Obligations: Explicit, informed consent before collecting or processing personal data, communicated clearly in both English and Arabic; data minimization and purpose limitation; appropriate technical and organizational security safeguards; restrictions on cross-border transfers to jurisdictions without adequate data protection; deletion of personal data once the original collection purpose is fulfilled, such as after contract termination; notification to CITRA of any data breach within 24 hours of occurrence. Enforcement: CITRA enforces compliance through licensing conditions and can require cooperation with inspections and audits. ISECURION Support: DPPR compliance audit, consent flow design, breach notification workflow, cross-border transfer risk assessment.",
   },
   {
-    question:
-      "What is Kuwait's National Cybersecurity Framework and who enforces it?",
+    question: "What is Kuwait's National Cybersecurity Framework and who enforces it?",
     answer:
-      "The National Cybersecurity Framework sets mandatory baseline governance and technical controls for government entities and critical national infrastructure operators, including electronic data classification into sensitive, restricted and public categories. It is administered by CITRA and the National Cybersecurity Center (NCSC) and supports the National Cybersecurity Strategy 2023-2027, aligned with the New Kuwait 2035 vision.",
+      "National Cybersecurity Framework: Established jointly by CITRA and the National Cybersecurity Center (NCSC), it sets mandatory cybersecurity requirements for government entities and organizations operating critical national infrastructure. Key Elements: Governance and compliance monitoring requirements; baseline technical controls across systems; electronic data classification into sensitive, restricted and public categories; incident management procedures coordinated with the NCSC for entities outside CITRA's direct licensing scope. Strategic Context: The framework supports Kuwait's National Cybersecurity Strategy 2023-2027, which itself aligns with the broader New Kuwait 2035 development vision emphasizing digital transformation, cloud adoption and 5G rollout. ISECURION Support: Gap assessment against National Cybersecurity Framework expectations, data classification support, and NCSC-aligned incident procedure development.",
   },
   {
-    question:
-      "My bank or fintech is regulated by the Central Bank of Kuwait. What does the CORF require?",
+    question: "My bank or fintech is regulated by the Central Bank of Kuwait. What does the CORF require?",
     answer:
-      "The CBK Cyber and Operational Resilience Framework (CORF), issued on 3 December 2025 to update the January 2020 CSF, requires board-level cybersecurity governance and expertise, structured risk management aligned to ISO 27001, NIST CSF and PCI DSS, a baseline self-assessment and Statement of Applicability, and independent audits. It also focuses on operational resilience and third-party/vendor risk management for critical IT environments.",
+      "CBK Cyber and Operational Resilience Framework (CORF): Issued 3 December 2025, updating the earlier January 2020 Cybersecurity Framework, and mandatory for all CBK-regulated banks and financial institutions. Key Requirements: Board-level cybersecurity governance with demonstrated expertise and continuous learning; structured risk management aligned to ISO 27001, NIST CSF and PCI DSS; baseline self-assessment against the framework's requirements; documented Statement of Applicability (SoA); independent audits to validate control effectiveness; third-party and vendor risk management, given increasing reliance on cloud infrastructure and SaaS providers; cyber crisis management and incident recovery planning. Why It Matters: CORF explicitly strengthens cyber resilience, operational resilience and third-party risk management to prevent business-interrupting threats to critical IT environments. ISECURION Support: CORF gap assessment, baseline self-assessment support, SoA drafting, and independent penetration testing aligned to CBK's assurance expectations.",
   },
   {
-    question:
-      "I operate a cloud service or data center in Kuwait. What does the Cloud Computing Regulatory Framework require?",
+    question: "I operate a cloud service or data center in Kuwait. What does the Cloud Computing Regulatory Framework require?",
     answer:
-      "CITRA's Cloud Computing Regulatory Framework requires mandatory encryption for Tier 2+ data, residency within Kuwait for Tier 3 and Tier 4 data, and documented SLAs with data ownership and exit-strategy clauses. Cloud service providers must report breaches to CITRA within 72 hours of discovery, including incident scope, affected tier classifications and containment measures taken.",
+      "CITRA Cloud Computing Regulatory Framework: Launched via Resolution No. 112 in 2021 and periodically updated, governing cloud service providers and data centers operating in Kuwait. Key Requirements: Mandatory encryption for Tier 2 and above classified data; data residency: Tier 3 and Tier 4 data cannot be stored outside Kuwait; breach notification to CITRA within 72 hours; documented Service Level Agreements with uptime guarantees; clear data ownership clauses ensuring subscribers retain control; defined exit strategies for data migration upon contract termination; submission of technical and operational documentation to CITRA. Relevance: As Kuwait accelerates cloud adoption under CAIT's Cloud First Policy, this framework is increasingly central to compliance for any organization hosting sensitive data in the cloud. ISECURION Support: Cloud tier classification assessment, encryption validation, residency compliance review, SLA and exit-strategy documentation support.",
   },
   {
-    question:
-      "My organization operates under multiple Kuwait frameworks. How do I coordinate compliance?",
+    question: "My organization operates under multiple Kuwait frameworks. How do I coordinate compliance?",
     answer:
-      "Because CBK's framework and Kuwait's National Cybersecurity Framework both draw substantially from ISO 27001, NIST CSF and PCI DSS, the most efficient approach is a unified ISMS as the shared control foundation, with Kuwait-specific evidence layered on top. For incidents, use a single response playbook with pre-drafted, framework-specific notification templates that map every applicable deadline - for example the 24-hour CITRA DPPR window and the 72-hour cloud provider window.",
+      "The Multi-Framework Reality: Many regulated Kuwait organizations sit under more than one instrument simultaneously. A digital bank offering telecom-adjacent services, for example, may answer to CBK's CORF for its core financial operations and CITRA's DPPR if it holds a relevant license, while its cloud provider separately answers to the Cloud Computing Framework. Best Practice Approach: Build an ISO 27001-aligned ISMS as shared foundation (CBK's framework and the National Cybersecurity Framework both reference ISO 27001 and NIST CSF); layer Kuwait-specific controls (24-hour vs. 72-hour breach notification, data residency, baseline self-assessment) on top; create a unified compliance dashboard tracking evidence against all applicable frameworks; develop incident response procedures addressing concurrent reporting obligations across different authorities. ISECURION Multi-Framework Service: We audit across all applicable frameworks simultaneously, create unified evidence mapping, and prepare compliance packages addressing overlaps efficiently - reducing duplicate audit effort.",
   },
   {
-    question:
-      "How should I structure my incident response team to meet Kuwait's regulatory timelines?",
+    question: "How should I structure my incident response team to meet Kuwait's regulatory timelines?",
     answer:
-      "Combine 24/7 monitoring with a documented escalation path so incidents are detected within minutes, not hours - otherwise much of CITRA's 24-hour window can elapse before discovery. Assign clear owners for containment, forensics, regulatory notification and stakeholder communication, map your data against the sensitive/restricted/public classification in advance, and rehearse the playbook through tabletop exercises and regulator notification dry-runs.",
+      "Challenge: CITRA's 24-hour DPPR breach notification window is one of the tightest in the GCC, and the Cloud Computing Framework's 72-hour clock and CBK's incident expectations add further complexity - most organizations can't maintain full in-house 24/7 IR teams. Common Approaches: Full In-House: 24/7 SOC + dedicated IR team. Expensive, complex to staff; Managed SOC + On-Call IR: MSSP handles 24/7 monitoring, internal on-call IR lead. Most practical approach given the 24-hour CITRA window; Hybrid: in-house day-time team + MSSP night coverage + external IR retainer. Balanced approach; Incident Retainer: no dedicated team; external IR firm on retainer for emergencies. Only viable if low-risk profile. Recommended for Banks & CITRA Licensees: Managed SOC (24/7 detection) + on-call CISO/IR lead + vCISO advisory. This structure allows rapid escalation while minimizing in-house overhead. ISECURION Offering: Managed SOC (<15-minute SLA) + vCISO retainer + incident response retainer - covers 24/7 detection, leadership coordination, and emergency response all through a single partner.",
   },
   {
-    question:
-      "How long does a VAPT engagement typically take and what is involved?",
+    question: "How long does a VAPT engagement typically take and what is involved?",
     answer:
-      "A VAPT engagement typically takes 1-2 weeks for an SME, 2-3 weeks for a mid-market organization, 3-5 weeks for an enterprise and 5-8 weeks for banks and CNI operators. It covers scoping, testing across the agreed domains (web, mobile, API, network, cloud or OT), reporting with severity-rated findings and remediation guidance, and a retest to confirm fixes.",
+      "Timeline Depends on Scope: Single web application: 5-7 business days; mobile app (iOS + Android): 3-5 business days; mid-size enterprise (network + apps): 2-3 weeks; CBK CORF-scope engagement: 4-6 weeks; full red team (APT simulation): 3-4 weeks. What's Included: Scoping and reconnaissance; vulnerability discovery (automated + manual); exploitation and business impact assessment; detailed technical findings report; executive summary with risk rankings; remediation guidance with timelines; retesting of remediated vulnerabilities (typically 1-2 weeks post-remediation). ISECURION Advantage: We provide regulator-ready reporting formatted for Kuwait frameworks (CITRA, CBK) and coordinate follow-up retesting to verify remediation effectiveness.",
   },
   {
-    question:
-      "Can ISO 27001 certification alone satisfy my Kuwait regulatory requirements?",
+    question: "Can ISO 27001 certification alone satisfy my Kuwait regulatory requirements?",
     answer:
-      "No. ISO 27001 provides a strong shared control foundation, and both CBK's framework and the National Cybersecurity Framework reference it, but each Kuwait framework adds specific obligations - such as CITRA's 24-hour breach notification, DPPR consent and transparency requirements, cloud data residency rules, and CBK's Statement of Applicability and independent audits. ISO 27001 should be the base, with Kuwait-specific evidence layered on top.",
+      "Short Answer: No, but it's a strong and explicitly-referenced foundation. What ISO 27001 Covers: Both the CBK's cybersecurity framework and Kuwait's National Cybersecurity Framework are explicitly aligned with ISO 27001, NIST CSF and PCI DSS, giving certified organizations a meaningful head start. What It Doesn't Cover: CITRA's specific 24-hour DPPR breach notification mechanics; the Cloud Computing Framework's tier-based data residency rules; CBK's specific baseline self-assessment and Statement of Applicability process under CORF; Kuwait's national data classification model (sensitive/restricted/public). Best Strategy: Pursue ISO 27001 certification as ISMS foundation, then add Kuwait-specific evidence layers for breach notification timing, data residency, and sector-specific requirements. Timeline: ISO 27001 certification typically takes 3-4 months depending on organization size. Additional Kuwait-specific compliance work typically adds another 2-4 weeks.",
   },
   {
-    question:
-      "What penalties apply for cybersecurity and data protection non-compliance in Kuwait?",
+    question: "What penalties apply for cybersecurity and data protection non-compliance in Kuwait?",
     answer:
-      "Under the DPPR, consequences take the form of regulatory action tied to CITRA licensing conditions and cooperation obligations, with the 24-hour breach notification actively monitored. CBK-regulated institutions face supervisory enforcement action from the Central Bank of Kuwait. Confirm the exact exposure for your organization with legal counsel.",
+      "Enforcement Mechanisms by Framework: CITRA DPPR: Compliance enforced through licensing conditions - CITRA can require cooperation with inspections and audits, with regulatory action available against non-compliant licensees, particularly around the 24-hour breach notification requirement; CBK CORF: Supervisory enforcement action against regulated banks and financial institutions found non-compliant with governance, risk management or audit requirements; Cloud Computing Framework: Regulatory action against cloud service providers failing to meet encryption, residency or breach notification requirements. Enforcement Transparency: Public visibility into specific administrative fines and case-level enforcement outcomes in Kuwait remains more limited than in some neighboring GCC jurisdictions, though this doesn't diminish the practical compliance risk. Beyond Formal Penalties: Reputational damage, loss of licensing standing, contractual and business relationship risk, and increased regulatory scrutiny for organizations found repeatedly non-compliant. Bottom Line: With CBK's new CORF and CITRA's active DPPR enforcement, proactive compliance is a competitive necessity and risk mitigation imperative even where public enforcement case data is limited.",
   },
   {
-    question:
-      "Do you provide VAPT services across Kuwait City and the rest of Kuwait?",
+    question: "Do you provide VAPT services across Kuwait City and the rest of Kuwait?",
     answer:
-      "Yes. ISECURION delivers VAPT and compliance services across Kuwait City, Hawalli, Ahmadi, Farwaniya, Jahra and Mubarak Al-Kabeer, tailoring the approach to each region's regulatory emphasis and industry mix - from CBK-regulated banks in Kuwait City to OT/ICS environments in Ahmadi.",
+      "Yes - Full Kuwait Coverage: ISECURION delivers VAPT and compliance services across Kuwait City, Hawalli, Ahmadi, Farwaniya, Jahra and Mubarak Al-Kabeer. Engagement Model: Remote Testing: web apps, APIs, cloud infrastructure - conducted remotely; Onsite Testing: network, wireless, OT systems, physical security - requires local presence; Hybrid Approach: combination of remote + onsite typically required for comprehensive enterprise assessment. Local Expertise: Each region has distinct regulatory emphasis (Kuwait City: CBK/CITRA/government, Ahmadi: oil and gas OT security, Hawalli: retail/SME) - we tailor scope and reporting to local expectations. Timeline: For pan-Kuwait engagements, plan 3-6 weeks for multi-site coverage including travel and coordination.",
   },
   {
-    question:
-      "Why should we choose ISECURION as our Kuwait cybersecurity partner versus other vendors?",
+    question: "Why should we choose ISECURION as our Kuwait cybersecurity partner versus other vendors?",
     answer:
-      "ISECURION covers the complete security value chain in one engagement - VAPT across six testing domains, compliance audits mapped across CITRA DPPR, the Cloud Computing Framework, the National Cybersecurity Framework and CBK CORF, managed SOC with a <15-minute critical incident SLA, and DFIR with integrated breach notification support. With 500+ completed VAPT engagements, we map overlapping requirements to reduce duplicate audit effort.",
+      "ISECURION Differentiators: Deep Kuwait Expertise: 500+ completed VAPT/compliance engagements, hands-on familiarity with CITRA's DPPR and Cloud Computing Framework, Kuwait's National Cybersecurity Framework, and CBK's CORF; Multi-Framework Integration: we audit against overlapping frameworks simultaneously, creating unified compliance evidence; Incident Response Capability: in-house DFIR, managed SOC, breach notification - not just outsourcing to third parties; Regulatory Familiarity: working knowledge of CITRA, CBK and NCSC expectations and evolving enforcement patterns; Pan-GCC Delivery: established presence across Kuwait, UAE, Qatar, Saudi Arabia and the wider GCC; Regulator-Ready Reporting: audit evidence formatted for regulatory submission, not generic templates; Retesting & Remediation Support: free retesting after remediation, ongoing advisory to build security maturity. What We're NOT: We're not a compliance checkbox vendor - we focus on genuine risk reduction alongside regulatory alignment. Our goal is helping you build lasting security, not just passing audits.",
   },
 ];
 

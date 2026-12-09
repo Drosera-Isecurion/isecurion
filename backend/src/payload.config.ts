@@ -46,6 +46,7 @@ import {
   redTeamAssessmentServicesEndpoint,
   certInEmpanelmentEndpoint,
   marketSocSebiServicesEndpoint,
+  BangaloreVaptServicesEndpoint,
 } from './app/api/contact/contact.endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -96,6 +97,7 @@ export default buildConfig({
     redTeamAssessmentServicesEndpoint,
     certInEmpanelmentEndpoint,
     marketSocSebiServicesEndpoint,
+    BangaloreVaptServicesEndpoint,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
