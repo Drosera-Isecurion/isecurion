@@ -30,6 +30,7 @@ import redteamassessmentservices from "../../assets/insights/red-team-assessment
 import redteamassessmentforcybersecurity from "../../assets/insights/blog-red-team.jpg";
 import marketsocsebi from "../../assets/insights/blog-market-soc-sebi.jpg";
 import edtech from "../../assets/insights/blog-edtech-vapt.jpg";
+import automotive from "../../assets/insights/automotive-cybersecurity-compliance-india.svg";
 
 const insights = [
   // 1
@@ -282,6 +283,15 @@ const insights = [
     description:
       "Discover how specialized VAPT and compliance services protect EdTech companies and academic institutions across India. This comprehensive guide covers learning management system security, student portal testing, online examination platform security, mobile app security, ransomware protection, DPDP compliance, ISO 27001 implementation, and cybersecurity frameworks for educational organizations from Bangalore to Mumbai, Delhi, and Hyderabad.",
     url: "/edtech-vapt-compliance-india",
+  },
+  {
+    img: automotive,
+    datePublished: "December 8, 2026",
+    title:
+      "How Automotive Companies in India Can Achieve Cybersecurity Compliance",
+    description:
+      "A practical guide to connected vehicle risks, AIS-189 and AIS-190, global automotive standards, CSMS implementation and cybersecurity services for India’s automotive ecosystem.",
+    url: "automotive-cybersecurity-compliance-india",
   },
 ];
 
