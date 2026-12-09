@@ -308,79 +308,208 @@ const verifySteps = [
 const faqs = [
   {
     question: "What is CERT-In Empanelment?",
-    answer:
-      "CERT-In Empanelment is the formal recognition by the Indian Computer Emergency Response Team (CERT-In), under MeitY, that a cybersecurity firm is competent, ethical and process-mature enough to perform information security audits whose reports are accepted by government bodies and regulators.",
+    answer: (
+      <>
+        CERT-In Empanelment is a formal recognition by the Government of India’s
+        Computer Emergency Response Team (CERT-In) that a cybersecurity firm
+        meets technical, procedural, and ethical standards to perform
+        regulator-accepted audits and assessments.
+      </>
+    ),
   },
   {
     question: "Who needs a CERT-In empanelled audit?",
-    answer:
-      "Government departments, PSUs, e-governance and smart city projects, and regulated entities such as banks, NBFCs, insurers, stock brokers and exchanges, and healthcare organisations typically need audits by CERT-In empanelled auditors. Private organisations also use them for stronger assurance to customers and partners.",
+    answer: (
+      <>
+        Government departments, PSUs, and regulated sectors (banks, insurance,
+        telecom, exchanges, and smart city projects) require CERT-In empanelled
+        auditors. Private organisations seeking regulatory readiness or client
+        trust also choose empanelled auditors such as{" "}
+        <a className="inline-link" href="/contact-us.html">
+          ISECURION
+        </a>
+        .
+      </>
+    ),
   },
   {
     question:
       "Are reports from empanelled auditors accepted by RBI, SEBI, and IRDAI?",
-    answer:
-      "Yes. Regulators such as RBI, SEBI and IRDAI often require or strongly prefer audits conducted by CERT-In empanelled auditors, and reports from empanelled firms are structured to meet their evidence and reporting expectations.",
+    answer: (
+      <>
+        Yes. Reports from empanelled auditors are structured to align with
+        compliance frameworks such as RBI’s Cyber Security Framework, SEBI
+        circulars, and IRDAI guidelines - ensuring faster acceptance and
+        minimal rework.
+      </>
+    ),
   },
   {
     question: "Can non-empanelled firms perform VAPT?",
-    answer:
-      "Yes, non-empanelled firms can perform VAPT for internal purposes. However, their reports may not be accepted for formal regulatory or government compliance submissions, which typically require a CERT-In empanelled auditor.",
+    answer: (
+      <>
+        Non-empanelled firms can perform internal{" "}
+        <a
+          className="inline-link"
+          href="../services/vulnerability-assessment-penetration-testing"
+        >
+          Vulnerability Assessment and Penetration Testing (VAPT)
+        </a>
+        , but for formal regulatory submissions, CERT-In empanelled auditors
+        like ISECURION are required.
+      </>
+    ),
   },
   {
     question: "How long does a CERT-In recognised audit take?",
-    answer:
-      "Timelines depend on scope. A single web or mobile application VAPT typically takes one to two weeks including reporting, while larger infrastructure or multi-application audits can take several weeks. Retesting after remediation is scheduled separately.",
+    answer: (
+      <>
+        A focused web VAPT might take 1-2 weeks, while full infrastructure and
+        compliance audits (like{" "}
+        <a
+          className="inline-link"
+          href="/services/iso-27001"
+        >
+          ISO 27001
+        </a>{" "}
+        or{" "}
+        <a
+          className="inline-link"
+          href="/services/soc-2-compliance"
+        >
+          SOC 2 Compliance
+        </a>
+        ) can take 3-6 weeks, depending on scope and complexity.
+      </>
+    ),
   },
   {
     question: "Will the audit disrupt production environments?",
-    answer:
-      "No. Testing is planned with your team, uses controlled and non-destructive techniques, and can be scheduled during off-peak hours or performed on staging environments to avoid disruption to production services.",
+    answer: (
+      <>
+        ISECURION follows controlled testing methodologies to ensure minimal
+        disruption. Intrusive tests are performed in staging or during
+        maintenance windows after approvals.
+      </>
+    ),
   },
   {
     question: "Do empanelled auditors help with remediation?",
-    answer:
-      "Yes. ISECURION provides detailed remediation guidance prioritised by severity and regulatory impact, supports your engineering teams during fixes, and performs retesting to validate closure.",
+    answer: (
+      <>
+        Yes. ISECURION provides detailed remediation support and re-validation
+        after issues are fixed-ensuring end-to-end compliance readiness.
+      </>
+    ),
   },
   {
     question: "Can CERT-In empanelled auditors perform Red Team Assessments?",
-    answer:
-      "Yes. Empanelled firms like ISECURION perform red team assessments that simulate real-world adversaries across people, process and technology, providing regulator-ready reports on detection and response capability.",
+    answer: (
+      <>
+        Many empanelled auditors, including ISECURION, are equipped to perform
+        advanced{" "}
+        <a
+          className="inline-link"
+          href="/services/red-team-assessment"
+        >
+          Red Team Assessments
+        </a>{" "}
+        simulating sophisticated attack scenarios.
+      </>
+    ),
   },
   {
-    question: "How do I verify an auditor's empanelment?",
-    answer:
-      "Check the list of empanelled auditors on the official CERT-In website, confirm the company name, empanelment number and validity period, request a copy of the empanelment certificate, and verify that its scope matches the services you need.",
+    question: "How do I verify an auditor’s empanelment?",
+    answer: (
+      <>
+        Visit CERT-In’s official empanelled auditors list and confirm company
+        details, empanelment ID, and validity period.
+      </>
+    ),
   },
   {
     question: "Is CERT-In empanelment permanent?",
-    answer:
-      "No. Empanelment is time-bound and requires renewal. CERT-In periodically reassesses empanelled firms to confirm continued compliance with its standards.",
+    answer: (
+      <>
+        No. Empanelment is time-bound and requires periodic renewal, ensuring
+        firms maintain quality and compliance with CERT-In standards.
+      </>
+    ),
   },
   {
     question: "Does empanelment cover cloud and container security?",
-    answer:
-      "Yes. Empanelled auditors assess cloud and container environments, including IAM, storage controls, network ACLs, container runtime security and CI/CD pipelines.",
+    answer: (
+      <>
+        Yes. ISECURION performs{" "}
+        <a
+          className="inline-link"
+          href="/services/cloud-security-assessment"
+        >
+          Cloud Security Assessments
+        </a>{" "}
+        covering AWS, Azure, and Kubernetes environments as part of CERT-In
+        aligned methodologies.
+      </>
+    ),
   },
   {
     question: "What is post-audit validation?",
-    answer:
-      "Post-audit validation is the retesting performed after remediation to confirm that reported vulnerabilities have been fixed effectively, resulting in a closure report that can be submitted to regulators.",
+    answer: (
+      <>
+        Post-audit validation (re-testing) confirms that identified
+        vulnerabilities have been resolved. A final validation report is
+        issued, ready for regulatory submission.
+      </>
+    ),
   },
   {
     question: "How much does a CERT-In recognised audit cost?",
-    answer:
-      "Cost depends on the scope, the number and complexity of applications or systems, the type of assessment and regulatory reporting requirements. Contact ISECURION for a customised quote.",
+    answer: (
+      <>
+        Costs depend on asset volume, application complexity, and compliance
+        requirements. Contact{" "}
+        <a className="inline-link" href="/company/contact">
+          ISECURION
+        </a>{" "}
+        for a custom quote.
+      </>
+    ),
   },
   {
-    question: "Does ISECURION provide SOC 2 or ISO 27001 readiness services?",
-    answer:
-      "Yes. ISECURION provides SOC 2 and ISO 27001 readiness, including gap analysis, policy and control implementation, internal audits and auditor coordination.",
+    question:
+      "Does ISECURION provide SOC 2 or ISO 27001 readiness services?",
+    answer: (
+      <>
+        Yes. Explore our{" "}
+        <a
+          className="inline-link"
+          href="/services/soc-2-compliance"
+        >
+          SOC 2 Audit
+        </a>{" "}
+        and{" "}
+        <a
+          className="inline-link"
+          href="/services/iso-27001"
+        >
+          ISO 27001 Audit
+        </a>{" "}
+        services to strengthen your information security management systems.
+      </>
+    ),
   },
   {
     question: "How can I engage ISECURION for a CERT-In audit?",
-    answer:
-      "Fill in the quote form at the top of this page or visit our Contact Us page. Our team will understand your scope and regulatory requirements, and share a customised proposal.",
+    answer: (
+      <>
+        Fill out the quote form in the header or visit our{" "}
+        <a className="inline-link" href="/company/contact">
+          Contact Us
+        </a>{" "}
+        page. Our team will arrange a scoping discussion and send a tailored
+        proposal.
+      </>
+    ),
   },
 ];
 

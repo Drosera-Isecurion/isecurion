@@ -124,37 +124,37 @@ const faqs = [
   {
     question: "What does CERT-In stand for?",
     answer:
-      "CERT-In stands for the Computer Emergency Response Team - India. It is the national nodal agency under the Ministry of Electronics and Information Technology (MeitY) responsible for responding to cybersecurity incidents, issuing advisories and strengthening the security of India's cyberspace.",
+      "CERT-In stands for Computer Emergency Response Team - India, India's national cybersecurity coordination agency.",
   },
   {
     question: "Why is working with a CERT-In empanelled auditor important?",
     answer:
-      "CERT-In empanelled auditors have been vetted for technical competency, process maturity and ethical practice. Their audit reports carry government recognition and regulatory credibility, and are often required by regulators such as RBI, SEBI, IRDAI and UIDAI, as well as for government and critical-infrastructure projects.",
+      "It provides government-recognized assurance that your audits and VAPT are performed by vetted experts using approved methodologies.",
   },
   {
     question: "Is a CERT-In empanelled audit mandatory for my organization?",
     answer:
-      "It depends on your sector and regulators. Government departments, PSUs and many regulated entities in BFSI, fintech, telecom, insurance and healthcare are required or strongly expected to use CERT-In empanelled auditors. Even where it is not mandatory, it is widely accepted as a mark of assurance by customers, partners and auditors.",
+      "For all government entities and regulated sectors such as BFSI, telecom, and UIDAI-linked services, yes - audits must be performed by CERT-In empanelled providers.",
   },
   {
     question: "What services do CERT-In empanelled companies provide?",
     answer:
-      "CERT-In empanelled companies provide vulnerability assessment and penetration testing (VAPT) for web, mobile, network, cloud, API and IoT environments, configuration reviews, compliance audits, red team exercises, source code reviews and remediation guidance.",
+      "Vulnerability Assessment & Penetration Testing (VAPT), configuration reviews, compliance audits (ISO 27001, SOC 2, PCI DSS, HIPAA), incident response, and advisory.",
   },
   {
     question: "Is ISECURION a CERT-In empanelled company?",
     answer:
-      "Yes. ISECURION is a CERT-In empanelled cybersecurity firm, authorized to perform security audits and VAPT for organizations across government, BFSI, fintech, healthcare, startups and critical infrastructure.",
+      "Yes. ISECURION is empanelled and authorized to deliver audits and penetration testing to organizations across India.",
   },
   {
     question: "How often should we conduct VAPT or security audits?",
     answer:
-      "Most organizations should conduct VAPT at least annually, and after any significant change such as a new application release, infrastructure change or migration. Many regulators require periodic audits, often annually or half-yearly, depending on the sector and the criticality of the systems.",
+      "At least annually, and after major releases or infrastructure changes. High-risk environments may require more frequent testing.",
   },
   {
     question: "How can I start a CERT-In audit with ISECURION?",
     answer:
-      "Contact ISECURION through the contact page or at info@isecurion.com. Our team will understand your scope and regulatory requirements, share a proposal, and schedule the assessment, followed by a detailed report and remediation support.",
+      "Share your scope (apps, APIs, cloud, network) via the contact form. Our team will recommend a right-sized plan, timeline, and deliverables aligned to your compliance needs.",
   },
 ];
 

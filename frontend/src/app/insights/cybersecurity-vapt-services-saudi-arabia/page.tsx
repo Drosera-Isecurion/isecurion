@@ -1052,74 +1052,294 @@ const faqs = [
   {
     question:
       "What is the difference between a vulnerability assessment and a penetration test?",
-    answer:
-      "A vulnerability assessment uses automated tools to scan systems, applications, networks and infrastructure for known security flaws and produces an inventory of weaknesses with severity ratings and remediation guidance. A penetration test goes further: professional ethical hackers manually simulate real-world attacks, with your permission, to demonstrate actual exploitability - including business logic flaws and chained low-severity issues that scanners miss. NCA ECC and SAMA CSF both expect independent testing, so most Saudi organizations need both.",
+    answer: (
+      <>
+        <strong>Vulnerability Assessment:</strong> Automated tools scan for known flaws. You get a list of weaknesses with severity ratings and remediation guidance. Typically completed in 1-2 days and costs less. Good for baseline identification and compliance evidence.
+        <br /><br />
+        <strong>Penetration Testing:</strong> Security professionals simulate real-world attacks, demonstrating actual exploitability. Goes beyond known flaws to find business-logic vulnerabilities, chain multiple issues, test detection and response. Takes 1-3 weeks and costs more. Essential for high-risk systems and regulatory compliance (both NCA ECC and SAMA CSF expect independent penetration testing, not just automated assessment).
+        <br /><br />
+        <strong>Best Practice:</strong> Use vulnerability assessment for continuous baseline monitoring (quarterly for critical systems under SAMA CSF), penetration testing for annual compliance and pre-deployment validation.
+      </>
+    ),
   },
   {
     question:
       "My organization processes personal data in Saudi Arabia. What is PDPL and what are my obligations?",
-    answer:
-      "The Personal Data Protection Law (Royal Decree No. M/19 of 2021) applies to any organization processing personal data of individuals in Saudi Arabia, including organizations outside the Kingdom. It is administered by SDAIA and requires explicit consent as the default lawful basis, respect for data subject rights, controller registration on SDAIA's National Data Governance Platform where applicable, and a DPO for large-scale or sensitive processing. Breaches must be reported to SDAIA within 72 hours of becoming aware, with no materiality threshold.",
+    answer: (
+      <>
+        <strong>PDPL (Personal Data Protection Law):</strong> Royal Decree No. M/19 of 2021, fully enforced since 14 September 2024, applying to any organization processing personal data of individuals in Saudi Arabia - including extraterritorial reach for organizations outside the Kingdom.
+        <br /><br />
+        <strong>Your Key Obligations:</strong>
+        <br />
+        • Explicit, freely given opt-in consent as the default lawful basis
+        <br />
+        • Technical and organizational safeguards (encryption, anonymization, access logs, intrusion detection)
+        <br />
+        • Data subject rights (access, correction, deletion, portability, objection)
+        <br />
+        • Controller registration on SDAIA's National Data Governance Platform where thresholds apply
+        <br />
+        • DPO appointment for large-scale or sensitive-data processing
+        <br />
+        • 72-hour breach notification to SDAIA with no materiality threshold
+        <br /><br />
+        <strong>Penalties for Non-Compliance:</strong> Administrative fines up to SAR 5 million per violation, doubling for repeat offenses. Criminal penalties up to 2 years' imprisonment and SAR 3 million for unauthorized disclosure of sensitive data. SDAIA issued 48 enforcement decisions in a single recent review cycle.
+        <br /><br />
+        <strong>ISECURION Support:</strong> PDPL compliance audit, data mapping, DPIA support, breach notification preparation, NDGP registration guidance.
+      </>
+    ),
   },
   {
     question:
       "What is the NCA Essential Cybersecurity Controls (ECC) framework and does it apply to my organization?",
-    answer:
-      "ECC-2:2024 is the National Cybersecurity Authority's mandatory control framework - 4 domains, 28 subdomains and around 110 controls - covering governance, defense, resilience, and third-party and cloud cybersecurity. It applies in full to government entities, Critical National Infrastructure operators and their contractors, and includes a cybersecurity Saudization mandate. Under NCNICC-1:2025, baseline NCA controls now reach essentially all private-sector companies as well.",
+    answer: (
+      <>
+        <strong>NCA ECC:</strong> The Essential Cybersecurity Controls, issued by Saudi Arabia's National Cybersecurity Authority, is the Kingdom's baseline cybersecurity framework. The current version, ECC-2:2024, replaced the original 2018 version and is organized into 4 domains, 28 subdomains and approximately 110 controls.
+        <br /><br />
+        <strong>Who's In Scope:</strong>
+        <br />
+        • All government entities - ministries, authorities, agencies
+        <br />
+        • Critical National Infrastructure operators - energy, water, telecom, healthcare, transport, banking infrastructure
+        <br />
+        • Government contractors and vendors processing or hosting government data
+        <br />
+        • Following NCNICC-1:2025, effectively every private-sector company operating in the Kingdom at a baseline level
+        <br /><br />
+        <strong>What's New in ECC-2:2024:</strong> A cybersecurity Saudization mandate requiring cybersecurity roles to be filled by qualified Saudi nationals, plus data residency responsibility shifted to the National Data Management Office (NDMO).
+        <br /><br />
+        <strong>ISECURION Support:</strong> Gap assessment against the ECC-2:2024 control set, ISMS development, and remediation roadmap for compliance assessment readiness.
+      </>
+    ),
   },
   {
     question:
       "My bank or fintech operates under SAMA. What does the Cyber Security Framework require?",
-    answer:
-      "The SAMA CSF applies to banks, insurers, finance companies, credit bureaus, payment service providers and fintechs. It covers four domains - Leadership & Governance, Risk Management & Compliance, Operations & Technology, and Third-Party Cyber Security - with a mandatory minimum of Maturity Level 3 (Defined) and a named CISO reporting to the CEO or board. It requires annual independent penetration testing, quarterly vulnerability scans on critical systems, and 72-hour reporting of major cyber incidents to SAMA.",
+    answer: (
+      <>
+        <strong>SAMA Cyber Security Framework (CSF):</strong> Applies to all SAMA-regulated entities - banks, insurance companies, financing companies, credit bureaus, payment service providers and fintechs.
+        <br /><br />
+        <strong>Key Requirements:</strong>
+        <br />
+        • Named CISO reporting directly to the CEO or an equivalent governing body
+        <br />
+        • Cybersecurity function organized around 4 domains: Leadership &amp; Governance, Risk Management &amp; Compliance, Operations &amp; Technology, Third-Party Cyber Security
+        <br />
+        • Minimum Maturity Level 3 (Defined) mandatory across all domains, with Level 4 roadmap for key subdomains
+        <br />
+        • Annual documented cyber risk assessment
+        <br />
+        • Documented and tested Cyber Incident Response Plan (CIRP) with a formal CSIRT
+        <br />
+        • Quarterly vulnerability scans on critical systems, annual on all in-scope systems
+        <br />
+        • Annual independent penetration testing by a qualified third party
+        <br />
+        • Notification to SAMA within 72 hours for major incidents
+        <br /><br />
+        <strong>Enforcement Reality:</strong> A Riyadh-based fintech was fined and barred from onboarding new users in 2023 after failing to demonstrate an effective incident response system.
+        <br /><br />
+        <strong>ISECURION Support:</strong> SAMA gap assessment, 24/7 managed SOC, annual VAPT, and incident response readiness aligned to SAMA's escalation expectations.
+      </>
+    ),
   },
   {
     question:
       "My organization operates under multiple Saudi frameworks (e.g., PDPL + NCA ECC + SAMA CSF). How do I coordinate compliance?",
-    answer:
-      "Because NCA ECC, SAMA CSF and PDPL's technical safeguard expectations all draw substantially from ISO 27001 and NIST CSF, the most efficient approach is a unified ISMS as the shared control foundation, with Saudi-specific evidence layered on top. For incidents, use a single response playbook with pre-drafted, framework-specific notification templates covering the parallel 72-hour SAMA and PDPL deadlines and NCA-aligned procedures.",
+    answer: (
+      <>
+        <strong>The Multi-Framework Reality:</strong> Most regulated Saudi organizations sit under two or more overlapping frameworks simultaneously. A single incident can trigger DIFFERENT reporting obligations to DIFFERENT regulators on similar but distinct timelines.
+        <br /><br />
+        <strong>Example: Bank in Riyadh</strong>
+        <br />
+        • SAMA CSF (72 hours) - major incident affecting financial services or customer data
+        <br />
+        • PDPL (72 hours) - personal data breach notification to SDAIA, in parallel
+        <br />
+        • NCA ECC (ongoing) - if the bank's infrastructure is NCA-designated, internal ECC-aligned escalation procedures
+        <br /><br />
+        <strong>Best Practice Approach:</strong>
+        <br />
+        1. Build an ISO 27001-aligned ISMS as shared foundation (NCA ECC and SAMA CSF both reference ISO 27001 and NIST CSF)
+        <br />
+        2. Layer Saudi-specific controls (data residency, Saudization, incident reporting timelines) on top
+        <br />
+        3. Create a unified compliance dashboard tracking evidence against all applicable frameworks
+        <br />
+        4. Develop incident response procedures addressing concurrent reporting obligations
+        <br /><br />
+        <strong>ISECURION Multi-Framework Service:</strong> We audit across all applicable frameworks simultaneously, create unified evidence mapping, and prepare compliance packages addressing overlaps efficiently - reducing duplicate audit effort.
+      </>
+    ),
   },
   {
     question:
       "What is NCNICC-1:2025 and how does it change compliance obligations for private companies?",
-    answer:
-      "NCNICC-1:2025 is the NCA's SME-focused baseline set of cybersecurity controls, released in January 2026 to extend the NCA's mandatory reach beyond CNI operators to all private-sector companies operating in Saudi Arabia. Startups and SMEs that previously treated NCA frameworks as optional now fall within the scope of mandatory baseline requirements and should assess their exposure now.",
+    answer: (
+      <>
+        <strong>NCNICC-1:2025:</strong> Released by the NCA in January 2026, this framework extends baseline mandatory cybersecurity controls to essentially every private-sector company operating in Saudi Arabia, regardless of whether they are formally designated as Critical National Infrastructure.
+        <br /><br />
+        <strong>What Changed:</strong> Previously, NCA ECC applied primarily to government entities and CNI operators. NCNICC-1:2025 represents a significant expansion of NCA's regulatory reach, targeting SMEs and startups that previously considered NCA frameworks entirely optional.
+        <br /><br />
+        <strong>Practical Impact:</strong> Organizations of any size operating in the Kingdom should now conduct a scope assessment to determine their baseline obligations under NCNICC-1:2025, rather than assuming NCA compliance is only relevant to large enterprises or government suppliers.
+        <br /><br />
+        <strong>ISECURION Support:</strong> NCNICC-1:2025 applicability assessment and baseline compliance roadmap for SMEs and startups newly in scope.
+      </>
+    ),
   },
   {
     question:
       "How should I structure my incident response team to meet Saudi Arabia's regulatory timelines?",
-    answer:
-      "Combine 24/7 monitoring with a documented escalation path so incidents are detected within minutes rather than at the start of the next business day, which preserves the 72-hour SAMA and PDPL windows. Because ECC-2:2024 requires cybersecurity roles to be filled by qualified Saudi nationals, a common model is a Saudi-national-led internal function supported by an external managed SOC and incident response retainer for round-the-clock coverage.",
+    answer: (
+      <>
+        <strong>Challenge:</strong> PDPL's 72-hour SDAIA notification and SAMA's 72-hour major-incident reporting both demand 24/7 detection capability - most organizations can't maintain full in-house IR teams around the clock, especially while meeting ECC-2:2024's cybersecurity Saudization requirements for core roles.
+        <br /><br />
+        <strong>Common Approaches:</strong>
+        <br />
+        • <strong>Full In-House:</strong> 24/7 SOC + dedicated IR team, led by Saudi nationals per Saudization requirements. Expensive, complex to staff
+        <br />
+        • <strong>Managed SOC + On-Call IR:</strong> MSSP handles 24/7 monitoring, internal Saudi-national-led IR lead. Most practical approach for most organizations
+        <br />
+        • <strong>Hybrid:</strong> In-house day-time team + MSSP night coverage + external IR retainer. Balanced approach that supports Saudization while maintaining round-the-clock coverage
+        <br />
+        • <strong>Incident Retainer:</strong> No dedicated team; external IR firm on retainer for emergencies. Only viable if low-risk profile
+        <br /><br />
+        <strong>Recommended for Banks &amp; CNI Operators:</strong> Managed SOC (24/7 detection) + Saudi-national on-call CISO/IR lead + vCISO advisory. This structure allows rapid escalation while minimizing in-house overhead and supporting Saudization compliance.
+        <br /><br />
+        <strong>ISECURION Offering:</strong> Managed SOC (&lt;15-minute SLA) + vCISO retainer + incident response retainer - covers 24/7 detection, leadership coordination, and emergency response all through single partner.
+      </>
+    ),
   },
   {
     question:
       "How long does a VAPT engagement typically take and what is involved?",
-    answer:
-      "A VAPT engagement typically takes 1-2 weeks for an SME, 2-3 weeks for a mid-market organization, 3-5 weeks for an enterprise and 5-8 weeks for banks and CNI operators. It covers scoping, testing across the agreed domains (web, mobile, API, network, cloud or OT), reporting with severity-rated findings and remediation guidance, and a retest to confirm fixes.",
+    answer: (
+      <>
+        <strong>Timeline Depends on Scope:</strong>
+        <br />
+        • Single web application: 5-7 business days
+        <br />
+        • Mobile app (iOS + Android): 3-5 business days
+        <br />
+        • Mid-size enterprise (network + apps): 2-3 weeks
+        <br />
+        • NCA/SAMA-scope engagement: 4-6 weeks
+        <br />
+        • Full red team (APT simulation): 3-4 weeks
+        <br /><br />
+        <strong>What's Included:</strong>
+        <br />
+        • Scoping &amp; reconnaissance
+        <br />
+        • Vulnerability discovery (automated + manual)
+        <br />
+        • Exploitation &amp; business impact assessment
+        <br />
+        • Detailed technical findings report
+        <br />
+        • Executive summary with risk rankings
+        <br />
+        • Remediation guidance with timelines
+        <br />
+        • Retesting of remediated vulnerabilities (typically 1-2 weeks post-remediation)
+        <br /><br />
+        <strong>ISECURION Advantage:</strong> We provide regulator-ready reporting formatted for Saudi frameworks (NCA ECC, SAMA CSF, PDPL) and coordinate follow-up retesting to verify remediation effectiveness.
+      </>
+    ),
   },
   {
     question:
       "Can ISO 27001 certification alone satisfy my Saudi regulatory requirements?",
-    answer:
-      "No. ISO 27001 provides a strong shared control foundation that NCA ECC and SAMA CSF both draw on, but each Saudi framework adds specific obligations - such as cybersecurity Saudization, data residency and cloud audit rights under ECC, SAMA's Maturity Level 3 and annual penetration testing, and PDPL's registration, consent and 72-hour breach notification. ISO 27001 should be the base, with Saudi-specific evidence layered on top.",
+    answer: (
+      <>
+        <strong>Short Answer: No, but it's a strong and explicitly-referenced foundation.</strong>
+        <br /><br />
+        <strong>What ISO 27001 Covers:</strong> Both NCA ECC and SAMA CSF explicitly reference ISO 27001, NIST CSF and related international standards in their development, so ISO 27001-certified organizations start from a substantial head start.
+        <br /><br />
+        <strong>What It Doesn't Cover:</strong>
+        <br />
+        • ECC-2:2024's specific cybersecurity Saudization requirement
+        <br />
+        • NCA's cloud audit-rights and data residency expectations specific to the Kingdom
+        <br />
+        • SAMA's specific maturity-level scoring methodology and quarterly vulnerability scan cadence
+        <br />
+        • PDPL's 72-hour breach notification, National Data Governance Platform registration, and cross-border transfer restrictions
+        <br /><br />
+        <strong>Best Strategy:</strong> Pursue ISO 27001 certification as ISMS foundation, then add Saudi-specific evidence layers for Saudization, data residency, and sector-specific incident reporting.
+        <br /><br />
+        <strong>Timeline:</strong> ISO 27001 certification typically takes 3-4 months depending on organization size. Additional Saudi-specific compliance work typically adds another 3-6 weeks.
+      </>
+    ),
   },
   {
     question:
       "What penalties apply for cybersecurity and data protection non-compliance in Saudi Arabia?",
-    answer:
-      "Under PDPL, administrative fines reach up to SAR 5 million, doubling for repeat offenses, and unauthorized disclosure of sensitive data can lead to up to 2 years' imprisonment and a SAR 3 million fine. SAMA can impose supervisory enforcement action, fines and onboarding restrictions on regulated entities, while NCA non-compliance can bring regulatory sanctions and restrictions on government contracts.",
+    answer: (
+      <>
+        <strong>Penalty Ranges by Framework:</strong>
+        <br />
+        • <strong>PDPL Administrative Violations:</strong> Fines up to SAR 5,000,000 per violation, doubling for repeat offenses
+        <br />
+        • <strong>PDPL Criminal Violations:</strong> Up to 2 years' imprisonment and SAR 3,000,000 fine for unauthorized disclosure of sensitive personal data; up to 1 year imprisonment and SAR 1,000,000 for illegal cross-border transfers
+        <br />
+        • <strong>NCA ECC Non-Compliance:</strong> Regulatory sanctions, restrictions from government contracts, mandated remediation with escalating enforcement
+        <br />
+        • <strong>SAMA Non-Compliance:</strong> Supervisory fines and onboarding restrictions - a Riyadh fintech was barred from onboarding new users in 2023 for inadequate incident response
+        <br /><br />
+        <strong>Enforcement Reality 2025-2026:</strong> SDAIA issued 48 enforcement decisions against PDPL violators in a single recent review cycle, confirming active, ongoing enforcement rather than a dormant framework. NCA's NCNICC-1:2025 expansion signals broader enforcement reach ahead.
+        <br /><br />
+        <strong>Beyond Financial Penalties:</strong> Reputational damage, loss of government contracts, inability to serve regulated sectors, asset confiscation in serious cases.
+        <br /><br />
+        <strong>Bottom Line:</strong> Compliance is no longer optional or CNI-limited - NCNICC-1:2025 and active SDAIA enforcement make it a competitive necessity and risk mitigation imperative for organizations of every size.
+      </>
+    ),
   },
   {
     question:
       "Do you provide VAPT services across Riyadh, Jeddah and the rest of Saudi Arabia?",
-    answer:
-      "Yes. ISECURION delivers VAPT and compliance services across Riyadh, Jeddah, Dammam, Khobar, Mecca, Medina and Vision 2030 giga-project developments such as NEOM, tailoring the approach to each region's regulatory emphasis and industry mix - from government and banking in Riyadh to OT/ICS environments in the Eastern Province.",
+    answer: (
+      <>
+        <strong>Yes - Full Saudi Arabia Coverage:</strong> ISECURION delivers VAPT and compliance services across Riyadh, Jeddah, Dammam, Khobar, Mecca, Medina, and Vision 2030 giga-project developments including NEOM.
+        <br /><br />
+        <strong>Engagement Model:</strong>
+        <br />
+        • <strong>Remote Testing:</strong> Web apps, APIs, cloud infrastructure - conducted remotely
+        <br />
+        • <strong>Onsite Testing:</strong> Network, wireless, OT systems, physical security - requires local presence
+        <br />
+        • <strong>Hybrid Approach:</strong> Combination of remote + onsite typically required for comprehensive enterprise assessment
+        <br /><br />
+        <strong>Local Expertise:</strong> Each region has distinct regulatory emphasis (Riyadh: NCA/SAMA/PDPL, Eastern Province: energy/petrochemical OT security, NEOM: greenfield smart-city compliance) - we tailor scope and reporting to local expectations.
+        <br /><br />
+        <strong>Timeline:</strong> For pan-Kingdom engagements, plan 4-8 weeks for multi-site coverage including travel and coordination.
+      </>
+    ),
   },
   {
     question:
       "Why should we choose ISECURION as our Saudi Arabia cybersecurity partner versus other vendors?",
-    answer:
-      "ISECURION covers the complete security value chain in one engagement - VAPT across six testing domains, compliance audits mapped across NCA ECC, NCNICC-1:2025, SAMA CSF and PDPL, managed SOC with a <15-minute critical incident SLA, and DFIR with integrated breach notification support. With 500+ completed VAPT engagements, we map overlapping requirements to reduce duplicate audit effort and help you plan around Saudization requirements.",
+    answer: (
+      <>
+        <strong>ISECURION Differentiators:</strong>
+        <br />
+        • <strong>Deep Saudi Arabia Expertise:</strong> 500+ completed VAPT/compliance engagements, hands-on familiarity with NCA ECC-2:2024, NCNICC-1:2025, SAMA CSF and PDPL requirements
+        <br />
+        • <strong>Multi-Framework Integration:</strong> We audit against overlapping frameworks simultaneously, creating unified compliance evidence
+        <br />
+        • <strong>Incident Response Capability:</strong> In-house DFIR, managed SOC, breach notification - not just outsourcing to third parties
+        <br />
+        • <strong>Regulatory Familiarity:</strong> Working knowledge of NCA, SAMA and SDAIA expectations and evolving enforcement patterns
+        <br />
+        • <strong>Pan-GCC Delivery:</strong> Established presence across Saudi Arabia, UAE, Qatar and the wider GCC
+        <br />
+        • <strong>Regulator-Ready Reporting:</strong> Audit evidence formatted for regulatory submission, not generic templates
+        <br />
+        • <strong>Retesting &amp; Remediation Support:</strong> Free retesting after remediation, ongoing advisory to build security maturity
+        <br /><br />
+        <strong>What We're NOT:</strong> We're not a compliance checkbox vendor - we focus on genuine risk reduction alongside regulatory alignment. Our goal is helping you build lasting security, not just passing audits.
+      </>
+    ),
   },
 ];
 

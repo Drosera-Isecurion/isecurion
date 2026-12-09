@@ -518,81 +518,124 @@ const whyIsecurion = [
 
 const faqs = [
   {
-    question: "Why is VAPT critical for healthcare companies?",
-    answer:
-      "Healthcare organizations hold patient health information that cannot be changed once it is exposed, and they run systems that must stay available around the clock. VAPT finds weaknesses in networks, applications, APIs, cloud environments and connected devices before attackers do, shows how far an attacker could get, and gives a prioritized plan to fix the issues that matter most for patient safety and compliance.",
+    question: "1. Why is VAPT critical for healthcare companies?",
+    answer: (
+      <>
+        VAPT is critical for healthcare because patient data breaches can lead to identity theft, financial fraud, legal penalties, and loss of patient trust. Unlike financial data, medical records cannot be changed or reset - making them permanently valuable to cybercriminals. VAPT helps identify and fix vulnerabilities before attackers exploit them, ensuring patient safety and regulatory compliance.
+      </>
+    ),
   },
   {
-    question: "Is HIPAA applicable to Indian HealthTech companies?",
-    answer:
-      "HIPAA is a US law, so it applies when an Indian company creates, receives, stores or processes protected health information on behalf of a US healthcare provider, health plan or clearinghouse. In that case the Indian company usually acts as a business associate and is bound by a Business Associate Agreement. Companies that handle only Indian patient data are governed by Indian law, mainly the DPDP Act and the IT Act.",
+    question: "2. Is HIPAA applicable to Indian HealthTech companies?",
+    answer: (
+      <>
+        Yes, HIPAA applies to Indian HealthTech companies that handle US patient data or provide services to US healthcare organizations. As Business Associates, these companies must comply with HIPAA Security Rule requirements including encryption, access controls, audit logging, and regular risk assessments. ISECURION provides HIPAA-aligned VAPT and compliance gap assessments.
+      </>
+    ),
   },
   {
-    question: "How often should healthcare VAPT be performed?",
-    answer:
-      "Most healthcare organizations should run VAPT at least once a year and again after significant changes, such as a new patient portal or app release, a cloud migration, new integrations with labs or insurers, or a security incident. Internet-facing applications that handle patient data often benefit from more frequent testing, and some customers or frameworks may set their own testing intervals.",
+    question: "3. How often should healthcare VAPT be performed?",
+    answer: (
+      <>
+        Best practice recommends annual comprehensive VAPT assessments at minimum. However, additional testing should be conducted after major system changes, new application deployments, infrastructure upgrades, or compliance requirement updates. High-risk internet-facing systems may require quarterly testing. Many compliance frameworks mandate regular security assessments.
+      </>
+    ),
   },
   {
-    question:
-      "Does ISECURION provide healthcare cybersecurity services in Bangalore?",
-    answer:
-      "Yes. ISECURION's headquarters is in Bengaluru, and the team supports hospitals, clinics, diagnostics centers and HealthTech companies in Bangalore with on-site and remote engagements. We also serve healthcare organizations in Mumbai, Delhi, Hyderabad and across India.",
+    question: "4. Does ISECURION provide healthcare cybersecurity services in Bangalore?",
+    answer: (
+      <>
+        Yes, ISECURION is based in Bangalore and provides comprehensive healthcare cybersecurity services across Bangalore, Mumbai, Delhi, Hyderabad, Chennai, Pune, and all major Indian cities. We offer on-site and remote VAPT assessments, compliance audits, and security consulting for hospitals, clinics, diagnostics centers, and HealthTech companies.
+      </>
+    ),
   },
   {
-    question: "What systems are covered under healthcare VAPT?",
-    answer:
-      "A healthcare VAPT can cover internal and external networks, hospital management and EHR systems, patient portals and doctor dashboards, mobile health apps, APIs that connect labs, pharmacies and insurers, cloud environments on AWS, Azure and GCP, telemedicine platforms, and connected medical and IoT devices. The exact scope is agreed during scoping, based on where patient data flows and which systems are most critical.",
+    question: "5. What systems are covered under healthcare VAPT?",
+    answer: (
+      <>
+        Healthcare VAPT covers network infrastructure, Electronic Health Records (EHR) systems, Hospital Management Systems (HMS), patient portals, telemedicine platforms, mobile health applications, medical devices and IoT, cloud infrastructure (AWS, Azure, GCP), APIs connecting healthcare systems, billing and insurance platforms, diagnostic systems, and any system that stores or processes patient health information.
+      </>
+    ),
   },
   {
-    question: "Is ISO 27001 mandatory for hospitals in India?",
-    answer:
-      "ISO 27001 is not a general legal requirement for hospitals in India. However, it is widely used to show that an organization manages information security in a structured way, and partners, insurers, international clients and enterprise customers often ask for it. It also helps organizations meet the security safeguard obligations of the DPDP Act and the IT Act.",
+    question: "6. Is ISO 27001 mandatory for hospitals in India?",
+    answer: (
+      <>
+        ISO 27001 is not legally mandatory but is increasingly expected by insurance companies, corporate clients, international partners, and regulatory bodies. It demonstrates structured information security governance and is often required for B2B contracts, partnerships, and international healthcare collaborations. Many leading hospitals pursue ISO 27001 certification for competitive advantage and patient trust.
+      </>
+    ),
   },
   {
-    question: "Can VAPT help prevent ransomware attacks?",
-    answer:
-      "VAPT reduces ransomware risk by finding the weaknesses ransomware groups commonly use to get in and spread, such as exposed remote access, unpatched systems, weak credentials, poor network segmentation and paths for lateral movement. Fixing these issues makes an attack much harder. VAPT works best alongside backups, monitoring, staff awareness and an incident response plan.",
+    question: "7. Can VAPT help prevent ransomware attacks?",
+    answer: (
+      <>
+        Yes, VAPT identifies vulnerabilities that ransomware typically exploits including unpatched systems, weak authentication, poor network segmentation, and email security gaps. By discovering and remediating these weaknesses proactively, healthcare organizations significantly reduce ransomware risk. ISECURION also provides ransomware readiness assessments and incident response planning.
+      </>
+    ),
   },
   {
-    question: "Are telemedicine platforms high-risk from a security perspective?",
-    answer:
-      "Yes. Telemedicine platforms combine video consultations, patient records, ePrescriptions and payments in one internet-facing service, which makes them attractive targets. Common risks include session hijacking, weak authentication, insecure communications and prescription tampering, so these platforms need dedicated application, API and encryption testing.",
+    question: "8. Are telemedicine platforms high-risk from a security perspective?",
+    answer: (
+      <>
+        Yes, telemedicine platforms are high-risk because they handle real-time patient consultations, medical records, ePrescriptions, and payment data. Common risks include session hijacking, unauthorized access, data leakage through insecure communications, and weak authentication. ISECURION performs end-to-end telemedicine security testing including video stream security, authentication validation, and compliance assessment.
+      </>
+    ),
   },
   {
-    question: "How long does a healthcare VAPT engagement take?",
-    answer:
-      "Duration depends on scope and complexity. A single web application assessment typically takes 5-10 business days, a mobile application 5-7 days, and a network infrastructure assessment 7-15 days. Larger engagements that cover several applications, cloud environments and devices take longer. ISECURION confirms a timeline after the initial scoping call.",
+    question: "9. How long does a healthcare VAPT engagement take?",
+    answer: (
+      <>
+        Timeline varies based on scope and complexity. A comprehensive healthcare VAPT typically takes 2-4 weeks including planning, testing execution, analysis, reporting, and initial remediation support. Smaller scopes like single application testing may take 1-2 weeks. ISECURION provides detailed timeline estimates during the scoping phase.
+      </>
+    ),
   },
   {
-    question:
-      "Does ISECURION provide remediation support after identifying vulnerabilities?",
-    answer:
-      "Yes. Every report includes clear, step-by-step remediation guidance for each finding, and our team works with your developers and IT staff to explain fixes. After you have applied them, we retest to confirm that the vulnerabilities have been closed.",
+    question: "10. Does ISECURION provide remediation support after identifying vulnerabilities?",
+    answer: (
+      <>
+        Yes, ISECURION provides detailed remediation guidance, implementation support, and re-testing to validate fixes. We don't just identify vulnerabilities - we help healthcare organizations understand the business impact, prioritize fixes, and implement effective solutions. Our reports include executive summaries and technical remediation steps tailored to healthcare environments.
+      </>
+    ),
   },
   {
-    question: "Are medical devices included in healthcare VAPT?",
-    answer:
-      "Connected medical and IoT devices can be included in scope. Testing covers areas such as firmware vulnerabilities, network communication security, default credentials and device authentication. Because these devices can affect patient care, testing is planned carefully with your clinical and biomedical teams, and is often done in test environments or agreed maintenance windows.",
+    question: "11. Are medical devices included in healthcare VAPT?",
+    answer: (
+      <>
+        Yes, connected medical devices and IoT healthcare equipment should be included in VAPT. Medical device security testing includes firmware analysis, network communication security, authentication mechanisms, default credential checks, and vulnerability assessment. Device security failures can directly impact patient safety, making this testing critical for healthcare organizations.
+      </>
+    ),
   },
   {
-    question: "What compliance standards does ISECURION support for healthcare?",
-    answer:
-      "ISECURION supports healthcare organizations with HIPAA, ISO 27001, the DPDP Act 2023, GDPR, NIST frameworks, the Indian IT Act and SPDI Rules, and SOC 2. We provide gap assessments, control validation and audit-ready documentation mapped to the frameworks that apply to you.",
+    question: "12. What compliance standards does ISECURION support for healthcare?",
+    answer: (
+      <>
+        ISECURION supports multiple healthcare compliance frameworks including HIPAA (US), ISO 27001, GDPR (EU), India's DPDP Act 2023, Indian IT Act & SPDI Rules, NIST Cybersecurity Framework, and industry-specific healthcare standards. Our reports are mapped to relevant compliance requirements with audit-ready documentation.
+      </>
+    ),
   },
   {
-    question: "Is cloud security testing included in healthcare VAPT?",
-    answer:
-      "Cloud security testing can be included in a healthcare VAPT. It covers IAM controls, encryption at rest and in transit, secure configuration of AWS, Azure and GCP resources, network segmentation, logging and monitoring, and data residency requirements.",
+    question: "13. Is cloud security testing included in healthcare VAPT?",
+    answer: (
+      <>
+        Yes, cloud security assessment is a critical component of healthcare VAPT. ISECURION performs cloud security testing for AWS, Azure, and Google Cloud Platform including configuration reviews, IAM assessment, encryption validation, network security, and compliance verification. Many healthcare organizations now use cloud platforms for EHR, HMS, and data storage.
+      </>
+    ),
   },
   {
-    question: "Can HealthTech startups opt for VAPT services?",
-    answer:
-      "Yes. HealthTech startups often need VAPT to win hospital and enterprise customers, satisfy investors and prepare for compliance. ISECURION scopes engagements to the startup's current product, such as a web app, mobile app and APIs, and can help build security into the development process so issues are caught early.",
+    question: "14. Can HealthTech startups opt for VAPT services?",
+    answer: (
+      <>
+        Absolutely. HealthTech startups should invest in VAPT early to build security into their products from the beginning. Early-stage security assessment is more cost-effective than fixing vulnerabilities after launch. ISECURION offers startup-friendly VAPT packages, DevSecOps integration, and compliance consulting to help HealthTech companies build secure, compliant products that attract investors and enterprise clients.
+      </>
+    ),
   },
   {
-    question: "How can we start a VAPT engagement with ISECURION?",
-    answer:
-      "Contact ISECURION at info@isecurion.com, call +91 88612 01570, or use the contact form on our website. We start with a short scoping call to understand your systems and compliance needs, then share a proposal with the scope, timeline and cost.",
+    question: "15. How can we start a VAPT engagement with ISECURION?",
+    answer: (
+      <>
+        Starting a VAPT engagement is simple. Contact ISECURION through our website, email (info@isecurion.com), or phone. We'll schedule an initial consultation to understand your healthcare environment, security concerns, and compliance requirements. Then we'll provide a customized proposal with scope, timeline, and pricing. Our team works closely with healthcare organizations to ensure minimal disruption to patient care during testing.
+      </>
+    ),
   },
 ];
 

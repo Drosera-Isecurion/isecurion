@@ -318,108 +318,179 @@ const bestPractices = [
 
 const faqs = [
   {
-    question: "What is a Virtual CISO (vCISO) and what do they do?",
-    answer:
-      "A Virtual CISO (vCISO) is a seasoned cybersecurity leader who performs the strategic, governance and leadership responsibilities of a traditional CISO without being a permanent, full-time employee. A vCISO defines security strategy, owns cyber risk, oversees compliance, guides incident response and reports to executives and the board on a flexible, ongoing basis.",
-  },
-  {
-    question: "What problems do vCISO services solve for global organizations?",
-    answer:
-      "vCISO services close the leadership gap that leaves cybersecurity without clear ownership. They address escalating cyber threats, complex multi-region regulations such as GDPR, DPDP, CCPA and PDPA, the global shortage of experienced CISOs, and the security challenges of cross-border expansion, M&A and digital transformation.",
-  },
-  {
-    question: "Who should consider hiring a Virtual CISO?",
-    answer:
-      "Startups and high-growth companies, SaaS and technology firms, financial services and FinTech, healthcare, manufacturing and e-commerce organizations benefit most. It is especially valuable for organizations without senior security leadership, those preparing for audits or funding, operating across multiple regions, or going through leadership changes or incidents.",
-  },
-  {
-    question: "Can vCISO services support multi-region compliance requirements?",
-    answer:
-      "Yes. ISECURION vCISOs build a unified control framework and map regional obligations on top of it, including DPDP Act 2023 and RBI/SEBI guidelines in India, NIST, SOC 2, HIPAA and CCPA in the USA, GDPR and NIS2 in Europe, UAE and Saudi PDPL in the GCC, PDPA and MAS TRM in Singapore, and the Privacy Act, APRA CPS 234 and Essential Eight in Australia.",
+    question: "1. What is a Virtual CISO (vCISO) and what do they do?",
+    answer: (
+      <>
+        A Virtual CISO is a senior cybersecurity executive who provides strategic leadership, governance, risk management, and compliance oversight on a flexible, part-time, or project basis. Unlike full-time CISOs, vCISOs offer the same expertise and accountability without the overhead of permanent employment. They develop security strategies, establish governance frameworks, manage regulatory compliance, coordinate incident response, communicate with boards and executives, and align cybersecurity initiatives with business objectives across global operations.
+      </>
+    ),
   },
   {
     question:
-      "How is a vCISO different from a security consultant or managed security service?",
-    answer:
-      "A security consultant typically delivers a defined project with limited strategic ownership, and a managed security service focuses on monitoring and operations. A vCISO operates at the leadership level, owning strategy, governance, compliance oversight and board communication on an ongoing basis, and coordinating consultants and service providers on your behalf.",
+      "2. What problems do vCISO services solve for global organizations?",
+    answer: (
+      <>
+        vCISO services solve critical challenges including lack of senior cybersecurity leadership, difficulty hiring and retaining full-time CISOs, budget constraints for executive-level security talent, need for multi-region compliance expertise (GDPR, DPDP, CCPA, PDPA), board and regulatory pressure for security accountability, rapid business growth requiring scalable security leadership, and complex cyber risk management across global operations. Organizations gain immediate access to experienced security executives without the cost and commitment of full-time hiring.
+      </>
+    ),
   },
   {
-    question: "What are the different vCISO engagement models available?",
-    answer:
-      "ISECURION offers four models: Advisory vCISO for strategic oversight where internal teams execute; Operational vCISO for hands-on leadership of strategy and execution; Fractional vCISO for a defined number of hours each month; and Interim vCISO for temporary leadership during transitions, M&A or crisis situations.",
-  },
-  {
-    question: "Do you provide 24/7 support across different time zones?",
-    answer:
-      "Yes. ISECURION provides round-the-clock support across time zones for incident response, crisis management and continuous monitoring, with scheduled check-ins and executive briefings aligned to your regional teams.",
-  },
-  {
-    question:
-      "What certifications and qualifications do ISECURION vCISO professionals hold?",
-    answer:
-      "ISECURION vCISOs are senior professionals with international experience and industry certifications such as CISSP, CISM and CISA, supported by a team with hands-on expertise in governance, risk, compliance, cloud security, penetration testing and incident response.",
-  },
-  {
-    question: "How quickly can organizations realize value from vCISO services?",
-    answer:
-      "Value starts early. Discovery and baseline assessment typically surfaces priority risks and compliance gaps within the first few weeks, followed by a risk-based strategy and roadmap. Organizations usually see clearer ownership, better board reporting and measurable risk reduction within the first few months.",
-  },
-  {
-    question: "How does a vCISO support incident response and crisis management?",
-    answer:
-      "A vCISO develops incident response plans and playbooks, runs tabletop exercises, and provides real-time leadership during incidents, coordinating technical teams, legal, executives, regulators and third parties across regions and notification deadlines.",
-  },
-  {
-    question: "What deliverables can we expect from global vCISO services?",
-    answer:
-      "Typical deliverables include a security maturity assessment, risk register, cybersecurity strategy and roadmap, policies and governance framework, multi-region compliance mapping, incident response plan, vendor risk program, audit readiness support and regular executive and board reports.",
-  },
-  {
-    question: "How does a vCISO interact with boards and executive leadership?",
-    answer:
-      "A vCISO translates cyber risk into business impact, presenting clear metrics, risk narratives and actionable recommendations through regular executive briefings and board presentations, enabling confident, informed decision-making.",
-  },
-  {
-    question: "Can a vCISO work with our existing IT and security teams?",
-    answer:
-      "Yes. A vCISO works alongside your existing IT, security, engineering and compliance teams, providing leadership, direction and prioritization while strengthening internal capability rather than replacing it.",
+    question: "3. Who should consider hiring a Virtual CISO?",
+    answer: (
+      <>
+        Organizations that should consider vCISO services include startups and high-growth companies needing security foundations, SMBs facing regulatory compliance requirements, enterprises undergoing digital transformation, companies expanding into new global markets, organizations preparing for SOC 2, ISO 27001, or other certifications, businesses experiencing security leadership transitions, firms facing increased cyber threats or recent incidents, and any organization requiring executive-level security expertise without full-time hiring costs. Both technology and non-technology sectors benefit from vCISO leadership.
+      </>
+    ),
   },
   {
     question:
-      "What is the typical cost of vCISO services compared to a full-time CISO?",
-    answer:
-      "vCISO services cost a fraction of a full-time CISO because there are no recruitment, salary, benefits or overhead costs. Pricing depends on scope, organization size, regulatory exposure and the engagement model. Contact ISECURION for a proposal tailored to your needs.",
-  },
-  {
-    question: "Can vCISO services scale as our organization expands globally?",
-    answer:
-      "Yes. Engagements scale up or down based on business growth, new market entry, M&A or changes in the risk landscape, and can transition to internal leadership while preserving momentum and knowledge.",
-  },
-  {
-    question: "How long does a typical vCISO engagement last?",
-    answer:
-      "Most vCISO engagements are ongoing partnerships, commonly 12 months or longer, so the vCISO can build, operationalize and mature the security program. Interim engagements for transitions or crises can be shorter.",
-  },
-  {
-    question: "Are vCISO services suitable for small organizations and startups?",
-    answer:
-      "Yes. Fractional vCISO services are ideal for startups and small organizations that need senior security leadership to build foundations, answer customer due diligence and demonstrate maturity to investors, without the cost of a full-time executive.",
+      "4. Can vCISO services support multi-region compliance requirements?",
+    answer: (
+      <>
+        Yes, absolutely. ISECURION vCISO services provide comprehensive support for multi-jurisdiction compliance including GDPR (Europe), DPDP Act 2023 (India), CCPA and CPRA (California, USA), HIPAA (USA healthcare), PDPA (Singapore), Privacy Act (Australia), UAE PDPL (GCC), SOC 2, ISO 27001, PCI DSS, and industry-specific regulations. Our vCISOs have deep expertise in navigating complex global regulatory landscapes, establishing unified governance frameworks that satisfy multiple jurisdictions, and maintaining continuous compliance across all operating regions.
+      </>
+    ),
   },
   {
     question:
-      "How do you ensure confidentiality and data security during vCISO engagements?",
-    answer:
-      "ISECURION operates under strict non-disclosure agreements, least-privilege access, secure communication channels and documented data handling procedures, ensuring your sensitive information is protected throughout the engagement.",
+      "5. How is a vCISO different from a security consultant or managed security service?",
+    answer: (
+      <>
+        Security consultants typically provide project-based expertise for specific initiatives like risk assessments or policy development. Managed Security Service Providers (MSSPs) operate and monitor security tools like firewalls, SIEM, and endpoint protection. vCISOs provide ongoing strategic leadership, governance, executive accountability, board communication, program oversight, and business-aligned decision-making. Unlike consultants, vCISOs maintain continuous engagement and ownership. Unlike MSSPs, vCISOs focus on strategy and governance rather than technical operations. Many organizations use all three: vCISO for leadership, consultants for specialized projects, and MSSPs for security operations.
+      </>
+    ),
   },
   {
-    question: "What industries does ISECURION serve with vCISO services?",
-    answer:
-      "ISECURION serves startups and high-growth companies, SaaS and technology, financial services and FinTech, healthcare and life sciences, manufacturing and industrial, and e-commerce and retail organizations across India, USA, Europe, GCC, Singapore and Australia.",
+    question: "6. What are the different vCISO engagement models available?",
+    answer: (
+      <>
+        ISECURION offers four primary vCISO engagement models: (1) Advisory vCISO - focuses on strategy, governance, and executive guidance while internal teams handle execution, ideal for organizations with capable security teams; (2) Operational vCISO - provides hands-on leadership including program execution, vendor coordination, and team management, best for building or transforming security programs; (3) Fractional vCISO - delivers defined monthly hours (typically 20-40 hours) balancing cost efficiency with consistent leadership; (4) Interim vCISO - offers temporary leadership during transitions, mergers, leadership changes, or crisis situations. All models are customizable to organizational needs.
+      </>
+    ),
   },
   {
-    question: "Why choose ISECURION for Virtual CISO services?",
-    answer:
-      "ISECURION combines strategic vision, governance expertise and practical execution. Our certified global leadership team, business-aligned approach, multi-region compliance expertise, 24/7 coverage and flexible engagement models deliver sustainable cybersecurity leadership for organizations of every size.",
+    question:
+      "7. Do you provide 24/7 support across different time zones?",
+    answer: (
+      <>
+        Yes. ISECURION provides global coverage with support across India, USA, Europe, GCC, Singapore, and Australia time zones. Our vCISO services include incident response coordination, crisis management support, emergency escalation procedures, and continuous monitoring capabilities across all regions. While day-to-day strategic activities follow agreed schedules, we ensure availability for critical security incidents, breach response, regulatory notifications, and crisis situations requiring immediate executive leadership regardless of time zone.
+      </>
+    ),
+  },
+  {
+    question:
+      "8. What certifications and qualifications do ISECURION vCISO professionals hold?",
+    answer: (
+      <>
+        ISECURION vCISO team members hold internationally recognized certifications including CISSP (Certified Information Systems Security Professional), CISM (Certified Information Security Manager), CISA (Certified Information Systems Auditor), CRISC (Certified in Risk and Information Systems Control), CEH (Certified Ethical Hacker), CGEIT, CCSP, and relevant compliance certifications like ISO 27001 Lead Auditor, GDPR Practitioner, and SOC 2 expertise. Our professionals bring 10+ years of hands-on cybersecurity experience across multiple industries and global regulatory environments.
+      </>
+    ),
+  },
+  {
+    question:
+      "9. How quickly can organizations realize value from vCISO services?",
+    answer: (
+      <>
+        Organizations realize immediate value through improved clarity, executive visibility, and prioritized risk mitigation within the first 30 days. Quick wins include security posture assessments, board-ready risk reports, policy gap analysis, and compliance roadmaps. Measurable maturity improvements typically appear within 3-6 months through documented governance frameworks, implemented security controls, audit readiness, and reduced risk exposure. Long-term strategic value builds over 6-12 months through sustained program maturity, cultural transformation, continuous improvement, and demonstrated ROI on security investments.
+      </>
+    ),
+  },
+  {
+    question:
+      "10. How does a vCISO support incident response and crisis management?",
+    answer: (
+      <>
+        vCISOs provide comprehensive incident response support including preparedness planning through incident response playbooks and runbooks, team training and tabletop exercises, communication templates and escalation procedures. During actual incidents, vCISOs coordinate executive leadership response, manage communications with legal, compliance, and public relations teams, guide technical remediation efforts, handle regulatory notification requirements, coordinate with external forensics and legal counsel, and maintain stakeholder communications. Post-incident, vCISOs lead root cause analysis, lessons learned sessions, and continuous improvement initiatives.
+      </>
+    ),
+  },
+  {
+    question:
+      "11. What deliverables can we expect from global vCISO services?",
+    answer: (
+      <>
+        Standard vCISO deliverables include comprehensive cybersecurity strategy and multi-year roadmap, risk assessment reports and risk registers, security policies, standards, and procedures aligned with global frameworks, compliance gap analysis and remediation plans, board and executive presentations with risk metrics, incident response plans and playbooks, vendor and third-party risk assessments, security architecture reviews and recommendations, annual security program maturity assessments, budget and resource planning guidance, and monthly/quarterly program status reports. All deliverables are customized to organizational needs and regulatory requirements.
+      </>
+    ),
+  },
+  {
+    question:
+      "12. How does a vCISO interact with boards and executive leadership?",
+    answer: (
+      <>
+        vCISOs provide regular board briefings (typically quarterly) covering cyber risk posture, strategic initiatives, compliance status, incident readiness, and emerging threat landscape. These presentations translate technical risks into business impact using clear metrics, financial implications, and actionable recommendations. vCISOs participate in board committee meetings (audit, risk, technology), provide executive coaching on cybersecurity topics, support board member cyber literacy programs, facilitate risk-based decision-making, and ensure board fiduciary duties for cybersecurity oversight are met. Communication is business-focused, avoiding technical jargon while maintaining accuracy and relevance.
+      </>
+    ),
+  },
+  {
+    question:
+      "13. Can a vCISO work with our existing IT and security teams?",
+    answer: (
+      <>
+        Absolutely. vCISO services are designed to complement and empower existing teams rather than replace them. vCISOs provide strategic direction, governance frameworks, mentorship, skill development, and executive visibility that elevate internal team capabilities. They coordinate with IT, security staff, developers, operations teams, and vendors to drive cohesive program execution. Many organizations find that vCISO leadership helps retain and develop internal security talent by providing clear career paths, professional growth opportunities, and recognition of their contributions at the executive level.
+      </>
+    ),
+  },
+  {
+    question:
+      "14. What is the typical cost of vCISO services compared to a full-time CISO?",
+    answer: (
+      <>
+        vCISO services typically cost 30-50% of a full-time CISO's total compensation when considering salary, benefits, bonuses, equity, recruitment fees, and overhead. Full-time CISOs in major markets command $200,000-$400,000+ annually plus benefits, while vCISO engagements range from $5,000-$25,000 monthly depending on scope, organization size, and complexity. Fractional models offer even greater cost efficiency for smaller organizations. Beyond direct cost savings, vCISOs provide immediate availability (no 3-6 month hiring process), diverse industry experience, no recruitment or onboarding costs, and scalable engagement that adjusts to business needs without employment complications.
+      </>
+    ),
+  },
+  {
+    question:
+      "15. Can vCISO services scale as our organization expands globally?",
+    answer: (
+      <>
+        Yes, vCISO engagements are specifically designed to scale with organizational growth, geographic expansion, regulatory complexity, and evolving risk landscapes. As organizations grow from single-country operations to multi-region presence, vCISO scope adapts to address new compliance requirements (GDPR in Europe, PDPA in Singapore, state laws in USA), increased headcount and data volumes, additional vendors and third parties, more complex technical environments, and heightened regulatory scrutiny. Engagement hours, deliverables, and support levels flex to match organizational maturity and business velocity without renegotiating employment contracts or organizational restructuring.
+      </>
+    ),
+  },
+  {
+    question: "16. How long does a typical vCISO engagement last?",
+    answer: (
+      <>
+        vCISO engagements are typically ongoing with initial terms of 6-12 months, renewable based on business needs and outcomes. Many organizations maintain vCISO partnerships for multiple years as their permanent strategic cybersecurity leadership model, finding the flexibility and expertise more valuable than full-time hiring. Interim engagements for specific projects, transitions, or crisis situations may be shorter (3-6 months). There's no predetermined end date—organizations continue vCISO services as long as they derive value, with flexibility to adjust scope, increase/decrease hours, or transition to internal leadership when appropriate.
+      </>
+    ),
+  },
+  {
+    question:
+      "17. Are vCISO services suitable for small organizations and startups?",
+    answer: (
+      <>
+        Yes, vCISO services are especially valuable for startups and small organizations where hiring a full-time CISO is financially impractical or operationally premature. Fractional vCISO models provide senior expertise within budget constraints while establishing security foundations that scale with growth. Early-stage companies benefit from building security into products and operations from day one, satisfying customer security questionnaires and due diligence, demonstrating maturity to investors and partners, achieving compliance certifications faster, and avoiding costly security redesigns later. Many startups begin with 10-20 hours monthly and scale as they grow.
+      </>
+    ),
+  },
+  {
+    question:
+      "18. How do you ensure confidentiality and data security during vCISO engagements?",
+    answer: (
+      <>
+        ISECURION maintains strict confidentiality and data protection through comprehensive Non-Disclosure Agreements (NDAs), client data segregation and access controls, secure communication channels and encrypted data transmission, background-verified and security-cleared professionals, adherence to ISO 27001 information security standards, regular security awareness training for all team members, incident response procedures for data breaches, compliance with GDPR, DPDP, and regional data protection laws, and professional liability insurance. We treat all client information with the highest level of confidentiality and implement defense-in-depth security controls for our own operations.
+      </>
+    ),
+  },
+  {
+    question:
+      "19. What industries does ISECURION serve with vCISO services?",
+    answer: (
+      <>
+        ISECURION provides industry-specialized vCISO services across technology and SaaS companies, financial services and fintech, healthcare and life sciences, e-commerce and retail, manufacturing and industrial operations, professional services and consulting, education and research institutions, government contractors and regulated entities, telecommunications and media, real estate and hospitality, non-profit organizations, and startups across all sectors. Our vCISOs bring deep understanding of sector-specific risks, regulatory requirements (HIPAA, PCI DSS, GLBA, etc.), compliance frameworks, threat landscapes, and business models unique to each industry.
+      </>
+    ),
+  },
+  {
+    question: "20. Why choose ISECURION for Virtual CISO services?",
+    answer: (
+      <>
+        ISECURION stands out through CERT-In empanelment and government recognition, proven track record across 500+ organizations globally, deep multi-region compliance expertise (India, USA, Europe, GCC, Singapore, Australia), senior professionals with 10+ years experience and leading certifications (CISSP, CISM, CISA), business-aligned approach focusing on outcomes not just compliance, comprehensive service portfolio combining vCISO with VAPT, compliance audits, and security operations, 24/7 global support across all time zones, industry-specific expertise across technology, finance, healthcare, and more, transparent engagement models with flexible pricing, and commitment to long-term partnership and sustained value delivery. We deliver measurable risk reduction and business resilience.
+      </>
+    ),
   },
 ];
 

@@ -472,58 +472,118 @@ const relatedServices = [
 const faqs = [
   {
     question: "What is a vCISO and how is it different from a full-time CISO?",
-    answer:
-      "A vCISO (virtual, fractional or outsourced CISO) is an experienced security executive who leads your cybersecurity strategy, governance, risk and compliance on a retainer or project basis. A full-time CISO is a permanent employee, typically costing $250,000-$400,000+ in total US compensation and taking 3-6 months to hire. A vCISO delivers the same accountability and executive-level judgment at a fraction of the cost, and can usually start within 1-2 weeks.",
+    answer: (
+      <>
+        A virtual CISO (vCISO), also called a fractional, part-time or outsourced CISO, is an experienced security executive who provides CISO-level strategy, governance, risk and compliance leadership on a retainer or project basis instead of as a full-time employee.
+        <br /><br />
+        A vCISO delivers the same core outputs as an in-house CISO - a security roadmap, policies, board reporting, vendor risk oversight and incident response leadership - while the company avoids the full-time cost, which in the US typically exceeds $250,000-$400,000 in total compensation, and the 3-6 month hiring cycle.
+        <br /><br />
+        <strong>Best fit:</strong> startups, SMBs and mid-market companies that need executive-level security leadership but cannot yet justify, or do not yet need, a full-time hire.
+      </>
+    ),
   },
   {
     question: "How much do vCISO services cost in the USA?",
-    answer:
-      "vCISO pricing depends on scope rather than a flat rate. Most engagements are a monthly retainer with a defined level of advisory time, supplemented by project-based work for audits, certifications or incidents. Cost is driven by your regulatory exposure, company size and complexity, the hours of leadership needed each month, add-on projects and timing events such as audits or funding rounds. Contact ISECURION for a proposal tailored to your organization.",
+    answer: (
+      <>
+        vCISO fees depend on scope, company size, regulatory exposure and how many hours of leadership per month are needed. Most engagements are monthly retainers with a defined level of advisory time, plus project-based work for audits, certifications or incidents.
+        <br /><br />
+        Costs are typically a fraction of a full-time CISO, whose total compensation commonly runs $250,000-$400,000 or more in the US. Contact ISECURION for a tailored proposal based on your organization's size, sector and regulatory footprint.
+      </>
+    ),
   },
   {
     question: "Which US companies need a vCISO?",
-    answer:
-      "vCISOs are especially common at SaaS and technology companies facing SOC 2 demands, fintech and financial services firms under NYDFS or the FTC Safeguards Rule, healthcare and health tech organizations handling ePHI, defense contractors preparing for CMMC, private equity portfolio companies, and public or IPO-bound companies subject to SEC cybersecurity disclosure rules. Companies between CISO hires, preparing for a funding round or recovering from an incident also benefit.",
+    answer: (
+      <>
+        Common fits include SaaS and technology startups that need SOC 2 to close enterprise deals, mid-market companies regulated under NYDFS, FTC Safeguards or HIPAA without in-house security leadership, defense contractors preparing for CMMC, private equity portfolio companies, public companies strengthening SEC cybersecurity governance disclosures, and any organization that is between CISO hires or recovering from an incident.
+      </>
+    ),
   },
   {
     question:
       "Can a vCISO act as the named CISO for NYDFS Part 500 or the Qualified Individual under the FTC Safeguards Rule?",
-    answer:
-      "Yes. NYDFS Part 500 allows a covered entity to designate a CISO employed by a third-party service provider, provided senior personnel at the entity retain oversight. The FTC Safeguards Rule likewise allows the Qualified Individual to be an outside provider, with the institution retaining responsibility and supervising the provider. An ISECURION vCISO can fill or support either role, including examination-ready documentation and board reporting.",
+    answer: (
+      <>
+        In many cases, yes. NYDFS Part 500 allows the CISO role to be filled by an employee, an affiliate or a third-party service provider, and the FTC Safeguards Rule similarly allows the Qualified Individual to be employed by a service provider.
+        <br /><br />
+        In both cases the covered entity remains responsible for compliance and must oversee the arrangement, so a vCISO engagement is structured with clear accountability, documented oversight and regular reporting to senior management or the board.
+      </>
+    ),
   },
   {
     question:
       "How does a vCISO help public companies with the SEC cybersecurity disclosure rules?",
-    answer:
-      "A vCISO builds the incident escalation and materiality-assessment workflow that supports a Form 8-K Item 1.05 filing within 4 business days of determining an incident is material, documents board oversight and management's role for the annual 10-K disclosure, and prepares disclosure-ready playbooks so legal, finance and security can act together under time pressure.",
+    answer: (
+      <>
+        SEC rules require public companies to disclose material cybersecurity incidents on Form 8-K Item 1.05 within four business days of determining materiality, and to describe cybersecurity risk management, strategy and governance in the annual Form 10-K.
+        <br /><br />
+        A vCISO helps build the incident escalation and materiality-assessment workflow, documents board oversight and management's role, and prepares incident playbooks so the process exists before an incident occurs. Disclosure decisions remain with the company, its counsel and its disclosure committee.
+      </>
+    ),
   },
   {
     question: "Can a vCISO help with HIPAA compliance?",
-    answer:
-      "Yes. A vCISO leads the HIPAA Security Rule risk analysis, defines administrative, physical and technical safeguards for ePHI, reviews the security terms of business associate agreements, governs access to ePHI and prepares a breach notification workflow that meets the 60-day outer limit and the additional HHS and media requirements for larger breaches.",
+    answer: (
+      <>
+        Yes. A vCISO can lead the HIPAA Security Rule risk analysis, oversee safeguards for electronic protected health information, review business associate agreements from a security standpoint, and build a breach notification workflow.
+        <br /><br />
+        HIPAA breach notification to affected individuals is required without unreasonable delay and no later than 60 days after discovery, with additional HHS and media requirements for larger breaches.
+      </>
+    ),
   },
   {
     question:
       "Can a vCISO help us get SOC 2 and answer customer security questionnaires?",
-    answer:
-      "Yes, this is one of the most common reasons US SaaS companies engage a vCISO. The vCISO scopes SOC 2, builds the policies and controls, coordinates readiness and the auditor, and maintains the program afterwards. They also own trust documentation and answer enterprise security questionnaires, so security reviews stop stalling deals.",
+    answer: (
+      <>
+        Yes. For SaaS and service companies, a vCISO typically scopes the SOC 2 effort, drives control implementation and evidence collection, coordinates with the independent auditor, and owns customer security questionnaire responses and trust documentation so security stops slowing down enterprise sales cycles.
+        <br /><br />
+        SOC 2 itself is an attestation issued by an independent CPA firm, not by the vCISO. See our{" "}
+        <a
+          className="inline-link"
+          href="https://isecurion.com/compliance-audit-services/soc-2-compliance.html"
+        >
+          SOC 2 compliance services
+        </a>.
+      </>
+    ),
   },
   {
     question: "How quickly can a vCISO engagement start, and how does it work?",
-    answer:
-      "ISECURION typically onboards a vCISO within 1-2 weeks. The first 4 weeks cover regulatory classification, a current-state assessment, stakeholder mapping and risk prioritization. The program is then built over months 1-3, operationalized over months 3-6 and validated through testing and audit readiness over months 6-9, followed by ongoing governance on a monthly or quarterly cadence.",
+    answer: (
+      <>
+        ISECURION typically onboards a vCISO within one to two weeks. Engagements begin with a regulatory classification and current-state assessment, followed by a security roadmap, policy and governance build, control implementation and audit or certification support, then ongoing governance on a monthly or quarterly cadence.
+        <br /><br />
+        Hours can scale up during audits, funding rounds, M&amp;A due diligence or incidents.
+      </>
+    ),
   },
   {
     question:
       "ISECURION's corporate office is in India. How do you serve US clients?",
-    answer:
-      "ISECURION has a US office at 1014 N Plum Grove Road, Schaumburg, Illinois. Delivery is remote-first, with meetings scheduled across Eastern, Central, Mountain and Pacific time zones, and on-site workshops and tabletop exercises where needed. Behind each vCISO is a bench of certified professionals covering cloud, GRC, application security and incident response.",
+    answer: (
+      <>
+        ISECURION has a US office in Schaumburg, Illinois, and its corporate office in Bengaluru, India. vCISO advisory, board reporting and compliance oversight are delivered remote-first by video, with scheduling across Eastern, Central, Mountain and Pacific time zones, and on-site sessions such as executive workshops and tabletop exercises arranged where needed.
+      </>
+    ),
   },
   {
     question:
       "What does CREST accreditation mean for ISECURION's penetration testing?",
-    answer:
-      "CREST is an international accreditation body for technical security services. As a CREST accredited company for penetration testing, ISECURION follows independently assessed methodologies, quality controls and tester standards. For vCISO clients, that means the penetration tests expected by NYDFS, the FTC Safeguards Rule, SOC 2 auditors and cyber insurers can be scoped, overseen and delivered under one engagement.",
+    answer: (
+      <>
+        CREST is an international accreditation body for cybersecurity service providers. ISECURION is a CREST accredited company for penetration testing, which means its penetration testing services have been assessed against CREST standards for methodology, data handling and staff competence.
+        <br /><br />
+        For vCISO clients this gives a credible technical validation path: penetration tests required by NYDFS Part 500, the FTC Safeguards Rule, SOC 2 auditors or cyber insurers can be scoped and overseen under the same engagement. See our{" "}
+        <a
+          className="inline-link"
+          href="https://isecurion.com/technical-services/vulnerability-assessment-penetration-testing.html"
+        >
+          penetration testing services
+        </a>.
+      </>
+    ),
   },
 ];
 
