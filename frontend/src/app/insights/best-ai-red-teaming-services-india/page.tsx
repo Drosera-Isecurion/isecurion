@@ -1133,7 +1133,7 @@ function page() {
               aria-hidden="true"
               className="mt-0.5 shrink-0 text-[#F4B72A]"
             />
-            <p className="text-[13px] leading-6 text-[#D1D1D1] sm:text-[15px] sm:leading-7 2xl:text-[18px]">
+            <p className="text-[13px] leading-6 text-[#D1D1D1] sm:text-[15px] sm:leading-7 2xl:text-[16px]">
               <strong className="font-semibold text-white">
                 The Practical Takeaway:
               </strong>{" "}
@@ -1336,7 +1336,7 @@ function page() {
                 key={location.title}
                 className="relative min-h-[150px] rounded-[8px] border border-[#0B15301F] self-stretch p-4 sm:p-5 lg:p-[20px] bg-[#66666614]"
               >
-                <h3 className="-ml-4 border-l-[3px] border-[#0FEADB] pl-4 text-[12px] font-medium leading-[1.4] text-white sm:-ml-5 sm:pl-5 sm:text-[15px] sm:leading-[27px] 2xl:text-[18px] lg:-ml-[20px] lg:pl-[20px]">
+                <h3 className="-ml-4 border-l-[3px] border-[#0FEADB] pl-4 text-[13px] font-medium leading-[1.4] text-white sm:-ml-5 sm:pl-5 sm:text-[15px] sm:leading-[27px] 2xl:text-[18px] lg:-ml-[20px] lg:pl-[20px]">
                   {location.title}
                 </h3>
                 <p className="mt-[18px] text-[12px] leading-[1.65] text-[#D1D1D1] sm:text-[13px] 2xl:text-[15px]">
