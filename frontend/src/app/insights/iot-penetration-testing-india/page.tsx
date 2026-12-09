@@ -447,42 +447,42 @@ const faqs = [
   {
     question: "What is IoT penetration testing?",
     answer:
-      "IoT penetration testing is a security assessment that simulates real-world attacks against connected devices and everything around them: hardware interfaces, firmware, communication protocols, companion mobile apps, APIs and cloud backends. The goal is to find exploitable weaknesses and fix them before attackers can use them.",
+      "IoT penetration testing is a specialized security assessment that identifies vulnerabilities in IoT devices, firmware, communication protocols, mobile applications, APIs, and supporting cloud infrastructure by simulating real-world cyberattacks. The objective is to uncover security weaknesses before attackers can exploit them.",
   },
   {
     question: "Why is IoT security important for businesses?",
     answer:
-      "Every connected device is a potential entry point into your network. Insecure IoT devices can lead to data breaches, device hijacking, botnet attacks, unauthorized access to internal systems and compliance violations. In healthcare, manufacturing, energy and automotive environments, a compromised device can also create physical safety risks.",
+      "IoT devices often handle sensitive data and control critical systems. Security vulnerabilities can lead to data breaches, device hijacking, unauthorized network access, botnet recruitment, operational disruptions, and compliance violations. As IoT adoption grows, so does the potential impact of a security incident involving connected devices.",
   },
   {
     question: "How often should IoT penetration testing be conducted?",
     answer:
-      "IoT products and deployments should be tested before launch or rollout, at least once a year after that, and again after significant changes such as major firmware releases, new hardware revisions, new protocols or integrations, or changes to the cloud backend. Teams that ship firmware frequently often test each major release.",
+      "IoT security testing should be performed before product deployment and periodically after major firmware updates, architectural changes, or significant additions to the IoT ecosystem. Annual testing is recommended as a minimum for production deployments, with additional testing triggered by major changes.",
   },
   {
     question: "What are the most common IoT vulnerabilities found during testing?",
     answer:
-      "Common findings include default or hardcoded credentials, unencrypted or weakly encrypted communication, exposed debug interfaces such as JTAG and UART, outdated firmware components, insecure firmware update mechanisms, weak authentication in companion apps and APIs, and misconfigured cloud services. Many of these map directly to the OWASP IoT Top 10.",
+      "Common vulnerabilities include weak or hardcoded authentication credentials, insecure APIs without proper authorization, unencrypted communication channels, outdated firmware with known CVEs, exposed debug interfaces (JTAG/UART), insecure over-the-air update mechanisms, and insufficient data protection at rest and in transit. These map closely to the OWASP IoT Top 10.",
   },
   {
     question: "How long does IoT penetration testing take?",
     answer:
-      "The timeline depends on scope: the number of devices, firmware versions, protocols, companion apps and cloud components. Testing a single device with its app and backend typically takes two to four weeks, while larger ecosystems take longer. ISECURION confirms a timeline after the initial scoping call.",
+      "The duration depends on the complexity of the IoT ecosystem and number of components in scope. A focused assessment of a single device with its companion app and cloud backend typically requires 1–2 weeks. A comprehensive assessment covering multiple device types, protocols, and backend infrastructure may require 3–5 weeks. ISECURION provides a scoping estimate after an initial discovery call.",
   },
   {
     question: "What deliverables are provided after IoT penetration testing?",
     answer:
-      "You receive an executive summary for management and a detailed technical report covering every finding, with risk severity ratings, proof of concept and step-by-step remediation recommendations. Our team helps you implement fixes and can retest to confirm that vulnerabilities have been closed.",
+      "ISECURION provides a detailed security assessment report including all identified vulnerabilities with severity ratings (Critical, High, Medium, Low), proof of concept evidence, technical descriptions, and prioritized remediation recommendations. An executive summary is also provided for leadership and board-level communication. Our experts are available to assist in implementing corrective security measures.",
   },
   {
     question: "Do you need physical access to the device for IoT penetration testing?",
     answer:
-      "For hardware and firmware testing, such as checking debug ports, extracting firmware or testing tamper resistance, we need physical sample devices, which you can ship to us or make available on site. Network, mobile app, API and cloud testing can usually be done remotely. The approach is agreed during scoping.",
+      "Physical access is required for hardware security testing - including assessment of debug ports, hardware interfaces, and chip-level security. For network, firmware, API, and mobile application testing, physical access is not always required. ISECURION works with clients to determine the best testing logistics, including options for device shipping or on-site testing in Bangalore.",
   },
   {
     question: "Can IoT penetration testing be done for products still in development?",
     answer:
-      "Yes, and it is often the best time to test. Testing prototypes, pre-production firmware and beta apps lets you fix design-level weaknesses before devices are manufactured and shipped, when fixes are far cheaper and there is no risk of a recall.",
+      "Yes - and it is strongly recommended. Conducting security testing during the development phase (secure-by-design) is significantly more cost-effective than remediating vulnerabilities after product launch. ISECURION can integrate into your SDLC to provide security guidance, threat modelling, and iterative security testing as the product evolves.",
   },
 ];
 

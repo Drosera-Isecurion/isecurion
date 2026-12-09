@@ -590,7 +590,7 @@ const automotiveServices = [
         description:
             "End-to-end implementation of the automotive cybersecurity engineering framework including TARA, secure development lifecycle, and compliance documentation.",
         button: "Learn More",
-        href: "/services/iso-21434-compliance",
+        href: "/services/iso-27001",
     },
     {
         id: 2,
@@ -604,7 +604,7 @@ const automotiveServices = [
         description:
             "Support for establishing a Cybersecurity Management System aligned with India's AIS 189 regulation, including governance framework, risk management, and homologation documentation.",
         button: "Get Assessment",
-        href: "/services/automotive-cybersecurity",
+        href: "/company/contact",
     },
     {
         id: 3,

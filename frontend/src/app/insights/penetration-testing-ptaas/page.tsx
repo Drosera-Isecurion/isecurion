@@ -183,43 +183,42 @@ const faqs = [
   {
     question: "What is Pentest as a Service (PTaaS)?",
     answer:
-      "Pentest as a Service (PTaaS) is a delivery model for penetration testing that combines continuous automated scanning with on-demand manual pentests, all managed through a central platform. Instead of a one-off test and a static PDF report, you get ongoing testing, real-time findings, collaboration with testers and automated retesting of fixes.",
+      "PTaaS is a modern model that combines automated vulnerability assessment, on-demand manual penetration testing, and a pentest management platform to deliver continuous penetration testing and remediation tracking.",
   },
   {
     question: "How does PTaaS help with VAPT certification?",
     answer:
-      "PTaaS keeps every finding, proof-of-concept, remediation action and retest result in one place. That gives auditors a clear, timestamped trail showing that vulnerabilities were identified, fixed and verified, which is exactly the evidence needed to issue or renew a VAPT certificate.",
+      "PTaaS centralizes evidence, produces audit-ready VAPT reports, supports retesting, and maps findings to compliance frameworks - significantly simplifying the VAPT certification process.",
   },
   {
-    question:
-      "What is the difference between a vulnerability assessment and penetration testing?",
+    question: "What is the difference between a vulnerability assessment and penetration testing?",
     answer:
-      "A vulnerability assessment uses automated scans to find known weaknesses, misconfigurations and missing patches across a broad set of assets. Penetration testing goes further: certified testers try to exploit those weaknesses to prove real-world impact. Together they form VAPT, which gives you both breadth and depth.",
+      "A vulnerability assessment identifies potential weaknesses using automated tools; penetration testing actively exploits vulnerabilities to demonstrate real-world risk. Both are required for comprehensive VAPT.",
   },
   {
     question: "Is PTaaS safe for sensitive systems?",
     answer:
-      "Yes. Every engagement starts with an agreed scope, rules of engagement and testing windows. Testers use controlled, non-destructive techniques on production systems, and high-risk tests can be run against staging environments. Access to findings on the platform is protected with role-based access control.",
+      "Yes, reliable PTaaS providers implement scope controls, role-based access, secure evidence storage and run scoped tests on sensitive systems to minimize exposure while validating security.",
   },
   {
     question: "How often should penetration testing be performed?",
     answer:
-      "At a minimum, once a year and after every significant change such as a major release, new infrastructure or a new integration. Many regulators and frameworks expect this baseline. With PTaaS, continuous scanning runs between manual pentests so new risks are caught as soon as they appear.",
+      "Minimum annually for many organisations, but continuous penetration testing via PTaaS is recommended for dynamic and production environments.",
   },
   {
     question: "Is PTaaS cost-effective for SMEs?",
     answer:
-      "Yes. PTaaS replaces large one-off engagements with a predictable subscription, lets you scale testing up or down as your environment changes, and cuts the cost of retesting and report preparation. SMEs get enterprise-grade testing and compliance evidence without building an in-house security team.",
+      "Yes. PTaaS scales with demand and reduces vendor management overhead, making it cost-effective for startups and SMEs seeking robust penetration testing and VAPT certification.",
   },
   {
     question: "How does Vulnytics accelerate remediation?",
     answer:
-      "Vulnytics delivers findings to developers in real time with evidence, PoCs and clear fix guidance, integrates with CI/CD and ticketing workflows, and automatically retests once a fix is pushed. Teams no longer wait weeks for a final report, so vulnerabilities are closed much faster.",
+      "Vulnytics provides actionable PoCs, prioritized findings, integration with ticketing systems and automated retest - enabling developers to verify fixes quickly and reduce time-to-remediation.",
   },
   {
     question: "How does PTaaS support VAPT certification?",
     answer:
-      "PTaaS maps findings to compliance frameworks, tracks remediation status and produces audit-ready reports on demand. Because testing is continuous, your security posture stays documented year-round rather than only at audit time, making VAPT certification and renewals straightforward.",
+      "PTaaS provides documented evidence, retest proofs, and mapped findings to compliance frameworks that auditors require - simplifying and accelerating VAPT certification.",
   },
 ];
 
@@ -538,7 +537,7 @@ function Page() {
       </Section>
 
       {/* CTA */}
-      <section className="mt-16 rounded-t-[40px] bg-[#111827]">
+      <section className="mt-16 rounded-t-[40px] bg-[black]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <h2 className="max-w-[760px] text-[24px] font-semibold leading-[1.35] text-white sm:text-[42px]">
             Need VAPT Certification or PTaaS Onboarding?
