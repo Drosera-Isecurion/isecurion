@@ -53,7 +53,7 @@ import mobile from "../assets/home/auditorcertifications/mobile.svg";
 import cism from "../assets/home/auditorcertifications/cism.png";
 import cissp from "../assets/home/auditorcertifications/cissp.svg";
 import cisa from "../assets/home/auditorcertifications/cisa.svg";
-import crest from "../assets/home/auditorcertifications/crest.svg";
+import crest from "../assets/home/auditorcertifications/CREST_ST_Acceditation_PenetrationTesting_Badge.png";
 import WordReveal, {
   AnimatedCard,
   Animation,
@@ -1506,62 +1506,34 @@ export default function Home() {
                   className="w-[180px] h-[200px]"
                 />
               </div>
-              <div className="pr-10 md:border-r border-[#88888861]">
+              <div className="pr-10 lg:border-r border-[#88888861]">
                 <Image
                   alt="crest certificate"
                   src={crest}
                   className="w-[180px] h-[200px]"
                 />
               </div>
-              <div className="w-[350px] ">
-                <p className="text-base sm:text-lg font-medium text-center md:text-left text-[#D1D1D1]">
-                  ISECURION is a{" "}
-                  <span className="font-semibold text-[#FFFFFF]">
-                    CREST Member
-                  </span>
-                  , accredited for
-                  <span className="font-semibold text-[#FFFFFF]">
-                    {" "}
-                    Penetration Testing.
-                  </span>
-                </p>
-                <p className="mt-2 text-base sm:text-lg font-medium text-center md:text-left text-[#D1D1D1]">
-                  We are also{" "}
-                  <span className="font-semibold text-[#FFFFFF]">
-                    CERT-In empanelled{" "}
-                  </span>{" "}
-                  and{" "}
-                  <span className="font-semibold text-[#FFFFFF]">
-                    ISO 27001:2022 certified.
-                  </span>
-                </p>
-              </div>
-            </div>
-            <div>
-              <div className="relative flex w-full items-center justify-center mt-10">
+              <div className="pr-10 md:border-r border-[#88888861]">
                 <img
                   src={iso27001.src}
                   alt="ISO 27001"
-                  className="relative z-10 w-[120px] sm:w-[150px]"
+                  className="relative z-10 w-[150px] h-[200px] sm:w-[180px]"
                 />
-
-                {/* <Icon
-                  icon="line-md:star-twotone"
-                  className="absolute left-1/2 top-1/2 z-20 h-[100px] w-[100px] -translate-x-1/2 -translate-y-1/2 text-[#0F66EA33] sm:h-[150px] sm:w-[150px]"
-                /> */}
-
+              </div>
+              <div className="pr-10 border-[#88888861]">
                 <img
                   src={iso90001.src}
                   alt="ISO 9001"
-                  className="relative z-10 ml-10 w-[120px] sm:ml-16 sm:w-[150px]"
+                  className="relative z-10 w-[150px] h-[200px] sm:w-[180px]"
                 />
               </div>
+            
             </div>
           </Animation>
         </div>
       </section>
 
-      <div className="relative  -mt-7 mx-auto max-w-7xl p-5 rounded-lg  border border-gray-700 bg-linear-to-r from-[#060D1B] to-[#091c3b] opacity-90">
+      <div className="relative mt-7 mx-auto max-w-7xl p-5 rounded-lg  border border-gray-700 bg-linear-to-r from-[#060D1B] to-[#091c3b] opacity-90">
         <h3 className="text-center text-[20px] font-semibold uppercase text-white sm:text-[22px]">
           Auditors Certifications
         </h3>

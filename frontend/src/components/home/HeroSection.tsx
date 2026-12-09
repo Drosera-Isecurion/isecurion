@@ -47,12 +47,7 @@ const LAYERS: Layer[] = [
     id: "L6",
     group: "Presentation layer",
     name: "Data & Privacy",
-    services: [
-      "DPDPA",
-      "GDPR",
-      "HIPAA",
-      "Data Localization Audit",
-    ],
+    services: ["DPDPA", "GDPR", "HIPAA", "Data Localization Audit"],
     linkLabel: "Explore Identity & Privacy",
     href: "/services/dpdp-compliance",
   },
@@ -72,10 +67,7 @@ const LAYERS: Layer[] = [
     id: "L4",
     group: "Transport Layer",
     name: "Ports, Services & Firewalls",
-    services: [
-      "Breach & Attack Simulation",
-      "Firewall & VPN Reviews",
-    ],
+    services: ["Breach & Attack Simulation", "Firewall & VPN Reviews"],
     linkLabel: "Explore Offensive Security",
     href: "/services/continuous-breach-attack-simulation",
   },
@@ -106,10 +98,7 @@ const LAYERS: Layer[] = [
     id: "L1",
     group: "Physical Layer",
     name: "Physical & Perimeter",
-    services: [
-      "IoT Security Testing",
-      "Red Team Assessments",
-    ],
+    services: ["IoT Security Testing", "Red Team Assessments"],
     linkLabel: "Explore IoT Security",
     href: "/services/iot-security-testing",
   },
@@ -194,8 +183,8 @@ export default function HeroSection() {
             className="animate-hero-reveal flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#22D3EE] sm:text-xs"
             style={{ animationDelay: "100ms" }}
           >
-            <span aria-hidden="true" className="h-px w-6 bg-[#22D3EE]/70" />
-            7 Security Domains + The Human Layer
+            <span aria-hidden="true" className="h-px w-6 bg-[#22D3EE]/70" />7
+            Security Domains + The Human Layer
           </p>
 
           <h1
@@ -307,7 +296,9 @@ export default function HeroSection() {
                       className="block h-full w-full cursor-pointer border-0 bg-transparent p-0 outline-none transition-[transform,filter] duration-[400ms] ease-out focus-visible:brightness-125"
                       style={{
                         clipPath: SLAB_CLIP,
-                        transform: on ? "translate(8%, -4%)" : "translate(0, 0)",
+                        transform: on
+                          ? "translate(8%, -4%)"
+                          : "translate(0, 0)",
                         filter: on
                           ? "drop-shadow(0 0 22px rgba(34,211,238,0.45))"
                           : "none",
@@ -411,7 +402,10 @@ export default function HeroSection() {
                         key={service}
                         initial={reduceMotion ? false : { opacity: 0, x: -6 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.25, delay: 0.05 + idx * 0.05 }}
+                        transition={{
+                          duration: 0.25,
+                          delay: 0.05 + idx * 0.05,
+                        }}
                         className="flex items-start gap-2 text-[13px] leading-[1.4] text-[#C3CBD8]"
                       >
                         <Icon
@@ -423,17 +417,19 @@ export default function HeroSection() {
                       </motion.li>
                     ))}
                   </ul>
-                  <Link
-                    href={cur.href}
-                    className="group mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#22D3EE] transition-colors hover:text-[#67E8F9]"
-                  >
-                    {cur.linkLabel}
-                    <Icon
-                      icon="mdi:arrow-right"
-                      width={15}
-                      className="transition-transform duration-300 group-hover:translate-x-1"
-                    />
-                  </Link>
+                  {cur.linkLabel && cur.href && (
+                    <Link
+                      href={cur.href}
+                      className="group mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#22D3EE] transition-colors hover:text-[#67E8F9]"
+                    >
+                      {cur.linkLabel}
+                      <Icon
+                        icon="mdi:arrow-right"
+                        width={15}
+                        className="transition-transform duration-300 group-hover:translate-x-1"
+                      />
+                    </Link>
+                  )}
                 </motion.div>
               </AnimatePresence>
             </div>

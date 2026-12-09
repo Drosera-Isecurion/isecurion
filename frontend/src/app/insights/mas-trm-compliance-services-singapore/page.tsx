@@ -6,6 +6,7 @@ import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
+import { useFormRedirect } from "../../../lib/formRedirect";
 import { masTrmComplianceServicesSingapore } from "../../../services/api/contact";
 import Link from "next/link";
 import WordReveal, {
@@ -582,6 +583,7 @@ function CheckIcon() {
 
 function Page() {
   const [turnstileToken, setTurnstileToken] = useState("");
+  const { success, failure } = useFormRedirect();
   const [loading, setLoading] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
 
@@ -606,19 +608,15 @@ function Page() {
         turnstileToken,
       });
       if (response.status === 200) {
-        toast.success(response.message);
+        success();
         reset();
         setTurnstileToken("");
         turnstileRef.current?.reset();
       } else {
-        toast.error(response.message);
+        failure();
       }
-    } catch (error) {
-      const err = error as { response?: { data?: { message?: string } } };
-      toast.error(
-        err.response?.data?.message ||
-          "Something went wrong. Please try again.",
-      );
+    } catch {
+      failure();
     } finally {
       setLoading(false);
     }
