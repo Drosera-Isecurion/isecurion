@@ -2,6 +2,8 @@ import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import herobackground from "../../../assets/insights/aerospacebackground/aerospacebackground.png";
 import { Icon } from "@iconify/react";
 import { AnimatedCard, Animation } from "../../../components/ui/Animation";
+import FAQSection from "../../../components/sections/FAQSection";
+import InsightCTA from "../../../components/ui/InsightCTA";
 
 export const aerospaceRisks = [
   {
@@ -233,7 +235,7 @@ export const riskAreas = [
   {
     title: "Network & Infrastructure Security",
     icon: "bi:hdd-network",
-    color: "text-[#3B82F6]",
+    color: "text-[#0D6EFD]",
     items: [
       "External attack surface exposure assessment",
       "Internal privilege escalation risks",
@@ -245,7 +247,7 @@ export const riskAreas = [
   {
     title: "Application & Platform Security",
     icon: "bi:window-desktop",
-    color: "text-[#22C55E]",
+    color: "text-[#198754]",
     items: [
       "Engineering portal security testing",
       "Operational dashboard vulnerabilities",
@@ -257,7 +259,7 @@ export const riskAreas = [
   {
     title: "Embedded Systems & OT Security",
     icon: "bi:cpu",
-    color: "text-[#FACC15]",
+    color: "text-[#FFC107]",
     items: [
       "Firmware vulnerability assessment",
       "Authentication and authorization testing",
@@ -269,7 +271,7 @@ export const riskAreas = [
   {
     title: "Human-Centric Risks",
     icon: "bi:people-fill",
-    color: "text-[#22D3EE]",
+    color: "text-[#0DCAF0]",
     items: [
       "Phishing susceptibility assessment",
       "Credential hygiene evaluation",
@@ -277,6 +279,277 @@ export const riskAreas = [
       "Social engineering testing",
       "Security awareness insights",
     ],
+  },
+];
+
+export const partnerExpectations = [
+  {
+    title: "Safety Assurance",
+    icon: "bi:shield-fill-check",
+    iconColor: "text-[#0D6EFD]",
+    border: "border-[#0D6EFD]",
+    description:
+      "Testing methodologies that prioritize operational safety & minimize disruption to critical aerospace systems",
+  },
+  {
+    title: "Regulatory Alignment",
+    icon: "bi:clipboard-check",
+    iconColor: "text-[#198754]",
+    border: "border-[#198754]",
+    description:
+      "Testing and reporting aligned with aerospace regulatory frameworks and audit requirements",
+  },
+  {
+    title: "Operational Continuity",
+    icon: "bi:arrow-repeat",
+    iconColor: "text-[#0DCAF0]",
+    border: "border-[#0DCAF0]",
+    description:
+      "Security testing scheduled and conducted with minimal impact on production and operations",
+  },
+  {
+    title: "Clear Risk Communication",
+    icon: "bi:chat-left-text",
+    iconColor: "text-[#FFC107]",
+    border: "border-[#FFC107]",
+    description:
+      "Technical findings translated into business impact and actionable remediation recommendations",
+  },
+  {
+    title: "Executive-Ready Reporting",
+    icon: "bi:file-earmark-bar-graph",
+    iconColor: "text-[#6C757D]",
+    border: "border-[#4B5563]",
+    description:
+      "Comprehensive reports suitable for board presentations, compliance audits, and stakeholder communication",
+  },
+  {
+    title: "Industry Expertise",
+    icon: "bi:lightbulb",
+    iconColor: "text-[#DC3545]",
+    border: "border-[#DC3545]",
+    description:
+      "Deep understanding of aerospace technologies, operational environments, and sector-specific threats",
+  },
+];
+export const businessObjectives = [
+  {
+    title: "Regulatory & Contractual Compliance",
+    icon: "bi:check-circle-fill",
+    color: "text-[#198754]",
+    description:
+      "Meet cybersecurity requirements mandated by regulators, customers, and contractual obligations",
+  },
+  {
+    title: "Intellectual Property Protection",
+    icon: "bi:file-earmark-lock-fill",
+    color: "text-[#0D6EFD]",
+    description:
+      "Safeguard high-value aerospace designs, engineering data, and proprietary technologies",
+  },
+  {
+    title: "Operational Disruption Prevention",
+    icon: "bi:shield-check",
+    color: "text-[#0DCAF0]",
+    description:
+      "Reduce likelihood of cyber incidents impacting manufacturing, testing, and mission-critical operations",
+  },
+  {
+    title: "Stakeholder & Customer Trust",
+    icon: "bi:people-fill",
+    color: "text-[#FFC107]",
+    description:
+      "Demonstrate security maturity to customers, partners, investors, and regulatory authorities",
+  },
+  {
+    title: "Secure Digital Transformation",
+    icon: "bi:cloud-check",
+    color: "text-[#6C757D]",
+    description:
+      "Enable confident adoption of cloud platforms, IoT, and advanced technologies with security assurance",
+  },
+  {
+    title: "Competitive Advantage",
+    icon: "bi:graph-up-arrow",
+    color: "text-[#198754]",
+    description:
+      "Win contracts and partnerships requiring demonstrated cybersecurity capabilities and certifications",
+  },
+];
+export const aerospaceServices = [
+  {
+    title: "Comprehensive Security Assessment",
+    icon: "bi:search",
+    color: "text-[#0D6EFD]",
+    description:
+      "Network infrastructure, applications, cloud platforms, embedded systems, and OT environment testing",
+  },
+  {
+    title: "Embedded Systems & Firmware Testing",
+    icon: "bi:cpu",
+    color: "text-[#198754]",
+    description:
+      "Specialized assessment of avionics, control systems, sensors, and aerospace-specific embedded components",
+  },
+  {
+    title: "OT-Aware Testing Methodology",
+    icon: "bi:gear",
+    color: "text-[#0DCAF0]",
+    description:
+      "Manufacturing systems, production controls, and operational technology tested with safety-first protocols",
+  },
+  {
+    title: "Compliance-Aligned Reporting",
+    icon: "bi:clipboard-data",
+    color: "text-[#FFC107]",
+    description:
+      "Reports mapped to aerospace regulatory frameworks with audit-ready documentation and evidence",
+  },
+  {
+    title: "Supply Chain Security Assessment",
+    icon: "bi:diagram-3",
+    color: "text-[#6C757D]",
+    description:
+      "Third-party risk evaluation and vendor security testing across aerospace supply chain partners",
+  },
+  {
+    title: "Incident Response Planning",
+    icon: "bi:exclamation-triangle",
+    color: "text-[#DC3545]",
+    description:
+      "Breach simulation exercises, incident response playbooks, & preparedness assessments",
+  },
+  {
+    title: "Security Awareness Training",
+    icon: "bi:people",
+    color: "text-[#0D6EFD]",
+    description:
+      "Aerospace-specific cybersecurity training for engineering, operations, & manufacturing personnel",
+  },
+  {
+    title: "Continuous Security Monitoring",
+    icon: "bi:arrow-repeat",
+    color: "text-[#198754]",
+    description:
+      "Ongoing vulnerability management, periodic re-testing, and security posture monitoring programs",
+  },
+  {
+    title: "Remediation Support & Validation",
+    icon: "bi:patch-check",
+    color: "text-[#0DCAF0]",
+    description:
+      "Remediation guidance, implementation support, and re-testing to verify effective fix deployment",
+  },
+];
+export const futureTrends = [
+  {
+    title: "Stronger Regulatory Emphasis on Cyber Resilience",
+    description:
+      "Expect increased regulatory requirements for cybersecurity controls, continuous monitoring, incident reporting, and demonstrated resilience in aerospace operations.",
+  },
+  {
+    title: "Increased Supply-Chain Security Scrutiny",
+    description:
+      "Enhanced focus on third-party risk management, vendor security assessments, and supply-chain cybersecurity requirements across aerospace ecosystems.",
+  },
+  {
+    title: "Cybersecurity in Safety Engineering Lifecycles",
+    description:
+      "Integration of cybersecurity requirements into safety engineering processes, design reviews, and certification frameworks for aerospace systems.",
+  },
+  {
+    title: "Shift Toward Continuous Testing & Monitoring",
+    description:
+      "Movement from periodic assessments to continuous security validation, real-time threat detection, and ongoing vulnerability management programs.",
+  },
+  {
+    title: "Greater Board-Level Visibility of Cyber Risk",
+    description:
+      "Cybersecurity becoming a standing agenda item for aerospace boards and executive leadership, with enhanced reporting requirements and governance oversight.",
+  },
+];
+
+const faqs = [
+  {
+    question: "What is VAPT in the context of aerospace cybersecurity?",
+    answer:
+      "VAPT (Vulnerability Assessment & Penetration Testing) for aerospace involves systematic identification and exploitation of security weaknesses in aerospace systems, networks, applications, embedded systems, and operational technology. It simulates real-world attacks to validate security controls and assess actual risk to safety-critical aerospace operations.",
+  },
+  {
+    question:
+      "Why is cybersecurity particularly critical for the aerospace industry?",
+    answer:
+      "Aerospace cybersecurity is critical because vulnerabilities can directly impact physical safety, compromise high-value intellectual property, disrupt manufacturing operations, and violate regulatory compliance. Unlike many industries, aerospace cyber incidents can lead to loss of life, mission failure, and threats to national security.",
+  },
+  {
+    question: "What aerospace systems should undergo VAPT?",
+    answer:
+      "VAPT should cover network infrastructure, engineering platforms, manufacturing control systems, cloud-based design tools, embedded avionics systems, operational technology (OT) environments, remote access systems, supply chain integrations, and any system processing sensitive aerospace data or controlling safety-critical operations.",
+  },
+  {
+    question:
+      "How is aerospace VAPT different from standard penetration testing?",
+    answer:
+      "Aerospace VAPT requires specialized knowledge of avionics, embedded systems, OT environments, safety-critical controls, and aerospace-specific protocols. Testing must be conducted with heightened safety awareness, restricted testing windows, and methodologies that prioritize operational continuity alongside security assessment. Compliance-aligned reporting is also essential.",
+  },
+  {
+    question:
+      "What are the main cybersecurity threats facing aerospace organizations?",
+    answer:
+      "Key threats include targeted cyber espionage aimed at intellectual property theft, advanced persistent threats (APTs), ransomware attacks on manufacturing systems, supply chain compromises, insider threats, cloud misconfigurations, weak access controls, firmware vulnerabilities in embedded systems, and social engineering targeting aerospace personnel.",
+  },
+  {
+    question: "How often should aerospace organizations conduct VAPT?",
+    answer:
+      "Best practice recommends annual comprehensive VAPT assessments at minimum, with additional testing after significant system changes, new technology deployments, mergers/acquisitions, or regulatory requirement updates. High-risk or internet-facing systems may require quarterly or continuous testing programs.",
+  },
+  {
+    question:
+      "What is IT-OT convergence and why does it matter for aerospace security?",
+    answer:
+      "IT-OT convergence refers to the integration of information technology systems with operational technology (manufacturing, control systems, test equipment). This creates pathways for cyber attacks to move from IT networks to safety-critical operational systems, increasing risk. Aerospace VAPT must address both IT and OT environments with appropriate safety protocols.",
+  },
+  {
+    question: "Can VAPT disrupt aerospace operations or compromise safety?",
+    answer:
+      "Professional aerospace VAPT conducted by experienced specialists should not disrupt operations or compromise safety. Testing is carefully planned during appropriate windows, uses safety-aware methodologies, maintains clear segmentation between critical and non-critical systems, and includes comprehensive pre-testing coordination and risk assessment.",
+  },
+  {
+    question: "What compliance frameworks apply to aerospace cybersecurity?",
+    answer:
+      "Aerospace organizations typically align with frameworks including ISO 27001 for information security management, NIST Cybersecurity Framework, industry-specific aerospace standards, supply chain security requirements from customers and partners, and national security regulations depending on the nature of aerospace activities and jurisdictions served.",
+  },
+  {
+    question: "How does VAPT help with aerospace compliance audits?",
+    answer:
+      "VAPT provides technical validation that documented security controls are effective in practice. It generates structured risk reports, control validation evidence, remediation tracking, and executive summaries that significantly simplify compliance audit preparation and demonstrate ongoing security maturity to auditors and regulators.",
+  },
+  {
+    question:
+      "What should aerospace organizations look for in a VAPT provider?",
+    answer:
+      "Key criteria include aerospace industry experience, understanding of safety-critical systems, OT and embedded systems testing capabilities, compliance framework knowledge, certified security professionals, proven methodology, comprehensive reporting aligned with regulatory requirements, and ability to provide ongoing support beyond initial assessment.",
+  },
+  {
+    question: "How long does an aerospace VAPT engagement typically take?",
+    answer:
+      "Timeline varies based on scope, system complexity, and testing depth. A comprehensive aerospace VAPT assessment typically ranges from 2-6 weeks including planning, testing execution, analysis, reporting, and remediation support. Ongoing programs may include quarterly or continuous testing cycles.",
+  },
+  {
+    question: "What is the role of supply chain security in aerospace VAPT?",
+    answer:
+      "Supply chain security is critical because aerospace organizations rely on multiple tiers of vendors and technology partners. VAPT should assess third-party integrations, vendor access pathways, data sharing mechanisms, and supplier security posture to identify risks across the extended aerospace ecosystem.",
+  },
+  {
+    question: "How does ISECURION approach aerospace VAPT differently?",
+    answer:
+      "ISECURION combines deep technical expertise with aerospace industry understanding. Our methodology prioritizes safety, uses OT-aware testing protocols, aligns with aerospace compliance frameworks, provides executive-ready reporting, and delivers actionable remediation guidance. We understand that aerospace cybersecurity is fundamentally about protecting safety and mission integrity.",
+  },
+  {
+    question:
+      "What happens after vulnerabilities are identified in aerospace systems?",
+    answer:
+      "After identification, ISECURION provides detailed remediation recommendations prioritized by risk and impact. We support organizations through fix implementation, offer technical guidance, conduct re-testing to validate remediation effectiveness, and provide ongoing monitoring to ensure sustained security posture improvement.",
   },
 ];
 
@@ -349,7 +622,6 @@ function AerospaceVaptComplianceIndia() {
           </Animation>
         </div>
       </section>
-
       {/* Why Aerospace Is a High-Risk Cybersecurity Industry  */}
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
@@ -434,45 +706,53 @@ function AerospaceVaptComplianceIndia() {
       {/* IT-OT Convergence Risks in Aerospace  */}
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-4">
-          <h2 className="text-[#FEFEFE]">
-            IT-OT Convergence Risks in Aerospace
-          </h2>
-          <p className="sectionDescription text-[#D1D1D1]">
-            Manufacturing systems, testing platforms, and operational
-            environments that were once air-gapped are now interconnected for
-            efficiency and visibility. This IT-OT convergence introduces
-            critical exposure:
-          </p>
-          <div className="space-y-1">
+          <Animation>
+            <h2 className="text-[#FEFEFE]">
+              IT-OT Convergence Risks in Aerospace
+            </h2>
+          </Animation>
+          <Animation>
             <p className="sectionDescription text-[#D1D1D1]">
-              <span className="font-semibold">
-                Unauthorized access to operational systems:
-              </span>{" "}
-              Network pathways between IT and production environments
+              Manufacturing systems, testing platforms, and operational
+              environments that were once air-gapped are now interconnected for
+              efficiency and visibility. This IT-OT convergence introduces
+              critical exposure:
             </p>
+          </Animation>
+          <Animation>
+            <div className="space-y-1">
+              <p className="sectionDescription text-[#D1D1D1]">
+                <span className="font-semibold">
+                  Unauthorized access to operational systems:
+                </span>{" "}
+                Network pathways between IT and production environments
+              </p>
+              <p className="sectionDescription text-[#D1D1D1]">
+                <span className="font-semibold">
+                  Disruption of production processes
+                </span>{" "}
+                Cyber attacks impacting aerospace manufacturing and assembly
+                operations
+              </p>
+              <p className="sectionDescription text-[#D1D1D1]">
+                <span className="font-semibold">
+                  Manipulation of sensor data and telemetry:
+                </span>{" "}
+                Tampering with critical measurement and control systems
+              </p>
+              <p className="sectionDescription text-[#D1D1D1]">
+                <span className="font-semibold">Safety system compromise:</span>{" "}
+                Risks to safety-critical control and monitoring systems
+              </p>
+            </div>
+          </Animation>
+          <Animation>
             <p className="sectionDescription text-[#D1D1D1]">
-              <span className="font-semibold">
-                Disruption of production processes
-              </span>{" "}
-              Cyber attacks impacting aerospace manufacturing and assembly
-              operations
+              Effective VAPT programs must include OT-aware testing
+              methodologies that prioritize safety, availability, and
+              operational continuity alongside security.
             </p>
-            <p className="sectionDescription text-[#D1D1D1]">
-              <span className="font-semibold">
-                Manipulation of sensor data and telemetry:
-              </span>{" "}
-              Tampering with critical measurement and control systems
-            </p>
-            <p className="sectionDescription text-[#D1D1D1]">
-              <span className="font-semibold">Safety system compromise:</span>{" "}
-              Risks to safety-critical control and monitoring systems
-            </p>
-          </div>
-          <p className="sectionDescription text-[#D1D1D1]">
-            Effective VAPT programs must include OT-aware testing methodologies
-            that prioritize safety, availability, and operational continuity
-            alongside security.
-          </p>
+          </Animation>
         </div>
       </section>
       {/* Regulatory and Compliance Expectations in Aerospace  */}
@@ -699,17 +979,19 @@ function AerospaceVaptComplianceIndia() {
       {/* Aerospace Cybersecurity Challenges in India */}
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
-          <div className="space-y-4">
-            <h2 className="text-[#FEFEFE]">
-              Aerospace Cybersecurity Challenges in India
-            </h2>
-            <p className="sectionDescription text-[#D1D1D1]">
-              India's aerospace ecosystem is expanding rapidly across
-              engineering, manufacturing, unmanned aerial systems, satellite
-              technology, and space exploration. However, many organizations
-              face significant challenges:
-            </p>
-          </div>
+          <Animation>
+            <div className="space-y-4">
+              <h2 className="text-[#FEFEFE]">
+                Aerospace Cybersecurity Challenges in India
+              </h2>
+              <p className="sectionDescription text-[#D1D1D1]">
+                India's aerospace ecosystem is expanding rapidly across
+                engineering, manufacturing, unmanned aerial systems, satellite
+                technology, and space exploration. However, many organizations
+                face significant challenges:
+              </p>
+            </div>
+          </Animation>
           <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 mt-10">
             {aerospaceChallenges.map((item, index) => (
               <AnimatedCard
@@ -739,40 +1021,50 @@ function AerospaceVaptComplianceIndia() {
           </p>
         </div>
       </section>
-
       {/* Bangalore as a Strategic Aerospace Hub */}
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <div className="space-y-5">
-            <h2 className="text-[#FEFEFE]">{aerospaceHub.heading}</h2>
+            <Animation>
+              <h2 className="text-[#FEFEFE]">{aerospaceHub.heading}</h2>
+            </Animation>
 
-            <p className="sectionDescription text-[#D1D1D1]">
-              {aerospaceHub.intro}
-            </p>
+            <Animation>
+              <p className="sectionDescription text-[#D1D1D1]">
+                {aerospaceHub.intro}
+              </p>
+            </Animation>
 
-            <ul className="flex flex-col gap-2">
-              {aerospaceHub.items.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-center gap-3 text-sm font-normal text-[#D1D1D1] sm:text-base"
-                >
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D1D1D1]" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <Animation>
+              <ul className="flex flex-col gap-2">
+                {aerospaceHub.items.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-3 text-sm font-normal text-[#D1D1D1] sm:text-base"
+                  >
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D1D1D1]" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Animation>
 
-            <p className="sectionDescription text-[#D1D1D1]">
-              {aerospaceHub.closing}
-            </p>
+            <Animation>
+              <p className="sectionDescription text-[#D1D1D1]">
+                {aerospaceHub.closing}
+              </p>
+            </Animation>
           </div>
         </div>
       </section>
+      {/* Key Aerospace Cyber Risk Areas Addressed by VAPT  */}
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
-          <h2 className="max-w-2xl text-[#FEFEFE]">
-            Key Aerospace Cyber Risk Areas Addressed by VAPT
-          </h2>
+          <Animation>
+            <h2 className="max-w-2xl text-[#FEFEFE]">
+              Key Aerospace Cyber Risk Areas Addressed by VAPT
+            </h2>
+          </Animation>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {riskAreas.map((area, index) => (
@@ -811,6 +1103,200 @@ function AerospaceVaptComplianceIndia() {
           </p>
         </div>
       </section>
+      {/* What Aerospace Decision-Makers Expect from Cybersecurity Partners  */}
+      <section className="w-full py-14">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10">
+          <Animation>
+            <div className="space-y-4">
+              <h2 className="max-w-2xl text-[#FEFEFE]">
+                What Aerospace Decision-Makers Expect from Cybersecurity
+                Partners
+              </h2>
+              <p className="sectionDescription text-[#D1D1D1]">
+                Aerospace leadership - including CISOs, Engineering Directors,
+                Manufacturing Heads, and Compliance Officers - prioritize
+                cybersecurity partners who understand the unique challenges of
+                safety-critical operations:
+              </p>
+            </div>
+          </Animation>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {partnerExpectations.map((item, index) => (
+              <AnimatedCard
+                key={item.title}
+                delay={index * 0.15}
+                className={`flex flex-col items-center rounded-lg border bg-[#060D1B] px-6 py-7 text-center ${item.border}`}
+              >
+                <Icon
+                  icon={item.icon}
+                  className={`mb-3 h-7 w-7 ${item.iconColor}`}
+                />
+                <h3 className="mb-2 text-base font-semibold text-white sm:text-lg">
+                  {item.title}
+                </h3>
+                <p className="text-xs font-normal leading-relaxed text-[#D1D1D1] sm:text-sm">
+                  {item.description}
+                </p>
+              </AnimatedCard>
+            ))}
+          </div>
+
+          <Animation>
+            <p className="sectionDescription mt-10 text-[#D1D1D1]">
+              Cybersecurity services must align with these priorities rather
+              than focusing only on technical findings. ISECURION's aerospace
+              VAPT services are specifically designed to meet these
+              expectations.
+            </p>
+          </Animation>
+        </div>
+      </section>
+      {/* How VAPT Supports Aerospace Business Objectives  */}
+      <section className="w-full py-14">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10">
+          <Animation>
+            <div className="space-y-4">
+              <h2 className="max-w-2xl text-[#FEFEFE]">
+                How VAPT Supports Aerospace Business Objectives
+              </h2>
+              <p className="sectionDescription text-[#D1D1D1]">
+                Well-executed VAPT and compliance programs deliver measurable
+                business value beyond security improvements:
+              </p>
+            </div>
+          </Animation>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {businessObjectives.map((item, index) => (
+              <AnimatedCard
+                key={item.title}
+                delay={index * 0.15}
+                className="flex flex-col items-center rounded-lg border border-[#D1D1D124] bg-[#060D1B] px-6 py-7 text-center"
+              >
+                <Icon
+                  icon={item.icon}
+                  className={`mb-3 h-7 w-7 ${item.color}`}
+                />
+                <h3 className="mb-2 text-base font-semibold text-white sm:text-lg">
+                  {item.title}
+                </h3>
+                <p className="text-[13px] font-normal leading-relaxed text-[#D1D1D1] sm:text-sm">
+                  {item.description}
+                </p>
+              </AnimatedCard>
+            ))}
+          </div>
+
+          {/* Strategic value callout */}
+          <Animation>
+            <div className="mt-8 rounded-lg border-l-4 border-[#0FEADB] bg-[#081B2A] px-6 py-5">
+              <p className="text-sm font-normal leading-relaxed text-[#D1D1D1]">
+                <span className="font-semibold text-white">
+                  Strategic Value
+                </span>{" "}
+                Cybersecurity becomes a business enabler rather than a
+                bottleneck when properly integrated into aerospace operations
+                and digital transformation initiatives.
+              </p>
+            </div>
+          </Animation>
+        </div>
+      </section>
+
+      {/* How ISECURION Helps Aerospace Organizations with VAPT &amp;Compliance */}
+      <section className="w-full py-14">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10">
+          <Animation>
+            <div className="space-y-4">
+              <h2 className="max-w-2xl text-[#FEFEFE]">
+                How ISECURION Helps Aerospace Organizations with VAPT &amp;
+                Compliance
+              </h2>
+              <p className="sectionDescription text-[#D1D1D1]">
+                ISECURION provides comprehensive, aerospace-focused VAPT and
+                compliance services designed specifically for safety-critical
+                and regulated environments:
+              </p>
+            </div>
+          </Animation>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {aerospaceServices.map((item, index) => (
+              <AnimatedCard
+                key={item.title}
+                delay={index * 0.15}
+                className="flex flex-col items-center rounded-lg border border-[#D1D1D124] bg-[#060D1B] px-6 py-7 text-center"
+              >
+                <Icon
+                  icon={item.icon}
+                  className={`mb-3 h-7 w-7 ${item.color}`}
+                />
+                <h3 className="mb-2 text-base font-semibold text-[#FFFFFF] sm:text-lg">
+                  {item.title}
+                </h3>
+                <p className="text-[13px] font-normal leading-relaxed text-[#D1D1D1] sm:text-sm">
+                  {item.description}
+                </p>
+              </AnimatedCard>
+            ))}
+          </div>
+
+          <p className="sectionDescription mt-10 text-[#D1D1D1]">
+            ISECURION's aerospace VAPT methodology combines technical depth with
+            operational awareness, ensuring comprehensive security assessment
+            without compromising safety or operational continuity.
+          </p>
+        </div>
+      </section>
+
+      {/* Future Trends in Aerospace Cybersecurity  */}
+      <section className="w-full py-14">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10">
+          <Animation>
+            <h2 className="text-[#FEFEFE]">
+              Future Trends in Aerospace Cybersecurity
+            </h2>
+          </Animation>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {futureTrends.map((item, index) => (
+              <AnimatedCard
+                key={item.title}
+                delay={index * 0.15}
+                className="rounded-2xl border border-[#D1D1D124] bg-[#060D1B] p-6 sm:p-8 md:[&:last-child:nth-child(odd)]:col-span-2"
+              >
+                <h3 className="mb-3 text-base font-semibold text-white sm:text-lg">
+                  {item.title}
+                </h3>
+                <p className="text-sm sm:text-base font-normal leading-relaxed text-[#9AA6CB]">
+                  {item.description}
+                </p>
+              </AnimatedCard>
+            ))}
+          </div>
+        </div>
+      </section>
+      <FAQSection
+        variant="insight"
+        title="Frequently Asked Questions:  Aerospace VAPT & Compliance"
+        faqs={faqs}
+      />
+      <InsightCTA
+        heading="Ready to Strengthen Your Aerospace Cybersecurity?"
+        paragraph="ISECURION provides aerospace-focused VAPT and compliance services designed for safety-critical and regulated environments."
+        buttons={[
+          {
+            href: "/company/contact",
+            content: (
+              <>
+                Contact Us Today
+                <Icon icon="ep:right" width={20} aria-hidden="true" />
+              </>
+            ),
+          },
+        ]}
+      />
     </div>
   );
 }
