@@ -1,0 +1,64 @@
+[
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://isecurion.com/#organization-noida",
+        "name": "ISECURION Technology & Consulting Pvt. Ltd. - Noida",
+        "url": "https://isecurion.com",
+        "logo": "https://isecurion.com/images/isecurion1.png",
+        "description": "CERT-In empanelled cybersecurity company with office in Sector 142, Noida. VAPT, penetration testing, SOC 2, ISO 27001, DPDP Act compliance, RBI/SEBI audit, red team assessment, cloud security, DevSecOps, managed SOC, incident response and vCISO services for Noida, Greater Noida, Delhi NCR and Uttar Pradesh businesses.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "5006, 5th Floor, Nukleus Tower, Plot No. 29, Sector 142",
+          "addressLocality": "Noida",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "201305",
+          "addressCountry": "IN"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 28.5355, "longitude": 77.3910 },
+        "telephone": "+91-88612-01570",
+        "email": "info@isecurion.com",
+        "areaServed": ["Noida", "Greater Noida", "Delhi NCR", "Gurgaon", "Gurugram", "Sector 62", "Sector 142", "Noida Expressway", "Uttar Pradesh"],
+        "serviceType": ["VAPT", "Penetration Testing", "Web Application Penetration Testing", "Mobile App Penetration Testing", "Network Penetration Testing", "API Security Testing", "Cloud Security Assessment", "Red Team Assessment", "Vulnerability Assessment", "IoT Security Testing", "DevSecOps Services", "Managed SOC Services", "Incident Response Services", "vCISO Services", "SOC 2 Compliance", "ISO 27001 Audit", "DPDP Act Compliance", "RBI IT Framework Audit", "SEBI CSCRF Audit", "UIDAI Aadhaar Security Audit"],
+        "sameAs": ["https://www.linkedin.com/company/isecurion", "https://twitter.com/ISECURION"]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://isecurion.com/cybersecurity-vapt-services-noida.html#article",
+        "headline": "Best VAPT & Penetration Testing Company in Noida - ISECURION",
+        "description": "Comprehensive guide to ISECURION's cybersecurity, VAPT and penetration testing services for Noida, Greater Noida, Delhi NCR and Uttar Pradesh businesses - covering all services, compliance frameworks, locations and industry verticals.",
+        "author": { "@type": "Organization", "name": "ISECURION Technology & Consulting Pvt. Ltd.", "url": "https://isecurion.com" },
+        "publisher": { "@type": "Organization", "name": "ISECURION", "logo": { "@type": "ImageObject", "url": "https://isecurion.com/images/isecurion1.png" } },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://isecurion.com/cybersecurity-vapt-services-noida.html" },
+        "datePublished": "2026-06-26",
+        "dateModified": "2026-06-26",
+        "articleSection": "Cybersecurity Insights",
+        "inLanguage": "en-IN",
+        "keywords": "vapt companies in noida, best vapt providers in noida, vapt companies noida, best vapt company in noida, top vapt companies in noida, soc 2 compliance noida, soc compliance noida, soc compliance in noida, iso 27001 audit noida, dpdp act compliance noida, rbi it framework audit noida, sebi cscrf audit noida, cert-in empanelled vapt company noida, vapt for it companies noida, cybersecurity for saas noida, vapt for bfsi noida, vapt greater noida, vapt delhi ncr"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com"},
+          {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://isecurion.com/insights.html"},
+          {"@type": "ListItem", "position": 3, "name": "Cybersecurity & VAPT Services in Noida", "item": "https://isecurion.com/cybersecurity-vapt-services-noida.html"}
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Which is the best VAPT company in Noida?","acceptedAnswer":{"@type":"Answer","text":"ISECURION is a CERT-In empanelled VAPT company with a dedicated office at Nukleus Tower, Sector 142, Noida. With 500+ VAPT engagements, ISO 27001:2022 certification, and clients across IT/ITeS, BFSI, pharma, manufacturing and government, ISECURION is among the top penetration testing companies in Noida - serving Sector 62, Sector 142, Sector 18, Noida Expressway, Greater Noida, and all Delhi NCR locations."}},
+      {"@type":"Question","name":"Does ISECURION offer SOC 2 compliance in Noida?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION provides end-to-end SOC 2 Type I and Type II compliance programmes for Noida's IT/ITeS and SaaS companies from their Sector 142 office. This includes SOC 2 gap analysis, policy and controls implementation, evidence collection, and audit readiness - on timelines aligned to enterprise sales cycles and investor due diligence schedules. Contact info@isecurion.com or +91-88612-01570 for a free SOC 2 readiness assessment."}},
+      {"@type":"Question","name":"What cybersecurity services does ISECURION offer in Noida and Delhi NCR?","acceptedAnswer":{"@type":"Answer","text":"ISECURION offers VAPT, web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, vulnerability assessment, IoT security testing, DevSecOps services, managed SOC services, incident response services, vCISO services, SOC 2 compliance, ISO 27001 audit, DPDP Act compliance, RBI IT Framework audit, SEBI CSCRF audit, and UIDAI Aadhaar security audit - from their Sector 142, Noida office."}},
+      {"@type":"Question","name":"Is ISECURION CERT-In empanelled for audits in Noida and Uttar Pradesh?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION is a CERT-In empanelled information security auditing organisation and ISO 27001:2022 certified, qualifying them to conduct authorized security audits for enterprises, government organisations, and regulated entities across Noida, Greater Noida, Delhi NCR, and all Uttar Pradesh locations."}},
+      {"@type":"Question","name":"Does ISECURION offer on-site VAPT services in Noida?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION has a dedicated office at 5006, 5th Floor, Nukleus Tower, Plot No. 29, Sector 142, Noida and offers on-site engagements across all Noida sectors, Greater Noida, Gurgaon, and Delhi NCR locations - with no additional travel charges for Noida-based clients."}},
+      {"@type":"Question","name":"What is the DPDP Act and why should Noida companies get a VAPT?","acceptedAnswer":{"@type":"Answer","text":"The Digital Personal Data Protection (DPDP) Act 2023 is now actively enforced in 2026. Organizations processing personal data of Indian citizens must implement technical safeguards including VAPT. Penalties reach up to ₹250 crore. Noida's IT/ITeS, BFSI, e-commerce, edtech, and BPO/KPO companies are directly impacted. ISECURION provides DPDP Act compliance assessments from their Sector 142, Noida office."}},
+      {"@type":"Question","name":"Does ISECURION offer ISO 27001 certification support in Noida?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION provides end-to-end ISO 27001 certification support for Noida businesses from their Sector 142 office - including gap analysis, ISMS implementation, internal audit, and certification body audit preparation. ISO 27001 is required by global enterprise clients of Noida's IT/ITeS companies. Contact info@isecurion.com or +91-88612-01570 for a free readiness assessment."}}
+    ]
+  } 
+]
