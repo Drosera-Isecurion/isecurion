@@ -1,0 +1,64 @@
+[
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://isecurion.com/#organization-mumbai",
+        "name": "ISECURION Technology & Consulting Pvt. Ltd.",
+        "url": "https://isecurion.com",
+        "logo": "https://isecurion.com/images/isecurion1.png",
+        "description": "CERT-In empanelled cybersecurity company serving Mumbai, Pune and Maharashtra. VAPT, penetration testing, SOC 2, ISO 27001, DPDP Act compliance, RBI/SEBI audit, red team assessment, cloud security, DevSecOps, managed SOC, incident response and vCISO services for Maharashtra businesses.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2nd Floor, #670, 6th Main Road, RBI Layout, Opposite Elita Promenade, JP Nagar 7th Phase",
+          "addressLocality": "Bengaluru",
+          "addressRegion": "Karnataka",
+          "postalCode": "560078",
+          "addressCountry": "IN"
+        },
+        "telephone": "+91-88612-01570",
+        "email": "info@isecurion.com",
+        "areaServed": ["Mumbai", "Pune", "Maharashtra", "BKC", "Nariman Point", "Andheri", "Powai", "Thane", "Navi Mumbai", "Lower Parel", "Hinjewadi", "Kharadi", "Wakad", "Magarpatta"],
+        "serviceType": ["VAPT", "Penetration Testing", "Web Application Penetration Testing", "Mobile App Penetration Testing", "Network Penetration Testing", "API Security Testing", "Cloud Security Assessment", "Red Team Assessment", "Vulnerability Assessment", "IoT Security Testing", "DevSecOps Services", "Managed SOC Services", "Incident Response Services", "vCISO Services", "SOC 2 Compliance", "ISO 27001 Audit", "DPDP Act Compliance", "RBI IT Framework Audit", "SEBI CSCRF Audit", "UIDAI Aadhaar Security Audit"],
+        "sameAs": ["https://www.linkedin.com/company/isecurion", "https://twitter.com/ISECURION"]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://isecurion.com/cybersecurity-vapt-services-mumbai.html#article",
+        "headline": "Best VAPT & Penetration Testing Company in Mumbai & Pune - ISECURION",
+        "description": "Comprehensive guide to ISECURION's cybersecurity, VAPT and penetration testing services for Mumbai, Pune and Maharashtra businesses - covering all major services, compliance frameworks, locations served, and industry verticals.",
+        "author": { "@type": "Organization", "name": "ISECURION Technology & Consulting Pvt. Ltd.", "url": "https://isecurion.com" },
+        "publisher": { "@type": "Organization", "name": "ISECURION", "logo": { "@type": "ImageObject", "url": "https://isecurion.com/images/isecurion1.png" } },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://isecurion.com/cybersecurity-vapt-services-mumbai.html" },
+        "datePublished": "2026-06-25",
+        "dateModified": "2026-06-25",
+        "articleSection": "Cybersecurity Insights",
+        "inLanguage": "en-IN",
+        "keywords": "vapt companies in mumbai, best vapt providers in mumbai, vapt companies in pune, best vapt providers in pune, penetration testing companies mumbai, cybersecurity companies mumbai, cert-in empanelled vapt company mumbai, vapt for bfsi mumbai, rbi it framework audit mumbai, sebi cscrf audit mumbai, soc 2 compliance mumbai, iso 27001 audit mumbai, dpdp act compliance mumbai, vapt for fintech companies mumbai, cybersecurity for pharma pune, vapt for manufacturing pune"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com"},
+          {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://isecurion.com/insights.html"},
+          {"@type": "ListItem", "position": 3, "name": "Cybersecurity & VAPT Services in Mumbai & Pune", "item": "https://isecurion.com/cybersecurity-vapt-services-mumbai.html"}
+        ]
+      }
+    ]
+  },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Which is the best VAPT company in Mumbai?","acceptedAnswer":{"@type":"Answer","text":"ISECURION is a CERT-In empanelled VAPT company serving Mumbai and Maharashtra with a local representative and a full delivery team. With 500+ VAPT engagements, ISO 27001:2022 certification, and clients across BFSI, fintech, IT/ITeS, pharma, manufacturing and government, ISECURION is among the top penetration testing companies serving Mumbai - covering BKC, Nariman Point, Andheri, Powai, Lower Parel, Thane, Navi Mumbai and all Mumbai locations."}},
+      {"@type":"Question","name":"Which is the best VAPT company in Pune?","acceptedAnswer":{"@type":"Answer","text":"ISECURION is a CERT-In empanelled VAPT company serving Pune and Maharashtra. With specialist expertise in SOC 2, ISO 27001, DPDP Act, and RBI compliance, ISECURION is among the best VAPT providers in Pune for IT/ITeS, SaaS, pharma, manufacturing and BFSI companies - covering Hinjewadi, Kharadi, Wakad, Viman Nagar, Magarpatta, Baner and all Pune IT corridors."}},
+      {"@type":"Question","name":"What cybersecurity services does ISECURION offer in Mumbai and Pune?","acceptedAnswer":{"@type":"Answer","text":"ISECURION offers VAPT, web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, vulnerability assessment, IoT security testing, DevSecOps services, managed SOC services, incident response services, vCISO services, SOC 2 compliance, ISO 27001 audit, DPDP Act compliance, RBI IT Framework audit, SEBI CSCRF audit, and UIDAI Aadhaar security audit for Mumbai, Pune and Maharashtra businesses."}},
+      {"@type":"Question","name":"Is ISECURION CERT-In empanelled for audits in Mumbai and Maharashtra?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION is a CERT-In empanelled information security auditing organisation and ISO 27001:2022 certified, qualifying them to conduct authorized security audits for enterprises, government organisations, and regulated entities across Mumbai, Pune, Maharashtra and India."}},
+      {"@type":"Question","name":"Does ISECURION serve clients on-site in Mumbai and Pune?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION has a local representative serving Mumbai and Pune and deploys security engineers on-site for network penetration testing, red team assessments, and other engagements requiring physical presence. Contact info@isecurion.com or +91-88612-01570 to discuss on-site requirements across BKC, Nariman Point, Andheri, Powai, Thane, Navi Mumbai, Hinjewadi, Kharadi, Wakad and all Maharashtra locations."}},
+      {"@type":"Question","name":"What is the DPDP Act and why should Mumbai and Pune companies get a VAPT?","acceptedAnswer":{"@type":"Answer","text":"The Digital Personal Data Protection (DPDP) Act 2023 is now actively enforced in 2026. Organizations processing personal data of Indian citizens must implement technical safeguards including VAPT. Penalties reach up to ₹250 crore. Mumbai and Pune companies in BFSI, fintech, IT/ITeS, pharma, and e-commerce are directly impacted. ISECURION provides DPDP Act compliance assessments tailored for Maharashtra businesses."}},
+      {"@type":"Question","name":"Which is the best VAPT company for BFSI and banking firms in Mumbai?","acceptedAnswer":{"@type":"Answer","text":"ISECURION is a specialist VAPT company for BFSI firms in Mumbai, with expertise in RBI IT Framework, SEBI CSCRF, and DPDP Act compliance. Mumbai's BKC, Nariman Point, and Fort banking district require CERT-In empanelled vendors for regulatory audits - ISECURION is empanelled and experienced with banking, insurance, NBFC, and capital markets security testing in Mumbai."}},
+      {"@type":"Question","name":"Does ISECURION offer VAPT for pharma and manufacturing companies in Pune?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION provides specialist VAPT, IoT security testing, OT/IT security assessments, and ISO 27001 audit for Pune's pharmaceutical and manufacturing companies. Pune's Hinjewadi, Ranjangaon, and Chakan industrial corridors are covered by ISECURION's on-site delivery team with expertise in industrial cybersecurity and GxP-aligned security assessments for pharma."}}
+    ]
+  }
+]

@@ -1,0 +1,65 @@
+[
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://isecurion.com/#organization-kolkata",
+        "name": "ISECURION Technology & Consulting Pvt. Ltd. - Kolkata",
+        "url": "https://isecurion.com",
+        "logo": "https://isecurion.com/images/isecurion1.png",
+        "description": "CERT-In empanelled cybersecurity company with office in Sector V, Salt Lake City, Kolkata. Top VAPT, penetration testing, SOC 2, ISO 27001, DPDP Act compliance, RBI/SEBI audit, red team assessment, cloud security, DevSecOps, managed SOC, incident response and vCISO services for Kolkata businesses.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Arch Square, 8th Floor, Unit No 809, Tower 1, Salt Lake City, Sector-V",
+          "addressLocality": "Kolkata",
+          "addressRegion": "West Bengal",
+          "postalCode": "700091",
+          "addressCountry": "IN"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 22.5726, "longitude": 88.3639 },
+        "telephone": "+91-98305-54255",
+        "email": "sales.kol@isecurion.com",
+        "areaServed": ["Kolkata", "Salt Lake City", "Sector V", "Dalhousie", "BBD Bagh", "Rajarhat", "New Town", "Park Street", "Esplanade", "Howrah"],
+        "serviceType": ["VAPT", "Penetration Testing", "Web Application Penetration Testing", "Mobile App Penetration Testing", "Network Penetration Testing", "API Security Testing", "Cloud Security Assessment", "Red Team Assessment", "Vulnerability Assessment", "IoT Security Testing", "DevSecOps Services", "Managed SOC Services", "Incident Response Services", "vCISO Services", "SOC 2 Compliance", "ISO 27001 Audit", "DPDP Act Compliance", "RBI IT Framework Audit", "SEBI CSCRF Audit", "PCI DSS Compliance", "UIDAI Aadhaar Security Audit"],
+        "sameAs": ["https://www.linkedin.com/company/isecurion", "https://twitter.com/ISECURION"]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://isecurion.com/cybersecurity-vapt-services-kolkata.html#article",
+        "headline": "Best VAPT & Penetration Testing Company in Kolkata - ISECURION",
+        "description": "Comprehensive guide to ISECURION's cybersecurity, VAPT and penetration testing services for Kolkata businesses - covering all major services, compliance frameworks, Kolkata locations served, and industry verticals.",
+        "author": { "@type": "Organization", "name": "ISECURION Technology & Consulting Pvt. Ltd.", "url": "https://isecurion.com" },
+        "publisher": { "@type": "Organization", "name": "ISECURION", "logo": { "@type": "ImageObject", "url": "https://isecurion.com/images/isecurion1.png" } },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://isecurion.com/cybersecurity-vapt-services-kolkata.html" },
+        "datePublished": "2026-06-24",
+        "dateModified": "2026-06-24",
+        "articleSection": "Cybersecurity Insights",
+        "inLanguage": "en-IN",
+        "keywords": "vapt companies in kolkata, best vapt providers in kolkata, vapt companies kolkata, best vapt company in kolkata, penetration testing companies in kolkata, cybersecurity companies in kolkata, cert-in empanelled vapt company kolkata, vapt for bfsi kolkata, vapt for fintech companies kolkata, soc 2 compliance kolkata, iso 27001 audit kolkata, dpdp act compliance kolkata"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com"},
+          {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://isecurion.com/insights.html"},
+          {"@type": "ListItem", "position": 3, "name": "Cybersecurity & VAPT Services in Kolkata", "item": "https://isecurion.com/cybersecurity-vapt-services-kolkata.html"}
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Which is the best VAPT company in Kolkata?","acceptedAnswer":{"@type":"Answer","text":"ISECURION is a CERT-In empanelled VAPT company with a dedicated office in Sector V, Salt Lake City, Kolkata. With 500+ VAPT engagements, ISO 27001:2022 certification, and clients across BFSI, IT/ITeS, healthcare, government and manufacturing, ISECURION is among the top penetration testing companies serving Kolkata, covering Salt Lake, Dalhousie, BBD Bagh, Rajarhat, New Town, Park Street and all Kolkata locations."}},
+      {"@type":"Question","name":"What cybersecurity services does ISECURION offer in Kolkata?","acceptedAnswer":{"@type":"Answer","text":"ISECURION offers VAPT, web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, vulnerability assessment, IoT security testing, DevSecOps services, managed SOC services, incident response services, vCISO services, SOC 2 compliance, ISO 27001 audit, DPDP Act compliance, RBI IT Framework audit, SEBI CSCRF audit, PCI DSS compliance, and UIDAI Aadhaar security audit - all delivered from ISECURION's Kolkata office in Sector V, Salt Lake City."}},
+      {"@type":"Question","name":"Is ISECURION CERT-In empanelled for audits in Kolkata and West Bengal?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION is a CERT-In empanelled information security auditing organisation and ISO 27001:2022 certified, qualifying them to conduct authorized security audits for Indian enterprises, government organisations, and regulated entities across Kolkata, West Bengal and India."}},
+      {"@type":"Question","name":"Does ISECURION offer on-site security services in Kolkata?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION has a dedicated office in Sector V, Salt Lake City, Kolkata and offers on-site engagements across Salt Lake, Dalhousie, BBD Bagh, Rajarhat, New Town, Park Street, Howrah and all Kolkata locations - with no additional travel charges for Kolkata-based clients."}},
+      {"@type":"Question","name":"Which is the best VAPT company for BFSI and banking firms in Kolkata?","acceptedAnswer":{"@type":"Answer","text":"ISECURION is a leading VAPT company for BFSI firms, banks, and NBFCs in Kolkata, with specialist expertise in RBI IT Framework, SEBI CSCRF, PCI DSS, and DPDP Act compliance. Kolkata's Dalhousie and BBD Bagh banking corridor is a key focus area, with multiple banking and NBFC clients secured to date."}},
+      {"@type":"Question","name":"What is the DPDP Act and why does it affect Kolkata companies?","acceptedAnswer":{"@type":"Answer","text":"The Digital Personal Data Protection (DPDP) Act 2023 is now actively enforced. Organizations processing personal data of Indian citizens must implement technical safeguards including VAPT. Penalties reach up to ₹250 crore. Kolkata's BFSI, IT/ITeS, healthcare, and e-commerce companies are directly impacted. ISECURION provides DPDP Act compliance assessments specifically tailored for Kolkata businesses from their Sector V office."}},
+      {"@type":"Question","name":"Does ISECURION offer ethical hacking services in Kolkata?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION's penetration testing team provides ethical hacking services in Kolkata - simulating real-world attacker techniques to identify exploitable vulnerabilities before malicious actors do. All engagements are conducted under formal authorization and NDA, with CERT-In empanelled credentials."}},
+      {"@type":"Question","name":"Which VAPT companies are near me in Kolkata?","acceptedAnswer":{"@type":"Answer","text":"ISECURION has an office in Arch Square, Sector V, Salt Lake City, Kolkata and serves all Kolkata locations including Dalhousie, BBD Bagh, Rajarhat, New Town, Park Street, Esplanade, Howrah, and all major business districts. As a CERT-In empanelled firm with a local Kolkata team, ISECURION is available for on-site engagements across the entire city."}}
+    ]
+  }
+]
