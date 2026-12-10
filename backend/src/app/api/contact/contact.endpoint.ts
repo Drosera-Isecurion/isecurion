@@ -38,6 +38,7 @@ import {
   certInEmpanelmentService,
   marketSocServices,
   bangaloreVaptServices,
+  mumbaiVaptServices,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -257,4 +258,10 @@ export const BangaloreVaptServicesEndpoint: Endpoint = {
   path: '/cybersecurity-vapt-services-bangalore',
   method: 'post',
   handler: bangaloreVaptServices,
+}
+
+export const mumbaiVaptServicesEndpoint: Endpoint = {
+  path: '/cybersecurity-vapt-services-mumbai',
+  method: 'post',
+  handler: mumbaiVaptServices,
 }

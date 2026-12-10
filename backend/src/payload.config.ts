@@ -47,6 +47,7 @@ import {
   certInEmpanelmentEndpoint,
   marketSocSebiServicesEndpoint,
   BangaloreVaptServicesEndpoint,
+  mumbaiVaptServicesEndpoint,
 } from './app/api/contact/contact.endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -98,6 +99,7 @@ export default buildConfig({
     certInEmpanelmentEndpoint,
     marketSocSebiServicesEndpoint,
     BangaloreVaptServicesEndpoint,
+    mumbaiVaptServicesEndpoint,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

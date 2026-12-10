@@ -41,6 +41,10 @@ import iotpentest from "../../assets/insights/blog-iot-pentest.jpg";
 import ptaas from "../../assets/insights/blog-ptaas.jpg";
 import blogvulnytics from "../../assets/insights/blog-vulnytics.jpg";
 import vaptbangalore from "../../assets/insights/blog-vapt-bangalore.jpg";
+import vaptmumbaipune from "../../assets/insights/blog-vapt-mumbai-pune.jpg";
+import vaptnoida from "../../assets/insights/blog-vapt-noida.jpg";
+import vaptahmedabad from "../../assets/insights/blog-vapt-ahmedabad.jpg";
+import vaptkolkata from "../../assets/insights/blog-vapt-kolkata.jpg";
 
 const insights = [
   // 1
@@ -393,15 +397,54 @@ const insights = [
     url: "/unified-vulnerability-management",
   },
   // 38
-  // {
-  //   img: vaptbangalore,
-  //   datePublished: "June 15, 2026",
-  //   title:
-  //     "Best VAPT & Penetration Testing Company in Bangalore - CERT-In Empanelled Cybersecurity Services",
-  //   description:
-  //     "A complete guide for Bangalore businesses on VAPT, penetration testing, and cybersecurity compliance in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, managed SOC services, and compliance audits including SOC 2, ISO 27001, DPDP Act, RBI IT Framework, SEBI CSCRF, PCI DSS, and UIDAI Aadhaar - delivered by ISECURION’s CERT-In empanelled team headquartered in JP Nagar, Bengaluru, serving Koramangala, Whitefield, Electronic City, Indiranagar, Hebbal, Outer Ring Road, and Manyata Tech Park.",
-  //   url: "/cybersecurity-vapt-services-bangalore",
-  // },
+  {
+    img: vaptbangalore,
+    datePublished: "June 15, 2026",
+    title:
+      "Best VAPT & Penetration Testing Company in Bangalore - CERT-In Empanelled Cybersecurity Services",
+    description:
+      "A complete guide for Bangalore businesses on VAPT, penetration testing, and cybersecurity compliance in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, managed SOC services, and compliance audits including SOC 2, ISO 27001, DPDP Act, RBI IT Framework, SEBI CSCRF, PCI DSS, and UIDAI Aadhaar - delivered by ISECURION’s CERT-In empanelled team headquartered in JP Nagar, Bengaluru, serving Koramangala, Whitefield, Electronic City, Indiranagar, Hebbal, Outer Ring Road, and Manyata Tech Park.",
+    url: "/cybersecurity-vapt-services-bangalore",
+  },
+  // 39
+  {
+    img: vaptmumbaipune,
+    datePublished: "June 25, 2026",
+    title:
+      "Best VAPT & Penetration Testing Company in Mumbai & Pune - CERT-In Empanelled Cybersecurity Services",
+    description:
+      "A complete guide for Mumbai and Pune businesses on VAPT, penetration testing, and cybersecurity compliance in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, IoT security testing, DevSecOps, managed SOC, and compliance audits including SOC 2, ISO 27001, DPDP Act, RBI IT Framework, SEBI CSCRF, and UIDAI Aadhaar security audit - delivered by ISECURION's CERT-In empanelled team with a local representative serving BKC, Nariman Point, Andheri, Powai, Thane, Navi Mumbai, Hinjewadi, Kharadi, Wakad, Magarpatta, and all Maharashtra locations.",
+    url: "/cybersecurity-vapt-services-mumbai",
+  },
+  // 40
+  {
+    img: vaptnoida,
+    datePublished: "June 26, 2026",
+    title:
+      "Best VAPT & Penetration Testing Company in Noida - CERT-In Empanelled Cybersecurity & SOC 2 Compliance",
+    description:
+      "A complete guide for Noida and Delhi NCR businesses on VAPT, penetration testing, SOC 2 compliance, and cybersecurity in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, and compliance audits including SOC 2, ISO 27001, DPDP Act, RBI IT Framework, SEBI CSCRF, and UIDAI Aadhaar - delivered by ISECURION’s CERT-In empanelled team from their dedicated office at Nukleus Tower, Sector 142, Noida, serving Sector 62, Sector 125, Sector 18, Greater Noida, Noida Expressway, Gurgaon, Delhi, Ghaziabad, Faridabad, Lucknow and all Uttar Pradesh locations.",
+    url: "/cybersecurity-vapt-services-noida",
+  },
+  // 41
+  {
+    img: vaptahmedabad,
+    datePublished: "June 26, 2026",
+    title:
+      "Best VAPT & Penetration Testing Company in Ahmedabad - CERT-In Empanelled Cybersecurity & SOC 2 Compliance",
+    description:
+      "A complete guide for Ahmedabad and Gujarat businesses on VAPT, penetration testing, SOC 2 compliance, and cybersecurity in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, and compliance audits including SOC 2, ISO 27001, DPDP Act, RBI IT Framework, SEBI CSCRF, and UIDAI Aadhaar - plus specialist IFSCA-compliant security services for GIFT City - delivered by ISECURION’s CERT-In empanelled team from their dedicated office at Satellite, Ahmedabad, serving SG Highway, Prahlad Nagar, Bodakdev, GIFT City, Gandhinagar, Surat, Vadodara, Rajkot and all Gujarat locations.",
+    url: "/cybersecurity-vapt-services-ahmedabad",
+  },
+  {
+    img: vaptkolkata,
+    datePublished: "June 24, 2026",
+    title:
+      "Best VAPT & Penetration Testing Company in Kolkata - CERT-In Empanelled Cybersecurity Services",
+    description:
+      "A complete guide for Kolkata businesses on VAPT, penetration testing, and cybersecurity compliance in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, and compliance audits including SOC 2, ISO 27001, DPDP Act, RBI IT Framework, SEBI CSCRF, and PCI DSS - delivered by ISECURION’s CERT-In empanelled team from their Sector V, Salt Lake City office, serving Dalhousie, BBD Bagh, Rajarhat, New Town, Park Street, Howrah, and all Kolkata locations.",
+    url: "/cybersecurity-vapt-services-kolkata",
+  },
 ];
 
 function Insights() {
