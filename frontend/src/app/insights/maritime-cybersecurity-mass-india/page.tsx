@@ -741,26 +741,28 @@ function MaritimeCybersecurityMassIndia() {
     <div className="bg-[#060D1B]">
       {/* hero section  */}
       <section
-        className="w-full py-16 "
+        className="w-full bg-cover bg-center bg-no-repeat py-16 sm:py-20"
         style={{ backgroundImage: `url(${herobackground.src})` }}
       >
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 text-center space-y-4 flex flex-col items-center">
+        <div className="mx-auto flex max-w-7xl flex-col items-center space-y-4 px-6 text-center sm:px-10">
           <InsightBreadcrumb currentPage="Maritime Cybersecurity & MASS" />
-          <h1 className="max-w-3xl mx-auto text-[#FFFFFF]">
+
+          <h1 className="mx-auto max-w-3xl text-[#FFFFFF]">
             Cybersecurity Resilience for Autonomous Maritime Systems (MASS)
           </h1>
-          <div className="flex gap-3 flex-wrap">
+
+          <ul className="flex flex-wrap justify-center gap-3">
             {maritimeSystems.map((item, index) => (
-              <div
-                className={`p-3 rounded-3xl bg-[#EAFAF1] border ${item.border}`}
+              <li
                 key={index}
+                className={`rounded-full border bg-[#EAFAF1] px-4 py-2 ${item.border}`}
               >
-                <p className={`text-xs font-bold ${item.textColor}`}>
+                <span className={`text-xs font-bold ${item.textColor}`}>
                   {item.compliance}
-                </p>
-              </div>
+                </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -1101,39 +1103,43 @@ function MaritimeCybersecurityMassIndia() {
               </AnimatedCard>
             ))}
           </div>
-          <div className="mt-8 rounded-lg p-5 bg-[#22D3EE12] border-l-4 border-[#0FEADB]">
-            <p className="text-[15px] font-normal text-[#D1D1D1]">
-              <span className="font-semibold text-[#FFFFFF]">
-                Indian ISM Compliance Context:
-              </span>{" "}
-              The Directorate General of Shipping (DGS) expects cyber risk
-              management incorporated in the SMS for all Indian-flagged ISM
-              vessels. ROs including IRCLASS, Bureau Veritas, DNV, and Lloyd's
-              Register routinely check cyber SMS provisions during annual
-              verifications. Port State Control at foreign ports applies the
-              same standard. ISECURION has helped multiple Indian shipowners
-              update their SMS to achieve full cyber compliance before audit.
-            </p>
-          </div>
+          <Animation>
+            <div className="mt-8 rounded-lg p-5 bg-[#22D3EE12] border-l-4 border-[#0FEADB]">
+              <p className="text-[15px] font-normal text-[#D1D1D1]">
+                <span className="font-semibold text-[#FFFFFF]">
+                  Indian ISM Compliance Context:
+                </span>{" "}
+                The Directorate General of Shipping (DGS) expects cyber risk
+                management incorporated in the SMS for all Indian-flagged ISM
+                vessels. ROs including IRCLASS, Bureau Veritas, DNV, and Lloyd's
+                Register routinely check cyber SMS provisions during annual
+                verifications. Port State Control at foreign ports applies the
+                same standard. ISECURION has helped multiple Indian shipowners
+                update their SMS to achieve full cyber compliance before audit.
+              </p>
+            </div>
+          </Animation>
         </div>
       </section>
 
       {/* SOLAS and ISPS Code - The Security Architecture Layer  */}
-      <section className="w-full py-14">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-4">
-          <h2 className="text-[#FEFEFE] max-w-3xl">
-            SOLAS and ISPS Code - The Security Architecture Layer
-          </h2>
-          <p className="sectionDescription text-[#D1D1D1]">
-            SOLAS Chapter XI-2 - implemented through the ISPS Code - mandates
-            Ship Security Plans (SSPs). These are now expected to explicitly
-            address cyber threats to onboard security systems including access
-            control, CCTV, and communications. SOLAS Chapter V (Safety of
-            Navigation) is also directly relevant: it mandates ECDIS and AIS
-            whose cybersecurity integrity is critical to navigational safety.
-          </p>
-        </div>
-      </section>
+      <Animation>
+        <section className="w-full py-14">
+          <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-4">
+            <h2 className="text-[#FEFEFE] max-w-3xl">
+              SOLAS and ISPS Code - The Security Architecture Layer
+            </h2>
+            <p className="sectionDescription text-[#D1D1D1]">
+              SOLAS Chapter XI-2 - implemented through the ISPS Code - mandates
+              Ship Security Plans (SSPs). These are now expected to explicitly
+              address cyber threats to onboard security systems including access
+              control, CCTV, and communications. SOLAS Chapter V (Safety of
+              Navigation) is also directly relevant: it mandates ECDIS and AIS
+              whose cybersecurity integrity is critical to navigational safety.
+            </p>
+          </div>
+        </section>
+      </Animation>
 
       {/* IACS UR E26 - Cyber Resilience of Ships: Architecture, Zones & Governance  */}
       <section className="w-full py-14">
@@ -1204,7 +1210,7 @@ function MaritimeCybersecurityMassIndia() {
               ))}
             </div>
           </div>
-          <div className="b">
+          <div className="">
             <div className="mb-2 flex items-center gap-3 mt-5">
               <Icon
                 icon="bi:shield-check"
@@ -1275,36 +1281,40 @@ function MaritimeCybersecurityMassIndia() {
       {/* IACS UR E27 - Cyber Resilience of Onboard Systems and Equipment  */}
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
-          <div className="space-y-4 text-center lg:text-left">
-            <h2 className="text-[#FEFEFE] max-w-4xl mx-auto lg:mx-0">
-              IACS UR E27 - Cyber Resilience of Onboard Systems and Equipment
-            </h2>
-            <p className="sectionDescription text-[#D1D1D1]">
-              If UR E26 establishes the ship-level architecture, IACS UR E27
-              addresses the individual components that populate it. UR E27
-              applies to system and equipment manufacturers and suppliers,
-              mandating that products delivered for installation on vessels
-              contracted on or after 1 July 2024 meet defined cybersecurity
-              requirements before receiving class acceptance. This introduces
-              shared responsibility - manufacturers must design security in, not
-              retrofit it.
-            </p>
-          </div>
-          <div className="mt-10">
-            <h3 className="text-lg sm:text-2xl font-semibold text-[#FFFFFF]">
-              Scope - Systems Covered by UR E27
-            </h3>
-            <ul className="list-disc ml-10 mt-5 space-y-1">
-              {scopesCoveredURe27.map((item, index) => (
-                <li
-                  key={index}
-                  className="text-base font-normal text-[#D1D1D1]"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Animation>
+            <div className="space-y-4 text-center lg:text-left">
+              <h2 className="text-[#FEFEFE] max-w-4xl mx-auto lg:mx-0">
+                IACS UR E27 - Cyber Resilience of Onboard Systems and Equipment
+              </h2>
+              <p className="sectionDescription text-[#D1D1D1]">
+                If UR E26 establishes the ship-level architecture, IACS UR E27
+                addresses the individual components that populate it. UR E27
+                applies to system and equipment manufacturers and suppliers,
+                mandating that products delivered for installation on vessels
+                contracted on or after 1 July 2024 meet defined cybersecurity
+                requirements before receiving class acceptance. This introduces
+                shared responsibility - manufacturers must design security in,
+                not retrofit it.
+              </p>
+            </div>
+          </Animation>
+          <Animation>
+            <div className="mt-10">
+              <h3 className="text-lg sm:text-2xl font-semibold text-[#FFFFFF]">
+                Scope - Systems Covered by UR E27
+              </h3>
+              <ul className="list-disc ml-10 mt-5 space-y-1">
+                {scopesCoveredURe27.map((item, index) => (
+                  <li
+                    key={index}
+                    className="text-base font-normal text-[#D1D1D1]"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Animation>
 
           <div className="mt-8">
             <h2 className="text-lg sm:text-xl md:text-2xl font-medium text-[#FEFEFE]">
@@ -1350,18 +1360,20 @@ function MaritimeCybersecurityMassIndia() {
 
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
-          <div className="space-y-4">
-            <h2 className="max-w-3xl text-[#FEFEFE]">
-              Understanding the Maritime & MASS Cyber Threat Landscape
-            </h2>
-            <p className="sectionDescription text-[#D1D1D1]">
-              The maritime threat environment is distinct from enterprise IT.
-              Threat actors range from nation-state actors pursuing strategic
-              disruption of sea lanes, to criminal organizations seeking
-              ransomware payments, opportunistic hackers exploiting unpatched
-              systems, and insider threats.
-            </p>
-          </div>
+          <Animation>
+            <div className="space-y-4">
+              <h2 className="max-w-3xl text-[#FEFEFE]">
+                Understanding the Maritime & MASS Cyber Threat Landscape
+              </h2>
+              <p className="sectionDescription text-[#D1D1D1]">
+                The maritime threat environment is distinct from enterprise IT.
+                Threat actors range from nation-state actors pursuing strategic
+                disruption of sea lanes, to criminal organizations seeking
+                ransomware payments, opportunistic hackers exploiting unpatched
+                systems, and insider threats.
+              </p>
+            </div>
+          </Animation>
           <div className="grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2 mt-10">
             {maritimeThreats.map((item, index) => (
               <AnimatedCard
@@ -1384,40 +1396,46 @@ function MaritimeCybersecurityMassIndia() {
               </AnimatedCard>
             ))}
           </div>
-          <div className="mt-8 flex items-center gap-3 rounded-xl p-5 border-l-4 border-[#C8912A] bg-[#FBBF2412]">
-            <span>
-              <Icon
-                icon="bi:exclamation-triangle-fill"
-                className="text-2xl text-[#FBBF24]"
-              />
-            </span>
-            <p className="text-sm sm:text-base font-semibold leading-5 text-[#D1D1D1]">
-              <span className="text-[#FFFFFF]">MASS-Specific Amplifiers:</span>{" "}
-              For fully autonomous vessels, the consequences of successful cyber
-              attacks are magnified by the absence of human presence to detect
-              anomalies, override compromised systems, or take manual control.
-              The remote command centre monitoring MASS becomes a high-value
-              target - compromising it simultaneously disables human oversight
-              for multiple vessels.
-            </p>
-          </div>
+          <Animation>
+            <div className="mt-8 flex items-center gap-3 rounded-xl p-5 border-l-4 border-[#C8912A] bg-[#FBBF2412]">
+              <span>
+                <Icon
+                  icon="bi:exclamation-triangle-fill"
+                  className="text-2xl text-[#FBBF24]"
+                />
+              </span>
+              <p className="text-sm sm:text-base font-semibold leading-5 text-[#D1D1D1]">
+                <span className="text-[#FFFFFF]">
+                  MASS-Specific Amplifiers:
+                </span>{" "}
+                For fully autonomous vessels, the consequences of successful
+                cyber attacks are magnified by the absence of human presence to
+                detect anomalies, override compromised systems, or take manual
+                control. The remote command centre monitoring MASS becomes a
+                high-value target - compromising it simultaneously disables
+                human oversight for multiple vessels.
+              </p>
+            </div>
+          </Animation>
         </div>
       </section>
 
       {/* OT/IT Security Architecture for Maritime Environments  */}
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
-          <div className="space-y-4">
-            <h2 className="max-w-2xl text-[#FEFEFE]">
-              OT/IT Security Architecture for Maritime Environments
-            </h2>
-            <p className="sectionDescription text-[#D1D1D1]">
-              OT security and IT security share some principles but differ
-              critically in priorities, constraints, and acceptable remediation
-              approaches. Maritime OT demands specialist understanding - generic
-              IT security expertise is insufficient.
-            </p>
-          </div>
+          <Animation>
+            <div className="space-y-4">
+              <h2 className="max-w-2xl text-[#FEFEFE]">
+                OT/IT Security Architecture for Maritime Environments
+              </h2>
+              <p className="sectionDescription text-[#D1D1D1]">
+                OT security and IT security share some principles but differ
+                critically in priorities, constraints, and acceptable
+                remediation approaches. Maritime OT demands specialist
+                understanding - generic IT security expertise is insufficient.
+              </p>
+            </div>
+          </Animation>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
             {otItPriorities.map((item, index) => (
@@ -1451,9 +1469,11 @@ function MaritimeCybersecurityMassIndia() {
       {/* Practical Segmentation for Existing Vessels  */}
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
-          <h2 className="text-[#FEFEFE]">
-            Practical Segmentation for Existing Vessels
-          </h2>
+          <Animation>
+            <h2 className="text-[#FEFEFE]">
+              Practical Segmentation for Existing Vessels
+            </h2>
+          </Animation>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
             {segmentationOptions.map((item, index) => (
@@ -1471,30 +1491,35 @@ function MaritimeCybersecurityMassIndia() {
               </AnimatedCard>
             ))}
           </div>
-          <div className="mt-10 rounded-xl border border-[#A3CFBB] bg-[#D1E7DD] p-5">
-            <p className="text-sm leading-relaxed text-[#0A3622] sm:text-[15px]">
-              <Icon
-                icon="mdi:check-circle"
-                className="mr-2 inline-block h-5 w-5 align-text-bottom"
-              />
-              <span className="font-bold">ISECURION OT/IT Approach:</span> Our
-              team combines IEC 62443-certified OT security professionals,
-              IACS-aligned cybersecurity architects, and ISM Code specialists to
-              deliver assessments and remediation programmes that are
-              technically sound, operationally feasible, and fully aligned with
-              the regulatory requirements that Indian maritime operators face
-            </p>
-          </div>
+          <Animation>
+            <div className="mt-10 rounded-xl border border-[#A3CFBB] bg-[#D1E7DD] p-5">
+              <p className="text-sm leading-relaxed text-[#0A3622] sm:text-[15px]">
+                <Icon
+                  icon="mdi:check-circle"
+                  className="mr-2 inline-block h-5 w-5 align-text-bottom"
+                />
+                <span className="font-bold">ISECURION OT/IT Approach:</span> Our
+                team combines IEC 62443-certified OT security professionals,
+                IACS-aligned cybersecurity architects, and ISM Code specialists
+                to deliver assessments and remediation programmes that are
+                technically sound, operationally feasible, and fully aligned
+                with the regulatory requirements that Indian maritime operators
+                face
+              </p>
+            </div>
+          </Animation>
         </div>
       </section>
 
       {/* Building a Compliant Maritime Cyber Resilience Programme: A Practical Roadmap  */}
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
-          <h2 className="max-w-3xl text-[#FEFEFE]">
-            Building a Compliant Maritime Cyber Resilience Programme: A
-            Practical Roadmap
-          </h2>
+          <Animation>
+            <h2 className="max-w-3xl text-[#FEFEFE]">
+              Building a Compliant Maritime Cyber Resilience Programme: A
+              Practical Roadmap
+            </h2>
+          </Animation>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 mt-10">
             {implementationPhases.map((phase, index) => (
               <AnimatedCard
@@ -1533,18 +1558,21 @@ function MaritimeCybersecurityMassIndia() {
       {/* The Indian Maritime Cybersecurity Imperative: City-by-City Context  */}
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
-          <div className="space-y-4">
-            <h2 className="max-w-3xl text-[#FEFEFE]">
-              The Indian Maritime Cybersecurity Imperative: City-by-City Context
-            </h2>
-            <p className="sectionDescription text-[#D1D1D1]">
-              India's maritime geography places cybersecurity front and centre
-              for port operators, shipowners, offshore operators, and logistics
-              companies across multiple regions. Each major maritime hub
-              presents a distinct profile of cyber risk exposure and regulatory
-              obligation.
-            </p>
-          </div>
+          <Animation>
+            <div className="space-y-4">
+              <h2 className="max-w-3xl text-[#FEFEFE]">
+                The Indian Maritime Cybersecurity Imperative: City-by-City
+                Context
+              </h2>
+              <p className="sectionDescription text-[#D1D1D1]">
+                India's maritime geography places cybersecurity front and centre
+                for port operators, shipowners, offshore operators, and
+                logistics companies across multiple regions. Each major maritime
+                hub presents a distinct profile of cyber risk exposure and
+                regulatory obligation.
+              </p>
+            </div>
+          </Animation>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 mt-10">
             {portHubs.map((hub, index) => (
               <AnimatedCard
@@ -1565,17 +1593,20 @@ function MaritimeCybersecurityMassIndia() {
               </AnimatedCard>
             ))}
           </div>
-          <div className="rounded-xl p-5 bg-[#22D3EE12] border-l-2 border-[#0FEADB]">
-            <p className="text-[15px] font-normal leading-[22px] text-[#D1D1D1]">
-              <span className="font-semibold text-[#FFFFFF]">
-                Pan-India Coverage:
-              </span>{" "}
-              ISECURION also serves maritime operators in Kandla, Paradip,
-              Tuticorin (V.O. Chidambaranar), Mangaluru, Mormugao, and all other
-              Indian maritime hubs. Contact us for offshore vessel operators,
-              MASS developers, and coastal shipping companies across any port.
-            </p>
-          </div>
+          <Animation>
+            <div className="rounded-xl p-5 bg-[#22D3EE12] border-l-2 border-[#0FEADB]">
+              <p className="text-[15px] font-normal leading-[22px] text-[#D1D1D1]">
+                <span className="font-semibold text-[#FFFFFF]">
+                  Pan-India Coverage:
+                </span>{" "}
+                ISECURION also serves maritime operators in Kandla, Paradip,
+                Tuticorin (V.O. Chidambaranar), Mangaluru, Mormugao, and all
+                other Indian maritime hubs. Contact us for offshore vessel
+                operators, MASS developers, and coastal shipping companies
+                across any port.
+              </p>
+            </div>
+          </Animation>
         </div>
       </section>
 

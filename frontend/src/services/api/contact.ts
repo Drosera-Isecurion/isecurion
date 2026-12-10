@@ -744,13 +744,16 @@ export const penetrationTestingVaptServicesAustralia = async (data) => {
 };
 export const penetrationTestingVaptServicesGcc = async (data) => {
   try {
-    const response = await fetch(`${API_URL}/api/mas-trm-compliance-service`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
+    const response = await fetch(
+      `${API_URL}/api/penetration-testing-vapt-services-gcc`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
       },
-      body: JSON.stringify(data),
-    });
+    );
 
     const result = await response.json();
 
@@ -1227,6 +1230,78 @@ export const marketSocSebiServices = async (data) => {
       },
       body: JSON.stringify(data),
     });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        status: response.status,
+        message: result.message || "Failed to submit contact form.",
+      };
+    }
+    return {
+      status: response.status,
+      message:
+        result.message ||
+        "Thank you for contacting ISECURION! Our team will get back to you soon.",
+    };
+  } catch (error: unknown) {
+    return {
+      status: 500,
+      message:
+        error instanceof Error ? error.message : "Internal server error.",
+    };
+  }
+};
+
+export const cyberSecurityVaptServicesBangalore = async (data) => {
+  try {
+    const response = await fetch(
+      `${API_URL}/api/cybersecurity-vapt-services-bangalore`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      },
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        status: response.status,
+        message: result.message || "Failed to submit contact form.",
+      };
+    }
+    return {
+      status: response.status,
+      message:
+        result.message ||
+        "Thank you for contacting ISECURION! Our team will get back to you soon.",
+    };
+  } catch (error: unknown) {
+    return {
+      status: 500,
+      message:
+        error instanceof Error ? error.message : "Internal server error.",
+    };
+  }
+};
+
+export const cyberSecurityVaptServicesMumbai = async (data) => {
+  try {
+    const response = await fetch(
+      `${API_URL}/api/cybersecurity-vapt-services-mumbai`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      },
+    );
 
     const result = await response.json();
 

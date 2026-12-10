@@ -222,10 +222,10 @@ const serviceDetails = {
       {
         heading: "Regulatory & Industry",
         links: [
-          {
-            label: "CSCRF Audit",
-            href: "/services/cscrf-audit",
-          },
+          // {
+          //   label: "CSCRF Audit",
+          //   href: "/services/cscrf-audit",
+          // },
           {
             label: "Market SOC Audit (MSOC)",
             href: "/services/market-soc-sebi",
