@@ -126,7 +126,7 @@ export const insights: Record<string, InsightEntry> = {
     ],
   },
   "healthcare-vapt-compliance-india": {
-    title: "VAPT & Compliance for Healthcare and HealthTech Companies in India",
+    title: "VAPT & Compliance for Healthcare and HealthTech Companies in India | ISECURION Bangalore",
     description:
       "A complete guide to healthcare VAPT and compliance in India: threat landscape, types of VAPT for hospitals and HealthTech, ISECURION's six-phase methodology, HIPAA, ISO 27001, DPDP Act, GDPR, NIST and IT Act requirements, telemedicine, cloud and DevSecOps security.",
     keywords: [
@@ -399,6 +399,57 @@ export const insights: Record<string, InsightEntry> = {
       "Privacy Compliance",
     ],
   },
+  "automotive-cybersecurity-compliance-india": {
+    title:
+      "Automotive Cybersecurity Compliance in India: AIS-189, AIS-190 and CSMS",
+    description:
+      "A practical guide to automotive cybersecurity compliance in India, covering connected vehicle risks, AIS-189, AIS-190, global standards, CSMS, TARA and lifecycle security.",
+    keywords: [
+      "automotive cybersecurity compliance India",
+      "AIS-189 compliance",
+      "AIS-190 compliance",
+      "automotive CSMS India",
+      "automotive cybersecurity management system",
+      "vehicle cybersecurity India",
+      "connected vehicle security",
+      "automotive TARA",
+      "ISO/SAE 21434",
+      "UNECE R155",
+      "UNECE R156",
+      "software update management system automotive",
+      "automotive penetration testing India",
+      "EV cybersecurity India",
+      "automotive supplier cybersecurity",
+      "vehicle cybersecurity risk assessment",
+      "automotive cybersecurity services Bengaluru",
+      "automotive cybersecurity services Pune",
+      "automotive cybersecurity services Chennai",
+      "ISECURION",
+    ],
+    ogTitle: "Automotive Cybersecurity Compliance in India | ISECURION",
+    ogDescription:
+      "Understand India’s automotive cybersecurity requirements, connected vehicle threats and the practical steps to build a lifecycle-focused CSMS.",
+    twitterTitle: "Automotive Cybersecurity Compliance in India | ISECURION",
+    twitterDescription:
+      "A guide to AIS-189, AIS-190, CSMS, TARA and connected vehicle security for automotive companies in India.",
+    author: "ISECURION Technology & Consulting Pvt. Ltd.",
+    language: "en",
+    geoRegion: "IN",
+    geoPlacename: "India",
+    hreflang: ["en-in"],
+    publishedTime: "2026-12-08T00:00:00+05:30",
+    modifiedTime: "2026-12-08T00:00:00+05:30",
+    section: "Automotive Cybersecurity",
+    tags: [
+      "Automotive cybersecurity",
+      "AIS-189",
+      "AIS-190",
+      "CSMS",
+      "Connected vehicles",
+      "ISO/SAE 21434",
+      "India",
+    ],
+  },
   "mcp-server-penetration-testing-india": {
     title: "MCP Server Penetration Testing in India",
     description:
@@ -457,6 +508,7 @@ export const insights: Record<string, InsightEntry> = {
       "ISECURION",
     ],
     ogTitle: "MCP Server Penetration Testing in India | ISECURION",
+    ogDescription:"MCP server penetration testing in India: key risks, how tests work, CERT-In and DPDP context, global standards and a CREST-accredited approach from ISECURION.",
     ogLocale: "en_IN",
     ogSiteName: "ISECURION - CERT-In Empanelled Cybersecurity Firm",
     author: "ISECURION Technology & Consulting Pvt. Ltd.",
@@ -1770,57 +1822,6 @@ export const insights: Record<string, InsightEntry> = {
       "Expert EdTech cybersecurity services: VAPT, compliance, LMS security testing, and student data protection for educational institutions and technology platforms in India.",
     image: { url: "https://isecurion.com/assets/images/blog-edtech-vapt.jpg" },
   },
-  "automotive-cybersecurity-compliance-india": {
-    title:
-      "Automotive Cybersecurity Compliance in India: AIS-189, AIS-190 and CSMS",
-    description:
-      "A practical guide to automotive cybersecurity compliance in India, covering connected vehicle risks, AIS-189, AIS-190, global standards, CSMS, TARA and lifecycle security.",
-    keywords: [
-      "automotive cybersecurity compliance India",
-      "AIS-189 compliance",
-      "AIS-190 compliance",
-      "automotive CSMS India",
-      "automotive cybersecurity management system",
-      "vehicle cybersecurity India",
-      "connected vehicle security",
-      "automotive TARA",
-      "ISO/SAE 21434",
-      "UNECE R155",
-      "UNECE R156",
-      "software update management system automotive",
-      "automotive penetration testing India",
-      "EV cybersecurity India",
-      "automotive supplier cybersecurity",
-      "vehicle cybersecurity risk assessment",
-      "automotive cybersecurity services Bengaluru",
-      "automotive cybersecurity services Pune",
-      "automotive cybersecurity services Chennai",
-      "ISECURION",
-    ],
-    ogTitle: "Automotive Cybersecurity Compliance in India | ISECURION",
-    ogDescription:
-      "Understand India’s automotive cybersecurity requirements, connected vehicle threats and the practical steps to build a lifecycle-focused CSMS.",
-    twitterTitle: "Automotive Cybersecurity Compliance in India | ISECURION",
-    twitterDescription:
-      "A guide to AIS-189, AIS-190, CSMS, TARA and connected vehicle security for automotive companies in India.",
-    author: "ISECURION Technology & Consulting Pvt. Ltd.",
-    language: "en",
-    geoRegion: "IN",
-    geoPlacename: "India",
-    hreflang: ["en-in"],
-    publishedTime: "2026-12-08T00:00:00+05:30",
-    modifiedTime: "2026-12-08T00:00:00+05:30",
-    section: "Automotive Cybersecurity",
-    tags: [
-      "Automotive cybersecurity",
-      "AIS-189",
-      "AIS-190",
-      "CSMS",
-      "Connected vehicles",
-      "ISO/SAE 21434",
-      "India",
-    ],
-  },
   "iot-penetration-testing-india": {
     title:
       "IoT Penetration Testing Services in India | Secure Connected Devices",
@@ -3121,6 +3122,27 @@ export const insights: Record<string, InsightEntry> = {
       "Vulnytics",
     ],
     image: { url: "https://isecurion.com/assets/images/soc2-og-image.jpg" },
+  },
+  "soc2-compliance-audit-services-india":{
+    title: "SOC 2 Compliance Audit Services in India | ISECURION",
+    absoluteTitle: true,
+    description:
+      "Achieve SOC 2 compliance with ISECURION. We provide SOC 2 Type I & II audits, readiness assessments, and compliance consulting services in India.",
+    keywords: [
+      "SOC 2 compliance India",
+      "SOC 2 audit services",
+      "SOC 2 readiness",
+      "SOC 2 Type I",
+      "SOC 2 Type II",
+      "SOC 2 consulting India",
+    ],
+    ogTitle: "SOC 2 Compliance Audit Services in India | ISECURION",
+    ogDescription: "Get expert SOC 2 compliance audits, readiness assessments, and consulting services in India with ISECURION.",
+    twitterTitle: "SOC 2 Compliance & VAPT Services for AI Companies | ISECURION",
+    twitterDescription:
+      "Achieve SOC 2 compliance with expert audit & readiness services from ISECURION.",
+    image: { url: "https://isecurion.com/assets/images/soc2-og-image.jpg" },
+
   },
 };
 
