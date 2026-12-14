@@ -1,0 +1,81 @@
+[
+  {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "ABDM WASA Testing: Complete Guide to M1, M2, M3 & M4 Security Assessment",
+  "description": "Complete guide to ABDM WASA (Web Application Security Assessment): what it is, who needs it, how security assessment works across ABDM milestones, what auditors test, a readiness checklist and timelines.",
+  "image": "https://isecurion.com/images/ComplianceAuditServices/ABDM-WASA.jpg",
+  "author": {"@type": "Organization", "name": "ISECURION", "url": "https://isecurion.com"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "ISECURION",
+    "logo": {"@type": "ImageObject", "url": "https://isecurion.com/images/isecurion1.png"}
+  },
+  "datePublished": "2026-11-04",
+  "dateModified": "2026-11-04",
+  "mainEntityOfPage": "https://isecurion.com/abdm-wasa-testing-complete-guide"
+} ,
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com/"},
+    {"@type": "ListItem", "position": 2, "name": "ABDM WASA Testing", "item": "https://isecurion.com/compliance-audit-services/abdm-wasa-testing"},
+    {"@type": "ListItem", "position": 3, "name": "ABDM WASA Complete Guide", "item": "https://isecurion.com/insights/abdm-wasa-testing-complete-guide"}
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between ABDM WASA and VAPT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WASA is a web application security assessment focused on the application and its ABDM integration, and it produces the report submitted to NHA. VAPT is a broader term that can also include infrastructure and network testing. In practice an ABDM WASA engagement uses VAPT techniques but is scoped to the application, its APIs and the ABDM flows you implement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need WASA for every ABDM milestone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The security assessment should cover every milestone your application implements. Teams that certify M1 first and add M2, M3 or M4 later typically need the new flows assessed as they are added. Confirm the exact requirement for your integration with NHA."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is WASA done on the sandbox or on production?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Security testing is performed in a non-production environment with test data so that no real patient data is exposed. Your auditor will confirm the environment and credentials during scoping."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a WASA auditor also run functional tests?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ISECURION does not provide functional testing. Functional validation of ABDM flows against NHA test cases stays with your development and QA team. Our scope is the WASA security assessment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does an ABDM WASA take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typically two to four weeks for a standard application, including testing, reporting, remediation support and re-testing. Larger platforms with several milestones or many findings can take longer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if critical vulnerabilities are found?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Critical and high findings should be fixed and re-tested before the final WASA report is issued for NHA submission. Your auditor provides remediation guidance, re-tests the fixes and issues a closure letter."
+      }
+    }
+  ]
+}
+]

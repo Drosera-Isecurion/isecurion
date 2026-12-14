@@ -1,0 +1,40 @@
+[
+   {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "SOC 2 Compliance & Certification",
+    "url": "https://isecurion.com/insights/soc2-compliance-audit",
+    "description": "Achieve SOC 2 compliance faster with Vulnytics. Continuous monitoring, audit-ready reports, and remediation tracking to keep your business secure and compliant year-round.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Isecurion",
+      "url": "https://isecurion.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://isecurion.com/assets/images/logo.png"
+      },
+      "sameAs": [
+        "https://www.facebook.com/ISECURION/",
+        "https://www.linkedin.com/company/isecurion",
+        "https://x.com/ISECURION"
+      ]
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://isecurion.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SOC 2 Compliance",
+          "item": "https://isecurion.com/soc2-compliance-audit"
+        }
+      ]
+    }
+  } 
+]

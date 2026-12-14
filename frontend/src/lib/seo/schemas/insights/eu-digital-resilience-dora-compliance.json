@@ -1,0 +1,42 @@
+[
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {"@type": "WebPage","@id": "https://isecurion.com/eu-digital-resilience-dora-compliance"},
+        "headline": "DORA Compliance - EU Digital Resilience Act",
+        "description": "Achieve DORA Compliance under the EU Digital Operational Resilience Act with ISECURION Insights. Learn ICT risk management, incident reporting, and operational resilience strategies.",
+        "image": "https://isecurion.com/assets/images/blog-dora-compliance.jpg",
+        "author": {"@type": "Organization","name": "ISECURION"},
+        "publisher": {"@type": "Organization","name": "ISECURION","logo": {"@type": "ImageObject","url": "https://isecurion.com/assets/images/isecurion-logo.png"}},
+        "datePublished": "2025-10-16",
+        "dateModified": "2025-10-16"
+      },
+      {
+        "@type": "Service",
+        "serviceType": "DORA Compliance Consulting",
+        "provider": {"@type": "Organization","name": "ISECURION"},
+        "areaServed": [
+          {"@type": "Country","name": "India"},
+          {"@type": "Country","name": "EU"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question","name": "When does DORA come into effect?","acceptedAnswer":{"@type":"Answer","text":"DORA becomes fully enforceable from January 17, 2025. All financial entities must be compliant by this date."}},
+          {"@type": "Question","name": "Is DORA only for EU-based companies?","acceptedAnswer":{"@type":"Answer","text":"No. Even non-EU firms offering financial services or ICT solutions to EU clients fall under DORA’s scope."}},
+          {"@type": "Question","name": "What happens if a firm fails to comply with DORA?","acceptedAnswer":{"@type":"Answer","text":"Non-compliance may result in regulatory sanctions, reputational damage, and restricted operations."}},
+          {"@type": "Question","name": "Which sectors are affected by DORA?","acceptedAnswer":{"@type":"Answer","text":"All financial entities including banks, insurance companies, investment firms, and critical ICT service providers."}},
+          {"@type": "Question","name": "Does DORA require TLPT testing?","acceptedAnswer":{"@type":"Answer","text":"Yes, threat-led penetration testing (TLPT) is mandatory for critical third-party services and essential functions."}},
+          {"@type": "Question","name": "What is ICT risk management under DORA?","acceptedAnswer":{"@type":"Answer","text":"It is the framework to identify, assess, and mitigate information and communication technology risks."}},
+          {"@type": "Question","name": "Are third-party vendors included under DORA?","acceptedAnswer":{"@type":"Answer","text":"Yes, DORA mandates monitoring, assessment, and contractual obligations for ICT third-party providers."}},
+          {"@type": "Question","name": "Can DORA compliance be automated?","acceptedAnswer":{"@type":"Answer","text":"Certain processes like monitoring, reporting, and incident tracking can be automated, but governance requires human oversight."}},
+          {"@type": "Question","name": "How frequently should operational resilience testing occur?","acceptedAnswer":{"@type":"Answer","text":"At least annually, including business continuity and TLPT exercises."}},
+          {"@type": "Question","name": "Does DORA apply to cloud service providers?","acceptedAnswer":{"@type":"Answer","text":"Yes, if they provide ICT services to financial entities in scope of DORA."}}
+        ]
+      }
+    ]
+  }
+]

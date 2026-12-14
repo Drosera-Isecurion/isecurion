@@ -605,6 +605,7 @@ const insights = [
       "Why MSSP Is Critical for Businesses in 2026 - and How ISECURION Can Help",
     description:
       "A complete guide for CISOs, IT Heads & Business Leaders across India, UAE, USA, UK, GCC, Singapore & Australia on why Managed Security Services are no longer optional. Covers the 2026 threat landscape, MSSP vs in-house SOC, 24/7 SOC coverage, AI-powered threat detection, compliance support for ISO 27001, SOC 2, RBI, GDPR & more - and how ISECURION's CERT-In empanelled MSSP protects enterprises globally.",
+    url: "/why-mssp-is-important-2026",
   },
 ];
 

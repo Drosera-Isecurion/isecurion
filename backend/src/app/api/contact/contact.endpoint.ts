@@ -38,8 +38,8 @@ import {
   certInEmpanelmentService,
   marketSocServices,
   bangaloreVaptServices,
-  mumbaiVaptServices,
-  ahmedabadVaptServices,
+  // mumbaiVaptServices,
+  // ahmedabadVaptServices,
   noidaVaptServices,
   kolkataVaptServices,
 } from '@/controller/contact.controller'
@@ -263,17 +263,35 @@ export const BangaloreVaptServicesEndpoint: Endpoint = {
   handler: bangaloreVaptServices,
 }
 
-export const mumbaiVaptServicesEndpoint: Endpoint = {
-  path: '/cybersecurity-vapt-services-mumbai',
-  method: 'post',
-  handler: mumbaiVaptServices,
-}
+// export const certInFiuCryptoComplianceEndpoint: Endpoint = {
+//   path: '/cert-in-fiu-crypto-compliance',
+//   method: 'post',
+//   handler: certInFiuCryptoCompliance,
+// }
 
-export const ahmedabadVaptServicesEndpoint: Endpoint = {
-  path: '/cybersecurity-vapt-services-ahmedabad',
-  method: 'post',
-  handler: ahmedabadVaptServices,
-}
+// export const owaspGenaiSecurityEndpoint: Endpoint = {
+//   path: '/owasp-genai-security',
+//   method: 'post',
+//   handler: owaspGenaiSecurity,
+// }
+
+// export const cyberAttackBreachResponseEndpoint: Endpoint = {
+//   path: '/cyber-attack-breach-response',
+//   method: 'post',
+//   handler: cyberAttackBreachResponse,
+// }
+
+// export const whyMsspImportantEndpoint: Endpoint = {
+//   path: '/why-mssp-important',
+//   method: 'post',
+//   handler: whyMsspImportant,
+// }
+
+// export const ahmedabadVaptServicesEndpoint: Endpoint = {
+//   path: '/cybersecurity-vapt-services-ahmedabad',
+//   method: 'post',
+//   handler: ahmedabadVaptServices,
+// }
 
 export const noidaVaptServicesEndpoint: Endpoint = {
   path: '/cybersecurity-vapt-services-noida',
