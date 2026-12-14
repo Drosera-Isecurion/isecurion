@@ -167,88 +167,113 @@ const support: IconItem[] = [
 ];
 
 const faqs = [
-    {
-        question: "Q1. What is a CERT-In Empaneled Cybersecurity Audit for crypto exchanges?",
-        answer: (
-            <>
-                A CERT-In Empaneled Cybersecurity Audit is a mandatory security assessment performed by auditors empaneled by CERT-In; it evaluates infrastructure, applications, wallets, nodes, logging and incident response readiness across critical systems.
-            </>
-        ),
-    },
-    {
-        question: "Q2. Do VDA providers need FIU-IND registration?",
-        answer: (
-            <>
-                Yes. FIU-IND requires VDA service providers to register as Reporting Entities and comply with PMLA obligations including KYC/CDD/KYB, STR/CTR/NTR reporting and transaction monitoring.
-            </>
-        ),
-    },
-    {
-        question: "Q3. What systems are considered critical for CERT-In audits?",
-        answer: (
-            <>
-                Critical systems include wallets, trading engines, authentication systems, blockchain nodes, APIs, cloud infrastructure and KYC systems - 100% coverage is mandatory for critical assets.
-            </>
-        ),
-    },
-    {
-        question: "Q4. What does FIU-IND transaction monitoring audit cover?",
-        answer: (
-            <>
-                Transaction Monitoring System (TMS) audits review rule sets, anomaly detection, behavioral scoring, automated alert workflows and case investigation processes to ensure accurate and timely STR/CTR/NTR reporting.
-            </>
-        ),
-    },
-    {
-        question: "Q5. How long does a combined CERT-In + FIU audit take?",
-        answer: (
-            <>
-                Duration depends on scope; ISECURION's optimized engagements typically complete VAPT and evidence collection in 1 to 2 weeks for VAPT and end-to-end dual-layer assessments in a few weeks depending on evidence readiness and integrations.
-            </>
-        ),
-    },
-    {
-        question: "Q6. Do you provide remediation support and vCISO services?",
-        answer: (
-            <>
-                Yes. ISECURION provides remediation guidance, hands-on implementation support, vCISO services and ongoing compliance monitoring to maintain control health and readiness for audits.
-            </>
-        ),
-    },
-    {
-        question: "Q7. Are these audits required for international exchanges servicing Indian users?",
-        answer: (
-            <>
-                Yes, exchanges and VDA platforms servicing Indian users must comply with CERT-In and FIU-IND requirements as applicable; ISECURION assists international platforms entering or servicing India.
-            </>
-        ),
-    },
-    {
-        question: "Q8. What about log retention requirements?",
-        answer: (
-            <>
-                CERT-In mandates 180-day log retention for many classes of systems; FIU-IND has additional data retention expectations tied to AML/CFT workflows and reporting. Our audits validate retention, chain-of-custody and secure archiving.
-            </>
-        ),
-    },
-    {
-        question: "Q9. Will you help with FINnet portal reporting readiness?",
-        answer: (
-            <>
-                Yes, ISECURION validates FIU-IND registration, tests FINnet filings (STR/CTR/NTR) and confirms internal escalation and reporting workflows are aligned with regulatory timelines.
-            </>
-        ),
-    },
-    {
-        question: "Q10. How do we start?",
-        answer: (
-            <>
-                Contact ISECURION via the snapshot form on this page or email{" "}
-                <a href="mailto:info@isecurion.com">info@isecurion.com</a>{" "}
-                to schedule a discovery call. We will scope systems, outline required evidence and provide a timeline & SOW.
-            </>
-        ),
-    },
+  {
+    question:
+      "Q1. What is a CERT-In Empaneled Cybersecurity Audit for crypto exchanges?",
+    answer: (
+      <>
+        A CERT-In Empaneled Cybersecurity Audit is a mandatory security
+        assessment performed by auditors empaneled by CERT-In; it evaluates
+        infrastructure, applications, wallets, nodes, logging and incident
+        response readiness across critical systems.
+      </>
+    ),
+  },
+  {
+    question: "Q2. Do VDA providers need FIU-IND registration?",
+    answer: (
+      <>
+        Yes. FIU-IND requires VDA service providers to register as Reporting
+        Entities and comply with PMLA obligations including KYC/CDD/KYB,
+        STR/CTR/NTR reporting and transaction monitoring.
+      </>
+    ),
+  },
+  {
+    question: "Q3. What systems are considered critical for CERT-In audits?",
+    answer: (
+      <>
+        Critical systems include wallets, trading engines, authentication
+        systems, blockchain nodes, APIs, cloud infrastructure and KYC systems -
+        100% coverage is mandatory for critical assets.
+      </>
+    ),
+  },
+  {
+    question: "Q4. What does FIU-IND transaction monitoring audit cover?",
+    answer: (
+      <>
+        Transaction Monitoring System (TMS) audits review rule sets, anomaly
+        detection, behavioral scoring, automated alert workflows and case
+        investigation processes to ensure accurate and timely STR/CTR/NTR
+        reporting.
+      </>
+    ),
+  },
+  {
+    question: "Q5. How long does a combined CERT-In + FIU audit take?",
+    answer: (
+      <>
+        Duration depends on scope; ISECURION's optimized engagements typically
+        complete VAPT and evidence collection in 1 to 2 weeks for VAPT and
+        end-to-end dual-layer assessments in a few weeks depending on evidence
+        readiness and integrations.
+      </>
+    ),
+  },
+  {
+    question: "Q6. Do you provide remediation support and vCISO services?",
+    answer: (
+      <>
+        Yes. ISECURION provides remediation guidance, hands-on implementation
+        support, vCISO services and ongoing compliance monitoring to maintain
+        control health and readiness for audits.
+      </>
+    ),
+  },
+  {
+    question:
+      "Q7. Are these audits required for international exchanges servicing Indian users?",
+    answer: (
+      <>
+        Yes, exchanges and VDA platforms servicing Indian users must comply with
+        CERT-In and FIU-IND requirements as applicable; ISECURION assists
+        international platforms entering or servicing India.
+      </>
+    ),
+  },
+  {
+    question: "Q8. What about log retention requirements?",
+    answer: (
+      <>
+        CERT-In mandates 180-day log retention for many classes of systems;
+        FIU-IND has additional data retention expectations tied to AML/CFT
+        workflows and reporting. Our audits validate retention, chain-of-custody
+        and secure archiving.
+      </>
+    ),
+  },
+  {
+    question: "Q9. Will you help with FINnet portal reporting readiness?",
+    answer: (
+      <>
+        Yes, ISECURION validates FIU-IND registration, tests FINnet filings
+        (STR/CTR/NTR) and confirms internal escalation and reporting workflows
+        are aligned with regulatory timelines.
+      </>
+    ),
+  },
+  {
+    question: "Q10. How do we start?",
+    answer: (
+      <>
+        Contact ISECURION via the snapshot form on this page or email{" "}
+        <a href="mailto:info@isecurion.com">info@isecurion.com</a> to schedule a
+        discovery call. We will scope systems, outline required evidence and
+        provide a timeline & SOW.
+      </>
+    ),
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -641,20 +666,19 @@ function Page() {
           Crypto exchanges, Virtual Digital Asset (VDA) service providers,
           custodial wallet companies, NFT platforms, and blockchain-based
           financial systems are increasingly becoming targets of cyber fraud,
-          hacks, and compliance violations. In response, the Government of
-          India - through CERT-In, FIU-IND, and the Prevention of Money
-          Laundering Act (PMLA 2002) - has strengthened security, reporting,
-          and compliance requirements for all VDA-related businesses. Crypto
-          exchanges and VDASP (Virtual Digital Asset Service Providers) must
-          now undergo: CERT-In Empaneled Cybersecurity Audits (Mandatory);
-          FIU-IND Compliance &amp; Reporting Audits (Mandatory); PMLA Alignment,
-          AML/CFT Controls &amp; Transaction Monitoring Audits. These
-          regulations are no longer optional. They define the minimum
-          acceptable security and compliance posture for operating in
-          India&apos;s digital asset sector. In this insight, we explain what
-          these audits involve, why they matter, and how ISECURION - a CERT-In
-          Empaneled Auditor - helps crypto &amp; VDA firms stay compliant,
-          secure, and audit-ready.
+          hacks, and compliance violations. In response, the Government of India
+          - through CERT-In, FIU-IND, and the Prevention of Money Laundering Act
+          (PMLA 2002) - has strengthened security, reporting, and compliance
+          requirements for all VDA-related businesses. Crypto exchanges and
+          VDASP (Virtual Digital Asset Service Providers) must now undergo:
+          CERT-In Empaneled Cybersecurity Audits (Mandatory); FIU-IND Compliance
+          &amp; Reporting Audits (Mandatory); PMLA Alignment, AML/CFT Controls
+          &amp; Transaction Monitoring Audits. These regulations are no longer
+          optional. They define the minimum acceptable security and compliance
+          posture for operating in India&apos;s digital asset sector. In this
+          insight, we explain what these audits involve, why they matter, and
+          how ISECURION - a CERT-In Empaneled Auditor - helps crypto &amp; VDA
+          firms stay compliant, secure, and audit-ready.
         </Body>
       </Section>
 
@@ -785,8 +809,8 @@ function Page() {
       <Section className="mt-10">
         <h2 className="text-white">Why These Audits Are Critical</h2>
         <Body>
-          CERT-In + FIU-IND compliance is not just a regulatory requirement —
-          it is foundational to the long-term safety, trust, and resilience of
+          CERT-In + FIU-IND compliance is not just a regulatory requirement — it
+          is foundational to the long-term safety, trust, and resilience of
           crypto &amp; VDA ecosystems.
         </Body>
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -826,20 +850,21 @@ function Page() {
         <h2 className="text-white">Conclusion</h2>
         <Body>
           India&apos;s crypto and VDA landscape is entering a new era of
-          regulated maturity. CERT-In&apos;s cyber audit requirements -
-          combined with FIU-IND&apos;s strict anti-money laundering controls -
-          ensure that digital asset platforms operate responsibly, securely,
-          and transparently. ISECURION, as a CERT-In empaneled auditor with
-          deep VDA experience, helps exchanges and crypto businesses achieve
-          complete regulatory compliance while strengthening their cyber
-          defense posture.
+          regulated maturity. CERT-In&apos;s cyber audit requirements - combined
+          with FIU-IND&apos;s strict anti-money laundering controls - ensure
+          that digital asset platforms operate responsibly, securely, and
+          transparently. ISECURION, as a CERT-In empaneled auditor with deep VDA
+          experience, helps exchanges and crypto businesses achieve complete
+          regulatory compliance while strengthening their cyber defense posture.
         </Body>
       </Section>
 
       {/* FAQ */}
       <FAQSection
         variant="insight"
-        title={<>Frequently Asked Questions: Crypto Exchanges &amp; VDA Providers</>}
+        title={
+          <>Frequently Asked Questions: Crypto Exchanges &amp; VDA Providers</>
+        }
         faqs={faqs}
       />
 

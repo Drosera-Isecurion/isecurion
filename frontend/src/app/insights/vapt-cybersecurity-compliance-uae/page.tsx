@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { useFormRedirect } from "../../../lib/formRedirect";
 import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
 import { toast } from "react-toastify";
-import { cyberSecurityVaptServicesBangalore } from "../../../services/api/contact";
+import { uaeVaptCyberSecurityCompliance } from "../../../services/api/contact";
 import { AnimatedCard, Animation } from "../../../components/ui/Animation";
 import FAQSection from "../../../components/sections/FAQSection";
 import InsightCTA from "../../../components/ui/InsightCTA";
@@ -1389,7 +1389,7 @@ function VaptCybersecurityComplianceUae() {
     }
     setLoading(true);
     try {
-      const response = await cyberSecurityVaptServicesBangalore({
+      const response = await uaeVaptCyberSecurityCompliance({
         ...data,
         turnstileToken,
       });
@@ -1597,9 +1597,7 @@ function VaptCybersecurityComplianceUae() {
                         errors.area ? "border-red-500" : "border-[#262D3D]"
                       }`}
                     >
-                      <option value="">
-                        Your Kolkata area / office location
-                      </option>
+                      <option value="">Your Uae area / office location</option>
                       <option>Sector V / Salt Lake</option>
                       <option>Dalhousie / BBD Bagh</option>
                       <option>Rajarhat / New Town</option>
