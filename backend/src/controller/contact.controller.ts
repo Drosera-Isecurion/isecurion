@@ -4063,7 +4063,7 @@ export async function ahmedabadVaptServices(request: PayloadRequest) {
   }
 }
 
-interface VaptServices {
+interface UaeVaptServices {
   email: string
   companyname: string
   phoneNumber: string
@@ -4139,7 +4139,7 @@ export async function uaeVaptCyberSecurityCompliance(request: PayloadRequest) {
       )
     }
 
-    const validatedData: VaptServices = {
+    const validatedData: UaeVaptServices = {
       email: email.trim(),
       companyname: companyname.trim(),
       phoneNumber: phoneNumber.trim(),
@@ -4165,6 +4165,120 @@ export async function uaeVaptCyberSecurityCompliance(request: PayloadRequest) {
       { status: 200 },
     )
   } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    return Response.json(
+      { success: false, message: 'Something went wrong. Please try again later.' },
+      { status: 500 },
+    )
+  }
+}
+
+interface QatarVaptServices {
+  email: string
+  companyname: string
+  phoneNumber: string
+  need: string
+  area: string
+  turnstileToken: string
+}
+
+export async function qatarVaptServices(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, phoneNumber, need, area, turnstileToken } = body as Record<
+      string,
+      unknown
+    >
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof phoneNumber !== 'string' ||
+      typeof need !== 'string' ||
+      typeof area !== 'string' ||
+      typeof turnstileToken !== 'string'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !companyname.trim() ||
+      !phoneNumber.trim() ||
+      !need.trim() ||
+      !area.trim()
+    ) {
+      return Response.json({ message: 'All fields are required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(email) ||
+      containsHTML(companyname) ||
+      containsHTML(phoneNumber) ||
+      containsHTML(need) ||
+      containsHTML(area)
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (!turnstileToken.trim()) {
+      return Response.json(
+        { success: false, message: 'Please complete CAPTCHA verification.' },
+        { status: 400 },
+      )
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isVerified) {
+      return Response.json(
+        { success: false, message: 'CAPTCHA verification failed. Please try again.' },
+        { status: 400 },
+      )
+    }
+
+    const validatedData: QatarVaptServices = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      phoneNumber: phoneNumber.trim(),
+      need: need.trim(),
+      area: area.trim(),
+      turnstileToken: turnstileToken.trim(),
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'Qatar VAPT Consultation',
+      fields: {
+        Email: validatedData.email,
+        'Company Name': validatedData.companyname,
+        'Phone / WhatsApp Number': validatedData.phoneNumber,
+        'Primary Need': validatedData.need,
+        'Qatar Area / Office Location': validatedData.area,
+      },
+    })
+
+    return Response.json(
+      { success: true, message: 'Your message has been sent successfully.' },
+      { status: 200 },
+    )
+  } catch (error) {
+    console.error('Bangalore VAPT Consultation Error:', error)
+
     if (error instanceof SyntaxError) {
       return Response.json({ message: 'Invalid request body' }, { status: 400 })
     }
@@ -4446,7 +4560,7 @@ export async function cyberAttackBreachResponse(request: PayloadRequest) {
 
     await sendContactEmail({
       email: email.trim(),
-      subject: 'Emergency Incident Response Request',
+      subject: 'cyber-attack-breach-response-guide',
       fields: {
         Email: email.trim(),
         Company: companyname.trim(),

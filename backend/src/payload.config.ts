@@ -56,6 +56,7 @@ import {
   ahmedabadVaptServicesEndpoint,
   kolkataVaptServicesEndpoint,
   uaeVaptCyberSecurityComplianceEndpoint,
+  qatarVaptServicesEndpoint,
 } from './app/api/contact/contact.endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -116,6 +117,7 @@ export default buildConfig({
     ahmedabadVaptServicesEndpoint,
     kolkataVaptServicesEndpoint,
     uaeVaptCyberSecurityComplianceEndpoint,
+    qatarVaptServicesEndpoint,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

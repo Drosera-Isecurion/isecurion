@@ -49,6 +49,7 @@ import {
   mumbaiVaptServices,
   ahmedabadVaptServices,
   uaeVaptCyberSecurityCompliance,
+  qatarVaptServices,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -321,4 +322,10 @@ export const uaeVaptCyberSecurityComplianceEndpoint: Endpoint = {
   path: '/vapt-cybersecurity-compliance-uae',
   method: 'post',
   handler: uaeVaptCyberSecurityCompliance,
+}
+
+export const qatarVaptServicesEndpoint: Endpoint = {
+  path: '/cybersecurity-vapt-services-qatar',
+  method: 'post',
+  handler: qatarVaptServices,
 }
