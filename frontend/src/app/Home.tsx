@@ -741,8 +741,6 @@ export default function Home() {
         </div>
       </section>
 
-
-
       {/* WHY ORGANIZATIONS CHOOSE ISECURION */}
       <div className="bg-[#070D1A]  overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 bg-[#070D1A]  py-10">
@@ -755,21 +753,25 @@ export default function Home() {
               </span>
             </p>
           </LeftAnimation>
-          <div className="flex flex-col lg:flex-row items-center justify-between mt-6 gap-5">
+          <div className="flex flex-col lg:flex-row items-start justify-between mt-6 gap-5">
             <LeftAnimation>
               <h2 className="text-center lg:text-left text-white">
-                Security is more than <br />
-                protection. <br /> It's the foundation of <br />
-                <span className="text-[#0F66EA]">confident business.</span>
+                Security Every Stage of <br /> Growth <br />
+                <span className="text-[#0F66EA]">
+                  From Startups to Global Enterprises
+                </span>
               </h2>
             </LeftAnimation>
             <RightAnimation>
               <p className="sectionDescription  lg:max-w-[575px] text-center lg:text-left  text-[#D1D1D1]">
-                Organizations rely on applications, cloud infrastructure,
-                digital identities and connected systems to operate. ISECURION,
-                a CERT-In empanelled VAPT company, helps validate security
-                continuously, reduce risk proactively and build long-term cyber
-                resilience.
+                ISECURION is a CREST-accredited and CERT-In empanelled cyber
+                security firm serving startups and global enterprises. Our
+                capabilities span AI-driven Offensive Security (Adversary
+                Simulations and Penetration Testing), Defensive Security (24/7
+                SOC, MDR, and DFIR), Risk, Advisory, and Strategy (vCISO,
+                Security Architecture, and Cyber Strategy), and Compliance and
+                Governance (SOC 2 and ISO 27001) to proactively reduce risk,
+                secure cloud infrastructure, and build lasting resilience.
               </p>
             </RightAnimation>
           </div>
@@ -1335,8 +1337,9 @@ export default function Home() {
                 <AnimatedCard
                   key={index}
                   delay={index * 0.1}
-                  className={`mx-auto px-14 text-center ${index !== 4 ? "lg:border-r lg:border-[#888888]" : ""
-                    }`}
+                  className={`mx-auto px-14 text-center ${
+                    index !== 4 ? "lg:border-r lg:border-[#888888]" : ""
+                  }`}
                 >
                   <h3 className="text-[16px] font-normal text-white sm:text-3xl">
                     {item.value}
@@ -1441,10 +1444,11 @@ export default function Home() {
                   className="relative grid place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                 >
                   <span
-                    className={`block rounded-full ${marker.type === "blue"
+                    className={`block rounded-full ${
+                      marker.type === "blue"
                         ? "h-3.5 w-3.5 bg-[#2563EB] shadow-[0_0_12px_5px_#2563EB80]"
                         : "h-2.5 w-2.5 bg-[#EF5350] shadow-[0_0_8px_3px_#EF535080]"
-                      }`}
+                    }`}
                   />
                 </button>
 
@@ -1455,10 +1459,11 @@ export default function Home() {
 
                 {/* Mobile + Tablet: Tap tooltip */}
                 <div
-                  className={`pointer-events-none absolute bottom-full left-1/2 z-30 mb-3 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-[#121828] px-3 py-2 text-xs font-medium text-white shadow-xl transition-all duration-200 lg:hidden ${activeMarker === marker.id
+                  className={`pointer-events-none absolute bottom-full left-1/2 z-30 mb-3 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-[#121828] px-3 py-2 text-xs font-medium text-white shadow-xl transition-all duration-200 lg:hidden ${
+                    activeMarker === marker.id
                       ? "visible translate-y-0 opacity-100"
                       : "invisible translate-y-1 opacity-0"
-                    }`}
+                  }`}
                 >
                   {marker.country}
                 </div>
@@ -1527,7 +1532,6 @@ export default function Home() {
                   className="relative z-10 w-[150px] h-[200px] sm:w-[180px]"
                 />
               </div>
-            
             </div>
           </Animation>
         </div>

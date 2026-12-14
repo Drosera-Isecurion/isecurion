@@ -39,6 +39,9 @@ import {
   marketSocServices,
   bangaloreVaptServices,
   mumbaiVaptServices,
+  ahmedabadVaptServices,
+  noidaVaptServices,
+  kolkataVaptServices,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -264,4 +267,22 @@ export const mumbaiVaptServicesEndpoint: Endpoint = {
   path: '/cybersecurity-vapt-services-mumbai',
   method: 'post',
   handler: mumbaiVaptServices,
+}
+
+export const ahmedabadVaptServicesEndpoint: Endpoint = {
+  path: '/cybersecurity-vapt-services-ahmedabad',
+  method: 'post',
+  handler: ahmedabadVaptServices,
+}
+
+export const noidaVaptServicesEndpoint: Endpoint = {
+  path: '/cybersecurity-vapt-services-noida',
+  method: 'post',
+  handler: noidaVaptServices,
+}
+
+export const kolkataVaptServicesEndpoint: Endpoint = {
+  path: '/cybersecurity-vapt-services-kolkata',
+  method: 'post',
+  handler: kolkataVaptServices,
 }

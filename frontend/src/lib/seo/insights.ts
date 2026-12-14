@@ -81,7 +81,8 @@ export const insights: Record<string, InsightEntry> = {
     ],
   },
   "vciso-cybersecurity-services-usa": {
-    title: "vCISO Services USA | Virtual & Fractional CISO for SOC 2, HIPAA, NYDFS",
+    title:
+      "vCISO Services USA | Virtual & Fractional CISO for SOC 2, HIPAA, NYDFS",
     description:
       "Virtual CISO (vCISO) services for US companies from ISECURION: one accountable security executive for SOC 2, HIPAA, NIST CSF 2.0, NYDFS Part 500, FTC Safeguards, CMMC and SEC cybersecurity governance, backed by CREST accredited penetration testing.",
     keywords: [
@@ -152,7 +153,8 @@ export const insights: Record<string, InsightEntry> = {
     tags: ["Healthcare", "HealthTech", "VAPT", "HIPAA", "Compliance"],
   },
   "sebi-cscrf-audit-cert-in-empanelled-firm": {
-    title: "SEBI CSCRF Audit | 10-Point Checklist for Choosing a CERT-In Empanelled Auditor",
+    title:
+      "SEBI CSCRF Audit | 10-Point Checklist for Choosing a CERT-In Empanelled Auditor",
     description:
       "SEBI CSCRF requires an annual cybersecurity audit by a CERT-In empanelled auditor. Use this 10-point checklist, five-pillar compliance checklist and common-mistakes guide to choose the right audit partner for stock brokers, AMCs, depositories, AIFs, RTAs and fintech platforms across India.",
     keywords: [
@@ -179,7 +181,8 @@ export const insights: Record<string, InsightEntry> = {
     tags: ["SEBI", "CSCRF", "CERT-In", "Capital Markets", "Compliance Audit"],
   },
   "red-team-assessment-services-2025": {
-    title: "Red Team Assessment Services 2025 | Adversary Simulation, Breach & Attack Playbook",
+    title:
+      "Red Team Assessment Services 2025 | Adversary Simulation, Breach & Attack Playbook",
     description:
       "A complete 2025 guide to Red Team assessment services: methodology, TTPs mapped to MITRE ATT&CK, industry use cases, KPIs and ROI, rules of engagement, case studies, vendor selection and pricing models, from ISECURION.",
     keywords: [
@@ -203,7 +206,8 @@ export const insights: Record<string, InsightEntry> = {
     tags: ["Red Team", "Adversary Simulation", "MITRE ATT&CK", "Purple Team"],
   },
   "red-team-assessments-for-cybersecurity": {
-    title: "Red Team Assessments for Cybersecurity | Why They Are a Game-Changer",
+    title:
+      "Red Team Assessments for Cybersecurity | Why They Are a Game-Changer",
     description:
       "What red team assessments are, how ISECURION's red team process works from reconnaissance to exfiltration, and why real-world attack simulation helps organizations stay ahead of threats, boost compliance and reduce their attack surface.",
     keywords: [
@@ -224,7 +228,8 @@ export const insights: Record<string, InsightEntry> = {
     tags: ["Red Team", "Adversary Simulation", "Penetration Testing"],
   },
   "cert-in-empanelment": {
-    title: "What Is CERT-In Empanelment & Why Choose a CERT-In Empanelled Company",
+    title:
+      "What Is CERT-In Empanelment & Why Choose a CERT-In Empanelled Company",
     description:
       "Understand CERT-In empanelment, why regulators like RBI, SEBI and IRDAI prefer empanelled auditors, common myths, how to verify an empanelled company, and why ISECURION is a trusted CERT-In empanelled cybersecurity partner.",
     keywords: [
@@ -273,7 +278,8 @@ export const insights: Record<string, InsightEntry> = {
     tags: ["CERT-In", "VAPT", "India", "Compliance Audit"],
   },
   "virtual-ciso-services": {
-    title: "Virtual CISO Services | Global vCISO for India, USA, Europe, GCC, Singapore & Australia",
+    title:
+      "Virtual CISO Services | Global vCISO for India, USA, Europe, GCC, Singapore & Australia",
     description:
       "Virtual CISO (vCISO) services from ISECURION: executive-level cybersecurity leadership, governance, risk and multi-region compliance (GDPR, DPDP, SOC 2, ISO 27001, PDPA) across India, USA, Europe, GCC, Singapore and Australia.",
     keywords: [
@@ -884,10 +890,18 @@ export const insights: Record<string, InsightEntry> = {
     hreflang: ["en-sg"],
     publishedTime: "2026-11-06T00:00:00+05:30",
     section: "Cybersecurity Insights",
-    tags: ["MAS TRM", "Technology Risk Management", "Cyber Hygiene Notice", "Singapore", "Penetration Testing", "Financial Services"],
+    tags: [
+      "MAS TRM",
+      "Technology Risk Management",
+      "Cyber Hygiene Notice",
+      "Singapore",
+      "Penetration Testing",
+      "Financial Services",
+    ],
   },
   "phishing-simulation-complete-guide": {
-    title: "Phishing Simulation Guide: Types of Phishing, Attacker Tactics & Prevention | ISECURION + Drosera",
+    title:
+      "Phishing Simulation Guide: Types of Phishing, Attacker Tactics & Prevention | ISECURION + Drosera",
     absoluteTitle: true,
     description:
       "A complete guide to phishing simulation: every major type of phishing, how attackers operate, 12 steps to prevent attacks, and how Drosera by ISECURION delivers phishing simulation, multilingual security awareness training and an LMS.",
@@ -990,21 +1004,42 @@ export const insights: Record<string, InsightEntry> = {
       "phishing simulation Singapore",
       "phishing simulation Australia",
     ],
-    ogTitle: "Phishing Simulation Guide: Types of Phishing, Attacker Tactics & Prevention | ISECURION",
+    ogTitle:
+      "Phishing Simulation Guide: Types of Phishing, Attacker Tactics & Prevention | ISECURION",
     ogDescription:
       "Every major type of phishing, how attackers operate, how to prevent attacks, and how Drosera by ISECURION delivers phishing simulation, multilingual awareness training and an LMS.",
-    twitterTitle: "Phishing Simulation Guide: Types, Attacker Tactics & Prevention | ISECURION",
+    twitterTitle:
+      "Phishing Simulation Guide: Types, Attacker Tactics & Prevention | ISECURION",
     twitterDescription:
       "Learn how phishing works, how attackers operate, and how to build a measurable defence with Drosera by ISECURION.",
-    image: { url: "https://isecurion.com/assets/images/blog-phishing-simulation-guide.jpg", alt: "Phishing Simulation Complete Guide - ISECURION and Drosera", width: 1200, height: 630 },
+    image: {
+      url: "https://isecurion.com/assets/images/blog-phishing-simulation-guide.jpg",
+      alt: "Phishing Simulation Complete Guide - ISECURION and Drosera",
+      width: 1200,
+      height: 630,
+    },
     ogSiteName: "ISECURION - CERT-In Empanelled Cybersecurity Firm",
     author: "ISECURION Technology & Consulting Pvt. Ltd.",
     language: "en",
     publishedTime: "2026-10-15T00:00:00+05:30",
     section: "Cybersecurity Insights",
-    tags: ["Phishing Simulation", "Types of Phishing", "Spear Phishing", "Smishing", "Vishing", "Quishing", "Business Email Compromise", "Security Awareness", "Multilingual Training", "LMS", "Human Risk Management", "Drosera", "ISECURION"],
+    tags: [
+      "Phishing Simulation",
+      "Types of Phishing",
+      "Spear Phishing",
+      "Smishing",
+      "Vishing",
+      "Quishing",
+      "Business Email Compromise",
+      "Security Awareness",
+      "Multilingual Training",
+      "LMS",
+      "Human Risk Management",
+      "Drosera",
+      "ISECURION",
+    ],
   },
-    "penetration-testing-vapt-services-singapore": {
+  "penetration-testing-vapt-services-singapore": {
     title: "Penetration Testing Singapore | CREST-Accredited Company",
     description:
       "Looking for penetration testing in Singapore? ISECURION provides manual web, API, mobile, cloud and infrastructure testing. Request a scoping call.",
@@ -1104,7 +1139,8 @@ export const insights: Record<string, InsightEntry> = {
       "penetration testing delivery partner",
       "white-label penetration testing",
     ],
-    ogTitle: "Penetration Testing Singapore | CREST-Accredited Company - ISECURION",
+    ogTitle:
+      "Penetration Testing Singapore | CREST-Accredited Company - ISECURION",
     ogLocale: "en_SG",
     ogSiteName: "ISECURION - CERT-In Empanelled Cybersecurity Firm",
     author: "ISECURION Technology & Consulting Pvt. Ltd.",
@@ -1113,10 +1149,24 @@ export const insights: Record<string, InsightEntry> = {
     geoPlacename: "Singapore",
     publishedTime: "2026-10-27T00:00:00+05:30",
     section: "Cybersecurity Insights",
-    tags: ["Penetration Testing", "CREST Accredited", "Singapore", "VAPT", "Web Application Testing", "API Security", "Infrastructure Testing", "Cloud Security", "MAS TRM", "PDPA", "PCI DSS", "ISECURION"],
+    tags: [
+      "Penetration Testing",
+      "CREST Accredited",
+      "Singapore",
+      "VAPT",
+      "Web Application Testing",
+      "API Security",
+      "Infrastructure Testing",
+      "Cloud Security",
+      "MAS TRM",
+      "PDPA",
+      "PCI DSS",
+      "ISECURION",
+    ],
   },
   "crest-accreditation-penetration-testing": {
-    title: "CREST Accredited Penetration Testing Company | US, UK, Singapore, Australia, GCC & Global",
+    title:
+      "CREST Accredited Penetration Testing Company | US, UK, Singapore, Australia, GCC & Global",
     description:
       "ISECURION is a CREST accredited penetration testing company serving the US, UK, Singapore, Malaysia, Japan, South Korea, Australia, New Zealand, Canada, GCC, MENA and APAC. Web, mobile, API, cloud, network and red team testing with globally recognised reports.",
     keywords: [
@@ -1168,14 +1218,17 @@ export const insights: Record<string, InsightEntry> = {
       "Globally recognised CREST accredited penetration testing for organisations in the US, UK, Singapore, Malaysia, Japan, South Korea, Australia, New Zealand, Canada, GCC, MENA and APAC.",
     twitterDescription:
       "Globally recognised CREST accredited penetration testing for clients across the US, UK, APAC, GCC, MENA and Canada.",
-    image: { url: "https://isecurion.com/assets/images/crest-penetration-testing.png" },
+    image: {
+      url: "https://isecurion.com/assets/images/crest-penetration-testing.png",
+    },
     ogLocale: "en",
     ogSiteName: "ISECURION",
     author: "ISECURION",
     hreflang: ["en", "x-default"],
   },
   "drosera-phishing-simulation-security-awareness-training": {
-    title: "Drosera: Phishing Simulation & Security Awareness Training Content Platform",
+    title:
+      "Drosera: Phishing Simulation & Security Awareness Training Content Platform",
     description:
       "Drosera is a cybersecurity awareness and phishing simulation platform that strengthens the human layer of security. See how ISECURION brings Drosera's phishing simulation, Security Awareness Training Content and LMS to organizations across India, US, UK, EU, GCC, Singapore and Australia.",
     keywords: [
@@ -1219,21 +1272,34 @@ export const insights: Record<string, InsightEntry> = {
       "employee risk profiling",
       "ISECURION Drosera",
     ],
-    ogTitle: "Drosera: Phishing Simulation & Security Awareness Training Content Platform | ISECURION",
+    ogTitle:
+      "Drosera: Phishing Simulation & Security Awareness Training Content Platform | ISECURION",
     ogDescription:
       "Discover Drosera, the cybersecurity awareness and phishing simulation platform now part of ISECURION's portfolio - built to measure and reduce human risk across your organization.",
     twitterDescription:
       "Strengthen the human layer of your cybersecurity with Drosera's phishing simulation, Security Awareness Training Content, and LMS - now part of ISECURION's portfolio.",
-    image: { url: "https://isecurion.com/assets/images/blog-drosera-guide.jpg", alt: "Drosera Phishing Simulation and Security Awareness Training Content Platform - ISECURION", width: 1200, height: 630 },
+    image: {
+      url: "https://isecurion.com/assets/images/blog-drosera-guide.jpg",
+      alt: "Drosera Phishing Simulation and Security Awareness Training Content Platform - ISECURION",
+      width: 1200,
+      height: 630,
+    },
     ogSiteName: "ISECURION - CERT-In Empanelled Cybersecurity Firm",
     author: "ISECURION Technology & Consulting Pvt. Ltd.",
     language: "en",
     publishedTime: "2026-09-18T00:00:00+05:30",
     section: "Cybersecurity Insights",
-    tags: ["Phishing Simulation", "Security Awareness Training Content", "Human Risk Management", "LMS", "Drosera"],
+    tags: [
+      "Phishing Simulation",
+      "Security Awareness Training Content",
+      "Human Risk Management",
+      "LMS",
+      "Drosera",
+    ],
   },
-    "data-protection-dpo-compliance-mauritius": {
-    title: "Data Protection & DPO Compliance Mauritius | DPA 2017, DPO Regulations 2026 & VAPT",
+  "data-protection-dpo-compliance-mauritius": {
+    title:
+      "Data Protection & DPO Compliance Mauritius | DPA 2017, DPO Regulations 2026 & VAPT",
     description:
       "Mauritius' new Data Protection Officer Regulations 2026 take effect 1 January 2027, requiring an in-house, certified DPO for every controller - with no small-business exemption. See how ISECURION helps organizations in Mauritius register with the Data Protection Office, appoint and train a compliant DPO, and build a DPA 2017-aligned security and compliance program.",
     keywords: [
@@ -1268,10 +1334,12 @@ export const insights: Record<string, InsightEntry> = {
       "data subject rights Mauritius",
       "CERT-In empanelled security company",
     ],
-    ogTitle: "Data Protection & DPO Compliance Mauritius | DPA 2017 & DPO Regulations 2026",
+    ogTitle:
+      "Data Protection & DPO Compliance Mauritius | DPA 2017 & DPO Regulations 2026",
     ogDescription:
       "Mauritius' DPO Regulations 2026 come into force 1 January 2027, requiring an in-house, certified DPO for every data controller. See how ISECURION helps organizations register, appoint a compliant DPO, and build a DPA 2017-aligned program.",
-    twitterTitle: "Data Protection & DPO Compliance Mauritius | ISECURION 2026 Guide",
+    twitterTitle:
+      "Data Protection & DPO Compliance Mauritius | ISECURION 2026 Guide",
     twitterDescription:
       "Mauritius' new DPO Regulations take effect 1 January 2027. See what every data controller and processor in Mauritius needs to do before the deadline.",
     ogSiteName: "ISECURION",
@@ -1282,8 +1350,9 @@ export const insights: Record<string, InsightEntry> = {
     section: "Data Protection",
     tags: ["Data Protection Officer", "Mauritius Compliance"],
   },
-    "best-ai-red-teaming-services-india": {
-    title: "Best AI Red Teaming Services in India | Global AI Security Testing Guide 2026",
+  "best-ai-red-teaming-services-india": {
+    title:
+      "Best AI Red Teaming Services in India | Global AI Security Testing Guide 2026",
     description:
       "Enterprises worldwide face a new attack surface: LLM agents, AI supply chains, and deepfake fraud that traditional VAPT and red teaming were never built to test. See how AI-Augmented Red Teaming - prompt injection testing, model poisoning simulation, deepfake vishing, and AI-accelerated recon benchmarking - closes that gap for organizations in India, the USA, EU, UK, GCC, Singapore, and Australia.",
     keywords: [
@@ -1343,13 +1412,16 @@ export const insights: Record<string, InsightEntry> = {
       "ISECURION AI red teaming",
       "ISECURION red team assessment",
     ],
-    ogTitle: "Best AI Red Teaming Services in India | Global AI Security Testing Guide 2026",
+    ogTitle:
+      "Best AI Red Teaming Services in India | Global AI Security Testing Guide 2026",
     ogDescription:
       "LLM agents, AI supply chains, and deepfake fraud have created a new attack surface. See how AI-Augmented Red Teaming closes that gap for enterprises across India, USA, EU, UK, GCC, Singapore, and Australia.",
     twitterTitle: "Best AI Red Teaming Services in India | Global Guide 2026",
     twitterDescription:
       "A complete, global guide to AI red teaming: LLM red teaming, AI supply chain attacks, deepfake vishing simulation, and AI-accelerated recon - for India, USA, EU, UK, GCC, Singapore, Australia.",
-    image: { url: "https://isecurion.com/assets/images/best-ai-red-teaming-services-india.jpg" },
+    image: {
+      url: "https://isecurion.com/assets/images/best-ai-red-teaming-services-india.jpg",
+    },
     ogSiteName: "ISECURION",
     author: "ISECURION Technology & Consulting Pvt. Ltd.",
     geoRegion: "IN",
@@ -1375,10 +1447,10 @@ export const insights: Record<string, InsightEntry> = {
       "ISECURION",
       "Vulnytics",
     ],
-
   },
-    "vapt-services-india": {
-    title: "CERT-IN Empanelled VAPT Company India | Best Penetration Testing Services Bangalore, Mumbai, Chennai, Hyderabad",
+  "vapt-services-india": {
+    title:
+      "CERT-IN Empanelled VAPT Company India | Best Penetration Testing Services Bangalore, Mumbai, Chennai, Hyderabad",
     description:
       "Leading CERT-IN empanelled VAPT company in India providing comprehensive Vulnerability Assessment and Penetration Testing services across Bangalore, Mumbai, Chennai, Hyderabad, Noida, Gurgaon, Kolkata, Kochi. Trusted cybersecurity audit company for enterprise security compliance.",
     keywords: [
@@ -1445,19 +1517,24 @@ export const insights: Record<string, InsightEntry> = {
       "cyber resilience testing",
       "breach and attack simulation",
     ],
-    ogTitle: "CERT-IN Empanelled VAPT Company India | Penetration Testing Services",
+    ogTitle:
+      "CERT-IN Empanelled VAPT Company India | Penetration Testing Services",
     ogDescription:
       "Leading CERT-IN empanelled VAPT company providing vulnerability assessment and penetration testing services across India. Expert cybersecurity audit company.",
     twitterTitle: "CERT-IN Empanelled VAPT Company India | ISECURION",
     twitterDescription:
       "Trusted CERT-IN empanelled VAPT company for penetration testing services across Bangalore, Mumbai, Chennai, Hyderabad and major Indian cities.",
-    image: { url: "https://isecurion.com/assets/images/vapt-services-india.jpg" },
+    image: {
+      url: "https://isecurion.com/assets/images/vapt-services-india.jpg",
+    },
     ogSiteName: "ISECURION",
     geoRegion: "IN-KA;IN-MH;IN-TN;IN-TG;IN-DL;IN-UP;IN-WB;IN-KL",
-    geoPlacename: "Bangalore;Mumbai;Chennai;Hyderabad;Noida;Gurgaon;Kolkata;Kochi;India",
+    geoPlacename:
+      "Bangalore;Mumbai;Chennai;Hyderabad;Noida;Gurgaon;Kolkata;Kochi;India",
   },
   "sebi-cscrf-framework-2025-compliance-guide": {
-    title: "SEBI CSCRF Framework 2025 - Complete Compliance Guide for Stock Brokers, Depositories & AMCs",
+    title:
+      "SEBI CSCRF Framework 2025 - Complete Compliance Guide for Stock Brokers, Depositories & AMCs",
     description:
       "Complete guide to SEBI CSCRF 2025 for stock brokers, AMCs, depositories and all SEBI regulated entities. Covers who must comply, the five pillars, audit checklist, common gaps, and how to choose a CERT-In empanelled auditor.",
     keywords: [
@@ -1472,15 +1549,19 @@ export const insights: Record<string, InsightEntry> = {
       "SEBI cybersecurity audit India",
       "CERT-In empanelled CSCRF auditor",
     ],
-    ogTitle: "SEBI CSCRF Framework 2025 - Complete Compliance Guide | ISECURION",
+    ogTitle:
+      "SEBI CSCRF Framework 2025 - Complete Compliance Guide | ISECURION",
     ogDescription:
       "Complete guide to SEBI CSCRF 2025 - who must comply, the five framework pillars, audit checklist, common gaps, and how to choose a CERT-In empanelled auditor for stock brokers, AMCs and depositories.",
     twitterDescription:
       "Complete guide to SEBI CSCRF 2025 for all SEBI regulated entities. Five pillars, audit checklist, common gaps, and CERT-In auditor selection guide.",
-    image: { url: "https://isecurion.com/assets/images/blog-sebi-cscrf-compliance.jpg" },
+    image: {
+      url: "https://isecurion.com/assets/images/blog-sebi-cscrf-compliance.jpg",
+    },
   },
-    "market-soc-sebi":{
-    title: "Market SOC (MSOC) Services | SEBI Cybersecurity Compliance for Brokers & Market Intermediaries",
+  "market-soc-sebi": {
+    title:
+      "Market SOC (MSOC) Services | SEBI Cybersecurity Compliance for Brokers & Market Intermediaries",
     description:
       "ISECURION helps SEBI-regulated entities - stock brokers, depositories, clearing corporations, AMCs and market intermediaries - achieve Market SOC (MSOC) compliance. End-to-end cybersecurity, VAPT, log management, incident response, and SEBI cyber resilience framework advisory.",
     keywords: [
@@ -1543,8 +1624,9 @@ export const insights: Record<string, InsightEntry> = {
       "SEBI compliance New Delhi",
     ],
   },
-    "sebi-ai-vulnerability-advisory-mythos-2026": {
-    title: "SEBI Advisory on AI-Driven Vulnerability Detection Tools (Mythos) - Complete Guide for Regulated Entities",
+  "sebi-ai-vulnerability-advisory-mythos-2026": {
+    title:
+      "SEBI Advisory on AI-Driven Vulnerability Detection Tools (Mythos) - Complete Guide for Regulated Entities",
     description:
       "Complete guide to SEBI's advisory on emerging AI vulnerability detection tools like Mythos (Claude Mythos). Covers cyber-suraksha.ai task force, 10 key directives, API security, SOC monitoring, risk assessment, and compliance steps for all SEBI regulated entities.",
     keywords: [
@@ -1562,15 +1644,19 @@ export const insights: Record<string, InsightEntry> = {
       "SBOM SEBI requirement",
       "SEBI AI risk assessment",
     ],
-    ogTitle: "SEBI Advisory on AI-Driven Vulnerability Detection Tools (Mythos) | ISECURION",
+    ogTitle:
+      "SEBI Advisory on AI-Driven Vulnerability Detection Tools (Mythos) | ISECURION",
     ogDescription:
       "SEBI's advisory on AI vulnerability tools like Mythos - full breakdown of the cyber-suraksha.ai task force, 10 advisory directives, M-SOC onboarding, API security, and what every regulated entity must do now.",
     twitterDescription:
       "Full breakdown of SEBI's advisory on AI-driven vulnerability tools like Mythos. Task force, 10 directives, API security, SOC, and compliance steps for all regulated entities.",
-    image: { url: "https://isecurion.com/assets/images/blog-sebi-ai-mythos-advisory.jpg" },
+    image: {
+      url: "https://isecurion.com/assets/images/blog-sebi-ai-mythos-advisory.jpg",
+    },
   },
   "fintech-vapt-compliance-india": {
-    title: "FinTech VAPT & Cybersecurity Compliance Services India | Banking Security Testing",
+    title:
+      "FinTech VAPT & Cybersecurity Compliance Services India | Banking Security Testing",
     description:
       "Expert FinTech VAPT and cybersecurity compliance services in India. ISECURION provides vulnerability assessment, penetration testing, and compliance solutions for digital payments, banking apps, lending platforms, and financial technology companies in Bangalore and across India.",
     keywords: [
@@ -1589,16 +1675,19 @@ export const insights: Record<string, InsightEntry> = {
       "fintech VAPT Bangalore",
       "financial services security testing",
     ],
-    ogTitle: "FinTech VAPT & Cybersecurity Compliance Services India | ISECURION",
+    ogTitle:
+      "FinTech VAPT & Cybersecurity Compliance Services India | ISECURION",
     ogDescription:
       "Specialized VAPT and compliance services for FinTech industry. Securing digital payments, banking platforms, lending apps, and financial technology with expert penetration testing and regulatory compliance support.",
-    twitterTitle: "FinTech VAPT & Cybersecurity Compliance Services | ISECURION",
+    twitterTitle:
+      "FinTech VAPT & Cybersecurity Compliance Services | ISECURION",
     twitterDescription:
       "Expert FinTech cybersecurity services: VAPT, compliance, API security testing, and payment platform protection for the financial technology industry in India.",
     image: { url: "https://isecurion.com/assets/images/blog-fintech-vapt.jpg" },
   },
   "edtech-vapt-compliance-india": {
-    title: "EdTech VAPT & Cybersecurity Compliance Services India | Academic Institution Security Testing",
+    title:
+      "EdTech VAPT & Cybersecurity Compliance Services India | Academic Institution Security Testing",
     description:
       "Expert EdTech VAPT and cybersecurity compliance services in India. ISECURION provides vulnerability assessment, penetration testing, and compliance solutions for learning management systems, student portals, online examination platforms, and academic institutions in Bangalore and across India.",
     keywords: [
@@ -1672,7 +1761,8 @@ export const insights: Record<string, InsightEntry> = {
       "Karnataka college VAPT services",
       "India education sector cybersecurity",
     ],
-    ogTitle: "EdTech VAPT & Cybersecurity Compliance Services India | ISECURION",
+    ogTitle:
+      "EdTech VAPT & Cybersecurity Compliance Services India | ISECURION",
     ogDescription:
       "Specialized VAPT and compliance services for EdTech and academic institutions. Securing learning platforms, student portals, examination systems, and educational technology with expert penetration testing and regulatory compliance support.",
     twitterTitle: "EdTech VAPT & Cybersecurity Compliance Services | ISECURION",
@@ -1681,7 +1771,8 @@ export const insights: Record<string, InsightEntry> = {
     image: { url: "https://isecurion.com/assets/images/blog-edtech-vapt.jpg" },
   },
   "automotive-cybersecurity-compliance-india": {
-    title: "Automotive Cybersecurity Compliance in India: AIS-189, AIS-190 and CSMS",
+    title:
+      "Automotive Cybersecurity Compliance in India: AIS-189, AIS-190 and CSMS",
     description:
       "A practical guide to automotive cybersecurity compliance in India, covering connected vehicle risks, AIS-189, AIS-190, global standards, CSMS, TARA and lifecycle security.",
     keywords: [
@@ -1730,8 +1821,9 @@ export const insights: Record<string, InsightEntry> = {
       "India",
     ],
   },
-    "iot-penetration-testing-india": {
-    title: "IoT Penetration Testing Services in India | Secure Connected Devices",
+  "iot-penetration-testing-india": {
+    title:
+      "IoT Penetration Testing Services in India | Secure Connected Devices",
     description:
       "Expert IoT penetration testing services across India - Bangalore, Mumbai, Delhi, Hyderabad, Chennai, Pune, Kolkata, Ahmedabad, Noida, Gurugram and more. Firmware, hardware, protocol, API, mobile app and cloud security testing for connected devices. CERT-In empanelled. Trusted by startups, enterprises, manufacturers and healthcare providers.",
     keywords: [
@@ -1783,7 +1875,8 @@ export const insights: Record<string, InsightEntry> = {
     image: { url: "https://isecurion.com/assets/images/blog-iot-pentest.jpg" },
   },
   "unified-vulnerability-management": {
-    title: "Vulnytics - Simplify Vulnerability Management with a Unified Command Center",
+    title:
+      "Vulnytics - Simplify Vulnerability Management with a Unified Command Center",
     absoluteTitle: true,
     description:
       "Streamline vulnerability management with Vulnytics. Unify findings, automate workflows, enforce RBAC, and accelerate remediation with real‑time dashboards.",
@@ -1804,7 +1897,8 @@ export const insights: Record<string, InsightEntry> = {
       "Track, triage, and remediate faster with Vulnytics real-time dashboards and customizable workflows.",
   },
   "penetration-testing-ptaas": {
-    title: "Pentest as a Service (PTaaS) & VAPT Certification - Pentest Management Platform | Vulnytics",
+    title:
+      "Pentest as a Service (PTaaS) & VAPT Certification - Pentest Management Platform | Vulnytics",
     description:
       "Pentest as a Service (PTaaS) and pentest management platforms like Vulnytics deliver continuous penetration testing, vulnerability assessment and VAPT certification readiness. Learn benefits, differences between vulnerability assessment and penetration testing, and best practices.",
     keywords: [
@@ -1819,16 +1913,19 @@ export const insights: Record<string, InsightEntry> = {
       "continuous pentesting",
       "pentest platform",
     ],
-    ogTitle: "Pentest as a Service (PTaaS) & VAPT Certification — Vulnytics & ISECURION",
+    ogTitle:
+      "Pentest as a Service (PTaaS) & VAPT Certification — Vulnytics & ISECURION",
     ogDescription:
       "Discover how PTaaS platforms and pentest management platforms like Vulnytics enable continuous penetration testing, simplify VAPT certification and speed remediation.",
-    twitterTitle: "PTaaS & VAPT Certification — Continuous Penetration Testing with Vulnytics",
+    twitterTitle:
+      "PTaaS & VAPT Certification — Continuous Penetration Testing with Vulnytics",
     twitterDescription:
       "Pentest as a Service (PTaaS) and Vulnytics pentest management platform for continuous penetration testing, VAPT certification and faster remediation.",
     image: { url: "https://isecurion.com/assets/images/blog-ptaas.jpg" },
   },
   "aerospace-vapt-compliance-india": {
-    title: "Aerospace VAPT & Cybersecurity Compliance Services India | Aviation Security Testing",
+    title:
+      "Aerospace VAPT & Cybersecurity Compliance Services India | Aviation Security Testing",
     description:
       "Expert aerospace VAPT and cybersecurity compliance services in India. ISECURION provides vulnerability assessment, penetration testing, and compliance solutions for safety-critical aerospace systems, avionics, manufacturing controls, and engineering platforms in Bangalore and across India.",
     keywords: [
@@ -1846,16 +1943,21 @@ export const insights: Record<string, InsightEntry> = {
       "aerospace manufacturing security",
       "aerospace engineering security",
     ],
-    ogTitle: "Aerospace VAPT & Cybersecurity Compliance Services India | ISECURION",
+    ogTitle:
+      "Aerospace VAPT & Cybersecurity Compliance Services India | ISECURION",
     ogDescription:
       "Specialized VAPT and compliance services for aerospace industry. Securing safety-critical systems, avionics, manufacturing controls, and engineering platforms with expert penetration testing and regulatory compliance support.",
-    twitterTitle: "Aerospace VAPT & Cybersecurity Compliance Services | ISECURION",
+    twitterTitle:
+      "Aerospace VAPT & Cybersecurity Compliance Services | ISECURION",
     twitterDescription:
       "Expert aerospace cybersecurity services: VAPT, compliance, avionics security testing, and safety-critical systems protection for the aerospace industry in India.",
-    image: { url: "https://isecurion.com/assets/images/blog-aerospace-vapt.jpg" },
+    image: {
+      url: "https://isecurion.com/assets/images/blog-aerospace-vapt.jpg",
+    },
   },
   "manufacturing-ot-vapt-compliance-india": {
-    title: "Manufacturing & OT VAPT Cybersecurity Services India | Industrial Security Testing",
+    title:
+      "Manufacturing & OT VAPT Cybersecurity Services India | Industrial Security Testing",
     description:
       "Expert Manufacturing and OT VAPT cybersecurity services in India. ISECURION provides vulnerability assessment, penetration testing, and compliance solutions for manufacturing plants, smart factories, ICS, SCADA, and operational technology environments in Bangalore and across India.",
     keywords: [
@@ -1898,10 +2000,13 @@ export const insights: Record<string, InsightEntry> = {
     twitterTitle: "Manufacturing & OT VAPT Cybersecurity Services | ISECURION",
     twitterDescription:
       "Expert Manufacturing and OT cybersecurity services: VAPT, compliance, ICS/SCADA security testing, and industrial protection for the manufacturing sector in India.",
-    image: { url: "https://isecurion.com/assets/images/blog-manufacturing-vapt.jpg" },
+    image: {
+      url: "https://isecurion.com/assets/images/blog-manufacturing-vapt.jpg",
+    },
   },
-    "maritime-cybersecurity-mass-india": {
-    title: "Cybersecurity Resilience for Autonomous Maritime Systems (MASS) | IMO MSC.428 + IACS UR E26/E27 | ISECURION India",
+  "maritime-cybersecurity-mass-india": {
+    title:
+      "Cybersecurity Resilience for Autonomous Maritime Systems (MASS) | IMO MSC.428 + IACS UR E26/E27 | ISECURION India",
     absoluteTitle: true,
     description:
       "Complete guide to cybersecurity resilience for Autonomous Maritime Systems (MASS) - covering IMO MSC.428(98), ISM Code, SOLAS, IACS UR E26 & E27. Expert maritime cyber services from ISECURION serving Mumbai, Chennai, Kochi, Visakhapatnam, and Kolkata.",
@@ -1933,16 +2038,21 @@ export const insights: Record<string, InsightEntry> = {
       "ISM Code audit cyber",
       "maritime cyber assessment Bangalore",
     ],
-    ogTitle: "Cybersecurity Resilience for Autonomous Maritime Systems (MASS) | ISECURION India",
+    ogTitle:
+      "Cybersecurity Resilience for Autonomous Maritime Systems (MASS) | ISECURION India",
     ogDescription:
       "How Indian maritime operators can achieve cyber resilience under IMO MSC.428(98), IACS UR E26 & E27, ISM Code and SOLAS - expert guidance from ISECURION.",
-    twitterTitle: "Maritime Cybersecurity Resilience for MASS | ISECURION India",
+    twitterTitle:
+      "Maritime Cybersecurity Resilience for MASS | ISECURION India",
     twitterDescription:
       "IMO MSC.428(98) + IACS UR E26/E27 + SOLAS compliance for autonomous maritime systems. Expert services across Mumbai, Chennai, Kochi & beyond.",
-    image: { url: "https://isecurion.com/assets/images/blog-maritime-cyber.jpg" },
+    image: {
+      url: "https://isecurion.com/assets/images/blog-maritime-cyber.jpg",
+    },
   },
-    "cybersecurity-vapt-services-ahmedabad": {
-    title: "Best VAPT & Penetration Testing Company in Ahmedabad | CERT-In Empanelled",
+  "cybersecurity-vapt-services-ahmedabad": {
+    title:
+      "Best VAPT & Penetration Testing Company in Ahmedabad | CERT-In Empanelled",
     description:
       "ISECURION - CERT-In empanelled VAPT and penetration testing company with office in Satellite, Ahmedabad. Expert cybersecurity services for Gujarat's BFSI, fintech, IT/ITeS, pharma, manufacturing, textile and enterprise clients - VAPT, SOC 2, ISO 27001, Red Team, Cloud Security and DPDP Act compliance. Serving SG Highway, Prahlad Nagar, GIFT City, Bodakdev, Thaltej, Gandhinagar and all Gujarat locations.",
     keywords: [
@@ -2037,10 +2147,23 @@ export const insights: Record<string, InsightEntry> = {
     publishedTime: "2026-06-25T00:00:00+05:30",
     modifiedTime: "2026-06-25T00:00:00+05:30",
     section: "Cybersecurity Insights",
-    tags: ["VAPT", "Penetration Testing", "Ahmedabad", "Gujarat", "Cybersecurity", "CERT-In", "SOC 2", "ISO 27001", "DPDP Act", "BFSI Security", "GIFT City"],
+    tags: [
+      "VAPT",
+      "Penetration Testing",
+      "Ahmedabad",
+      "Gujarat",
+      "Cybersecurity",
+      "CERT-In",
+      "SOC 2",
+      "ISO 27001",
+      "DPDP Act",
+      "BFSI Security",
+      "GIFT City",
+    ],
   },
   "cybersecurity-vapt-services-noida": {
-    title: "Best VAPT & Penetration Testing Company in Noida | CERT-In Empanelled",
+    title:
+      "Best VAPT & Penetration Testing Company in Noida | CERT-In Empanelled",
     description:
       "ISECURION - CERT-In empanelled VAPT and penetration testing company with office in Sector 142, Noida. Expert cybersecurity services for NCR's IT/ITeS, BFSI, fintech, pharma, manufacturing and government clients - VAPT, SOC 2, ISO 27001, Red Team, Cloud Security and DPDP Act compliance. Serving Noida Sectors, Greater Noida, Gurgaon, Delhi NCR and all Uttar Pradesh locations.",
     keywords: [
@@ -2140,10 +2263,22 @@ export const insights: Record<string, InsightEntry> = {
     publishedTime: "2026-06-26T00:00:00+05:30",
     modifiedTime: "2026-06-26T00:00:00+05:30",
     section: "Cybersecurity Insights",
-    tags: ["VAPT", "Penetration Testing", "Noida", "Delhi NCR", "Uttar Pradesh", "Cybersecurity", "CERT-In", "SOC 2", "ISO 27001", "DPDP Act"],
+    tags: [
+      "VAPT",
+      "Penetration Testing",
+      "Noida",
+      "Delhi NCR",
+      "Uttar Pradesh",
+      "Cybersecurity",
+      "CERT-In",
+      "SOC 2",
+      "ISO 27001",
+      "DPDP Act",
+    ],
   },
-    "cybersecurity-vapt-services-bangalore": {
-    title: "Best VAPT & Penetration Testing Company in Bangalore | CERT-In Empanelled",
+  "cybersecurity-vapt-services-bangalore": {
+    title:
+      "Best VAPT & Penetration Testing Company in Bangalore | CERT-In Empanelled",
     description:
       "ISECURION - Bangalore's CERT-In empanelled VAPT and penetration testing company, headquartered in JP Nagar, Bengaluru. Top cybersecurity services for Bangalore's SaaS, fintech, BFSI, healthcare and startup ecosystem - VAPT, SOC 2, ISO 27001, Red Team, Cloud Security and DPDP Act compliance. Serving Koramangala, Whitefield, Electronic City, Indiranagar, Hebbal, Outer Ring Road and all Bangalore locations.",
     keywords: [
@@ -2217,10 +2352,22 @@ export const insights: Record<string, InsightEntry> = {
     publishedTime: "2026-06-15T00:00:00+05:30",
     modifiedTime: "2026-06-15T00:00:00+05:30",
     section: "Cybersecurity Insights",
-    tags: ["VAPT", "Penetration Testing", "Bangalore", "Cybersecurity", "CERT-In", "SOC 2", "ISO 27001", "DPDP Act", "Fintech Security", "SaaS Security"],
+    tags: [
+      "VAPT",
+      "Penetration Testing",
+      "Bangalore",
+      "Cybersecurity",
+      "CERT-In",
+      "SOC 2",
+      "ISO 27001",
+      "DPDP Act",
+      "Fintech Security",
+      "SaaS Security",
+    ],
   },
   "cybersecurity-vapt-services-mumbai": {
-    title: "Best VAPT & Penetration Testing Company in Mumbai & Pune | CERT-In Empanelled",
+    title:
+      "Best VAPT & Penetration Testing Company in Mumbai & Pune | CERT-In Empanelled",
     description:
       "ISECURION - CERT-In empanelled VAPT and penetration testing company serving Mumbai, Pune and Maharashtra. Expert cybersecurity services for BFSI, fintech, IT/ITeS, pharma, manufacturing and enterprise clients - VAPT, SOC 2, ISO 27001, Red Team, Cloud Security, DPDP Act and RBI compliance. Serving BKC, Nariman Point, Andheri, Powai, Thane, Navi Mumbai, Pune IT hubs and all Maharashtra locations.",
     keywords: [
@@ -2321,7 +2468,8 @@ export const insights: Record<string, InsightEntry> = {
       "ISECURION Pune",
       "ISECURION Maharashtra",
     ],
-    ogTitle: "Best VAPT & Penetration Testing Company in Mumbai & Pune | ISECURION",
+    ogTitle:
+      "Best VAPT & Penetration Testing Company in Mumbai & Pune | ISECURION",
     ogDescription:
       "ISECURION - CERT-In empanelled cybersecurity company serving Mumbai, Pune and Maharashtra. Top VAPT, penetration testing, SOC 2, ISO 27001, DPDP Act and RBI compliance for BFSI, fintech, IT/ITeS, pharma, manufacturing and enterprise clients across BKC, Nariman Point, Andheri, Powai, Thane, Navi Mumbai, Hinjewadi and Pune.",
     twitterDescription:
@@ -2336,10 +2484,24 @@ export const insights: Record<string, InsightEntry> = {
     publishedTime: "2026-06-25T00:00:00+05:30",
     modifiedTime: "2026-06-25T00:00:00+05:30",
     section: "Cybersecurity Insights",
-    tags: ["VAPT", "Penetration Testing", "Mumbai", "Pune", "Maharashtra", "Cybersecurity", "CERT-In", "SOC 2", "ISO 27001", "DPDP Act", "BFSI Security", "Fintech Security"],
+    tags: [
+      "VAPT",
+      "Penetration Testing",
+      "Mumbai",
+      "Pune",
+      "Maharashtra",
+      "Cybersecurity",
+      "CERT-In",
+      "SOC 2",
+      "ISO 27001",
+      "DPDP Act",
+      "BFSI Security",
+      "Fintech Security",
+    ],
   },
   "cybersecurity-vapt-services-kolkata": {
-    title: "Best VAPT & Penetration Testing Company in Kolkata | CERT-In Empanelled",
+    title:
+      "Best VAPT & Penetration Testing Company in Kolkata | CERT-In Empanelled",
     description:
       "ISECURION - Kolkata's CERT-In empanelled VAPT and penetration testing company, with office in Sector V, Salt Lake City, Kolkata. Top cybersecurity services for Kolkata's BFSI, IT/ITeS, manufacturing, healthcare and startup ecosystem - VAPT, SOC 2, ISO 27001, Red Team, Cloud Security and DPDP Act compliance. Serving Salt Lake, Sector V, Dalhousie, BBD Bagh, Rajarhat and all Kolkata locations.",
     keywords: [
@@ -2401,6 +2563,7 @@ export const insights: Record<string, InsightEntry> = {
       "vapt companies near me kolkata",
       "ISECURION Kolkata",
     ],
+
     ogTitle: "Best VAPT & Penetration Testing Company in Kolkata | ISECURION",
     ogDescription:
       "ISECURION - CERT-In empanelled cybersecurity company with office in Sector V, Salt Lake City, Kolkata. Top VAPT, penetration testing, SOC 2, ISO 27001 and compliance audit services for Kolkata's BFSI, IT/ITeS, manufacturing and enterprise ecosystem.",
@@ -2416,10 +2579,142 @@ export const insights: Record<string, InsightEntry> = {
     publishedTime: "2026-06-24T00:00:00+05:30",
     modifiedTime: "2026-06-24T00:00:00+05:30",
     section: "Cybersecurity Insights",
-    tags: ["VAPT", "Penetration Testing", "Kolkata", "Cybersecurity", "CERT-In", "SOC 2", "ISO 27001", "DPDP Act", "BFSI Security", "IT Security"],
+    tags: [
+      "VAPT",
+      "Penetration Testing",
+      "Kolkata",
+      "Cybersecurity",
+      "CERT-In",
+      "SOC 2",
+      "ISO 27001",
+      "DPDP Act",
+      "BFSI Security",
+      "IT Security",
+    ],
+  },
+  "vapt-cybersecurity-compliance-uae": {
+    title:
+      "UAE VAPT, Cybersecurity Compliance & Incident Response 2026 | Complete Guide | ISECURION",
+    description:
+      "Complete guide to VAPT, cybersecurity compliance audits, incident response, breach notification, critical infrastructure protection and 6-hour regulatory reporting for UAE organizations. Covers UAE IA, DESC ISR, ADHICS, CBUAE, PDPL, NCEMA, sector CERTs. Dubai, Abu Dhabi, Sharjah, DIFC, ADGM.",
+    keywords: [
+      "VAPT company UAE",
+      "cybersecurity compliance UAE",
+      "incident response UAE",
+      "penetration testing Dubai",
+      "Abu Dhabi",
+      "vulnerability assessment",
+      "breach notification",
+      "critical infrastructure protection",
+      "UAE Information Assurance",
+      "NESA",
+      "DESC ISR",
+      "ADHICS",
+      "CBUAE",
+      "PDPL",
+      "NCEMA",
+      "Cybersecurity Council",
+      "DFIR forensics",
+      "ransomware response",
+      "managed SOC services",
+      "ISO 27001 certification",
+      "SOC 2 compliance",
+      "vCISO services",
+      "DIFC GDPR",
+      "ADGM FSRA",
+      "data protection",
+      "cybersecurity audit",
+      "security testing",
+      "web application penetration testing",
+      "network security assessment",
+      "cloud security testing",
+      "OT security",
+      "red team exercise",
+      "purple team testing",
+      "threat intelligence",
+      "zero-trust architecture",
+      "security controls implementation",
+      "vulnerability management",
+      "risk assessment",
+      " business continuity",
+      "disaster recovery planning",
+      "incident playbooks",
+      "threat modeling",
+      "attack surface analysis",
+      "VAPT company Dubai",
+      "VAPT company Abu Dhabi",
+      "VAPT company Sharjah",
+      "penetration testing company UAE",
+      "cybersecurity audit firm UAE",
+      "CERT-In empanelled security company, 6 hour incident reporting UAE",
+      "critical infrastructure cybersecurity UAE",
+      "NCEMA business continuity",
+      "NCEMA compliance UAE",
+      "UAE Cybersecurity Council reporting",
+      "DESC Information Security Regulation",
+      "ADHICS compliance Abu Dhabi",
+      "Central Bank UAE cybersecurity",
+      "CBUAE incident reporting",
+      "PDPL breach notification",
+      "PDPL compliance audit",
+      "DIFC Data Protection Law",
+      "ADGM FSRA cyber risk framework",
+      "digital forensics UAE",
+      "DFIR company UAE",
+      "ransomware recovery UAE",
+      "ransomware negotiation services",
+      "managed detection and response UAE",
+      "MDR services UAE, XDR services UAE",
+      "24/7 SOC UAE",
+      "cyber incident response retainer",
+      "breach notification services UAE",
+      "vulnerability assessment penetration testing Dubai",
+      "network penetration testing UAE",
+      "web application security testing UAE",
+      "mobile application security testing UAE",
+      "API security testing UAE",
+      "cloud security assessment UAE",
+      "OT ICS security testing UAE",
+      "SCADA security assessment",
+      "red team assessment UAE",
+      "purple team assessment UAE",
+      "ISO 27001 certification UAE",
+      "ISO 42001 AI governance",
+      "SOC 2 audit UAE",
+      "vCISO services UAE",
+      "cybersecurity risk assessment UAE",
+      "third party risk management UAE",
+      "data protection impact assessment UAE",
+      "RBI IT Framework compliance",
+      "SEBI CSCRF compliance, UIDAI Aadhaar compliance",
+      "ISO SAE 21434 automotive cybersecurity, government contractor cybersecurity UAE",
+      "fintech security testing UAE",
+      "healthcare cybersecurity Abu Dhabi",
+      "banking cybersecurity UAE",
+      "energy sector cybersecurity UAE",
+      "telecom cybersecurity UAE",
+      "port and maritime cybersecurity UAE",
+      "free zone cybersecurity compliance UAE",
+    ],
+    ogTitle:
+      "UAE VAPT, Cybersecurity Compliance & Incident Response | 2026 Complete Guide",
+    ogDescription:
+      "Comprehensive guide covering VAPT, compliance audits, incident response, breach notification, critical infrastructure and 6-hour regulatory reporting timelines.",
+    twitterDescription:
+      "Complete resource for VAPT, compliance, incident response and critical infrastructure protection in UAE.",
+
+    ogLocale: "en_IN",
+    ogSiteName: "ISECURION",
+    author: "ISECURION Security Team",
+    language: "en",
+    geoRegion: "AE",
+    geoPlacename: "Dubai, Abu Dhabi, Sharjah, United Arab Emirates",
+    publishedTime: "2026-07-07",
+    modifiedTime: "2026-06-24T00:00:00+05:30",
+    section: "Cybersecurity",
+    tags: ["VAPT", "Compliance", "Incident Response", "Cybersecurity"],
   },
 };
-
 
 export function getInsight(slug: string): InsightEntry {
   const i = insights[slug];
