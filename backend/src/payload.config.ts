@@ -47,6 +47,10 @@ import {
   certInEmpanelmentEndpoint,
   marketSocSebiServicesEndpoint,
   BangaloreVaptServicesEndpoint,
+  certInFiuCryptoComplianceEndpoint,
+  owaspGenaiSecurityEndpoint,
+  cyberAttackBreachResponseEndpoint,
+  whyMsspImportantEndpoint,
 } from './app/api/contact/contact.endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -98,6 +102,10 @@ export default buildConfig({
     certInEmpanelmentEndpoint,
     marketSocSebiServicesEndpoint,
     BangaloreVaptServicesEndpoint,
+    certInFiuCryptoComplianceEndpoint,
+    owaspGenaiSecurityEndpoint,
+    cyberAttackBreachResponseEndpoint,
+    whyMsspImportantEndpoint,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

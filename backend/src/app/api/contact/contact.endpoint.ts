@@ -38,6 +38,10 @@ import {
   certInEmpanelmentService,
   marketSocServices,
   bangaloreVaptServices,
+  certInFiuCryptoCompliance,
+  owaspGenaiSecurity,
+  cyberAttackBreachResponse,
+  whyMsspImportant,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -257,4 +261,28 @@ export const BangaloreVaptServicesEndpoint: Endpoint = {
   path: '/cybersecurity-vapt-services-bangalore',
   method: 'post',
   handler: bangaloreVaptServices,
+}
+
+export const certInFiuCryptoComplianceEndpoint: Endpoint = {
+  path: '/cert-in-fiu-crypto-compliance',
+  method: 'post',
+  handler: certInFiuCryptoCompliance,
+}
+
+export const owaspGenaiSecurityEndpoint: Endpoint = {
+  path: '/owasp-genai-security',
+  method: 'post',
+  handler: owaspGenaiSecurity,
+}
+
+export const cyberAttackBreachResponseEndpoint: Endpoint = {
+  path: '/cyber-attack-breach-response',
+  method: 'post',
+  handler: cyberAttackBreachResponse,
+}
+
+export const whyMsspImportantEndpoint: Endpoint = {
+  path: '/why-mssp-important',
+  method: 'post',
+  handler: whyMsspImportant,
 }
