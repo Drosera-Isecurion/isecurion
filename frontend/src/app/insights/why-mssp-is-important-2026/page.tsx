@@ -394,46 +394,119 @@ const criteria = [
 ];
 
 const faqs = [
-  {
-    question: "What is a Managed Security Service Provider (MSSP)?",
-    answer:
-      "A Managed Security Service Provider is an external cybersecurity organisation that takes responsibility for continuous monitoring, threat detection, incident response, vulnerability management and compliance reporting on your behalf. It acts as an extension of your internal IT and security team, delivered as an ongoing service governed by SLAs.",
-  },
-  {
-    question: "Why is MSSP particularly important in 2026?",
-    answer:
-      "Attacks in 2026 are faster, increasingly AI-assisted and often timed for nights, weekends and holidays. At the same time, the cybersecurity talent shortage and rising regulatory expectations make it difficult for most organisations to run an effective 24/7 security operation in-house. An MSSP closes that gap with round-the-clock coverage, global threat intelligence and audit-ready evidence.",
-  },
-  {
-    question: "How is MSSP different from a traditional IT security team?",
-    answer:
-      "A traditional IT team usually manages security alongside many other responsibilities during business hours. An MSSP is dedicated to security, operates a 24/7 SOC, brings enterprise SIEM, EDR/XDR and SOAR tooling, and has specialist analysts, threat hunters and incident responders. Most organisations use an MSSP to complement their internal team rather than replace it.",
-  },
-  {
-    question: "Can ISECURION MSSP support compliance with ISO 27001, SOC 2, RBI, and GDPR?",
-    answer:
-      "Yes. ISECURION provides monitoring, log retention, incident response documentation, vulnerability management and monthly reporting mapped to ISO 27001, SOC 2, NIST CSF, RBI, SEBI CSCRF, GDPR, MAS TRM, DORA and SAMA/NCA requirements, so your evidence is ready when auditors ask for it.",
-  },
-  {
-    question: "Is MSSP suitable for mid-sized businesses or only large enterprises?",
-    answer:
-      "MSSP is often the most cost-effective option for mid-sized businesses, which face the same threats as large enterprises but rarely have the budget to staff a 24/7 SOC. ISECURION scopes engagements to your environment, risk profile and compliance obligations, so you pay for the coverage you need.",
-  },
-  {
-    question: "How quickly can ISECURION onboard us onto their MSSP platform?",
-    answer:
-      "Onboarding is typically measured in weeks rather than months. It covers scoping, log source integration, baseline tuning of detection rules, escalation matrix set-up and agreement of SLAs. Exact timelines depend on the size and complexity of your environment, which we confirm during the free consultation.",
-  },
-  {
-    question: "Does ISECURION MSSP serve companies outside India?",
-    answer:
-      "Yes. ISECURION's follow-the-sun SOC model serves enterprises in India, the UAE and wider GCC, the USA, the UK, Singapore and Australia, with reporting aligned to the regulatory frameworks that apply in each market.",
-  },
-  {
-    question: "Will MSSP disrupt our existing IT operations?",
-    answer:
-      "No. ISECURION integrates with your existing firewalls, endpoints, cloud platforms and identity systems, mostly through log forwarding and lightweight agents. Onboarding is planned with your IT team, and response actions follow an agreed escalation process so nothing changes in your environment without your approval.",
-  },
+    {
+        question: "1. What is a Managed Security Service Provider (MSSP)?",
+        answer: (
+            <>
+                An MSSP delivers outsourced cybersecurity services including
+                24/7 SOC monitoring, threat detection, incident response, and
+                vulnerability management - acting as a dedicated extension of
+                your internal security team, without the cost and complexity
+                of building an in-house Security Operations Centre.
+            </>
+        ),
+    },
+    {
+        question: "2. Why is MSSP particularly important in 2026?",
+        answer: (
+            <>
+                The threat landscape in 2026 combines AI-powered attacks,
+                ransomware-as-a-service, supply chain compromises, and stricter
+                global regulatory enforcement - simultaneously. Most
+                organisations lack the 24/7 staffing, enterprise technology,
+                and global threat intelligence needed to defend against these
+                threats alone. MSSP provides all of this as a managed service
+                at significantly lower cost than building in-house capability.
+            </>
+        ),
+    },
+    {
+        question:
+            "3. How is MSSP different from a traditional IT security team?",
+        answer: (
+            <>
+                An internal IT security team typically operates during business
+                hours with limited tooling and coverage gaps. An MSSP provides
+                24/7/365 monitoring by a dedicated team of certified security
+                specialists, backed by enterprise-grade SIEM, XDR, SOAR, and
+                global threat intelligence - delivering continuous protection
+                that an in-house team of equivalent capability would cost
+                significantly more to build and maintain.
+            </>
+        ),
+    },
+    {
+        question:
+            "4. Can ISECURION MSSP support compliance with ISO 27001, SOC 2, RBI, and GDPR?",
+        answer: (
+            <>
+                Yes. ISECURION MSSP delivers compliance-aligned monitoring and
+                audit-ready reporting for ISO 27001, SOC 2, NIST CSF, RBI IT
+                Framework, DPDP, SEBI CSCRF, GDPR, MAS TRM, DORA, and SAMA/NCA
+                frameworks. Our cross-framework reporting means a single MSSP
+                engagement supports multiple compliance obligations
+                simultaneously - reducing total compliance overhead
+                significantly.
+            </>
+        ),
+    },
+    {
+        question:
+            "5. Is MSSP suitable for mid-sized businesses or only large enterprises?",
+        answer: (
+            <>
+                MSSP is particularly well-suited for mid-sized businesses
+                precisely because they face enterprise-level threats without
+                the budget to build enterprise-level internal security teams.
+                ISECURION offers scalable MSSP engagements designed for
+                organisations of all sizes - from 200-person technology
+                companies to large multinational corporations. The service
+                scope is tailored to your specific environment, not a
+                one-size-fits-all package.
+            </>
+        ),
+    },
+    {
+        question:
+            "6. How quickly can ISECURION onboard us onto their MSSP platform?",
+        answer: (
+            <>
+                ISECURION's standard MSSP onboarding takes 2-4 weeks depending
+                on the complexity of your environment. This includes
+                integration of log sources, SIEM configuration, custom
+                detection rule development, and playbook alignment to your
+                specific risk profile. Basic monitoring coverage can be
+                activated within the first week for urgent situations.
+            </>
+        ),
+    },
+    {
+        question: "7. Does ISECURION MSSP serve companies outside India?",
+        answer: (
+            <>
+                Yes. ISECURION delivers MSSP services across India (Bengaluru,
+                Mumbai, Delhi NCR, Hyderabad, Chennai, Pune, Kolkata), UAE,
+                GCC (Saudi Arabia, Qatar, Bahrain, Oman, Kuwait), USA, UK,
+                Singapore, and Australia. Our follow-the-sun SOC model ensures
+                24/7 coverage for clients in all time zones without service
+                degradation.
+            </>
+        ),
+    },
+    {
+        question: "8. Will MSSP disrupt our existing IT operations?",
+        answer: (
+            <>
+                No. ISECURION MSSP integrates with your existing
+                infrastructure - firewalls, endpoints, identity systems,
+                cloud platforms, and ticketing tools - without disrupting
+                operations. Our onboarding is designed to be minimally
+                intrusive, with all integrations coordinated with your IT
+                team before activation. MSSP enhances your existing team's
+                capability; it does not replace or disrupt it.
+            </>
+        ),
+    },
 ];
 
 const markets: IconItem[] = [
@@ -1158,7 +1231,7 @@ function Page() {
       </Section>
 
       {/* CTA */}
-      <section className="mt-16 rounded-t-[40px] bg-[#111827]">
+      <section className="mt-16 rounded-t-[40px] bg-[black]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <h2 className="max-w-[920px] text-[24px] font-semibold leading-[1.3] text-white sm:text-[42px]">
             Protect Your Business with ISECURION MSSP - Available 24/7, Across
@@ -1177,12 +1250,12 @@ function Page() {
               Explore MSSP Services
               <Icon icon="mdi:arrow-right" width={16} />
             </Link>
-            <a
-              href="#consultation-form"
+            <Link
+              href="/company/contact"
               className="inline-flex items-center rounded-md border border-[#3A4255] px-6 py-3.5 text-[14px] font-medium text-white transition hover:border-[#5A6478] sm:text-[15px]"
             >
               Get Free Consultation
-            </a>
+            </Link>
           </div>
         </div>
       </section>

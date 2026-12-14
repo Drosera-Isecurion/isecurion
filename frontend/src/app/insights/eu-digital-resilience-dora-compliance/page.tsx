@@ -113,56 +113,86 @@ const howWeHelp: Item[] = [
 ];
 
 const faqs = [
-  {
-    question: "When does DORA come into effect?",
-    answer:
-      "DORA (Regulation (EU) 2022/2554) entered into force on January 16, 2023 and has applied in full since January 17, 2025. From that date, in-scope financial entities and their critical ICT providers are expected to meet all DORA requirements.",
-  },
-  {
-    question: "Is DORA only for EU-based companies?",
-    answer:
-      "No. DORA applies to financial entities operating in the EU, but it also reaches non-EU firms that provide services within the EU financial ecosystem, including third-party ICT service providers supporting EU financial institutions. Indian and other non-EU technology vendors serving EU clients are often affected through contractual requirements.",
-  },
-  {
-    question: "What happens if a firm fails to comply with DORA?",
-    answer:
-      "National competent authorities can issue remedial orders, impose administrative penalties and other measures, and publicly disclose breaches. Critical ICT third-party providers can face periodic penalty payments. Non-compliance can also lead to lost contracts, as financial entities must work only with ICT providers that meet DORA expectations.",
-  },
-  {
-    question: "Which sectors are affected by DORA?",
-    answer:
-      "DORA covers more than 20 types of financial entities, including banks and credit institutions, investment firms, insurers and reinsurers, payment and e-money institutions, crypto-asset service providers, fund managers, trading venues, and the ICT third-party service providers that support them.",
-  },
-  {
-    question: "Does DORA require TLPT testing?",
-    answer:
-      "Yes, for financial entities identified by their competent authorities as significant. These entities must carry out threat-led penetration testing (TLPT) at least every three years, aligned with the TIBER-EU framework. All in-scope entities must run a digital operational resilience testing programme proportionate to their size and risk.",
-  },
-  {
-    question: "What is ICT risk management under DORA?",
-    answer:
-      "DORA requires a comprehensive, documented ICT risk management framework approved by the management body. It covers identifying ICT assets and risks, protection and prevention controls, detection of anomalies, response and recovery, backup and restoration, learning from incidents, and regular review of the framework.",
-  },
-  {
-    question: "Are third-party vendors included under DORA?",
-    answer:
-      "Yes. Financial entities must manage ICT third-party risk, maintain a register of information on all ICT contracts, and include mandatory provisions in those contracts. Critical ICT third-party providers, such as major cloud providers, are directly overseen by the European Supervisory Authorities.",
-  },
-  {
-    question: "Can DORA compliance be automated?",
-    answer:
-      "Parts of it can. Asset inventories, vulnerability management, monitoring, incident logging, vendor registers and compliance evidence collection can be supported by tools. Governance decisions, risk assessments, contract reviews and threat-led testing still require expert human judgment.",
-  },
-  {
-    question: "How frequently should operational resilience testing occur?",
-    answer:
-      "DORA expects resilience testing of critical ICT systems and applications at least annually, including vulnerability assessments and scenario-based tests. Significant entities must also perform threat-led penetration testing at least every three years, or more often if the regulator requires it.",
-  },
-  {
-    question: "Does DORA apply to cloud service providers?",
-    answer:
-      "Yes. Cloud providers serving EU financial entities fall under DORA's third-party risk requirements through their contracts with those entities. Cloud providers designated as critical ICT third-party providers are also subject to direct oversight by the European Supervisory Authorities.",
-  },
+    {
+        question: "When does DORA come into effect?",
+        answer: (
+            <>
+                DORA becomes fully enforceable from January 17, 2025. All financial entities must be compliant by this date.
+            </>
+        ),
+    },
+    {
+        question: "Is DORA only for EU-based companies?",
+        answer: (
+            <>
+                No. Even non-EU firms offering financial services or ICT solutions to EU clients fall under DORA’s scope.
+            </>
+        ),
+    },
+    {
+        question: "What happens if a firm fails to comply with DORA?",
+        answer: (
+            <>
+                Non-compliance may result in regulatory sanctions, reputational damage, and restricted operations.
+            </>
+        ),
+    },
+    {
+        question: "Which sectors are affected by DORA?",
+        answer: (
+            <>
+                All financial entities including banks, insurance companies, investment firms, and critical ICT service providers.
+            </>
+        ),
+    },
+    {
+        question: "Does DORA require TLPT testing?",
+        answer: (
+            <>
+                Yes, threat-led penetration testing (TLPT) is mandatory for critical third-party services and essential functions.
+            </>
+        ),
+    },
+    {
+        question: "What is ICT risk management under DORA?",
+        answer: (
+            <>
+                It is the framework to identify, assess, and mitigate information and communication technology risks.
+            </>
+        ),
+    },
+    {
+        question: "Are third-party vendors included under DORA?",
+        answer: (
+            <>
+                Yes, DORA mandates monitoring, assessment, and contractual obligations for ICT third-party providers.
+            </>
+        ),
+    },
+    {
+        question: "Can DORA compliance be automated?",
+        answer: (
+            <>
+                Certain processes like monitoring, reporting, and incident tracking can be automated, but governance requires human oversight.
+            </>
+        ),
+    },
+    {
+        question: "How frequently should operational resilience testing occur?",
+        answer: (
+            <>
+                At least annually, including business continuity and TLPT exercises.
+            </>
+        ),
+    },
+    {
+        question: "Does DORA apply to cloud service providers?",
+        answer: (
+            <>
+                Yes, if they provide ICT services to financial entities in scope of DORA.
+            </>
+        ),
+    },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -197,7 +227,7 @@ function AccentCard({
 }) {
   return (
     <div
-      className={`h-full rounded-lg bg-[#0E1422] px-6 py-6 transition-colors duration-300 hover:bg-[#121A2C] sm:pb-14 ${className}`}
+      className={`h-full rounded-lg bg-[#0E1422] px-6 py-6 transition-colors duration-300 sm:pb-14 ${className}`}
     >
       <div className="relative">
         <span className="absolute -left-6 top-0.5 h-5 w-[2px] bg-[#19D3D3]" />

@@ -206,56 +206,86 @@ const needs: Item[] = [
 ];
 
 const faqs = [
-  {
-    question: "Who must undergo the CERT-In cybersecurity audit?",
-    answer:
-      "MSMEs and other organizations that handle digital data or operate IT systems are expected to have their cybersecurity controls audited by a CERT-In empanelled auditor. Businesses in regulated sectors, those working with government or large enterprise clients, and companies handling customer or financial data should treat it as a priority.",
-  },
-  {
-    question: "What are the penalties for non-compliance?",
-    answer:
-      "Failing to comply with CERT-In directions issued under Section 70B of the IT Act, 2000 can lead to penalties and legal action, along with indirect costs such as loss of government and enterprise contracts and reputational damage. Speak to ISECURION for guidance on the obligations that apply to your business.",
-  },
-  {
-    question: "How often must MSMEs undergo the audit?",
-    answer:
-      "The audit should be carried out at least once a year, and again after major changes to your IT environment such as new systems, cloud migrations or significant security incidents.",
-  },
-  {
-    question: "How can ISECURION help?",
-    answer:
-      "As a CERT-In empanelled auditor, ISECURION runs a pre-audit gap analysis against the 15 CERT-In controls, performs the technical and policy audit, guides remediation, and issues the final audit report and certification. We also provide policy templates, training support and ongoing advisory.",
-  },
-  {
-    question: "Is a CERT-In audit the same as VAPT?",
-    answer:
-      "No. VAPT is one part of the audit. A CERT-In cybersecurity audit also reviews governance, policies, asset management, access control, logging, backups, incident response, training and third-party risk across all 15 controls.",
-  },
-  {
-    question: "What evidence is required for the audit?",
-    answer:
-      "Typically an IT asset inventory, security policies, network diagrams, firewall and VPN configurations, system logs covering 180 days, patch records, backup and DR test results, incident response plans, vendor agreements and employee training records.",
-  },
-  {
-    question: "How long does the audit take?",
-    answer:
-      "For most MSMEs, the audit takes two to six weeks depending on the size of the IT environment, how ready the documentation is, and how much remediation is needed before final certification.",
-  },
-  {
-    question: "Will ISECURION help with CERT-In submission?",
-    answer:
-      "Yes. We prepare the official audit report and certification in the required format and support you through the submission process and any follow-up queries.",
-  },
-  {
-    question: "Do startups fall under this audit?",
-    answer:
-      "Yes. Startups that process customer data, run digital platforms or serve enterprise and government clients should complete a CERT-In audit. Getting audited early also builds investor and customer trust.",
-  },
-  {
-    question: "What are the first steps to start?",
-    answer:
-      "Contact ISECURION for a pre-audit gap analysis. We review your current posture against the 15 CERT-In controls, share a prioritised remediation plan and agree on a timeline for the full audit.",
-  },
+    {
+        question: "1. Who must undergo the CERT-In cybersecurity audit?",
+        answer: (
+            <>
+                All <strong>MSMEs in India</strong>, as defined under the MSME Act, that meet the CERT-In criteria must comply and undergo an annual audit by a CERT-In empanelled auditor.
+            </>
+        ),
+    },
+    {
+        question: "2. What are the penalties for non-compliance?",
+        answer: (
+            <>
+                Non-compliance can result in fines up to <strong>₹1 crore</strong>, imprisonment of responsible officers, loss of government contracts, and reputational damage.
+            </>
+        ),
+    },
+    {
+        question: "3. How often must MSMEs undergo the audit?",
+        answer: (
+            <>
+                At least once a year by a CERT-In empanelled auditor - more frequently if your environment changes significantly.
+            </>
+        ),
+    },
+    {
+        question: "4. How can ISECURION help?",
+        answer: (
+            <>
+                ISECURION provides end-to-end audit services: gap analysis, technical audit, remediation guidance, and final certification with minimal disruption.
+            </>
+        ),
+    },
+    {
+        question: "5. Is a CERT-In audit the same as VAPT?",
+        answer: (
+            <>
+                No - CERT-In audit verifies compliance with the 15 controls and regulatory requirements. VAPT (Vulnerability Assessment & Penetration Testing) is a technical exercise to find vulnerabilities; we recommend both for best results.
+            </>
+        ),
+    },
+    {
+        question: "6. What evidence is required for the audit?",
+        answer: (
+            <>
+                Typically: IT asset lists, network diagrams, firewall configs, patch reports, backup logs, training records, policy documents, and system logs (180 days or as mandated).
+            </>
+        ),
+    },
+    {
+        question: "7. How long does the audit take?",
+        answer: (
+            <>
+                Duration depends on scope and size - typically 2 to 4 weeks for MSMEs (including gap analysis and remediation planning).
+            </>
+        ),
+    },
+    {
+        question: "8. Will ISECURION help with CERT-In submission?",
+        answer: (
+            <>
+                Yes - after remediation we prepare the official audit report and assist with the CERT-In submission process.
+            </>
+        ),
+    },
+    {
+        question: "9. Do startups fall under this audit?",
+        answer: (
+            <>
+                Startups that meet the MSME criteria should comply. We help evaluate classification and prepare the required evidence.
+            </>
+        ),
+    },
+    {
+        question: "10. What are the first steps to start?",
+        answer: (
+            <>
+                Contact ISECURION for a Pre-Audit Gap Analysis - we will list required documents, schedule scans, and prepare a remediation roadmap.
+            </>
+        ),
+    },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -290,7 +320,7 @@ function AccentCard({
 }: Item & { compact?: boolean }) {
   return (
     <div
-      className={`h-full rounded-lg bg-[#0E1422] px-6 py-6 transition-colors duration-300 hover:bg-[#121A2C] ${
+      className={`h-full rounded-lg bg-[#0E1422] px-6 py-6 transition-colors duration-300  ${
         compact ? "" : "sm:pb-14"
       }`}
     >
@@ -330,7 +360,7 @@ function OutlineGrid({ items }: { items: Item[] }) {
       {items.map((item) => (
         <div
           key={item.title}
-          className="h-full rounded-2xl border border-[#1C2537] px-7 py-7 transition-colors duration-300 hover:border-[#2B3954] sm:pb-14"
+          className="h-full rounded-2xl border border-[#1C2537] px-7 py-7 transition-colors duration-300  sm:pb-14"
         >
           <h3 className="text-[17px] font-bold text-white sm:text-[19px]">
             {item.title}
@@ -519,7 +549,7 @@ function Page() {
       />
 
       {/* CTA */}
-      <section className="mt-16 rounded-t-[40px] bg-[#111827]">
+      <section className="mt-16 rounded-t-[40px] bg-black">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <h2 className="max-w-[920px] text-[24px] font-semibold leading-[1.35] text-white sm:text-[42px]">
             Don&apos;t risk a ₹1&nbsp;crore penalty - Get Compliant Now

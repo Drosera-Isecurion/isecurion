@@ -185,106 +185,166 @@ const futureRegulation = [
 ];
 
 const faqs = [
-  {
-    question: "Why are cybersecurity audits mandatory for crypto exchanges?",
-    answer:
-      "Crypto exchanges hold user funds, wallet keys and KYC data, which makes them high-value targets. Regulators require audits to protect investors, prevent money laundering and fraud, and make sure exchanges can detect, report and recover from cyber incidents without destabilising the wider financial system.",
-  },
-  {
-    question: "What is a VAPT service?",
-    answer:
-      "Vulnerability Assessment and Penetration Testing (VAPT) combines automated scanning with manual, attacker-style testing of your web and mobile apps, APIs, wallets, cloud and network infrastructure. It identifies exploitable weaknesses and gives you a prioritised remediation report.",
-  },
-  {
-    question: "How does SOC 2 help crypto exchanges?",
-    answer:
-      "A SOC 2 report gives banks, institutional investors and partners independent assurance that your exchange has effective controls for security, availability, processing integrity, confidentiality and privacy. It shortens due-diligence cycles and strengthens trust with users.",
-  },
-  {
-    question: "How long does a SOC 2 audit take?",
-    answer:
-      "A SOC 2 Type I assessment typically takes a few weeks once controls are in place. A Type II audit assesses controls over an observation period, usually 3 to 12 months. Readiness work beforehand depends on your current security maturity.",
-  },
-  {
-    question: "Does ISECURION perform blockchain security audits?",
-    answer:
-      "Yes. ISECURION reviews smart contract code, consensus mechanisms, DeFi protocols and blockchain applications to find logic flaws, re-entrancy issues, access-control weaknesses and other vulnerabilities before attackers can exploit them.",
-  },
-  {
-    question: "Are ISO 27001 and SOC 2 required together?",
-    answer:
-      "Not necessarily. ISO 27001 certifies a formal Information Security Management System, while SOC 2 is an attestation report on your controls. Many exchanges pursue both because they overlap heavily and different customers or regions prefer one or the other.",
-  },
-  {
-    question: "What are the most common crypto exchange vulnerabilities?",
-    answer:
-      "Common issues include hot wallet compromise, insecure APIs, flaws in trading engines and web or mobile apps, smart contract bugs, phishing and social engineering, insider misuse of access, and cloud misconfigurations that expose sensitive data.",
-  },
-  {
-    question: "How often should exchanges conduct VAPT?",
-    answer:
-      "At a minimum annually, and after any major release, infrastructure change or security incident. Many exchanges run quarterly or continuous testing because their platforms change frequently and are under constant attack.",
-  },
-  {
-    question: "Can small exchanges afford these audits?",
-    answer:
-      "Yes. ISECURION scopes engagements to the size and risk profile of the platform and can phase the work, starting with the most critical assets. The cost of an audit is small compared with the losses and penalties that follow a breach.",
-  },
-  {
-    question: "Does ISECURION provide continuous monitoring?",
-    answer:
-      "Yes. ISECURION offers 24/7 security monitoring to detect anomalies, breaches and suspicious activity, helping exchanges respond quickly and stay audit-ready throughout the year.",
-  },
-  {
-    question: "How do audits improve investor confidence?",
-    answer:
-      "Independent audits show that an exchange's security controls have been tested and verified by a third party. Investors see lower operational and regulatory risk, which makes them more willing to commit capital to the platform.",
-  },
-  {
-    question: "Do audits cover mobile apps?",
-    answer:
-      "Yes. A comprehensive audit includes Android and iOS app testing, covering insecure storage, weak authentication, API communication, reverse engineering and other mobile-specific risks.",
-  },
-  {
-    question: "Can ISECURION help with RBI compliance?",
-    answer:
-      "ISECURION helps map your security controls to applicable RBI, SEBI, FIU-IND and CERT-In guidelines, identifies gaps and supports remediation so your exchange can meet the requirements relevant to its operations.",
-  },
-  {
-    question: "Are DeFi platforms also included in audits?",
-    answer:
-      "Yes. DeFi protocols can be audited for smart contract vulnerabilities, oracle manipulation, governance risks and front-end or API weaknesses, and regulators are expected to extend coverage to DeFi over time.",
-  },
-  {
-    question: "Does GDPR apply to Indian exchanges?",
-    answer:
-      "GDPR can apply to an Indian exchange if it offers services to, or monitors the behaviour of, individuals in the EU. Indian exchanges must also comply with India's Digital Personal Data Protection Act for the personal data they process.",
-  },
-  {
-    question: "What is included in a remediation plan?",
-    answer:
-      "A remediation plan lists each finding with its severity, business impact, recommended fix, owner and target date. ISECURION also supports retesting to confirm that vulnerabilities have been closed.",
-  },
-  {
-    question: "Does SOC 2 include penetration testing?",
-    answer:
-      "SOC 2 does not explicitly mandate penetration testing, but auditors commonly expect evidence of regular vulnerability management and penetration testing to show that security controls are operating effectively.",
-  },
-  {
-    question: "Can audits prevent insider threats?",
-    answer:
-      "Audits cannot eliminate insider risk, but they test access controls, segregation of duties, logging and monitoring, which makes misuse far harder to carry out and far easier to detect.",
-  },
-  {
-    question: "Is ISECURION compliant with global standards?",
-    answer:
-      "ISECURION is a CERT-In empanelled organisation that follows internationally recognised methodologies and frameworks such as ISO 27001, SOC 2, OWASP and NIST in its assessments.",
-  },
-  {
-    question: "How can exchanges maintain long-term compliance?",
-    answer:
-      "By treating compliance as a continuous programme: regular VAPT, continuous monitoring, periodic internal audits, updated policies, employee awareness training and tracking regulatory changes, with a partner like ISECURION supporting each step.",
-  },
+    {
+        question: "Why are cybersecurity audits mandatory for crypto exchanges?",
+        answer: (
+            <>
+                To protect investors, prevent hacks, and align with RBI/SEBI regulations.
+            </>
+        ),
+    },
+    {
+        question: "What is a VAPT service?",
+        answer: (
+            <>
+                Vulnerability Assessment and Penetration Testing identifies exploitable weaknesses in apps, wallets, APIs, and infrastructure.
+            </>
+        ),
+    },
+    {
+        question: "How does SOC 2 help crypto exchanges?",
+        answer: (
+            <>
+                It ensures data security, confidentiality, availability, processing integrity, and privacy controls.
+            </>
+        ),
+    },
+    {
+        question: "How long does a SOC 2 audit take?",
+        answer: (
+            <>
+                Typically 2 - 3 months; ISECURION accelerates readiness with tailored consulting.
+            </>
+        ),
+    },
+    {
+        question: "Does ISECURION perform blockchain security audits?",
+        answer: (
+            <>
+                Yes, we audit smart contracts, consensus mechanisms, and DeFi protocols.
+            </>
+        ),
+    },
+    {
+        question: "Are ISO 27001 and SOC 2 required together?",
+        answer: (
+            <>
+                Not mandatory, but combined they ensure comprehensive compliance.
+            </>
+        ),
+    },
+    {
+        question: "What are the most common crypto exchange vulnerabilities?",
+        answer: (
+            <>
+                Hot wallet breaches, API exploits, smart contract bugs, insider threats, and phishing.
+            </>
+        ),
+    },
+    {
+        question: "How often should exchanges conduct VAPT?",
+        answer: (
+            <>
+                At least annually or after major releases or updates.
+            </>
+        ),
+    },
+    {
+        question: "Can small exchanges afford these audits?",
+        answer: (
+            <>
+                ISECURION provides scalable solutions suitable for startups.
+            </>
+        ),
+    },
+    {
+        question: "Does ISECURION provide continuous monitoring?",
+        answer: (
+            <>
+                Yes, we provide 24/7 monitoring and incident detection.
+            </>
+        ),
+    },
+    {
+        question: "How do audits improve investor confidence?",
+        answer: (
+            <>
+                They prove robust cybersecurity and regulatory compliance.
+            </>
+        ),
+    },
+    {
+        question: "Do audits cover mobile apps?",
+        answer: (
+            <>
+                Yes, both iOS and Android apps are included in VAPT.
+            </>
+        ),
+    },
+    {
+        question: "Can ISECURION help with RBI compliance?",
+        answer: (
+            <>
+                Absolutely, we align security practices with RBI/SEBI guidelines.
+            </>
+        ),
+    },
+    {
+        question: "Are DeFi platforms also included in audits?",
+        answer: (
+            <>
+                Yes, smart contracts and blockchain applications are audited.
+            </>
+        ),
+    },
+    {
+        question: "Does GDPR apply to Indian exchanges?",
+        answer: (
+            <>
+                If serving EU customers, GDPR compliance is mandatory.
+            </>
+        ),
+    },
+    {
+        question: "What is included in a remediation plan?",
+        answer: (
+            <>
+                Patching vulnerabilities, policy updates, and secure configuration recommendations.
+            </>
+        ),
+    },
+    {
+        question: "Does SOC 2 include penetration testing?",
+        answer: (
+            <>
+                Yes, testing controls under the Security Trust Principle.
+            </>
+        ),
+    },
+    {
+        question: "Can audits prevent insider threats?",
+        answer: (
+            <>
+                Yes, by reviewing access controls and employee monitoring systems.
+            </>
+        ),
+    },
+    {
+        question: "Is ISECURION compliant with global standards?",
+        answer: (
+            <>
+                Yes, we align with SOC 2, ISO 27001, GDPR, and other frameworks.
+            </>
+        ),
+    },
+    {
+        question: "How can exchanges maintain long-term compliance?",
+        answer: (
+            <>
+                Through continuous monitoring, policy updates, VAPT, and security awareness programs.
+            </>
+        ),
+    },
 ];
 
 /* Outlined squares scattered over the hero, as in the design. */
@@ -362,7 +422,7 @@ function BlueLink({ href, children }: { href: string; children: ReactNode }) {
 /** Card with a short teal bar on the left edge of the title. */
 function AccentCard({ title, description }: Item) {
   return (
-    <div className="h-full rounded-lg bg-[#0E1422] px-6 py-6 transition-colors duration-300 hover:bg-[#121A2C] sm:pb-14">
+    <div className="h-full rounded-lg bg-[#0E1422] px-6 py-6 transition-colors duration-300  sm:pb-14">
       <div className="relative">
         <span className="absolute -left-6 top-0.5 h-5 w-[2px] bg-[#19D3D3]" />
         <h3 className="text-[16px] font-medium leading-snug text-white sm:text-[18px]">
@@ -393,7 +453,7 @@ function OutlineGrid({ items }: { items: Item[] }) {
       {items.map((item) => (
         <div
           key={item.title}
-          className="h-full rounded-2xl border border-[#1C2537] px-7 py-7 transition-colors duration-300 hover:border-[#2B3954] sm:pb-12"
+          className="h-full rounded-2xl border border-[#1C2537] px-7 py-7 transition-colors duration-300  sm:pb-12"
         >
           <h3 className="text-[17px] font-bold text-white sm:text-[19px]">
             {item.title}
@@ -547,7 +607,7 @@ function Page() {
       </div>
 
       {/* CONCLUSION / CTA */}
-      <section className="mt-16 rounded-t-[40px] bg-[#111827]">
+      <section className="mt-16 rounded-t-[40px] bg-[black]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <h2 className="max-w-[900px] text-[24px] font-semibold leading-[1.35] text-white sm:text-[42px]">
             Conclusion: Secure Your Exchange Today

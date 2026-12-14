@@ -1,0 +1,174 @@
+[
+  {
+    "@context":"https://schema.org",
+    "@type":"Service",
+    "name":"CERT-In Cyber Audit & FIU-IND Compliance Services for Crypto Exchanges & VDA Providers",
+    "url":"https://isecurion.com/insights/cert-in-fiu-crypto-compliance",
+    "description":"End-to-end CERT-In cyber audits and FIU-IND / PMLA compliance services for crypto exchanges, custodial wallets, NFT marketplaces and Virtual Digital Asset (VDA) providers in India. Services include VAPT, wallet & key management review, cloud security, KYC/KYB audits, transaction monitoring (TMS) review, STR/CTR/NTR validation and governance assessments.",
+    "provider": {
+      "@type":"Organization",
+      "name":"ISECURION",
+      "url":"https://isecurion.com",
+      "logo":"https://isecurion.com/images/isecurion1.png",
+      "contactPoint": {
+        "@type":"ContactPoint",
+        "telephone":"+918861201570",
+        "contactType":"customer service"
+      },
+      "sameAs":[
+        "https://www.facebook.com/ISECURION/",
+        "https://twitter.com/ISECURION",
+        "https://www.linkedin.com/company/isecurion"
+      ]
+    },
+    "serviceType":["CERT-In Cyber Audit","FIU-IND Compliance","PMLA Audit","Crypto Exchange Audit","VDA Compliance"],
+    "keywords": [
+  "CERT-In Cyber Audit",
+  "CERT-In Crypto Audit Guidelines",
+  "CERT-In Audit for Crypto Exchanges",
+  "Crypto Exchange Security Audit India",
+  "VDA Compliance Audit",
+  "Virtual Digital Asset Compliance India",
+  "FIU-IND Compliance for Crypto",
+  "PMLA Compliance for Crypto Exchanges",
+  "Blockchain Security Audit India",
+  "Crypto Infrastructure VAPT",
+  "Wallet Security Assessment",
+  "Hot Wallet Security Audit",
+  "Cold Wallet Security Audit",
+  "HSM Security Review",
+  "Blockchain Node Security",
+  "API Security Audit for Crypto",
+  "KYC/AML Audit Crypto India",
+  "AML/CFT Compliance for VDA Providers",
+  "Crypto Transaction Monitoring Audit",
+  "FINnet Reporting Compliance",
+  "Suspicious Transaction Reporting STR",
+  "Crypto Risk Assessment",
+  "Cloud Security Audit Crypto Platforms",
+  "AWS Security Audit for Crypto",
+  "GCP Security Audit for Crypto",
+  "Azure Security Review Crypto",
+  "Smart Contract Integration Audit",
+  "Crypto Platform SOC Maturity",
+  "Crypto Exchange Incident Response",
+  "CERT-In Empanelled Auditor Services",
+  "Compliance for Web3 Companies India",
+  "Crypto Startup Compliance India",
+  "Digital Asset Security Framework",
+  "India Crypto Regulation 2025",
+  "Crypto Exchange Regulatory Checklist",
+  "RBI + FIU Crypto Compliance",
+  "Account Takeover Prevention Crypto",
+  "Phishing Attack Risk Crypto Platforms",
+  "Crypto Fraud Prevention Controls",
+  "Exchange Operational Security",
+      "CERT-In audit crypto",
+      "CERT-In empaneled auditor",
+      "CERT-In log retention",
+      "CERT-In incident reporting",
+      "CERT-In compliance",
+      "FIU-IND compliance",
+      "PMLA audit",
+      "crypto exchange audit India",
+      "wallet security audit",
+      "transaction monitoring audit",
+      "Mumbai crypto audit",
+      "Mumbai CERT-In audit",
+      "VDA compliance Mumbai"
+    ],
+    "areaServed": [
+      { "@type":"Country", "name":"India" },
+      { "@type":"State", "name":"Karnataka" },
+      { "@type":"State", "name":"Maharashtra" },
+      { "@type":"City", "name":"Mumbai" },
+      { "@type":"City", "name":"Bengaluru" },
+      { "@type":"City", "name":"New Delhi" },
+      { "@type":"City", "name":"Hyderabad" },
+      { "@type":"City", "name":"Chennai" },
+      { "@type":"City", "name":"Kolkata" },
+      { "@type":"City", "name":"Pune" },
+      { "@type":"City", "name":"Ahmedabad" },
+      { "@type":"City", "name":"Gurgaon" },
+      { "@type":"Country", "name":"United States" },
+      { "@type":"Country", "name":"United Kingdom" },
+      { "@type":"Country", "name":"United Arab Emirates" },
+      { "@type":"Country", "name":"Singapore" }
+    ],
+    "offers": {
+      "@type":"Offer",
+      "url":"https://isecurion.com/cert-in-fiu-crypto-compliance",
+      "availability":"https://schema.org/InStock"
+    }
+  },
+   {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {
+        "@type":"Question",
+        "name":"Introduction - what is this insight about?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"India’s digital asset ecosystem is evolving faster than ever. Crypto exchanges, Virtual Digital Asset (VDA) service providers, custodial wallet companies, NFT platforms, and blockchain-based financial systems are increasingly becoming targets of cyber fraud, hacks, and compliance violations. In response, the Government of India — through CERT-In, FIU-IND, and the Prevention of Money Laundering Act (PMLA 2002) — has strengthened security, reporting, and compliance requirements for all VDA-related businesses."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"What must crypto exchanges and VDASPs now undergo?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"CERT-In Empaneled Cybersecurity Audits (Mandatory); FIU-IND Compliance & Reporting Audits (Mandatory); PMLA Alignment, AML/CFT Controls & Transaction Monitoring Audits."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"Why has Cyber + FIU compliance become mandatory for Indian crypto exchanges?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"A surge in cyber theft targeting crypto platforms and FIU-IND’s mandatory PMLA compliance for VDAs has pushed regulators to enforce cybersecurity and AML controls to protect users, the financial system and national security."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"What does CERT-In require from crypto platforms?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"CERT-In requires 100% coverage of critical systems, sample-based testing for non-critical systems, regular periodic security audits, log retention for 180 days, and incident reporting within strict timelines. Only CERT-In empaneled auditors can perform these audits."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"What CERT-In controls does ISECURION assess?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"Cloud & Infrastructure Security; Application Security (Web, Mobile, API); Wallet & Key Management; Blockchain Infrastructure (node protection, RPC security, smart contract integration)."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"What FIU-IND / PMLA compliance controls are covered?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"FIU-IND Registration Validation; AML/CFT Policy Audit; KYC / CDD / KYB Audit; Transaction Monitoring System Review; STR/CTR/NTR reporting workflow audit; Governance, Risk & Internal Audit; Data retention & chain-of-custody; Employee training and awareness."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"Why are these audits critical?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"They are regulatory mandatory, build customer trust, prevent financial loss through better controls, ensure business continuity, enable banking & partner approvals, and provide long-term market legitimacy."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"How does ISECURION support CERT-In + FIU compliance?",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"ISECURION is a CERT-In empaneled auditor with specialized expertise in blockchain & wallet security, VDA compliance and exchange platforms. We deliver end-to-end CERT-In cyber audits, FIU-IND implementation, VAPT, SOC readiness, vCISO services, and post-audit remediation & certification support."
+        }
+      }
+    ]
+  } 
+]

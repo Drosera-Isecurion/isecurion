@@ -271,106 +271,187 @@ const roadmap: Item[] = [
 ];
 
 const faqs = [
-  {
-    question: "Why is SOC 2 compliance critical for AI-driven companies?",
-    answer:
-      "AI companies process large volumes of sensitive customer and training data. Enterprise buyers, investors and partners want independent proof that this data is protected, and a SOC 2 report provides it. Without one, AI startups often face long security reviews, stalled deals or outright disqualification from enterprise procurement.",
-  },
-  {
-    question: "How do VAPT services help AI startups?",
-    answer:
-      "VAPT finds exploitable weaknesses in your web and mobile apps, APIs, cloud infrastructure and networks before attackers do. For AI startups it protects training data, models and model-serving APIs, provides evidence that security controls actually work, and gives customers and investors confidence in the platform.",
-  },
-  {
-    question: "Can SOC 2 and VAPT be implemented together for AI platforms?",
-    answer:
-      "Yes, and they work best together. SOC 2 defines the policies and controls, while VAPT tests whether those controls hold up against real attacks. Running VAPT during SOC 2 readiness helps you fix technical gaps early and gives auditors strong evidence for the Security criterion.",
-  },
-  {
-    question: "How long does SOC 2 compliance take for AI startups?",
-    answer:
-      "Readiness and remediation typically take two to six months, depending on your current maturity. A Type I report can follow within a few weeks, while a Type II report needs an observation period of three to twelve months before it is issued.",
-  },
-  {
-    question: "Does ISECURION provide both SOC 2 and VAPT services?",
-    answer:
-      "Yes. ISECURION delivers SOC 2 readiness assessments, gap analysis, policy and control design and audit support, alongside VAPT for applications, APIs, cloud and networks, so AI companies get one integrated security and compliance partner.",
-  },
-  {
-    question: "How often should AI startups conduct VAPT?",
-    answer:
-      "At least once a year, and after any significant change such as a major release, new infrastructure, new integrations or changes to model-serving APIs. Fast-moving AI teams often test quarterly or per major release, backed by continuous vulnerability scanning in between.",
-  },
-  {
-    question: "Which AI companies need SOC 2 compliance?",
-    answer:
-      "Any AI company that stores or processes customer data on behalf of clients, including AI SaaS platforms, machine learning API providers, data labelling and analytics companies, and AI vendors selling into enterprise, finance, healthcare or the US market.",
-  },
-  {
-    question: "Does SOC 2 include penetration testing?",
-    answer:
-      "SOC 2 does not explicitly mandate penetration testing, but auditors expect evidence that vulnerabilities are identified and addressed, and most use penetration test results to support the Security criterion. In practice, regular VAPT is considered essential for a smooth SOC 2 audit.",
-  },
-  {
-    question: "How do SOC 2 audits affect AI SaaS businesses?",
-    answer:
-      "A SOC 2 audit formalises how you manage access, change, incidents, vendors and data. It requires some upfront effort, but it shortens enterprise sales cycles, reduces security questionnaires and builds the governance an AI SaaS business needs to scale.",
-  },
-  {
-    question: "Can small AI startups afford SOC 2 compliance and VAPT services?",
-    answer:
-      "Yes. Scoping the audit to the systems that matter, starting with a Type I report and combining SOC 2 readiness with VAPT in one engagement keeps costs manageable. ISECURION tailors engagements to startup budgets and growth stages.",
-  },
-  {
-    question: "What types of vulnerabilities do AI startups face?",
-    answer:
-      "Common issues include insecure or exposed APIs, cloud misconfigurations, weak access controls, leaked secrets, insecure data pipelines and storage, vulnerable third-party libraries, and AI-specific risks such as prompt injection, model theft and training data poisoning.",
-  },
-  {
-    question: "Is SOC 2 mandatory for AI SaaS businesses?",
-    answer:
-      "No, SOC 2 is not a legal requirement. It is a voluntary framework, but for AI SaaS businesses selling to enterprises it has become a de facto expectation, and many customers will not sign without a SOC 2 report.",
-  },
-  {
-    question: "How do AI startups benefit from penetration testing?",
-    answer:
-      "Penetration testing proves real-world impact rather than listing theoretical issues. It helps AI startups protect their data and models, prioritise fixes, satisfy customer security reviews and support compliance audits with credible evidence.",
-  },
-  {
-    question: "What industries benefit most from SOC 2 and VAPT?",
-    answer:
-      "SaaS and AI platforms, fintech and banking, healthcare and HealthTech, e-commerce, IT and managed service providers, and any business handling sensitive customer data or selling to large enterprises benefit significantly from SOC 2 and VAPT.",
-  },
-  {
-    question: "How does ISECURION tailor SOC 2 for AI companies?",
-    answer:
-      "We map SOC 2 controls to AI-specific assets such as training datasets, data pipelines, model-serving infrastructure and third-party model providers, and align policies with how AI teams actually build and ship, so compliance supports rapid development instead of slowing it down.",
-  },
-  {
-    question: "Can VAPT help AI companies comply with international regulations?",
-    answer:
-      "Yes. Regular VAPT supports the security-testing expectations of frameworks such as SOC 2, ISO 27001, GDPR, PCI DSS and CERT-In guidelines, and provides documented evidence of technical safeguards for regulators and customers in different regions.",
-  },
-  {
-    question: "What is the difference between SOC 2 readiness and SOC 2 audit?",
-    answer:
-      "SOC 2 readiness is the preparation phase: gap analysis, remediation, policy creation and evidence collection, usually done with an advisor such as ISECURION. The SOC 2 audit is the formal, independent examination performed by a licensed CPA firm, which results in the SOC 2 report.",
-  },
-  {
-    question: "How does SOC 2 improve investor confidence?",
-    answer:
-      "SOC 2 shows investors that the company manages risk professionally, protects customer data and is ready to sell to enterprises. It reduces perceived security and compliance risk during due diligence and signals operational maturity.",
-  },
-  {
-    question: "What components are covered in ISECURION's VAPT for AI platforms?",
-    answer:
-      "Our VAPT covers web and mobile applications, APIs including model-serving endpoints, cloud infrastructure, internal and external networks, and system configurations, with detailed findings, proof of concept and remediation guidance for each.",
-  },
-  {
-    question: "How do AI startups maintain continuous SOC 2 compliance?",
-    answer:
-      "By monitoring controls continuously, running periodic VAPT, keeping policies up to date, reviewing access regularly, tracking remediation and preparing for annual Type II audits. ISECURION provides ongoing monitoring and advisory support to keep you audit-ready all year.",
-  },
+    {
+        question: "1. Why is SOC 2 compliance critical for AI-driven companies?",
+        answer: (
+            <>
+                SOC 2 compliance demonstrates that your AI SaaS business follows
+                strict data security and privacy practices, building trust with
+                clients and investors.
+            </>
+        ),
+    },
+    {
+        question: "2. How do VAPT services help AI startups?",
+        answer: (
+            <>
+                VAPT services identify vulnerabilities in your applications,
+                APIs, and cloud infrastructure, preventing breaches and
+                supporting SOC 2 compliance.
+            </>
+        ),
+    },
+    {
+        question: "3. Can SOC 2 and VAPT be implemented together for AI platforms?",
+        answer: (
+            <>
+                Yes. VAPT complements SOC 2 by validating security controls,
+                ensuring AI companies are audit-ready.
+            </>
+        ),
+    },
+    {
+        question: "4. How long does SOC 2 compliance take for AI startups?",
+        answer: (
+            <>
+                Usually completed within 2 months, with ISECURION expediting
+                SOC 2 readiness through customized consulting services.
+            </>
+        ),
+    },
+    {
+        question: "5. Does ISECURION provide both SOC 2 and VAPT services?",
+        answer: (
+            <>
+                Yes, offering end-to-end SOC 2 compliance solutions and VAPT
+                services for AI-driven businesses.
+            </>
+        ),
+    },
+    {
+        question: "6. How often should AI startups conduct VAPT?",
+        answer: (
+            <>
+                At least annually or after major releases and system changes.
+            </>
+        ),
+    },
+    {
+        question: "7. Which AI companies need SOC 2 compliance?",
+        answer: (
+            <>
+                All AI-driven startups, SaaS businesses, and machine learning
+                platforms handling sensitive data.
+            </>
+        ),
+    },
+    {
+        question: "8. Does SOC 2 include penetration testing?",
+        answer: (
+            <>
+                Yes, as part of the SOC 2 Security Trust Principle.
+            </>
+        ),
+    },
+    {
+        question: "9. How do SOC 2 audits affect AI SaaS businesses?",
+        answer: (
+            <>
+                Audits validate security, availability, confidentiality,
+                processing integrity, and privacy controls, enabling
+                enterprise engagement.
+            </>
+        ),
+    },
+    {
+        question: "10. Can small AI startups afford SOC 2 compliance and VAPT services?",
+        answer: (
+            <>
+                ISECURION offers scalable solutions suitable for startups with
+                limited budgets.
+            </>
+        ),
+    },
+    {
+        question: "11. What types of vulnerabilities do AI startups face?",
+        answer: (
+            <>
+                API security gaps, cloud misconfigurations, unpatched systems,
+                and weak access controls are common.
+            </>
+        ),
+    },
+    {
+        question: "12. Is SOC 2 mandatory for AI SaaS businesses?",
+        answer: (
+            <>
+                Not legally, but enterprise clients and investors increasingly
+                require it.
+            </>
+        ),
+    },
+    {
+        question: "13. How do AI startups benefit from penetration testing?",
+        answer: (
+            <>
+                Ensures apps, APIs, and ML models are secure, reducing risk of
+                breaches and IP theft.
+            </>
+        ),
+    },
+    {
+        question: "14. What industries benefit most from SOC 2 and VAPT?",
+        answer: (
+            <>
+                AI SaaS, fintech, healthcare AI, edtech, and enterprise ML
+                platforms.
+            </>
+        ),
+    },
+    {
+        question: "15. How does ISECURION tailor SOC 2 for AI companies?",
+        answer: (
+            <>
+                We map Trust Service Criteria to AI data flows, apps, and
+                cloud infrastructure.
+            </>
+        ),
+    },
+    {
+        question: "16. Can VAPT help AI companies comply with international regulations?",
+        answer: (
+            <>
+                Yes. VAPT supports SOC 2, GDPR, ISO 27001, and other compliance
+                standards.
+            </>
+        ),
+    },
+    {
+        question: "17. What is the difference between SOC 2 readiness and SOC 2 audit?",
+        answer: (
+            <>
+                Readiness assesses gaps and prepares the company; audit is the
+                official certification process.
+            </>
+        ),
+    },
+    {
+        question: "18. How does SOC 2 improve investor confidence?",
+        answer: (
+            <>
+                It shows your AI startup maintains robust data security
+                practices.
+            </>
+        ),
+    },
+    {
+        question: "19. What components are covered in ISECURION’s VAPT for AI platforms?",
+        answer: (
+            <>
+                Application security testing, API penetration testing, cloud
+                and network assessment, and configuration review.
+            </>
+        ),
+    },
+    {
+        question: "20. How do AI startups maintain continuous SOC 2 compliance?",
+        answer: (
+            <>
+                Regular VAPT, security monitoring, policy updates, and advisory
+                services from ISECURION ensure ongoing compliance.
+            </>
+        ),
+    },
 ];
 
 /* Outlined squares scattered over the hero, as in the design. */
@@ -458,7 +539,7 @@ function UnderlineLink({
 /** Card with a short teal bar on the left edge of the title. */
 function AccentCard({ title, description }: Item) {
   return (
-    <div className="h-full rounded-lg bg-[#0E1422] px-6 py-6 transition-colors duration-300 hover:bg-[#121A2C] sm:pb-14">
+    <div className="h-full rounded-lg bg-[#0E1422] px-6 py-6 transition-colors duration-300  sm:pb-14">
       <div className="relative">
         <span className="absolute -left-6 top-0.5 h-5 w-[2px] bg-[#19D3D3]" />
         <h3 className="text-[16px] font-medium leading-snug text-white sm:text-[18px]">
@@ -638,7 +719,7 @@ function Page() {
           {holistic.map((h) => (
             <div
               key={h.label}
-              className="rounded-lg border border-[#1C2537] bg-[#0E1422] px-7 py-8 transition-colors duration-300 hover:border-[#2B3954]"
+              className="rounded-lg border border-[#1C2537] bg-[#0E1422] px-7 py-8 transition-colors duration-300 "
             >
               <p
                 className="flex items-center gap-3 text-[13px] font-medium uppercase tracking-[0.2em] sm:text-[15px]"
@@ -720,7 +801,7 @@ function Page() {
           {roadmap.map((r) => (
             <div
               key={r.title}
-              className="h-full rounded-2xl border border-[#1C2537] px-7 py-7 transition-colors duration-300 hover:border-[#2B3954] sm:pb-14"
+              className="h-full rounded-2xl border border-[#1C2537] px-7 py-7 transition-colors duration-300  sm:pb-14"
             >
               <h3 className="text-[17px] font-bold text-white sm:text-[19px]">
                 {r.title}

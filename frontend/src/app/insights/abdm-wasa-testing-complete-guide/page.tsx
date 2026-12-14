@@ -420,36 +420,54 @@ const deliverables = [
 ];
 
 const faqs = [
-  {
-    question: "What is the difference between ABDM WASA and VAPT?",
-    answer:
-      "VAPT is a broad vulnerability assessment and penetration test that can cover applications, infrastructure and networks. ABDM WASA is a security assessment scoped to your application and its ABDM integration, using VAPT techniques plus ABDM-specific tests for each milestone, and produces a report in the format NHA expects.",
-  },
-  {
-    question: "Do I need WASA for every ABDM milestone?",
-    answer:
-      "The assessment should cover every milestone your application implements. If you go live with M1 and M2 and add M3 later, plan for the security assessment to be extended to the new flows before they reach production.",
-  },
-  {
-    question: "Is WASA done on the sandbox or on production?",
-    answer:
-      "Testing is carried out in a non-production environment with test data and working credentials for the ABDM gateway. The successful WASA report is then submitted to NHA as part of the process for going live on production.",
-  },
-  {
-    question: "Does a WASA auditor also run functional tests?",
-    answer:
-      "No. Functional testing - checking that each ABDM flow works as NHA specifies - is done by your development or QA team. The WASA auditor focuses on whether those flows and APIs can be attacked or abused and whether patient data is protected.",
-  },
-  {
-    question: "How long does an ABDM WASA take?",
-    answer:
-      "A standard application usually takes 2 to 4 weeks end to end, including scoping, testing, reporting, remediation support and re-testing. Platforms with several milestones, many integrations or many findings can take longer; fast-track options are available for tight go-live dates.",
-  },
-  {
-    question: "What happens if critical vulnerabilities are found?",
-    answer:
-      "You receive each finding with evidence, a CVSS rating and step-by-step remediation guidance. Critical and high findings must be fixed and re-tested before the final WASA report is issued; ISECURION supports your developers through remediation and re-testing.",
-  },
+    {
+        question: "What is the difference between ABDM WASA and VAPT?",
+        answer: (
+            <>
+                WASA is a web application security assessment focused on the application and its ABDM integration, and it produces the report submitted to NHA. VAPT is a broader term that can also include infrastructure and network testing. In practice an ABDM WASA engagement uses VAPT techniques but is scoped to the application, its APIs and the ABDM flows you implement.
+            </>
+        ),
+    },
+    {
+        question: "Do I need WASA for every ABDM milestone?",
+        answer: (
+            <>
+                The security assessment should cover every milestone your application implements. Teams that certify M1 first and add M2, M3 or M4 later typically need the new flows assessed as they are added. Confirm the exact requirement for your integration with NHA.
+            </>
+        ),
+    },
+    {
+        question: "Is WASA done on the sandbox or on production?",
+        answer: (
+            <>
+                Security testing is performed in a non-production environment with test data so that no real patient data is exposed. Your auditor will confirm the environment and credentials during scoping.
+            </>
+        ),
+    },
+    {
+        question: "Does a WASA auditor also run functional tests?",
+        answer: (
+            <>
+                ISECURION does not provide functional testing. Functional validation of ABDM flows against NHA test cases stays with your development and QA team. Our scope is the WASA security assessment.
+            </>
+        ),
+    },
+    {
+        question: "How long does an ABDM WASA take?",
+        answer: (
+            <>
+                Typically two to four weeks for a standard application, including testing, reporting, remediation support and re-testing. Larger platforms with several milestones or many findings can take longer.
+            </>
+        ),
+    },
+    {
+        question: "What happens if critical vulnerabilities are found?",
+        answer: (
+            <>
+                Critical and high findings should be fixed and re-tested before the final WASA report is issued for NHA submission. Your auditor provides remediation guidance, re-tests the fixes and issues a closure letter.
+            </>
+        ),
+    },
 ];
 
 /* Outlined squares scattered over the hero, as in the design. */
@@ -639,7 +657,7 @@ function IconCard({
   description: string;
 }) {
   return (
-    <div className="h-full rounded-2xl border border-[#1C2537] px-6 py-6 transition-colors duration-300 hover:border-[#2B3954]">
+    <div className="h-full rounded-2xl border border-[#1C2537] px-6 py-6 transition-colors duration-300 ">
       <Icon icon={icon} width={28} className="text-[#1E88E5]" />
       <h3 className="mt-3 text-[16px] font-semibold leading-snug text-white sm:text-[18px]">
         {title}
@@ -953,7 +971,7 @@ function Page() {
       </div>
 
       {/* CTA */}
-      <section className="mt-16 rounded-t-[40px] bg-[#111827]">
+      <section className="mt-16 rounded-t-[40px] bg-[black]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <h2 className="max-w-[900px] text-[24px] font-semibold leading-[1.35] text-white sm:text-[42px]">
             Ready to Start Your ABDM WASA?
@@ -982,7 +1000,7 @@ function Page() {
               <a
                 key={p.city}
                 href={p.href}
-                className="inline-flex items-center gap-2 rounded-md border border-[#2E3546] px-5 py-3.5 text-[14px] font-medium text-white transition hover:border-[#4A5368] sm:text-[15px]"
+                className="inline-flex items-center gap-2 rounded-md border border-[#2E3546] px-5 py-3.5 text-[14px] font-medium text-white transition sm:text-[15px]"
               >
                 <Icon icon="mdi:phone-in-talk-outline" width={16} />
                 Call India ({p.city}): {p.label}

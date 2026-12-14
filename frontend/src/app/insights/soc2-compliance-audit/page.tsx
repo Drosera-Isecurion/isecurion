@@ -137,56 +137,105 @@ const howWeHelp = [
 ];
 
 const faqs = [
-  {
-    question: "What is SOC 2 compliance?",
-    answer:
-      "SOC 2 (System and Organization Controls 2) is an auditing framework developed by the AICPA that evaluates how a service organization protects customer data. An independent CPA firm assesses your controls against the Trust Services Criteria and issues a SOC 2 report that you can share with customers and prospects.",
-  },
-  {
-    question: "Who needs SOC 2 certification?",
-    answer:
-      "Any organization that stores, processes or transmits customer data on behalf of clients, especially SaaS companies, IT and managed service providers, cloud platforms, data centres and fintech or HealthTech firms. Enterprise customers, particularly in the US, increasingly ask vendors for a SOC 2 report during procurement.",
-  },
-  {
-    question: "What are the five Trust Service Criteria?",
-    answer:
-      "Security, Availability, Processing Integrity, Confidentiality and Privacy. Security is mandatory for every SOC 2 audit; the other four are included based on the services you provide and what your customers expect.",
-  },
-  {
-    question: "How long does it take to get SOC 2 certified?",
-    answer:
-      "It depends on your current maturity. Readiness and remediation typically take two to six months. A Type I audit can then be completed in a few weeks, while a Type II audit requires an observation period, usually three to twelve months, before the report is issued.",
-  },
-  {
-    question: "What is the difference between SOC 2 Type I and Type II?",
-    answer:
-      "A Type I report assesses whether your controls are suitably designed at a single point in time. A Type II report tests whether those controls operated effectively over a period, typically three to twelve months. Type II carries more weight with customers, and many organizations start with Type I and move to Type II.",
-  },
-  {
-    question: "Is SOC 2 mandatory for all businesses?",
-    answer:
-      "No, SOC 2 is not a legal requirement. It is a voluntary framework, but it has become a de facto expectation for service providers handling customer data. Without a SOC 2 report, companies often face longer security questionnaires, slower deals or lost opportunities with enterprise clients.",
-  },
-  {
-    question: "How much does SOC 2 certification cost?",
-    answer:
-      "The cost depends on scope, the number of Trust Services Criteria included, Type I versus Type II, your current control maturity and the CPA firm you choose. Readiness work, remediation, tooling and the audit itself all contribute. ISECURION provides a tailored estimate after an initial scoping discussion.",
-  },
-  {
-    question: "Can Vulnytics help with SOC 2 readiness?",
-    answer:
-      "Yes. Vulnytics continuously monitors your systems for vulnerabilities, tracks remediation through compliance-focused dashboards, prioritizes fixes by severity and compliance impact, and generates auditor-friendly reports, giving you ongoing evidence that your security controls are working.",
-  },
-  {
-    question: "How often should SOC 2 audits be performed?",
-    answer:
-      "SOC 2 reports are generally renewed every year. Most organizations run a continuous cycle of Type II audits so there is no gap in coverage, and customers usually expect a report that is no more than twelve months old.",
-  },
-  {
-    question: "What happens if we fail a SOC 2 audit?",
-    answer:
-      "There is no formal pass or fail. Instead, the auditor may issue a qualified opinion or note exceptions where controls were missing or did not operate effectively. You can remediate the gaps and undergo a follow-up audit. A readiness assessment and internal testing beforehand greatly reduce this risk.",
-  },
+    {
+        question: "What is SOC 2 compliance?",
+        answer: (
+            <>
+                SOC 2 compliance is a framework that ensures service providers
+                securely manage customer data based on five Trust Service
+                Criteria: Security, Availability, Processing Integrity,
+                Confidentiality, and Privacy.
+            </>
+        ),
+    },
+    {
+        question: "Who needs SOC 2 certification?",
+        answer: (
+            <>
+                SOC 2 certification is essential for SaaS providers, cloud
+                service companies, and any business handling sensitive
+                customer data.
+            </>
+        ),
+    },
+    {
+        question: "What are the five Trust Service Criteria?",
+        answer: (
+            <>
+                The five Trust Service Criteria are Security, Availability,
+                Processing Integrity, Confidentiality, and Privacy — each
+                representing a key pillar of SOC 2 compliance.
+            </>
+        ),
+    },
+    {
+        question: "How long does it take to get SOC 2 certified?",
+        answer: (
+            <>
+                The SOC 2 certification process typically takes 3–12 months
+                depending on the organization's readiness, systems, and scope.
+            </>
+        ),
+    },
+    {
+        question: "What is the difference between SOC 2 Type I and Type II?",
+        answer: (
+            <>
+                Type I reports evaluate the design of controls at a specific
+                point in time, while Type II reports assess the operating
+                effectiveness of those controls over a period of time.
+            </>
+        ),
+    },
+    {
+        question: "Is SOC 2 mandatory for all businesses?",
+        answer: (
+            <>
+                SOC 2 is not legally mandatory, but many enterprise clients
+                require it before engaging with vendors who handle sensitive
+                information.
+            </>
+        ),
+    },
+    {
+        question: "How much does SOC 2 certification cost?",
+        answer: (
+            <>
+                Costs vary depending on scope and readiness but generally
+                range from $20,000 to $100,000, including audit and preparation
+                expenses.
+            </>
+        ),
+    },
+    {
+        question: "Can Vulnytics help with SOC 2 readiness?",
+        answer: (
+            <>
+                Yes, Vulnytics provides continuous vulnerability scanning,
+                remediation tracking, and SOC 2-ready reporting to streamline
+                your audit process.
+            </>
+        ),
+    },
+    {
+        question: "How often should SOC 2 audits be performed?",
+        answer: (
+            <>
+                SOC 2 audits are typically performed annually to ensure
+                ongoing compliance and trustworthiness.
+            </>
+        ),
+    },
+    {
+        question: "What happens if we fail a SOC 2 audit?",
+        answer: (
+            <>
+                Failing an audit means your report will reflect deficiencies,
+                which can impact client trust. You can address issues and
+                undergo a re-audit to regain compliance.
+            </>
+        ),
+    },
 ];
 
 /* Outlined squares scattered over the hero, as in the design. */
@@ -237,7 +286,7 @@ function AccentCard({
   description: string;
 }) {
   return (
-    <div className="h-full rounded-lg bg-[#0E1422] px-6 py-6 transition-colors duration-300 hover:bg-[#121A2C] sm:pb-14">
+    <div className="h-full rounded-lg bg-[#0E1422] px-6 py-6 transition-colors duration-300 sm:pb-14">
       <div className="relative">
         <span className="absolute -left-6 top-0.5 h-5 w-[2px] bg-[#19D3D3]" />
         <h3 className="text-[16px] font-medium leading-snug text-white sm:text-[18px]">
@@ -356,7 +405,7 @@ function Page() {
           {checklist.map((step) => (
             <div
               key={step.title}
-              className={`flex h-full flex-col rounded-2xl border border-[#1C2537] px-7 py-7 transition-colors duration-300 hover:border-[#2B3954] ${
+              className={`flex h-full flex-col rounded-2xl border border-[#1C2537] px-7 py-7 transition-colors duration-300  ${
                 step.wide ? "md:col-span-2" : "sm:pb-12"
               }`}
             >

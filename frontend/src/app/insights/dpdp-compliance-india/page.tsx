@@ -487,106 +487,252 @@ const bestPractices: IconItem[] = [
 ];
 
 const faqs = [
-  {
-    question: "What is DPDP compliance in India?",
-    answer:
-      "DPDP compliance means aligning your policies, systems, processes and security controls with the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, so that digital personal data is collected and processed lawfully, fairly, transparently and securely while respecting the rights of individuals.",
-  },
-  {
-    question: "Who is required to comply with the DPDP Act?",
-    answer:
-      "Any organization that processes digital personal data in India, or processes it outside India in connection with offering goods or services to people in India. This covers enterprises, startups, MSMEs, e-commerce, fintech, healthcare, EdTech, SaaS, cloud and IT/ITES companies.",
-  },
-  {
-    question: "Is DPDP compliance mandatory for startups and small businesses?",
-    answer:
-      "Yes. The Act applies regardless of company size. The government may notify certain relaxations for specific classes of data fiduciaries such as startups, but core obligations around consent, notice, security safeguards and breach notification still apply.",
-  },
-  {
-    question: "What are the penalties for DPDP non-compliance?",
-    answer:
-      "Penalties are graded by the nature of the breach and can reach up to ₹250 crore per instance, for example for failing to take reasonable security safeguards. Other violations, such as failing to notify a breach or breaching obligations related to children's data, carry penalties of up to ₹200 crore.",
-  },
-  {
-    question: "What is a Significant Data Fiduciary (SDF) under the DPDP Act?",
-    answer:
-      "An SDF is an organization notified by the government based on factors such as the volume and sensitivity of data processed, risk to data principals, and impact on India's sovereignty, security or public order. SDFs must appoint a Data Protection Officer based in India, conduct periodic DPIAs and undergo independent data audits.",
-  },
-  {
-    question: "What rights do individuals have under the DPDP Act?",
-    answer:
-      "Data principals have the right to access information about their personal data, to correction, completion, updating and erasure, to grievance redressal, and to nominate another person to exercise their rights in case of death or incapacity. They can also withdraw consent at any time.",
-  },
-  {
-    question: "What constitutes valid consent under the DPDP Act?",
-    answer:
-      "Consent must be free, specific, informed, unconditional and unambiguous, given through a clear affirmative action, and limited to the data necessary for the stated purpose. It must be preceded by a clear notice and be as easy to withdraw as it was to give.",
-  },
-  {
-    question: "How does DPDP handle data breaches?",
-    answer:
-      "Data fiduciaries must notify both the Data Protection Board of India and each affected individual of a personal data breach. Under the DPDP Rules, 2025, an initial intimation is required without delay, followed by a detailed report to the Board within 72 hours covering the nature, impact and remedial measures.",
-  },
-  {
-    question: "How is DPDP compliance different from GDPR compliance?",
-    answer:
-      "The DPDP Act is primarily consent-driven with limited legitimate uses, applies only to digital personal data, uses a government-notified approach to cross-border transfers, and requires a DPO only for Significant Data Fiduciaries. GDPR offers multiple lawful bases, covers non-digital data too and links fines to global turnover. GDPR compliance helps but does not automatically make you DPDP compliant.",
-  },
-  {
-    question: "How can ISECURION help with DPDP compliance?",
-    answer:
-      "ISECURION provides end-to-end DPDP compliance services: readiness and gap assessments, data discovery and mapping, policy development, consent management design, security implementation, DPIA and audit support for SDFs, employee training and ongoing compliance monitoring.",
-  },
-  {
-    question: "How long does it take to achieve DPDP compliance?",
-    answer:
-      "It depends on the size of the organization, the volume of personal data and current maturity. Smaller organizations can typically complete readiness and remediation in two to four months, while large enterprises and SDFs may need six months or more. The DPDP Rules, 2025 provide a phased timeline for most obligations.",
-  },
-  {
-    question: "What is data minimization under DPDP?",
-    answer:
-      "Data minimization means collecting and processing only the personal data that is necessary for the specified purpose, and not reusing it for unrelated purposes without fresh consent. Data should also be erased once the purpose is fulfilled or consent is withdrawn, unless retention is required by law.",
-  },
-  {
-    question: "Are there exemptions to DPDP compliance requirements?",
-    answer:
-      "Yes, limited exemptions exist, including processing for certain state functions, legal proceedings, prevention and investigation of offences, research and statistical purposes subject to standards, and notified government instrumentalities. Certain legitimate uses, such as employment and medical emergencies, can also be processed without consent.",
-  },
-  {
-    question: "What are Data Protection Impact Assessments (DPIAs)?",
-    answer:
-      "A DPIA is a structured assessment of how a processing activity affects the rights of data principals, the risks involved and the measures used to manage those risks. DPIAs are mandatory for Significant Data Fiduciaries and are a recommended practice for any high-risk processing.",
-  },
-  {
-    question: "Can organizations transfer personal data outside India?",
-    answer:
-      "Yes. The DPDP Act generally permits cross-border transfers except to countries the government restricts by notification. Sector-specific rules, such as RBI data localization requirements, continue to apply, and organizations should maintain contractual and technical safeguards for any transfer.",
-  },
-  {
-    question: "What security safeguards are required under DPDP?",
-    answer:
-      "Organizations must take reasonable security safeguards to prevent personal data breaches, including encryption or masking, access controls, logging and monitoring, backups for continuity, breach detection and response, and contractual security obligations for data processors.",
-  },
-  {
-    question: "How should organizations handle employee data under DPDP?",
-    answer:
-      "Employment-related processing is a recognised legitimate use, so certain employee data can be processed without separate consent. Organizations must still give clear notice, limit processing to what is necessary, secure the data, honour employee rights and apply retention limits.",
-  },
-  {
-    question: "What is the role of the Data Protection Board of India?",
-    answer:
-      "The Data Protection Board of India is the adjudicating body under the Act. It receives breach notifications, inquires into complaints and breaches, directs remedial measures, and imposes monetary penalties on organizations that fail to comply.",
-  },
-  {
-    question: "How does DPDP compliance benefit organizations?",
-    answer:
-      "Beyond avoiding penalties, DPDP compliance builds customer trust, strengthens data governance, reduces breach risk, improves readiness for investor and enterprise due diligence, and makes it easier to align with global frameworks such as GDPR, ISO 27001 and SOC 2.",
-  },
-  {
-    question: "How can startups afford DPDP compliance?",
-    answer:
-      "Startups can prioritise high-risk processing first, adopt templates and privacy-by-design practices early, use automated consent tools and engage experts for a focused readiness assessment. ISECURION offers cost-effective, scalable DPDP compliance packages designed for startups and MSMEs.",
-  },
+    {
+        question: "1. What is DPDP compliance in India?",
+        answer: (
+            <>
+                DPDP compliance refers to aligning organizational data practices
+                with the Digital Personal Data Protection Act, 2023 and DPDP
+                Rules, 2025. It ensures lawful, transparent, and secure
+                processing of personal data throughout its lifecycle.
+            </>
+        ),
+    },
+    {
+        question: "2. Who is required to comply with the DPDP Act?",
+        answer: (
+            <>
+                Any organization processing digital personal data of individuals
+                in India must comply. This includes entities outside India
+                offering goods or services to Indian residents. The Act applies
+                to startups, enterprises, e-commerce platforms, fintech,
+                healthcare, EdTech, SaaS providers, and all data fiduciaries.
+            </>
+        ),
+    },
+    {
+        question: "3. Is DPDP compliance mandatory for startups and small businesses?",
+        answer: (
+            <>
+                Yes. DPDP compliance is mandatory for all organizations
+                processing personal data digitally, including startups and
+                MSMEs. Core obligations such as consent management, security
+                safeguards, and grievance redressal apply regardless of
+                organization size.
+            </>
+        ),
+    },
+    {
+        question: "4. What are the penalties for DPDP non-compliance?",
+        answer: (
+            <>
+                Penalties can reach up to ₹250 crore per violation, depending
+                on nature, severity, and duration of non-compliance. Violations
+                may include failure to implement security safeguards, delayed
+                breach notifications, unlawful processing, consent violations,
+                or non-fulfillment of data principal rights.
+            </>
+        ),
+    },
+    {
+        question: "5. What is a Significant Data Fiduciary (SDF) under the DPDP Act?",
+        answer: (
+            <>
+                A Significant Data Fiduciary is an organization designated by
+                the Government of India based on volume/sensitivity of personal
+                data processed, risk to individuals, or impact on public
+                interest. SDFs face enhanced obligations including mandatory
+                DPIAs, independent audits, and appointment of a Data Protection
+                Officer.
+            </>
+        ),
+    },
+    {
+        question: "6. What rights do individuals have under the DPDP Act?",
+        answer: (
+            <>
+                Data principals have the right to access their personal data,
+                correct inaccurate data, erase personal data, withdraw consent
+                at any time, and seek grievance redressal from the data
+                fiduciary. Organizations must establish processes to respond
+                to these requests within defined timelines.
+            </>
+        ),
+    },
+    {
+        question: "7. What constitutes valid consent under the DPDP Act?",
+        answer: (
+            <>
+                Consent must be free, specific, informed, clear, and
+                unambiguous. Organizations must provide clear privacy notices
+                explaining purpose of data processing, offer easy withdrawal
+                mechanisms, maintain consent records, and ensure consent is not
+                bundled with unrelated terms.
+            </>
+        ),
+    },
+    {
+        question: "8. How does DPDP handle data breaches?",
+        answer: (
+            <>
+                In case of a personal data breach, organizations must notify
+                the Data Protection Board of India and inform affected data
+                principals within prescribed timelines. Breach notifications
+                must include details of the incident, potential impact, and
+                remedial measures. Failure to report breaches attracts
+                significant penalties.
+            </>
+        ),
+    },
+    {
+        question: "9. How is DPDP compliance different from GDPR compliance?",
+        answer: (
+            <>
+                While both focus on data protection and individual rights,
+                DPDP is primarily consent-driven and tailored to India's legal
+                framework. Key differences include lawful bases for processing
+                (DPDP emphasizes consent vs GDPR's multiple bases), cross-border
+                transfer mechanisms (government-notified vs adequacy decisions),
+                and penalty structures (₹250 crore vs 4% global turnover).
+            </>
+        ),
+    },
+    {
+        question: "10. How can ISECURION help with DPDP compliance?",
+        answer: (
+            <>
+                ISECURION provides end-to-end DPDP compliance services including
+                readiness assessments, gap analysis, data discovery and mapping,
+                policy development, consent management framework design,
+                security control implementation, DPIA support, employee
+                training, audits, and ongoing compliance advisory.
+            </>
+        ),
+    },
+    {
+        question: "11. How long does it take to achieve DPDP compliance?",
+        answer: (
+            <>
+                Timeline varies based on organization size, complexity of data
+                processing, existing security posture, and resources available.
+                Typically, achieving readiness takes 3-6 months with expert
+                guidance. ISECURION provides accelerated compliance pathways
+                customized to your organization's needs.
+            </>
+        ),
+    },
+    {
+        question: "12. What is data minimization under DPDP?",
+        answer: (
+            <>
+                Data minimization requires organizations to collect only the
+                minimum personal data necessary for the specified purpose.
+                Data cannot be reused for incompatible purposes without
+                obtaining fresh consent. This principle reduces risk exposure
+                and enhances privacy governance.
+            </>
+        ),
+    },
+    {
+        question: "13. Are there exemptions to DPDP compliance requirements?",
+        answer: (
+            <>
+                Limited exemptions exist for specific purposes including
+                processing for state functions, employment relationships,
+                medical emergencies, and certain research activities. However,
+                core security and accountability obligations generally apply.
+                Consult with DPDP experts to understand applicable exemptions.
+            </>
+        ),
+    },
+    {
+        question: "14. What are Data Protection Impact Assessments (DPIAs)?",
+        answer: (
+            <>
+                DPIAs are systematic assessments required for Significant Data
+                Fiduciaries to identify and mitigate risks associated with
+                high-risk data processing activities. DPIAs evaluate potential
+                impact on data principals, assess security measures, and
+                demonstrate accountability in risk management.
+            </>
+        ),
+    },
+    {
+        question: "15. Can organizations transfer personal data outside India?",
+        answer: (
+            <>
+                Yes, cross-border transfers are permitted subject to
+                government-notified restrictions. Organizations must ensure
+                contractual, technical, and organizational safeguards when
+                transferring data outside India. Transfers to restricted
+                jurisdictions notified by the Government of India are
+                prohibited.
+            </>
+        ),
+    },
+    {
+        question: "16. What security safeguards are required under DPDP?",
+        answer: (
+            <>
+                Reasonable security safeguards include encryption of personal
+                data, strong access controls, role-based privileges, secure
+                authentication mechanisms, continuous monitoring and logging,
+                and incident detection and response capabilities. Measures
+                must be proportionate to the nature and volume of data
+                processed.
+            </>
+        ),
+    },
+    {
+        question: "17. How should organizations handle employee data under DPDP?",
+        answer: (
+            <>
+                Employee data must be processed in accordance with DPDP
+                principles. While certain exemptions exist for employment-related
+                processing, organizations must still implement security
+                safeguards, provide transparency about data usage, maintain
+                data minimization, and respect employee rights to access and
+                correction.
+            </>
+        ),
+    },
+    {
+        question: "18. What is the role of the Data Protection Board of India?",
+        answer: (
+            <>
+                The Data Protection Board of India is responsible for
+                enforcement of the DPDP Act. It conducts investigations
+                following complaints or breaches, requests compliance evidence,
+                imposes monetary penalties for violations, and issues guidance
+                on implementation of data protection requirements.
+            </>
+        ),
+    },
+    {
+        question: "19. How does DPDP compliance benefit organizations?",
+        answer: (
+            <>
+                Beyond legal compliance, DPDP implementation builds customer
+                trust, enhances brand reputation, reduces risk of breaches,
+                provides competitive advantage in the market, facilitates
+                international business operations, and demonstrates
+                organizational maturity to investors and partners.
+            </>
+        ),
+    },
+    {
+        question: "20. How can startups afford DPDP compliance?",
+        answer: (
+            <>
+                ISECURION offers scalable, cost-effective DPDP compliance
+                solutions tailored to startup budgets and growth stages. Early
+                adoption prevents costly rework and positions startups for
+                investor due diligence. Phased implementation approaches allow
+                startups to achieve compliance within available resources while
+                building a foundation for responsible growth.
+            </>
+        ),
+    },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -642,7 +788,7 @@ function Strong({ children }: { children: ReactNode }) {
 /** Card with a short teal bar on the left edge of the title. */
 function AccentCard({ title, description }: Item) {
   return (
-    <div className="h-full rounded-lg bg-[#0E1422] px-6 py-6 transition-colors duration-300 hover:bg-[#121A2C] sm:pb-14">
+    <div className="h-full rounded-lg bg-[#0E1422] px-6 py-6 transition-colors duration-300 sm:pb-14">
       <div className="relative">
         <span className="absolute -left-6 top-0.5 h-5 w-[2px] bg-[#19D3D3]" />
         <h3 className="text-[16px] font-medium leading-snug text-white sm:text-[18px]">
@@ -673,7 +819,7 @@ function OutlineGrid({ items }: { items: Item[] }) {
       {items.map((item) => (
         <div
           key={item.title}
-          className="h-full rounded-2xl border border-[#1C2537] px-7 py-7 transition-colors duration-300 hover:border-[#2B3954] sm:pb-14"
+          className="h-full rounded-2xl border border-[#1C2537] px-7 py-7 transition-colors duration-300 sm:pb-14"
         >
           <h3 className="text-[17px] font-bold text-white sm:text-[19px]">
             {item.title}
@@ -690,7 +836,7 @@ function OutlineGrid({ items }: { items: Item[] }) {
 /** Centred card with a coloured icon on top. */
 function IconCard({ icon, color, title, description }: IconItem) {
   return (
-    <div className="flex h-full flex-col items-center rounded-md border border-[#1A2233] px-6 py-6 text-center transition-colors duration-300 hover:border-[#2B3954]">
+    <div className="flex h-full flex-col items-center rounded-md border border-[#1A2233] px-6 py-6 text-center transition-colors duration-300 ">
       <Icon icon={icon} width={48} style={{ color }} />
       <h3 className="mt-4 text-[15px] font-semibold text-white sm:text-[16px]">
         {title}
@@ -884,7 +1030,7 @@ function Page() {
           {roadmap.map((r) => (
             <div
               key={r.title}
-              className={`flex gap-4 rounded-md bg-[#0E1422] px-6 py-5 transition-colors duration-300 hover:bg-[#121A2C] ${
+              className={`flex gap-4 rounded-md bg-[#0E1422] px-6 py-5 transition-colors duration-300  ${
                 r.wide ? "md:col-span-2" : ""
               }`}
             >
@@ -978,7 +1124,7 @@ function Page() {
           {sectors.map((s) => (
             <div
               key={s.title}
-              className="flex h-full flex-col items-center rounded-md border border-[#1A2233] px-6 py-6 transition-colors duration-300 hover:border-[#2B3954]"
+              className="flex h-full flex-col items-center rounded-md border border-[#1A2233] px-6 py-6 transition-colors duration-300 "
             >
               <Icon icon={s.icon} width={44} style={{ color: s.color }} />
               <h3 className="mt-4 text-center text-[15px] font-semibold text-white sm:text-[16px]">

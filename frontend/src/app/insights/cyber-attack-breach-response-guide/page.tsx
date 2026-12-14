@@ -963,7 +963,7 @@ function PhaseCard({ phase }: { phase: Phase }) {
             <h3 className="text-[20px] font-semibold text-white sm:text-[28px]">
               ISECURION Incident Response &amp; DFIR Services
             </h3>
-            <Link href={CONTACT_URL} className={`mt-10 sm:mt-16 ${yellowButton}`}>
+            <Link href={""} className={`mt-10 sm:mt-16 ${yellowButton}`}>
               View IR &amp; DFIR
               <Icon icon="mdi:arrow-right" width={18} />
             </Link>
@@ -980,7 +980,7 @@ function PhaseCard({ phase }: { phase: Phase }) {
               strategic guidance to minimise data loss and financial impact when
               encrypted backups are unavailable.
             </p>
-            <Link href={CONTACT_URL} className={`mt-4 ${yellowButton}`}>
+            <Link href="" className={`mt-4 ${yellowButton}`}>
               View Ransomware Services
               <Icon icon="mdi:arrow-right" width={18} />
             </Link>
@@ -1572,7 +1572,7 @@ function Page() {
             post-breach hardening - across India, UAE, USA, UK, GCC, Singapore,
             and Australia.
           </p>
-          <Link href={CONTACT_URL} className={`mt-4 px-12 ${yellowButton}`}>
+          <Link href="" className={`mt-4 px-12 ${yellowButton}`}>
             Emergency IR Support
             <Icon icon="mdi:arrow-right" width={18} />
           </Link>
@@ -1676,7 +1676,7 @@ function Page() {
       </Section>
 
       {/* CTA */}
-      <section className="mt-16 rounded-t-[40px] bg-[#111827]">
+      <section className="mt-16 rounded-t-[40px] bg-[black]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <h2 className="max-w-[920px] text-[24px] font-semibold leading-[1.3] text-white sm:text-[42px]">
             Protect Your Business Before - and After - a Cyber Attack
@@ -1690,7 +1690,7 @@ function Page() {
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
-              href={CONTACT_URL}
+              href=""
               className="inline-flex items-center gap-2 rounded-md bg-[#E5484D] px-12 py-4 text-[16px] font-semibold text-white transition hover:bg-[#D23C41] sm:text-[20px]"
             >
               Emergency IR Support

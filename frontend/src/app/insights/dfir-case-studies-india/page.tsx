@@ -626,89 +626,823 @@ const whyChoose = [
 ];
 
 const faqs = [
-  {
-    question:
-      "What is Digital Forensics Incident Response (DFIR) and why does it matter for Indian organisations?",
-    answer:
-      "DFIR combines two disciplines: digital forensics, which establishes what happened, how and who was responsible, and incident response, which contains the damage, removes the attacker and restores operations. For Indian organisations it matters because CERT-In, the DPDP Act 2023 and sector regulators such as RBI and SEBI expect fast, evidence-backed reporting - and because understanding the root cause is the only reliable way to prevent the same attack from happening again.",
-  },
-  {
-    question: "What does ISECURION's DFIR service include?",
-    answer:
-      "ISECURION's DFIR service covers emergency incident response, containment guidance, forensic imaging and memory analysis, log and network forensics, cloud and M365 investigations, malware analysis, threat intelligence, regulatory reporting support (CERT-In, DPDP, RBI, SEBI), cyber insurance liaison, law enforcement coordination, and post-incident remediation roadmaps. Retainer clients also receive pre-incident readiness assessments and tabletop exercises.",
-  },
-  {
-    question:
-      "How quickly can ISECURION respond to a ransomware or cyber incident in India?",
-    answer:
-      "ISECURION provides 24/7 emergency response. Remote triage typically begins as soon as the engagement is confirmed, and on-site deployment can be arranged across major Indian cities. Retainer clients receive guaranteed response SLAs agreed in advance, which removes contracting delays at the moment speed matters most.",
-  },
-  {
-    question: "What are India's CERT-In mandatory incident reporting obligations?",
-    answer:
-      "Under the CERT-In Directions of April 2022, service providers, intermediaries, data centres, body corporates and government organisations must report specified cyber incidents - including ransomware, data breaches, compromise of critical systems and unauthorised access - to CERT-In within 6 hours of noticing them. Organisations must also maintain ICT system logs for 180 days within India and provide information to CERT-In on request.",
-  },
-  {
-    question:
-      "What are the DPDP Act 2023 obligations in the event of a personal data breach?",
-    answer:
-      "The Digital Personal Data Protection Act 2023 requires a Data Fiduciary to notify the Data Protection Board of India and each affected Data Principal of a personal data breach, in the form and manner prescribed under the DPDP Rules. The notification must describe the breach, its likely consequences and the mitigation measures taken. Failure to take reasonable security safeguards or to notify can attract significant financial penalties.",
-  },
-  {
-    question: "Should organisations pay the ransom in a ransomware attack in India?",
-    answer:
-      "ISECURION generally advises against paying. Payment does not guarantee working decryption keys or deletion of stolen data, it funds further criminal activity, and it can create legal and sanctions exposure. The decision is ultimately a business and legal one, and it should be made with forensic evidence, legal counsel, your insurer and law enforcement - never under panic in the first few hours.",
-  },
-  {
-    question:
-      "What forensic evidence is preserved during a DFIR investigation and why is chain of custody important?",
-    answer:
-      "Typical evidence includes disk images, memory captures, firewall, VPN and proxy logs, Active Directory and authentication logs, EDR telemetry, cloud and M365 audit logs, email headers and malware samples. Chain of custody documents who collected each item, when, how it was stored and who accessed it. Without it, evidence can be challenged in court, rejected by insurers or dismissed in regulatory proceedings.",
-  },
-  {
-    question:
-      "How does Business Email Compromise (BEC) work and how can Indian organisations protect themselves?",
-    answer:
-      "In a BEC attack, criminals compromise or impersonate a trusted email account, study ongoing transactions, then send convincing payment instructions that divert funds to accounts they control. Protection comes from MFA on all email accounts, DMARC, DKIM and SPF, alerts on new inbox rules and impossible travel, staff awareness training, and - most importantly - mandatory out-of-band phone verification for any change to payment details.",
-  },
-  {
-    question: "What is dwell time in a cyber attack and why is reducing it critical?",
-    answer:
-      "Dwell time is the period between an attacker's first access and their detection. During that window they escalate privileges, steal data and destroy backups. In the case studies above dwell time ranged from 23 to 31 days. Continuous monitoring, SIEM correlation and threat hunting shorten dwell time, which is the single most effective way to reduce the cost of an incident.",
-  },
-  {
-    question: "How does ISECURION investigate insider threats forensically?",
-    answer:
-      "Insider investigations establish a baseline of normal user behaviour, then look for deviations in database queries, file access, data transfers, removable media and cloud uploads. ISECURION correlates database, endpoint, network and identity logs, examines returned devices, and maps data lineage to attribute activity to an individual - while handling evidence so it can support HR action, civil claims or a police complaint.",
-  },
-  {
-    question:
-      "How does ISECURION support cyber insurance claims during and after an incident?",
-    answer:
-      "ISECURION documents the incident timeline, root cause, scope of compromise and recovery costs in forensic reports structured for insurers, and liaises with the insurer's panel and loss adjusters. Engaging early and keeping chain-of-custody documentation from the first hour helps avoid disputes over coverage.",
-  },
-  {
-    question: "What is a DFIR retainer and why is it essential for Indian organisations?",
-    answer:
-      "A DFIR retainer is a pre-agreed contract that guarantees response times and pre-approved terms, so an investigation can begin immediately when an incident occurs. ISECURION retainers also include readiness work such as IR plan reviews, logging assessments, access control reviews and tabletop exercises. Given CERT-In's 6-hour reporting window, losing hours to procurement during an incident is a risk few organisations can afford.",
-  },
-  {
-    question: "Which Indian sectors face the highest ransomware and cyber incident risk?",
-    answer:
-      "Financial services, FinTech, healthcare, manufacturing and logistics, legal and professional services, and government bodies face the highest risk. Each combines valuable data or critical operations with regulatory pressure that makes downtime and disclosure especially costly.",
-  },
-  {
-    question:
-      "What is the difference between DFIR and VAPT (Vulnerability Assessment & Penetration Testing)?",
-    answer:
-      "VAPT is proactive: it finds and validates weaknesses before attackers exploit them. DFIR is reactive and investigative: it responds to an incident that has happened, contains it, and establishes what occurred. The two work together - DFIR findings show where defences failed, and VAPT verifies that the remediation actually closed those gaps.",
-  },
-  {
-    question:
-      "How does ISECURION ensure forensic evidence is admissible in Indian legal proceedings?",
-    answer:
-      "ISECURION follows forensically sound acquisition methods, records cryptographic hashes of all evidence, maintains documented chain of custody, and prepares reports and certificates in line with the requirements for electronic evidence under Indian law. We coordinate with your legal counsel and law enforcement so findings can support regulatory, civil and criminal proceedings.",
-  },
+    {
+        question:
+            "01. What is Digital Forensics Incident Response (DFIR) and why does it matter for Indian organisations?",
+        answer: (
+            <>
+                <p>
+                    Digital Forensics Incident Response (DFIR) combines two
+                    disciplines: <strong>digital forensics</strong> - the
+                    scientific investigation of what happened, how, and by whom
+                    during a cyber incident - and <strong>incident response</strong>{" "}
+                    - the structured process of containing, eradicating, and
+                    recovering from a cyber attack.
+                </p>
+                <p>In India, DFIR matters critically because:</p>
+                <ul>
+                    <li>
+                        <strong>CERT-In</strong> mandates incident reporting
+                        within <strong>6 hours</strong> of detection under its
+                        2022 directions.
+                    </li>
+                    <li>
+                        The <strong>DPDP Act 2023</strong> requires mandatory
+                        breach notification with penalties reaching{" "}
+                        <strong>₹250 crore</strong>.
+                    </li>
+                    <li>
+                        Cyber insurance claims require forensically documented
+                        evidence to be valid.
+                    </li>
+                    <li>
+                        Criminal prosecution of attackers and insider threat
+                        actors requires court-admissible digital evidence.
+                    </li>
+                    <li>
+                        Board and regulatory accountability demands a
+                        documented, defensible account of the incident and the
+                        organisation's response.
+                    </li>
+                </ul>
+                <p>
+                    Without qualified DFIR, organisations pay more, recover
+                    slower, face regulatory penalties and cannot effectively
+                    pursue legal remedies against attackers.
+                </p>
+            </>
+        ),
+    },
+    {
+        question: "02. What does ISECURION's DFIR service include?",
+        answer: (
+            <>
+                <p>ISECURION's full-spectrum DFIR engagement covers:</p>
+                <div className="row g-2">
+                    {[
+                        "24/7 emergency response (remote & on-site)",
+                        "Forensic imaging & chain-of-custody evidence preservation",
+                        "Endpoint, memory & network forensics",
+                        "Cloud forensics (AWS, Azure, GCP, M365)",
+                        "Malware reverse engineering",
+                        "CERT-In mandatory notification support",
+                        "DPDP Act breach notification assistance",
+                        "Cyber insurance claim documentation",
+                        "Law enforcement liaison",
+                        "Forensic expert witness reports",
+                    ].map((item, index) => (
+                        <div className="col-md-6" key={index}>
+                            <div className="p-2 bg-light rounded small">
+                                <i className="bi bi-check-circle-fill text-success me-1"></i>
+                                {item}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+                <p className="mt-3">
+                    ISECURION is a <strong>CERT-In empanelled</strong>{" "}
+                    cybersecurity auditing organisation, giving our incident
+                    reports additional regulatory standing.
+                </p>
+            </>
+        ),
+    },
+    {
+        question:
+            "03. How quickly can ISECURION respond to a ransomware or cyber incident in India?",
+        answer: (
+            <>
+                <p>
+                    ISECURION operates <strong>24 hours a day, 7 days a week</strong>.
+                    Remote triage and containment guidance can begin within
+                    hours of initial contact. On-site deployment is available
+                    across <strong>Bangalore, Mumbai, Delhi NCR, Hyderabad,
+                    Chennai, Pune, Kolkata, Ahmedabad</strong> and other major
+                    Indian cities.
+                </p>
+                <p>
+                    For organisations with an ISECURION{" "}
+                    <strong>DFIR retainer</strong>, guaranteed SLA response
+                    times are agreed contractually in advance - removing any
+                    ambiguity during an active crisis.
+                </p>
+                <p className="alert alert-warning py-2">
+                    <i className="bi bi-exclamation-triangle-fill me-2"></i>
+                    <strong>Critical reminder:</strong> Every hour of delay
+                    expands incident scope. In the Mumbai logistics case study,
+                    36 hours lost before engaging a specialist team
+                    significantly increased recovery complexity and total cost.
+                </p>
+            </>
+        ),
+    },
+    {
+        question:
+            "04. What are India's CERT-In mandatory incident reporting obligations?",
+        answer: (
+            <>
+                <p>
+                    Under CERT-In's 2022 directions (effective April 2022), all
+                    Indian organisations - service providers, intermediaries,
+                    data centres, corporates and government entities - must
+                    report cybersecurity incidents to CERT-In{" "}
+                    <strong>within 6 hours</strong> of detecting the incident
+                    or being made aware of it.
+                </p>
+                <p>
+                    Reportable incident categories include: data breaches,
+                    ransomware attacks, unauthorised access, identity theft,
+                    phishing, DDoS attacks, website defacement, malicious code,
+                    and several others.
+                </p>
+                <p>
+                    Additional requirements under the 2022 directions include:
+                    maintaining logs for 180 days in India, synchronising system
+                    clocks with NTP servers, and providing CERT-In with
+                    information, logs and assistance when required.
+                </p>
+                <p>
+                    ISECURION manages CERT-In notification preparation and
+                    submission as part of every DFIR engagement, ensuring
+                    compliance even under the intense pressure of an active
+                    incident.
+                </p>
+            </>
+        ),
+    },
+    {
+        question:
+            "05. What are the DPDP Act 2023 obligations in the event of a personal data breach?",
+        answer: (
+            <>
+                <p>
+                    The <strong>Digital Personal Data Protection Act 2023
+                    (DPDP Act)</strong> requires <em>data fiduciaries</em> -
+                    organisations that collect and process personal data - to
+                    notify the <strong>Data Protection Board of India</strong>{" "}
+                    and affected <em>data principals</em> (individuals) in the
+                    event of a personal data breach, without undue delay.
+                    Penalties for non-compliance can reach{" "}
+                    <strong>₹250 crore</strong>.
+                </p>
+                <p>Key DPDP breach obligations:</p>
+                <ul>
+                    <li>
+                        Notify the Data Protection Board of every personal data
+                        breach
+                    </li>
+                    <li>
+                        Notify affected data principals whose data was
+                        compromised
+                    </li>
+                    <li>Maintain a record of breaches and actions taken</li>
+                </ul>
+                <p>
+                    The Bangalore FinTech case study - involving{" "}
+                    <strong>2.4 million Aadhaar-linked customer records</strong>{" "}
+                    - triggered DPDP Act notification obligations alongside RBI
+                    mandatory reporting. ISECURION helps organisations
+                    understand their specific obligations, prepare
+                    notifications, and document incidents in a manner
+                    demonstrating regulatory good faith.
+                </p>
+                <p>
+                    Note: Special categories of data - including health data
+                    and financial data - attract the most stringent DPDP Act
+                    obligations.
+                </p>
+            </>
+        ),
+    },
+    {
+        question:
+            "06. Should organisations pay the ransom in a ransomware attack in India?",
+        answer: (
+            <>
+                <p>
+                    ISECURION's position - consistent with CERT-In, Interpol,
+                    NCSC UK and international law enforcement guidance - is
+                    that <strong>paying ransoms is not recommended</strong>.
+                    Key reasons:
+                </p>
+                <ul>
+                    <li>
+                        <strong>No guarantee of decryption:</strong> Threat
+                        actors frequently fail to provide working decryption
+                        keys, or the decryption process is slow and incomplete.
+                    </li>
+                    <li>
+                        <strong>Data still sold:</strong> Exfiltrated data is
+                        typically sold on dark web markets regardless of ransom
+                        payment. Payment does not prevent this.
+                    </li>
+                    <li>
+                        <strong>Funds criminal operations:</strong> Ransom
+                        payments directly fund the same threat actor
+                        infrastructure used for further attacks.
+                    </li>
+                    <li>
+                        <strong>Sanctions risk:</strong> If the ransomware
+                        group is on a sanctioned entity list (OFAC, EU),
+                        payment may constitute a sanctions violation.
+                    </li>
+                    <li>
+                        <strong>Increases recurrence risk:</strong>{" "}
+                        Organisations known to have paid ransoms become repeat
+                        targets.
+                    </li>
+                </ul>
+                <p>
+                    In the <strong>Mumbai logistics case study</strong>, the
+                    ransom was not paid. Recovery was achieved through cold
+                    backups, vendor-supported rebuilds and manual data
+                    reconciliation. A well-prepared organisation with immutable
+                    backups, tested recovery plans and a DFIR retainer
+                    substantially reduces both the pressure to pay and the
+                    cost of recovery.
+                </p>
+            </>
+        ),
+    },
+    {
+        question:
+            "07. What forensic evidence is preserved during a DFIR investigation and why is chain of custody important?",
+        answer: (
+            <>
+                <p>
+                    During a DFIR investigation, ISECURION forensic analysts
+                    preserve:
+                </p>
+                <ul>
+                    <li>
+                        <strong>Forensic disk images</strong> - bit-for-bit
+                        captures including deleted files and unallocated space,
+                        created using write-blocking hardware
+                    </li>
+                    <li>
+                        <strong>Memory dumps</strong> - volatile RAM captures
+                        from live systems containing running processes, network
+                        connections and encryption keys
+                    </li>
+                    <li>
+                        <strong>Network and firewall logs</strong> - traffic
+                        metadata, DNS query logs, proxy logs and IDS/IPS alerts
+                    </li>
+                    <li>
+                        <strong>Windows event logs</strong> - Security, System,
+                        Application, PowerShell, Task Scheduler logs
+                    </li>
+                    <li>
+                        <strong>Active Directory logs</strong> - authentication
+                        events, group membership changes, GPO modifications
+                    </li>
+                    <li>
+                        <strong>Cloud audit logs</strong> - AWS CloudTrail,
+                        Azure Monitor, GCP Audit Logs, M365 Unified Audit Log
+                    </li>
+                    <li>
+                        <strong>Email headers and server logs</strong> - for
+                        BEC and phishing investigations
+                    </li>
+                    <li>
+                        <strong>EDR telemetry</strong> - process trees, file
+                        creation events, network connections
+                    </li>
+                </ul>
+                <p>
+                    <strong>Chain of custody</strong> - a documented record of
+                    who collected each piece of evidence, when, how and where
+                    it has been stored - is essential for admissibility in
+                    Indian courts, regulatory proceedings (CERT-In, RBI, Data
+                    Protection Board), and law enforcement submissions.
+                    ISECURION maintains rigorous chain-of-custody documentation
+                    on every engagement.
+                </p>
+            </>
+        ),
+    },
+    {
+        question:
+            "08. How does Business Email Compromise (BEC) work and how can Indian organisations protect themselves?",
+        answer: (
+            <>
+                <p>
+                    <strong>Business Email Compromise (BEC)</strong> is a
+                    financially motivated attack where threat actors compromise
+                    or impersonate legitimate email accounts - typically senior
+                    executives, legal intermediaries or financial officers - to
+                    redirect high-value wire transfers or extract sensitive
+                    information. It requires no malware: only patience,
+                    research and the exploitation of human trust.
+                </p>
+                <p>
+                    <strong>Typical BEC attack stages:</strong> OSINT target
+                    identification → phishing or credential stuffing to
+                    compromise an executive email account → weeks of silent
+                    surveillance reading emails → lookalike domain registration
+                    → interception of payment-related communications →
+                    fraudulent wire transfer instruction.
+                </p>
+                <p>
+                    <strong>Protection measures for Indian organisations:</strong>
+                </p>
+                <ul>
+                    <li>
+                        Enforce <strong>MFA on all email accounts</strong>{" "}
+                        (M365, Google Workspace) - this single control prevents
+                        the majority of account compromise
+                    </li>
+                    <li>
+                        Configure <strong>DMARC, DKIM and SPF</strong> email
+                        authentication to prevent domain spoofing
+                    </li>
+                    <li>
+                        Establish a{" "}
+                        <strong>
+                            mandatory out-of-band (telephone) verification
+                            protocol
+                        </strong>{" "}
+                        for all wire transfer instructions, regardless of
+                        apparent sender or urgency
+                    </li>
+                    <li>
+                        Monitor <strong>M365 Unified Audit Logs</strong> for
+                        impossible travel, new inbox forwarding rules and
+                        suspicious OAuth app grants
+                    </li>
+                    <li>
+                        Implement <strong>conditional access policies</strong>{" "}
+                        restricting email login to managed, compliant devices
+                        from approved geographies
+                    </li>
+                    <li>
+                        Conduct <strong>regular phishing simulation training</strong>{" "}
+                        for all staff, particularly those in finance, legal and
+                        executive support roles
+                    </li>
+                </ul>
+                <p>
+                    The <strong>Delhi NCR law firm case study</strong> in this
+                    article illustrates how a 4-week silent reconnaissance
+                    preceded a ₹2.3 crore fraudulent transfer - all without a
+                    single piece of malware being deployed.
+                </p>
+            </>
+        ),
+    },
+    {
+        question:
+            "09. What is dwell time in a cyber attack and why is reducing it critical?",
+        answer: (
+            <>
+                <p>
+                    <strong>Dwell time</strong> is the period between a threat
+                    actor's initial access to a network and the detection of
+                    their presence. Research consistently shows that longer
+                    dwell times correlate directly with higher incident costs -
+                    because attackers use undetected time to steal data, destroy
+                    backups, escalate privileges and maximise the blast radius
+                    of their eventual payload.
+                </p>
+                <p>
+                    In the <strong>Mumbai ransomware case study</strong>, dwell
+                    time was <strong>23 days</strong>. During this period, the
+                    attacker: mapped Active Directory, escalated to domain
+                    admin, deleted all backup snapshots and exfiltrated 120 GB
+                    of data - before deploying the ransomware payload at 03:17
+                    IST on a Sunday morning.
+                </p>
+                <p>
+                    <strong>Reducing dwell time requires:</strong>
+                </p>
+                <ul>
+                    <li>
+                        <strong>MFA</strong> to prevent credential-based initial
+                        access
+                    </li>
+                    <li>
+                        <strong>Universal EDR deployment</strong> across all
+                        endpoints and servers
+                    </li>
+                    <li>
+                        <strong>SIEM-based log correlation</strong> and anomaly
+                        detection
+                    </li>
+                    <li>
+                        <strong>Network segmentation</strong> to limit lateral
+                        movement
+                    </li>
+                    <li>
+                        <strong>24/7 SOC monitoring</strong> or a managed
+                        detection and response (MDR) service
+                    </li>
+                    <li>
+                        <strong>Proactive threat hunting</strong> - actively
+                        searching for attacker presence rather than waiting for
+                        alerts
+                    </li>
+                </ul>
+                <p>
+                    ISECURION's DFIR retainer includes proactive threat hunting
+                    engagements specifically designed to reduce dwell time
+                    between incidents.
+                </p>
+            </>
+        ),
+    },
+    {
+        question:
+            "10. How does ISECURION investigate insider threats forensically?",
+        answer: (
+            <>
+                <p>
+                    An <strong>insider threat</strong> originates from within
+                    the organisation - a current or former employee,
+                    contractor or partner who misuses legitimate access to
+                    cause harm. Insider threats are among the hardest to detect
+                    because the actor uses authorised credentials and their
+                    activities initially appear legitimate.
+                </p>
+                <p>
+                    The <strong>Bangalore FinTech case study</strong> illustrates
+                    a malicious insider: a senior data analyst who systematically
+                    exfiltrated 2.4 million customer records over 31 days through
+                    their legitimate database access - exporting through a
+                    personal mobile hotspot to evade corporate DLP monitoring
+                    entirely.
+                </p>
+                <p>
+                    <strong>Forensic investigation techniques for insider threats:</strong>
+                </p>
+                <ul>
+                    <li>
+                        <strong>Database query log analysis</strong> -
+                        reconstructing who queried what, when and how much
+                    </li>
+                    <li>
+                        <strong>User Behaviour Analytics (UBA)</strong> -
+                        identifying anomalous patterns against historical
+                        baselines
+                    </li>
+                    <li>
+                        <strong>Endpoint activity correlation</strong> - USB
+                        usage, print logs, cloud upload activity, application
+                        usage timelines
+                    </li>
+                    <li>
+                        <strong>Cloud storage access logs</strong> - personal
+                        cloud service upload/download records
+                    </li>
+                    <li>
+                        <strong>Network traffic metadata</strong> - volume
+                        anomalies, unusual destination analysis
+                    </li>
+                    <li>
+                        <strong>Device forensics</strong> - recovering
+                        artefacts from corporate laptops (browser history,
+                        recently accessed files, connected devices)
+                    </li>
+                    <li>
+                        <strong>Communication forensics</strong> - messaging
+                        app and email analysis where legally permissible on
+                        corporate devices
+                    </li>
+                </ul>
+                <p>
+                    ISECURION prepares admissible forensic evidence packages
+                    for submission to <strong>Cyber Crime Police Stations</strong>{" "}
+                    and civil courts under the IT Act 2000, IPC provisions and
+                    DPDP Act 2023.
+                </p>
+            </>
+        ),
+    },
+    {
+        question:
+            "11. How does ISECURION support cyber insurance claims during and after an incident?",
+        answer: (
+            <>
+                <p>
+                    Cyber insurance claims in India require detailed forensic
+                    documentation of the incident, its root cause, scope,
+                    business impact and remediation actions. Insurers frequently
+                    dispute claims lacking adequate technical documentation -
+                    or where the organisation cannot demonstrate reasonable
+                    security controls were in place pre-incident.
+                </p>
+                <p>
+                    ISECURION produces{" "}
+                    <strong>insurer-grade forensic investigation reports</strong>{" "}
+                    specifically structured to meet the evidentiary requirements
+                    of cyber insurers. Our documentation covers:
+                </p>
+                <ul>
+                    <li>Complete attack timeline and root cause analysis</li>
+                    <li>
+                        Full inventory of affected systems and compromised data
+                    </li>
+                    <li>
+                        Containment and recovery actions taken with timestamps
+                    </li>
+                    <li>
+                        Regulatory notifications made (CERT-In, DPDP, RBI/SEBI)
+                    </li>
+                    <li>Evidence of pre-incident security controls</li>
+                    <li>Quantified business impact assessment</li>
+                    <li>
+                        Remediation roadmap demonstrating future risk reduction
+                    </li>
+                </ul>
+                <p>
+                    In the <strong>Mumbai logistics case study</strong>,
+                    ISECURION's forensic report supported the cyber insurance
+                    claim, recovering a significant portion of the ₹9.2 crore
+                    total incident cost. We recommend notifying your insurer
+                    immediately upon detecting a potential incident and
+                    engaging ISECURION before taking any recovery actions that
+                    could compromise the forensic record.
+                </p>
+            </>
+        ),
+    },
+    {
+        question:
+            "12. What is a DFIR retainer and why is it essential for Indian organisations?",
+        answer: (
+            <>
+                <p>
+                    A <strong>DFIR retainer</strong> is a pre-negotiated
+                    agreement with a specialist incident response firm - like
+                    ISECURION - that guarantees defined response time SLAs,
+                    pre-agreed commercial rates, and access to proactive
+                    pre-incident readiness services.
+                </p>
+                <p>
+                    <strong>Retainer benefits for Indian organisations:</strong>
+                </p>
+                <ul>
+                    <li>
+                        <strong>Guaranteed response SLAs</strong> - critical
+                        given CERT-In's 6-hour notification window and the
+                        time-sensitivity of ransomware containment
+                    </li>
+                    <li>
+                        <strong>Pre-agreed commercial rates</strong> - ad-hoc
+                        emergency engagements during active incidents cost 2-4×
+                        retainer rates
+                    </li>
+                    <li>
+                        <strong>IR plan review</strong> - ISECURION reviews and
+                        stress-tests your incident response plan before you
+                        need it
+                    </li>
+                    <li>
+                        <strong>Tabletop exercise facilitation</strong> -
+                        rehearsing your team's response to realistic attack
+                        scenarios
+                    </li>
+                    <li>
+                        <strong>Forensic logging prerequisites</strong> -
+                        ensuring the logging infrastructure needed for forensic
+                        investigation is in place before an incident occurs
+                    </li>
+                    <li>
+                        <strong>Proactive threat hunting</strong> - actively
+                        searching for attacker presence between incidents
+                    </li>
+                    <li>
+                        <strong>Priority deployment</strong> - retainer clients
+                        receive priority during major incidents when DFIR
+                        capacity is under simultaneous pressure
+                    </li>
+                </ul>
+                <p>
+                    For any Indian organisation with material cyber risk -
+                    particularly in regulated sectors (banking, FinTech,
+                    healthcare, legal) - a DFIR retainer is the single most
+                    commercially rational security investment available.
+                </p>
+            </>
+        ),
+    },
+    {
+        question:
+            "13. Which Indian sectors face the highest ransomware and cyber incident risk?",
+        answer: (
+            <>
+                <p>
+                    Based on ISECURION's DFIR engagement patterns and published
+                    threat intelligence, the highest-risk sectors in India
+                    include:
+                </p>
+                <div className="table-responsive">
+                    <table className="table table-bordered table-sm">
+                        <thead className="table-light">
+                            <tr>
+                                <th>Sector</th>
+                                <th>Primary Cities</th>
+                                <th>Key Threat Vectors</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Financial Services</strong></td>
+                                <td>Mumbai, Pune, Hyderabad</td>
+                                <td>
+                                    BEC, ransomware on core banking, API attacks,
+                                    regulatory-urgency pressure to pay
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Technology & FinTech</strong></td>
+                                <td>Bangalore, Hyderabad, Pune, Chennai</td>
+                                <td>
+                                    Cloud misconfigurations, supply chain
+                                    compromise, insider threat, SaaS breaches
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Legal & Professional Services</strong></td>
+                                <td>Delhi NCR, Mumbai, Bangalore</td>
+                                <td>
+                                    BEC targeting M&A transactions,
+                                    espionage-motivated intrusions, client fund
+                                    theft
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Healthcare</strong></td>
+                                <td>Hyderabad, Chennai, Mumbai, Delhi</td>
+                                <td>
+                                    Ransomware (patient safety urgency), PHI
+                                    exfiltration, pharma IP theft
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Manufacturing & Logistics</strong></td>
+                                <td>Pune, Ahmedabad, Chennai, Kolkata</td>
+                                <td>
+                                    OT/IT convergence attacks, supply chain
+                                    ransomware, operational disruption
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Government & PSUs</strong></td>
+                                <td>Delhi, State Capitals</td>
+                                <td>
+                                    Nation-state espionage, hacktivist DDoS,
+                                    data exfiltration
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>
+                    ISECURION has active DFIR capabilities across all these
+                    sectors and cities.
+                </p>
+            </>
+        ),
+    },
+    {
+        question:
+            "14. What is the difference between DFIR and VAPT (Vulnerability Assessment & Penetration Testing)?",
+        answer: (
+            <>
+                <div className="row g-3">
+                    <div className="col-md-6">
+                        <div className="card border-success h-100 p-3">
+                            <h6 className="fw-bold text-success">
+                                <i className="bi bi-search me-2"></i>
+                                VAPT (Proactive)
+                            </h6>
+                            <ul className="small mb-0">
+                                <li>Planned and scheduled in advance</li>
+                                <li>
+                                    Simulates an attacker to find
+                                    vulnerabilities before they are exploited
+                                </li>
+                                <li>
+                                    Produces a report of findings and
+                                    remediation recommendations
+                                </li>
+                                <li>
+                                    Conducted against live systems with defined
+                                    scope and rules of engagement
+                                </li>
+                                <li>
+                                    Goal: reduce attack surface and prevent
+                                    incidents
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div className="col-md-6">
+                        <div className="card border-danger h-100 p-3">
+                            <h6 className="fw-bold text-danger">
+                                <i className="bi bi-fire me-2"></i>
+                                DFIR (Reactive)
+                            </h6>
+                            <ul className="small mb-0">
+                                <li>
+                                    Triggered by an actual security incident
+                                </li>
+                                <li>
+                                    Investigates what a real attacker actually
+                                    did
+                                </li>
+                                <li>
+                                    Produces forensic evidence for legal,
+                                    regulatory and insurance purposes
+                                </li>
+                                <li>
+                                    Operates on potentially compromised live
+                                    systems under emergency conditions
+                                </li>
+                                <li>
+                                    Goal: contain damage, eject attacker,
+                                    recover, establish facts
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <p className="mt-3">
+                    Both are essential: <strong>VAPT</strong> reduces the
+                    likelihood of a successful attack. <strong>DFIR</strong>{" "}
+                    limits the damage when an attack succeeds. ISECURION
+                    provides both - and DFIR retainer clients often receive
+                    proactive{" "}
+                    <a href="https://isecurion.com/technical-services/vulnerability-assessment-penetration-testing.html">
+                        VAPT services
+                    </a>{" "}
+                    as part of their overall engagement.
+                </p>
+            </>
+        ),
+    },
+    {
+        question:
+            "15. How does ISECURION ensure forensic evidence is admissible in Indian legal proceedings?",
+        answer: (
+            <>
+                <p>
+                    Admissibility in Indian legal proceedings - whether before
+                    Cyber Crime Police Stations, IT Appellate Tribunals, High
+                    Courts or regulatory bodies - requires adherence to
+                    established forensic principles throughout the investigation.
+                </p>
+                <p>
+                    <strong>ISECURION's evidence integrity protocol:</strong>
+                </p>
+                <ul>
+                    <li>
+                        <strong>Write-blocking hardware</strong> is used for
+                        all forensic disk imaging, ensuring no modification to
+                        original evidence
+                    </li>
+                    <li>
+                        <strong>Cryptographic hash values</strong> (MD5 and
+                        SHA-256) are generated and recorded for all forensic
+                        images at acquisition - any subsequent modification
+                        would produce a different hash, proving tampering
+                    </li>
+                    <li>
+                        <strong>Chain-of-custody documentation</strong> records
+                        every person who handled each piece of evidence, the
+                        time and circumstances of handling, and where evidence
+                        was stored
+                    </li>
+                    <li>
+                        <strong>Analysis on forensic copies only</strong> -
+                        original evidence media is never used for analysis
+                    </li>
+                    <li>
+                        <strong>Tool validation</strong> - forensic tools used
+                        (FTK, Magnet AXIOM, Volatility, Wireshark) are
+                        industry-standard and their methodology is documented
+                        to withstand expert challenge
+                    </li>
+                    <li>
+                        <strong>Contemporaneous notes</strong> - analysts
+                        record their observations and methodology in real time,
+                        not retrospectively
+                    </li>
+                </ul>
+                <p>
+                    ISECURION's forensic reports are structured to meet the
+                    admissibility requirements of the{" "}
+                    <strong>Indian Evidence Act</strong> (specifically Section
+                    65B for electronic records), proceedings before the{" "}
+                    <strong>Data Protection Board of India</strong>, and
+                    regulatory submissions to <strong>RBI, SEBI, IRDAI</strong>{" "}
+                    and other sector regulators. Our certified forensic
+                    examiners are available as <strong>expert witnesses</strong>{" "}
+                    in civil and criminal proceedings.
+                </p>
+            </>
+        ),
+    },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -1495,7 +2229,7 @@ function Page() {
       </div>
 
       {/* CTA */}
-      <section className="mt-16 rounded-t-[40px] bg-[#111827]">
+      <section className="mt-16 rounded-t-[40px] bg-[black]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <h2 className="max-w-[920px] text-[24px] font-semibold leading-[1.3] text-white sm:text-[42px]">
             Facing a Cyber Incident Right Now, or Want to Be Ready Before One
@@ -1516,7 +2250,7 @@ function Page() {
             </Link>
             <Link
               href={VAPT_URL}
-              className="inline-flex items-center rounded-md border border-[#3A4255] px-6 py-3.5 text-[14px] font-medium text-white transition hover:border-[#5A6478] sm:text-[15px]"
+              className="inline-flex items-center rounded-md border border-[#3A4255] px-6 py-3.5 text-[14px] font-medium text-white transition  sm:text-[15px]"
             >
               Explore VAPT services
             </Link>

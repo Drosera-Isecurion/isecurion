@@ -167,56 +167,88 @@ const support: IconItem[] = [
 ];
 
 const faqs = [
-  {
-    question: "What is a CERT-In Empaneled Cybersecurity Audit for crypto exchanges?",
-    answer:
-      "It is an independent security audit of a crypto exchange or VDA platform carried out by a CERT-In empaneled auditor. It covers cloud and infrastructure, web, mobile and API security, wallet and key management, blockchain infrastructure, logging and incident response, and results in a formal audit report with findings and remediation guidance.",
-  },
-  {
-    question: "Do VDA providers need FIU-IND registration?",
-    answer:
-      "Yes. Since March 2023, virtual digital asset service providers have been brought under the Prevention of Money Laundering Act, 2002 and must register with FIU-IND as Reporting Entities. This applies to exchanges, custodians, wallet providers and other VDA businesses serving users in India.",
-  },
-  {
-    question: "What systems are considered critical for CERT-In audits?",
-    answer:
-      "Systems that store or process user funds, identity data or transactions are treated as critical: trading engines, wallet infrastructure (hot, warm and cold), key management, KYC/AML modules, public APIs, blockchain nodes and RPC endpoints, and the cloud environments that host them.",
-  },
-  {
-    question: "What does FIU-IND transaction monitoring audit cover?",
-    answer:
-      "It reviews how your transaction monitoring system detects suspicious activity: rule design and thresholds, anomaly detection, risk scoring, alert handling and case investigation workflows, and whether suspicious transactions are escalated and reported through FINnet within the required timelines.",
-  },
-  {
-    question: "How long does a combined CERT-In + FIU audit take?",
-    answer:
-      "For most crypto exchanges and VDA providers, a combined audit takes four to eight weeks, depending on the size of the platform, the number of applications and integrations, and how ready your documentation and evidence are. Remediation and retesting can extend the timeline.",
-  },
-  {
-    question: "Do you provide remediation support and vCISO services?",
-    answer:
-      "Yes. ISECURION supports you through remediation with prioritised fix guidance and retesting, and offers vCISO services for ongoing security leadership, policy maintenance, periodic VAPT and compliance monitoring.",
-  },
-  {
-    question: "Are these audits required for international exchanges servicing Indian users?",
-    answer:
-      "Yes. Offshore VDA service providers that serve users in India are required to register with FIU-IND and comply with PMLA obligations, and they are expected to maintain strong cybersecurity controls in line with CERT-In directions. Several offshore exchanges have faced enforcement action for operating without registration.",
-  },
-  {
-    question: "What about log retention requirements?",
-    answer:
-      "CERT-In's 2022 directions require ICT system logs to be maintained securely for a rolling period of 180 days within Indian jurisdiction, and VDA providers must also keep KYC and transaction records for five years. Under PMLA, records of transactions and client identity must be kept for at least five years.",
-  },
-  {
-    question: "Will you help with FINnet portal reporting readiness?",
-    answer:
-      "Yes. We review your STR, CTR and NTR processes, reporting formats and timelines, and the roles of your Principal Officer and Designated Director, so that your team is ready to report accurately through the FINnet portal.",
-  },
-  {
-    question: "How do we start?",
-    answer:
-      "Fill in the snapshot form at the top of this page or contact ISECURION. We will run a quick gap assessment of your CERT-In and FIU-IND posture, share a high-level summary and propose a scope and timeline for the full audit.",
-  },
+    {
+        question: "Q1. What is a CERT-In Empaneled Cybersecurity Audit for crypto exchanges?",
+        answer: (
+            <>
+                A CERT-In Empaneled Cybersecurity Audit is a mandatory security assessment performed by auditors empaneled by CERT-In; it evaluates infrastructure, applications, wallets, nodes, logging and incident response readiness across critical systems.
+            </>
+        ),
+    },
+    {
+        question: "Q2. Do VDA providers need FIU-IND registration?",
+        answer: (
+            <>
+                Yes. FIU-IND requires VDA service providers to register as Reporting Entities and comply with PMLA obligations including KYC/CDD/KYB, STR/CTR/NTR reporting and transaction monitoring.
+            </>
+        ),
+    },
+    {
+        question: "Q3. What systems are considered critical for CERT-In audits?",
+        answer: (
+            <>
+                Critical systems include wallets, trading engines, authentication systems, blockchain nodes, APIs, cloud infrastructure and KYC systems - 100% coverage is mandatory for critical assets.
+            </>
+        ),
+    },
+    {
+        question: "Q4. What does FIU-IND transaction monitoring audit cover?",
+        answer: (
+            <>
+                Transaction Monitoring System (TMS) audits review rule sets, anomaly detection, behavioral scoring, automated alert workflows and case investigation processes to ensure accurate and timely STR/CTR/NTR reporting.
+            </>
+        ),
+    },
+    {
+        question: "Q5. How long does a combined CERT-In + FIU audit take?",
+        answer: (
+            <>
+                Duration depends on scope; ISECURION's optimized engagements typically complete VAPT and evidence collection in 1 to 2 weeks for VAPT and end-to-end dual-layer assessments in a few weeks depending on evidence readiness and integrations.
+            </>
+        ),
+    },
+    {
+        question: "Q6. Do you provide remediation support and vCISO services?",
+        answer: (
+            <>
+                Yes. ISECURION provides remediation guidance, hands-on implementation support, vCISO services and ongoing compliance monitoring to maintain control health and readiness for audits.
+            </>
+        ),
+    },
+    {
+        question: "Q7. Are these audits required for international exchanges servicing Indian users?",
+        answer: (
+            <>
+                Yes, exchanges and VDA platforms servicing Indian users must comply with CERT-In and FIU-IND requirements as applicable; ISECURION assists international platforms entering or servicing India.
+            </>
+        ),
+    },
+    {
+        question: "Q8. What about log retention requirements?",
+        answer: (
+            <>
+                CERT-In mandates 180-day log retention for many classes of systems; FIU-IND has additional data retention expectations tied to AML/CFT workflows and reporting. Our audits validate retention, chain-of-custody and secure archiving.
+            </>
+        ),
+    },
+    {
+        question: "Q9. Will you help with FINnet portal reporting readiness?",
+        answer: (
+            <>
+                Yes, ISECURION validates FIU-IND registration, tests FINnet filings (STR/CTR/NTR) and confirms internal escalation and reporting workflows are aligned with regulatory timelines.
+            </>
+        ),
+    },
+    {
+        question: "Q10. How do we start?",
+        answer: (
+            <>
+                Contact ISECURION via the snapshot form on this page or email{" "}
+                <a href="mailto:info@isecurion.com">info@isecurion.com</a>{" "}
+                to schedule a discovery call. We will scope systems, outline required evidence and provide a timeline & SOW.
+            </>
+        ),
+    },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -284,7 +316,7 @@ function BulletPanel({
   note: string;
 }) {
   return (
-    <div className="flex h-full gap-4 rounded-2xl border border-[#1C2537] bg-[#0D1320] px-6 py-6 transition-colors duration-300 hover:border-[#2B3954]">
+    <div className="flex h-full gap-4 rounded-2xl border border-[#1C2537] bg-[#0D1320] px-6 py-6 transition-colors duration-300 ">
       <RoundIcon icon={icon} />
       <div className="flex min-w-0 flex-1 flex-col pt-3">
         <h3 className="text-[15px] font-semibold text-white">{title}</h3>
@@ -312,7 +344,7 @@ function BulletPanel({
 /** Card with a round icon top-left, title and description. */
 function IconTile({ icon, title, description }: IconItem) {
   return (
-    <div className="h-full rounded-lg border border-[#141B2A] px-6 py-6 transition-colors duration-300 hover:border-[#2B3954]">
+    <div className="h-full rounded-lg border border-[#141B2A] px-6 py-6 transition-colors duration-300 ">
       <RoundIcon icon={icon} />
       <h3 className="mt-4 text-[15px] font-semibold text-white">{title}</h3>
       <p className="mt-2 text-[13px] leading-[1.6] text-[#C1C7D3]">
@@ -726,7 +758,7 @@ function Page() {
           ].map((panel) => (
             <div
               key={panel.title}
-              className="flex h-full gap-4 rounded-2xl border border-[#1C2537] bg-[#0D1320] px-6 py-6 transition-colors duration-300 hover:border-[#2B3954]"
+              className="flex h-full gap-4 rounded-2xl border border-[#1C2537] bg-[#0D1320] px-6 py-6 transition-colors duration-300 "
             >
               <RoundIcon icon={panel.icon} />
               <div className="min-w-0 flex-1 pt-3">
@@ -773,7 +805,7 @@ function Page() {
           {support.map((s) => (
             <div
               key={s.title}
-              className="h-full rounded-lg border border-[#141B2A] px-6 py-6 transition-colors duration-300 hover:border-[#2B3954]"
+              className="h-full rounded-lg border border-[#141B2A] px-6 py-6 transition-colors duration-300 "
             >
               <span className="flex h-[54px] w-[54px] items-center justify-center rounded-[8px] bg-[#EEF3FF] text-[#2563EB]">
                 <Icon icon={s.icon} width={24} />
@@ -812,7 +844,7 @@ function Page() {
       />
 
       {/* CTA */}
-      <section className="mt-16 rounded-t-[40px] bg-[#111827]">
+      <section className="mt-16 rounded-t-[40px] bg-black">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <h2 className="max-w-[820px] text-[24px] font-semibold leading-[1.35] text-white sm:text-[42px]">
             Ready to Secure &amp; Comply Your Crypto Platform?
