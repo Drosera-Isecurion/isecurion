@@ -1,0 +1,380 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://isecurion.com/#organization",
+    "name": "ISECURION",
+    "legalName": "ISECURION Technology & Consulting Pvt. Ltd.",
+    "url": "https://isecurion.com",
+    "logo": "https://isecurion.com/images/isecurion1.png",
+    "description": "CERT-In empanelled cybersecurity consulting company offering VAPT, compliance audits, incident response and managed SOC services across India, UAE and the GCC.",
+    "email": "info@isecurion.com",
+    "telephone": "+91-8861201570",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2nd Floor, #670, 6th Main Road, RBI Layout, JP Nagar 7th Phase",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560078",
+      "addressCountry": "IN"
+    },
+    "areaServed": [
+      { "@type": "Country", "name": "United Arab Emirates" },
+      { "@type": "Country", "name": "India" },
+      { "@type": "Country", "name": "Saudi Arabia" },
+      { "@type": "Country", "name": "Bahrain" },
+      { "@type": "Country", "name": "Kuwait" },
+      { "@type": "AdministrativeArea", "name": "Dubai" },
+      { "@type": "AdministrativeArea", "name": "Abu Dhabi" },
+      { "@type": "AdministrativeArea", "name": "Sharjah" },
+      { "@type": "AdministrativeArea", "name": "Ajman" },
+      { "@type": "AdministrativeArea", "name": "Ras Al Khaimah" },
+      { "@type": "AdministrativeArea", "name": "Fujairah" },
+      { "@type": "AdministrativeArea", "name": "Umm Al Quwain" },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Dubai International Financial Centre (DIFC)"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Abu Dhabi Global Market (ADGM)"
+      }
+    ],
+    "knowsAbout": [
+      "VAPT",
+      "Vulnerability Assessment and Penetration Testing",
+      "Incident Response",
+      "Digital Forensics",
+      "Managed SOC",
+      "ISO 27001",
+      "SOC 2",
+      "PDPL",
+      "UAE Information Assurance",
+      "DESC ISR",
+      "ADHICS",
+      "CBUAE Cyber Risk Governance",
+      "NCEMA Business Continuity",
+      "ADGM FSRA Cyber Risk Framework",
+      "DIFC Data Protection Law",
+      "Red Team Assessment",
+      "Purple Team Testing",
+      "OT/ICS Security",
+      "Cloud Security Assessment",
+      "Ransomware Response",
+      "vCISO Advisory"
+    ],
+    "sameAs": ["https://www.linkedin.com/company/isecurion"]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://isecurion.com/vapt-cybersecurity-compliance-uae.html#article",
+    "headline": "Complete Guide to VAPT, Cybersecurity Compliance, Incident Response & Critical Infrastructure Protection in the UAE 2026",
+    "description": "Complete guide to VAPT, cybersecurity compliance audits, incident response, breach notification, critical infrastructure protection and 6-hour regulatory reporting for UAE organizations. Covers UAE IA, DESC ISR, ADHICS, CBUAE, PDPL, NCEMA, sector CERTs.",
+    "image": "https://isecurion.com/images/isecurion1.png",
+    "datePublished": "2026-07-07",
+    "dateModified": "2026-07-07",
+    "inLanguage": "en-AE",
+    "author": {
+      "@type": "Organization",
+      "name": "ISECURION Security Team",
+      "url": "https://isecurion.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ISECURION",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://isecurion.com/images/isecurion1.png"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://isecurion.com/vapt-cybersecurity-compliance-uae.html"
+    },
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Vulnerability Assessment and Penetration Testing"
+      },
+      { "@type": "Thing", "name": "Cybersecurity Compliance" },
+      { "@type": "Thing", "name": "Incident Response" },
+      { "@type": "Thing", "name": "Critical Infrastructure Protection" }
+    ],
+    "keywords": "VAPT company UAE, cybersecurity compliance UAE, incident response UAE, penetration testing Dubai, Abu Dhabi, vulnerability assessment, breach notification, critical infrastructure protection, UAE Information Assurance, NESA, DESC ISR, ADHICS, CBUAE, PDPL, NCEMA, Cybersecurity Council, DFIR forensics, ransomware response, managed SOC services, ISO 27001 certification, SOC 2 compliance, vCISO services, DIFC GDPR, ADGM FSRA, data protection, cybersecurity audit, security testing, web application penetration testing, network security assessment, cloud security testing, OT security, industrial control systems, red team exercise, purple team testing, threat intelligence, zero-trust architecture, security controls implementation, vulnerability management, risk assessment, business continuity, disaster recovery planning, incident playbooks, threat modeling, attack surface analysis, VAPT company Dubai, VAPT company Abu Dhabi, VAPT company Sharjah, penetration testing company UAE, cybersecurity audit firm UAE, CERT-In empanelled security company, 6 hour incident reporting UAE, critical infrastructure cybersecurity UAE, NCEMA business continuity, NCEMA compliance UAE, UAE Cybersecurity Council reporting, DESC Information Security Regulation, ADHICS compliance Abu Dhabi, Central Bank UAE cybersecurity, CBUAE incident reporting, PDPL breach notification, PDPL compliance audit, DIFC Data Protection Law, ADGM FSRA cyber risk framework, digital forensics UAE, DFIR company UAE, ransomware recovery UAE, ransomware negotiation services, managed detection and response UAE, MDR services UAE, XDR services UAE, 24/7 SOC UAE, cyber incident response retainer, breach notification services UAE, vulnerability assessment penetration testing Dubai, network penetration testing UAE, web application security testing UAE, mobile application security testing UAE, API security testing UAE, cloud security assessment UAE, OT ICS security testing UAE, SCADA security assessment, red team assessment UAE, purple team assessment UAE, ISO 27001 certification UAE, ISO 42001 AI governance, SOC 2 audit UAE, vCISO services UAE, cybersecurity risk assessment UAE, third party risk management UAE, data protection impact assessment UAE, RBI IT Framework compliance, SEBI CSCRF compliance, UIDAI Aadhaar compliance, ISO SAE 21434 automotive cybersecurity, government contractor cybersecurity UAE, fintech security testing UAE, healthcare cybersecurity Abu Dhabi, banking cybersecurity UAE, energy sector cybersecurity UAE, telecom cybersecurity UAE, port and maritime cybersecurity UAE, free zone cybersecurity compliance UAE, UAE VASP COmpliance, VAPT UAE, cybersecurity compliance UAE, incident response UAE, critical infrastructure protection, UAE IA, DESC ISR, ADHICS, CBUAE, PDPL, NCEMA"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://isecurion.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Insights",
+        "item": "https://isecurion.com/insights.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "UAE VAPT, Compliance & Incident Response",
+        "item": "https://isecurion.com/vapt-cybersecurity-compliance-uae.html"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": "VAPT, Cybersecurity Compliance Audits, Incident Response & Managed SOC",
+    "provider": { "@id": "https://isecurion.com/#organization" },
+    "areaServed": [
+      { "@type": "Country", "name": "United Arab Emirates" },
+      { "@type": "City", "name": "Dubai" },
+      { "@type": "City", "name": "Abu Dhabi" },
+      { "@type": "City", "name": "Sharjah" },
+      { "@type": "City", "name": "Ajman" },
+      { "@type": "City", "name": "Ras Al Khaimah" },
+      { "@type": "City", "name": "Fujairah" },
+      { "@type": "City", "name": "Umm Al Quwain" },
+      { "@type": "AdministrativeArea", "name": "DIFC" },
+      { "@type": "AdministrativeArea", "name": "ADGM" }
+    ],
+    "audience": {
+      "@type": "BusinessAudience",
+      "audienceType": "Government entities, banks, healthcare providers, critical infrastructure operators, free-zone companies, fintech and enterprise organizations in the UAE"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "UAE Cybersecurity Services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Vulnerability Assessment & Penetration Testing (VAPT)"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Web Application Penetration Testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Mobile Application Penetration Testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Network Penetration Testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": { "@type": "Service", "name": "API Security Testing" }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Cloud Security Assessment"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "OT/ICS Security Testing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Red Team & Purple Team Assessment"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Incident Response & DFIR"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Breach Notification & Regulatory Reporting"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Ransomware Negotiation & Recovery"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Managed SOC / MDR / XDR"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "ISO 27001 Certification Support"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": { "@type": "Service", "name": "SOC 2 Compliance" }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "PDPL Data Protection Compliance"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "UAE IA / DESC ISR / ADHICS / CBUAE Framework Audits"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "NCEMA Business Continuity & Disaster Recovery Planning"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Virtual CISO (vCISO) Advisory"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between a vulnerability assessment and a penetration test?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A vulnerability assessment uses automated tools to identify known flaws with severity ratings and remediation guidance, typically in 1-2 days. Penetration testing has security professionals simulate real-world attacks to demonstrate actual exploitability, including business-logic flaws, and typically takes 1-3 weeks. Frameworks like DESC ISR, ADHICS and CBUAE often require penetration testing, not just assessment. Best practice is quarterly vulnerability assessment plus annual penetration testing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "My organization processes UAE resident personal data. What is PDPL and what are my obligations?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PDPL (Decree Law No. 45/2021) is the UAE's federal privacy law applying to any organization processing personal data of UAE residents. Obligations include a lawful processing basis, technical safeguards such as encryption and access control, data subject rights, and 72-hour breach notification to the UAE Data Office and affected individuals. Penalties can reach AED 5 million per violation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does the 6-hour critical infrastructure incident reporting deadline mean and do I need to comply?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Critical infrastructure operators - energy, telecom, banking, healthcare, government and major transport/logistics entities - must notify the UAE Cybersecurity Council of confirmed security incidents within 6 hours of discovery. This requires automated detection, 24/7 monitoring and pre-drafted notification workflows. Late reporting can trigger penalties of AED 5+ million, license suspension and criminal investigation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my organization classified as critical infrastructure and if so, what are my NCEMA obligations?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Organizations are typically classified as critical infrastructure if they serve more than 10,000 individuals or organizations, their disruption cascades across sectors, they are regulated by TDRA, CBUAE, SEBI, ADHICS or UAE IA, or they operate SCADA/OT systems managing national resources. NCEMA obligations include disaster recovery and business continuity plans with regular testing, geographically diverse backups, defined recovery time objectives, and third-party risk management."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "My organization operates under multiple UAE frameworks (e.g., PDPL, DESC ISR, ADHICS). How do I coordinate compliance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most UAE organizations sit under 2-4 overlapping frameworks simultaneously, and a single incident can trigger different reporting obligations on different timelines. Best practice is building an ISO 27001 ISMS as a shared foundation, then layering UAE-specific controls for data residency, asset registers and incident reporting timelines, tracked through a unified compliance dashboard."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What cyber insurance coverage should we carry given UAE incident reporting obligations?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Organizations should consider coverage for incident response and forensics, breach notification costs, ransomware negotiation and recovery, business interruption, cyber extortion, and where available, regulatory fines. Some insurers maintain pre-approved incident response providers, which can speed claims processing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How should I structure my incident response team to meet UAE timelines?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because 6-hour and 72-hour reporting timelines demand 24/7 coverage, most organizations use a managed SOC for continuous detection paired with an internal on-call incident response lead, supplemented by an external incident response retainer for surge capacity, rather than maintaining a full in-house team."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does a VAPT engagement typically take and what is involved?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Timelines vary by scope: a single web application typically takes 5-7 business days, a mobile app 3-5 days, a mid-size enterprise engagement 2-3 weeks, and a full red team exercise 3-4 weeks. Engagements include scoping, vulnerability discovery, exploitation and business impact assessment, technical and executive reporting, remediation guidance, and retesting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can ISO 27001 certification alone satisfy my UAE regulatory requirements?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ISO 27001's 114 controls cover roughly 70-80% of what UAE IA, DESC ISR and ADHICS require, but it does not address UAE-specific data residency requirements, 6-hour incident reporting workflows, PDPL breach notification procedures, or NCEMA business continuity testing. Organizations typically pursue ISO 27001 as a foundation, then add UAE-specific compliance layers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What penalties apply for cybersecurity non-compliance in the UAE?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Penalties range from roughly AED 100,000 to AED 3,000,000 for general non-compliance, up to AED 5,000,000 per PDPL violation, and AED 5+ million plus license suspension and possible criminal investigation for late critical infrastructure incident reports. ADHICS non-compliance can also trigger license suspension. Non-financial consequences include loss of government contracts and reputational damage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you provide VAPT services across all seven emirates?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. VAPT and compliance services are delivered across Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah and Umm Al Quwain, as well as the DIFC and ADGM free zones, using a mix of remote testing for web/API/cloud assets and onsite testing for network, wireless, OT and physical security."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why choose ISECURION as a UAE cybersecurity partner?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISECURION has completed 500+ VAPT and compliance engagements with hands-on experience across all seven major UAE frameworks, offers in-house incident response and managed SOC capability, delivers regulator-ready reporting, and provides free retesting after remediation, with delivery experience across the UAE and wider GCC."
+        }
+      }
+    ]
+  }
+]

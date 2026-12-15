@@ -1,0 +1,65 @@
+[
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://isecurion.com/#organization-ahmedabad",
+        "name": "ISECURION Technology & Consulting Pvt. Ltd. - Ahmedabad",
+        "url": "https://isecurion.com",
+        "logo": "https://isecurion.com/images/isecurion1.png",
+        "description": "CERT-In empanelled cybersecurity company with office in Satellite, Ahmedabad. VAPT, penetration testing, SOC 2, ISO 27001, DPDP Act compliance, RBI/SEBI audit, red team assessment, cloud security, DevSecOps, managed SOC, incident response and vCISO services for Ahmedabad and Gujarat businesses.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "GF-001, Mauryansh Elanza, Shyamal Cross Road, Nr. Parekh Hospital, Satellite",
+          "addressLocality": "Ahmedabad",
+          "addressRegion": "Gujarat",
+          "postalCode": "380015",
+          "addressCountry": "IN"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 23.0225, "longitude": 72.5714 },
+        "telephone": "+91-88612-01570",
+        "email": "info@isecurion.com",
+        "areaServed": ["Ahmedabad", "Gandhinagar", "Surat", "Vadodara", "Rajkot", "SG Highway", "Prahlad Nagar", "GIFT City", "Bodakdev", "Thaltej", "Satellite"],
+        "serviceType": ["VAPT", "Penetration Testing", "Web Application Penetration Testing", "Mobile App Penetration Testing", "Network Penetration Testing", "API Security Testing", "Cloud Security Assessment", "Red Team Assessment", "Vulnerability Assessment", "IoT Security Testing", "DevSecOps Services", "Managed SOC Services", "Incident Response Services", "vCISO Services", "SOC 2 Compliance", "ISO 27001 Audit", "DPDP Act Compliance", "RBI IT Framework Audit", "SEBI CSCRF Audit", "UIDAI Aadhaar Security Audit"],
+        "sameAs": ["https://www.linkedin.com/company/isecurion", "https://twitter.com/ISECURION"]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://isecurion.com/cybersecurity-vapt-services-ahmedabad.html#article",
+        "headline": "Best VAPT & Penetration Testing Company in Ahmedabad - ISECURION",
+        "description": "Comprehensive guide to ISECURION's cybersecurity, VAPT and penetration testing services for Ahmedabad and Gujarat businesses - covering all services, compliance frameworks, locations served, and industry verticals.",
+        "author": { "@type": "Organization", "name": "ISECURION Technology & Consulting Pvt. Ltd.", "url": "https://isecurion.com" },
+        "publisher": { "@type": "Organization", "name": "ISECURION", "logo": { "@type": "ImageObject", "url": "https://isecurion.com/images/isecurion1.png" } },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://isecurion.com/cybersecurity-vapt-services-ahmedabad.html" },
+        "datePublished": "2026-06-25",
+        "dateModified": "2026-06-25",
+        "articleSection": "Cybersecurity Insights",
+        "inLanguage": "en-IN",
+        "keywords": "vapt companies in ahmedabad, best vapt providers in ahmedabad, vapt companies ahmedabad, best vapt company in ahmedabad, top vapt companies in ahmedabad, vapt companies in gujarat, soc 2 compliance ahmedabad, soc compliance ahmedabad, iso 27001 audit ahmedabad, dpdp act compliance ahmedabad, rbi it framework audit ahmedabad, sebi cscrf audit ahmedabad, cert-in empanelled vapt company ahmedabad, vapt for bfsi ahmedabad, vapt gift city gandhinagar, cybersecurity for manufacturing gujarat, vapt for pharma ahmedabad"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com"},
+          {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://isecurion.com/insights.html"},
+          {"@type": "ListItem", "position": 3, "name": "Cybersecurity & VAPT Services in Ahmedabad", "item": "https://isecurion.com/cybersecurity-vapt-services-ahmedabad.html"}
+        ]
+      }
+    ]
+  },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Which is the best VAPT company in Ahmedabad?","acceptedAnswer":{"@type":"Answer","text":"ISECURION is a CERT-In empanelled VAPT company with a dedicated office in Satellite, Ahmedabad. With 500+ VAPT engagements, ISO 27001:2022 certification, and clients across BFSI, IT/ITeS, pharma, manufacturing and government, ISECURION is among the top penetration testing companies in Ahmedabad - serving SG Highway, Prahlad Nagar, Bodakdev, Thaltej, Gandhinagar, GIFT City and all Gujarat locations."}},
+      {"@type":"Question","name":"Does ISECURION offer SOC 2 compliance services in Ahmedabad?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION provides end-to-end SOC 2 Type I and Type II readiness, gap analysis, and audit preparation for Ahmedabad's IT/ITeS and SaaS companies. SOC 2 compliance is the most requested international security standard for Ahmedabad companies targeting North American enterprise clients. ISECURION delivers SOC 2 compliance on timelines aligned to enterprise sales cycles and investor due diligence from their Satellite, Ahmedabad office."}},
+      {"@type":"Question","name":"What cybersecurity services does ISECURION offer in Ahmedabad and Gujarat?","acceptedAnswer":{"@type":"Answer","text":"ISECURION offers VAPT, web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, vulnerability assessment, IoT security testing, DevSecOps services, managed SOC services, incident response services, vCISO services, SOC 2 compliance, ISO 27001 audit, DPDP Act compliance, RBI IT Framework audit, SEBI CSCRF audit, and UIDAI Aadhaar security audit - delivered from their Ahmedabad office at Satellite."}},
+      {"@type":"Question","name":"Is ISECURION CERT-In empanelled for audits in Ahmedabad and Gujarat?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION is a CERT-In empanelled information security auditing organisation and ISO 27001:2022 certified, qualifying them to conduct authorized security audits for enterprises, government organisations, and regulated entities across Ahmedabad, Gandhinagar, Surat, Vadodara, Rajkot and all Gujarat locations."}},
+      {"@type":"Question","name":"Does ISECURION offer on-site security services in Ahmedabad?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION has a dedicated office at GF-001, Mauryansh Elanza, Shyamal Cross Road, Satellite, Ahmedabad and offers on-site engagements across SG Highway, Prahlad Nagar, Bodakdev, Thaltej, GIFT City, Gandhinagar, and all Ahmedabad locations - with no additional travel charges for Ahmedabad-based clients."}},
+      {"@type":"Question","name":"Does ISECURION provide VAPT for GIFT City companies in Gandhinagar?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION provides specialist VAPT, RBI IT Framework audit, SEBI CSCRF audit, and DPDP Act compliance for companies operating in GIFT City, Gandhinagar - India's first International Financial Services Centre. GIFT City's regulatory framework requires CERT-In empanelled security vendors, and ISECURION is empanelled and experienced with IFSC-specific compliance requirements."}},
+      {"@type":"Question","name":"What is the DPDP Act and why should Ahmedabad companies get a VAPT?","acceptedAnswer":{"@type":"Answer","text":"The Digital Personal Data Protection (DPDP) Act 2023 is now actively enforced in 2026. Organizations processing personal data of Indian citizens must implement technical safeguards including VAPT. Penalties reach up to ₹250 crore. Ahmedabad companies in BFSI, IT/ITeS, pharma, textile, e-commerce, and manufacturing handling customer data are directly impacted. ISECURION provides DPDP Act compliance assessments from their Satellite, Ahmedabad office."}},
+      {"@type":"Question","name":"Does ISECURION offer ISO 27001 certification support in Ahmedabad?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION provides end-to-end ISO 27001 certification support for Ahmedabad businesses - from gap analysis and risk assessment through policy development, control implementation, internal audit, and certification body audit preparation. ISO 27001 is increasingly required by global clients of Ahmedabad's IT and manufacturing companies. Contact info@isecurion.com or +91-88612-01570 for a free readiness assessment."}}
+    ]
+  }
+]

@@ -1,0 +1,247 @@
+[
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://isecurion.com/#organization",
+      "name": "ISECURION",
+      "legalName": "ISECURION Technologies",
+      "url": "https://isecurion.com/",
+      "logo": "https://isecurion.com/images/isecurion1.png",
+      "description": "ISECURION is a cybersecurity consulting firm specializing in Generative AI security, LLM vulnerability assessments, AI red teaming, VAPT, and global compliance audits.",
+      "sameAs": [
+        "https://www.linkedin.com/company/isecurion",
+        "https://twitter.com/isecurion"
+      ],
+      "keywords": [
+        "GenAI Security",
+        "Generative AI Security",
+        "OWASP GenAI Security Project",
+        "OWASP Top 10 GenAI",
+        "LLM Security",
+        "Large Language Model Security",
+        "AI Security Assessment",
+        "GenAI Risk Assessment",
+        "Prompt Injection Testing",
+        "Indirect Prompt Injection",
+        "LLM Jailbreak Testing",
+        "AI Red Teaming",
+        "Agentic AI Security",
+        "Autonomous AI Risk",
+        "AI Model Abuse",
+        "Model Extraction Attacks",
+        "AI Supply Chain Security",
+        "Training Data Poisoning",
+        "AI Denial of Service",
+        "LLM Penetration Testing",
+        "AI VAPT",
+        "Secure AI Architecture",
+        "AI Governance Framework",
+        "ISO 42001 AI Management System",
+        "AI Compliance Services",
+        "SOC 2 for AI Systems",
+        "ISO 27001 AI Security",
+        "DPDP Act AI Compliance",
+        "Cloud AI Security",
+        "Enterprise AI Security"
+      ],
+      "areaServed": [
+        { "@type": "Country", "name": "India" },
+        { "@type": "Country", "name": "United States" },
+        { "@type": "Country", "name": "United Kingdom" },
+        { "@type": "Country", "name": "United Arab Emirates" },
+        { "@type": "Country", "name": "Singapore" },
+        { "@type": "Country", "name": "Australia" },
+        { "@type": "Country", "name": "Canada" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://isecurion.com/owasp-genai-security-project-2025#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://isecurion.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://isecurion.com/insights"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "OWASP GenAI Security Project Guide 2025"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://isecurion.com/owasp-genai-security-project-2025#article",
+      "headline": "OWASP GenAI Security Project 2025 - Top 10 Risks, LLM Attacks & AI Red Teaming",
+      "description": "A detailed guide to the OWASP GenAI Security Project 2025 covering LLM vulnerabilities, prompt injection attacks, agentic AI risks, AI red teaming, and secure GenAI deployment.",
+      "image": "https://isecurion.com/assets/images/genai-security-guide-2025.jpg",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://isecurion.com/#organization"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://isecurion.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://isecurion.com/owasp-genai-security-project-2025"
+      },
+      "keywords": [
+        "OWASP GenAI Security Guide",
+        "OWASP Top 10 GenAI Risks",
+        "Prompt Injection Attacks",
+        "Indirect Prompt Injection",
+        "LLM Security Risks",
+        "Agentic AI Threats",
+        "Autonomous AI Attacks",
+        "AI Hallucination Risks",
+        "GenAI VAPT",
+        "LLM Red Teaming",
+        "AI Penetration Testing",
+        "AI Security Testing",
+        "Secure GenAI Deployment",
+        "AI Governance and Risk Management",
+        "Enterprise AI Security Strategy"
+      ]
+    }
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://isecurion.com/owasp-genai-security-project-2025#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the OWASP GenAI Security Project?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The OWASP GenAI Security Project is an open, community-led initiative focused on securing applications that use Large Language Models (LLMs) and autonomous AI agents. It provides resources such as the OWASP Top 10 GenAI risks, red teaming guides, and security checklists tailored for Generative AI systems."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do GenAI systems need specialized security?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GenAI systems generate probabilistic outputs, interact with tools, and may act autonomously. These characteristics introduce risks such as prompt injection, sensitive data leakage, agent abuse, and model supply chain attacks that traditional application security controls cannot fully mitigate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are prompt injection attacks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prompt injection occurs when attackers manipulate AI inputs to override system instructions, exfiltrate sensitive data, or generate malicious outputs. Without proper defenses, GenAI systems cannot reliably distinguish between trusted instructions and adversarial prompts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does ISECURION help secure GenAI systems?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ISECURION provides end-to-end GenAI security services including asset discovery, OWASP-aligned threat modeling, LLM and agentic VAPT, GenAI red teaming, secure AI DevSecOps integration, runtime monitoring, incident response, and compliance mapping for SOC 2, ISO 27001, and DPDP Act."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is agentic AI and why is it riskier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Agentic AI systems can autonomously plan and execute tasks, call APIs, modify data, and chain actions together. This creates multi-step attack paths where compromised agents can perform unauthorized operations while appearing legitimate, increasing both impact and complexity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does OWASP recommend securing GenAI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OWASP recommends a lifecycle-based LLMSecOps approach covering governance and inventory, secure design and threat modeling, secure development and data controls, runtime protections, red teaming and testing, and continuous monitoring and incident response."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a GenAI security assessment take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depending on deployment size, risk profile, and number of models or agents, ISECURION’s GenAI VAPT and red teaming assessments typically take 2–4 weeks, including discovery, testing, remediation guidance, and reporting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can GenAI security help with compliance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. OWASP-aligned GenAI security controls can be mapped to compliance frameworks such as SOC 2, ISO 27001, ISO 42001, and the DPDP Act, enabling secure AI adoption without introducing regulatory gaps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the business benefits of securing GenAI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Securing GenAI protects sensitive data and intellectual property, reduces regulatory and reputational risk, builds customer trust, and enables faster and safer AI-driven innovation with long-term competitive advantage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in GenAI red teaming?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GenAI red teaming simulates real-world adversaries by testing multi-step agent attacks, tool misuse, identity and privilege abuse, model behavior manipulation, and data exfiltration paths to identify business-impacting risks before attackers do."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is GenAI VAPT different from traditional penetration testing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GenAI VAPT focuses on AI-specific attack vectors such as prompt injection, model behavior manipulation, training data poisoning, and agentic workflow abuse, which are not addressed by traditional infrastructure or application penetration testing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What industries benefit most from GenAI security assessments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Banking, fintech, healthcare, government, SaaS, and other regulated or data-sensitive industries benefit significantly. Any organization deploying customer-facing AI, internal copilots, or autonomous agents should conduct GenAI security assessments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is shadow AI and why is it dangerous?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Shadow AI refers to AI tools and agents deployed without security or IT oversight. These unsanctioned systems create data leakage risks, compliance violations, and security blind spots that attackers can easily exploit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should organizations conduct GenAI security assessments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Assessments should be performed before production deployment and repeated quarterly or after major changes to models, data, or integrations. High-risk deployments benefit from continuous red teaming programs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What deliverables come from a GenAI security assessment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Deliverables include an executive summary, detailed technical findings with proof-of-concepts, OWASP Top 10 mapping, prioritized remediation roadmap, detection recommendations, and compliance gap analysis. Remediation workshops may also be included."
+      }
+    }
+  ]
+}
+]

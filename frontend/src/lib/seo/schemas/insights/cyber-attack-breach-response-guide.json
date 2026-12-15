@@ -1,0 +1,446 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://isecurion.com/cyber-attack-breach-response-guide#article",
+        "headline": "Complete Guide: What to Do After a Cyber Attack or Data Breach - And How ISECURION Can Help",
+        "description": "A comprehensive business guide covering immediate incident response steps after a cyber attack or data breach, countermeasures, long-term precautionary measures, regulatory notification obligations, and how ISECURION's CERT-In empanelled services support full recovery.",
+        "keywords": "cyber attack response, data breach response, incident response India, DFIR, CERT-In reporting, ransomware response, ransomware recovery, cybersecurity incident response, breach response plan, cyber resilience, digital forensics investigation, managed security services India, MSSP India, SOC services India, SIEM monitoring, threat detection and response, VAPT India, vulnerability assessment and penetration testing, Red Team Assessment, penetration testing services, phishing simulation, breach attack simulation, cloud security assessment, endpoint security, network security assessment, cyber risk assessment, incident containment, malware analysis, threat hunting, business continuity after cyber attack, disaster recovery planning, cybersecurity consulting India, vCISO India, virtual CISO services, cyber compliance India, security awareness training, insider threat prevention, cyber recovery services, zero trust security, email security, phishing attack prevention, cybersecurity best practices, post breach recovery, cyber attack mitigation, enterprise cybersecurity services, cyber forensic investigation, cyber defense strategy, proactive cybersecurity, cyber hygiene, ransomware protection, security operations center, SOC monitoring services, cybersecurity solutions India, enterprise risk management, cyber threat intelligence, incident remediation services, IT security consulting, cybersecurity managed services, breach management, cyber incident management, business cybersecurity guide, cyber attack preparedness, cybersecurity framework, attack surface management, security posture assessment",
+        "author": {
+          "@type": "Organization",
+          "name": "ISECURION Technology & Consulting Pvt. Ltd.",
+          "url": "https://isecurion.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ISECURION",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://isecurion.com/images/isecurion1.png",
+            "width": 160,
+            "height": 50
+          }
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://isecurion.com/cyber-attack-breach-response-guide"
+        },
+        "datePublished": "2026-05-29",
+        "dateModified": "2026-05-29",
+        "articleSection": "Cybersecurity Insights",
+        "inLanguage": "en",
+        "about": [
+          { "@type": "Thing", "name": "Cyber Attack Response" },
+          { "@type": "Thing", "name": "Data Breach Response" },
+          { "@type": "Thing", "name": "Digital Forensics and Incident Response" },
+          { "@type": "Thing", "name": "Ransomware" },
+          { "@type": "Thing", "name": "CERT-In Compliance" }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com"},
+          {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://isecurion.com/insights"},
+          {"@type": "ListItem", "position": 3, "name": "Complete Guide: What to Do After a Cyber Attack", "item": "https://isecurion.com/insights/cyber-attack-breach-response-guide"}
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://isecurion.com/#website",
+        "url": "https://isecurion.com",
+        "name": "ISECURION - CERT-In Empanelled Cybersecurity Firm",
+        "description": "India's leading CERT-In empanelled and ISO 27001:2022 certified cybersecurity firm providing Incident Response, DFIR, VAPT, Red Team, MSSP, and vCISO services across India and globally.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://isecurion.com/?s={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+  },
+    {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://isecurion.com/#organization",
+    "name": "ISECURION Technology & Consulting Pvt. Ltd.",
+    "alternateName": "ISECURION",
+    "url": "https://isecurion.com",
+    "logo": "https://isecurion.com/images/isecurion1.png",
+    "description": "CERT-In empanelled and ISO 27001:2022 certified cybersecurity firm providing Incident Response, DFIR, Ransomware Negotiation, VAPT, Red Team Assessment, Breach Attack Simulation, Phishing Simulation, Managed Security Services (MSSP), and vCISO services.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2nd Floor, #670, 6th Main Road, RBI Layout, Opposite Elita Promenade, J P Nagar 7th Phase",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560078",
+      "addressCountry": "IN"
+    },
+    "telephone": "+91-88612-01570",
+    "email": "info@isecurion.com",
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+91-88612-01570",
+        "contactType": "emergency",
+        "availableLanguage": ["English", "Hindi"],
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        "description": "24/7 Emergency Incident Response Hotline"
+      },
+      {
+        "@type": "ContactPoint",
+        "telephone": "+91-88612-01570",
+        "contactType": "customer service",
+        "availableLanguage": ["English", "Hindi"]
+      },
+      {
+        "@type": "ContactPoint",
+        "email": "info@isecurion.com",
+        "contactType": "sales"
+      }
+    ],
+    "areaServed": [
+      { "@type": "Country", "name": "India" },
+      { "@type": "Country", "name": "United Arab Emirates" },
+      { "@type": "Country", "name": "United States" },
+      { "@type": "Country", "name": "United Kingdom" },
+      { "@type": "Country", "name": "Singapore" },
+      { "@type": "Country", "name": "Australia" },
+      { "@type": "Country", "name": "Saudi Arabia" },
+      { "@type": "Country", "name": "Qatar" },
+      { "@type": "Country", "name": "Bahrain" },
+      { "@type": "Country", "name": "Kuwait" },
+      { "@type": "Country", "name": "Oman" },
+      { "@type": "City", "name": "Bengaluru" },
+      { "@type": "City", "name": "Mumbai" },
+      { "@type": "City", "name": "Delhi" },
+      { "@type": "City", "name": "Hyderabad" },
+      { "@type": "City", "name": "Chennai" },
+      { "@type": "City", "name": "Pune" },
+      { "@type": "City", "name": "Kolkata" },
+      { "@type": "City", "name": "Ahmedabad" },
+      { "@type": "City", "name": "Noida" },
+      { "@type": "City", "name": "Gurugram" },
+      { "@type": "City", "name": "Dubai" },
+      { "@type": "City", "name": "Abu Dhabi" },
+      { "@type": "City", "name": "Riyadh" },
+      { "@type": "City", "name": "Doha" },
+      { "@type": "City", "name": "New York" },
+      { "@type": "City", "name": "San Francisco" },
+      { "@type": "City", "name": "London" },
+      { "@type": "City", "name": "Sydney" },
+      { "@type": "City", "name": "Melbourne" }
+    ],
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "CERT-In Empanelled Information Security Auditing Organisation",
+        "credentialCategory": "Government Empanelment",
+        "recognizedBy": {
+          "@type": "Organization",
+          "name": "Indian Computer Emergency Response Team (CERT-In)",
+          "url": "https://cert-in.org.in"
+        }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "ISO 27001:2022 Certified",
+        "credentialCategory": "International Standard Certification"
+      }
+    ],
+    "sameAs": [
+      "https://twitter.com/isecurion",
+      "https://www.linkedin.com/company/isecurion"
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "ISECURION Cybersecurity Services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Incident Response & DFIR" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ransomware Negotiation" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vulnerability Assessment & Penetration Testing (VAPT)" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Red Team Assessment" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Breach Attack Simulation" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Phishing Simulation" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Managed Security Services (MSSP)" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Virtual CISO (vCISO)" } }
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://isecurion.com/technical-services/incident-response#service",
+        "name": "Incident Response & Digital Forensics (DFIR)",
+        "alternateName": ["IR", "DFIR", "Cyber Incident Response", "Breach Response"],
+        "description": "Emergency 24/7 incident response and digital forensics investigation. CERT-In empanelled. Under 4-hour deployment. Full forensic evidence preservation, attacker attribution, regulatory notification support, and remediation guidance.",
+        "url": "https://isecurion.com/services/incident-response",
+        "provider": { "@id": "https://isecurion.com/#organization" },
+        "areaServed": [
+          { "@type": "Country", "name": "India" },
+          { "@type": "Country", "name": "United Arab Emirates" },
+          { "@type": "Country", "name": "United States" },
+          { "@type": "Country", "name": "United Kingdom" },
+          { "@type": "Country", "name": "Singapore" },
+          { "@type": "Country", "name": "Australia" }
+        ],
+        "serviceType": "Emergency Incident Response",
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://isecurion.com/technical-services/ransomware-incident-response#service",
+        "name": "Ransomware Negotiation & Response",
+        "alternateName": ["Ransomware Recovery", "Ransomware Incident Response"],
+        "description": "Professional ransomware negotiation services when encryption has rendered critical data inaccessible. Decryptor evaluation, threat actor communication management, and strategic guidance to minimise financial and operational impact.",
+        "url": "https://isecurion.com/services/ransomware-incident-response",
+        "provider": { "@id": "https://isecurion.com/#organization" },
+        "areaServed": [
+          { "@type": "Country", "name": "India" },
+          { "@type": "Country", "name": "United Arab Emirates" },
+          { "@type": "Country", "name": "United States" },
+          { "@type": "Country", "name": "United Kingdom" },
+          { "@type": "Country", "name": "Singapore" },
+          { "@type": "Country", "name": "Australia" }
+        ],
+        "serviceType": "Ransomware Response"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://isecurion.com/technical-services/vulnerability-assessment-penetration-testing#service",
+        "name": "Vulnerability Assessment & Penetration Testing (VAPT)",
+        "alternateName": ["VAPT", "Penetration Testing", "Pen Testing", "Ethical Hacking"],
+        "description": "Comprehensive vulnerability assessment and penetration testing for networks, web applications, cloud infrastructure, APIs, mobile applications, and OT/ICS environments. Includes emergency post-breach assessments.",
+        "url": "https://isecurion.com/services/vulnerability-assessment-penetration-testing",
+        "provider": { "@id": "https://isecurion.com/#organization" },
+        "areaServed": [
+          { "@type": "Country", "name": "India" },
+          { "@type": "Country", "name": "United Arab Emirates" },
+          { "@type": "Country", "name": "United States" },
+          { "@type": "Country", "name": "United Kingdom" },
+          { "@type": "Country", "name": "Singapore" },
+          { "@type": "Country", "name": "Australia" }
+        ],
+        "serviceType": "Penetration Testing"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://isecurion.com/technical-services/red-team-assessment#service",
+        "name": "Red Team Assessment",
+        "alternateName": ["Red Teaming", "Adversarial Simulation", "Red Team Exercise"],
+        "description": "Full adversarial simulation by ISECURION's certified red team testing detection, response, and security controls under realistic attack conditions using the same TTPs as real threat actors.",
+        "url": "https://isecurion.com/services/red-team-assessment",
+        "provider": { "@id": "https://isecurion.com/#organization" },
+        "areaServed": [
+          { "@type": "Country", "name": "India" },
+          { "@type": "Country", "name": "United Arab Emirates" },
+          { "@type": "Country", "name": "United States" },
+          { "@type": "Country", "name": "United Kingdom" },
+          { "@type": "Country", "name": "Singapore" },
+          { "@type": "Country", "name": "Australia" }
+        ],
+        "serviceType": "Red Team Assessment"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://isecurion.com/services/continuous-breach-attack-simulation#service",
+        "name": "Breach Attack Simulation (BAS)",
+        "alternateName": ["BAS", "Continuous Security Validation", "Attack Simulation"],
+        "description": "Continuous automated simulation of attack techniques to validate that security controls are effectively detecting and blocking known threats. Provides ongoing control assurance between point-in-time assessments.",
+        "url": "https://isecurion.com/services/continuous-breach-attack-simulation",
+        "provider": { "@id": "https://isecurion.com/#organization" },
+        "serviceType": "Continuous Security Validation"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://isecurion.com/services/phishing-simulation#service",
+        "name": "Phishing Simulation & Security Awareness Training",
+        "alternateName": ["Phishing Simulation", "Security Awareness", "Social Engineering Testing"],
+        "description": "Realistic phishing simulation campaigns that measure and train workforce susceptibility to email-based social engineering attacks — the most common initial access vector in enterprise breaches.",
+        "url": "https://isecurion.com/services/phishing-simulation",
+        "provider": { "@id": "https://isecurion.com/#organization" },
+        "serviceType": "Phishing Simulation"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://isecurion.com/soc-services/managed-security-services#service",
+        "name": "Managed Security Services (MSSP)",
+        "alternateName": ["MSSP", "Managed SOC", "24/7 SOC", "SOC as a Service"],
+        "description": "24/7 SOC monitoring, AI-driven threat detection, SIEM management, vulnerability management, and compliance reporting. SLA-backed incident response and continuous expert oversight of the entire environment.",
+        "url": "https://isecurion.com/services/managed-security-services",
+        "provider": { "@id": "https://isecurion.com/#organization" },
+        "areaServed": [
+          { "@type": "Country", "name": "India" },
+          { "@type": "Country", "name": "United Arab Emirates" },
+          { "@type": "Country", "name": "United States" },
+          { "@type": "Country", "name": "United Kingdom" },
+          { "@type": "Country", "name": "Singapore" },
+          { "@type": "Country", "name": "Australia" }
+        ],
+        "serviceType": "Managed Security Service",
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://isecurion.com/services/vciso#service",
+        "name": "Virtual CISO (vCISO) Services",
+        "alternateName": ["vCISO", "Virtual CISO", "Fractional CISO", "CISO as a Service"],
+        "description": "Virtual CISO engagement providing strategic security leadership, board reporting, policy development, vendor management, and security programme oversight — without the cost of a full-time CISO hire.",
+        "url": "https://isecurion.com/services/vciso",
+        "provider": { "@id": "https://isecurion.com/#organization" },
+        "areaServed": [
+          { "@type": "Country", "name": "India" },
+          { "@type": "Country", "name": "United Arab Emirates" },
+          { "@type": "Country", "name": "United States" },
+          { "@type": "Country", "name": "United Kingdom" },
+          { "@type": "Country", "name": "Singapore" },
+          { "@type": "Country", "name": "Australia" }
+        ],
+        "serviceType": "Virtual CISO"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Respond to a Cyber Attack or Data Breach: 5-Phase Playbook",
+    "description": "A step-by-step guide for businesses on how to respond to a cyber attack or data breach — from initial detection through containment, forensic investigation, eradication, recovery, and post-incident hardening.",
+    "totalTime": "P14D",
+    "supply": [
+      { "@type": "HowToSupply", "name": "Incident Response Plan (IRP)" },
+      { "@type": "HowToSupply", "name": "Forensic imaging tools" },
+      { "@type": "HowToSupply", "name": "Out-of-band communication channel" },
+      { "@type": "HowToSupply", "name": "Clean, offline backups" },
+      { "@type": "HowToSupply", "name": "CERT-In empanelled IR partner (e.g. ISECURION)" }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Detection & Triage (Hour 0 - Hour 2)",
+        "text": "Confirm whether an incident has occurred. Activate your Incident Response team. Begin a timestamped incident log. Do NOT power off affected systems — disconnect from the network instead to preserve forensic evidence. Identify the initial scope of affected systems and escalate to your IR partner.",
+        "url": "https://isecurion.com/cyber-attack-breach-response-guide#phases-title"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Containment (Hour 2 - Hour 12)",
+        "text": "Isolate affected network segments. Immediately reset and revoke credentials for compromised accounts. Block attacker IP addresses, domains, and file hashes. Disable VPN and remote access. Verify backup integrity is unaffected. Engage your IR partner for expert-guided containment.",
+        "url": "https://isecurion.com/cyber-attack-breach-response-guide#phases-title"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Digital Forensics & Investigation (Hour 6 - Hour 72)",
+        "text": "Conduct full forensic imaging of affected systems. Analyse SIEM, Windows Event, firewall, and cloud audit logs. Reconstruct the attack timeline. Extract indicators of compromise (IOCs). Determine exactly which data was accessed or exfiltrated. Preserve all evidence with chain of custody.",
+        "url": "https://isecurion.com/cyber-attack-breach-response-guide#phases-title"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Eradication & Recovery (Day 2 - Day 14)",
+        "text": "Remove all malware, backdoors, webshells, and persistence mechanisms. Rebuild affected systems from verified clean baselines. Patch all exploited vulnerabilities. Force organisation-wide credential resets. Restore data from verified clean backups. Reconnect systems in staged, monitored batches.",
+        "url": "https://isecurion.com/cyber-attack-breach-response-guide#phases-title"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 5,
+        "name": "Post-Incident Review & Hardening (Week 2 - Week 8)",
+        "text": "Deliver a root cause analysis report. Conduct a control gap assessment. Hold a lessons learned workshop with IT, legal, compliance, and executive teams. Develop a prioritised security improvement roadmap. Submit all regulatory notifications (CERT-In, RBI, GDPR, DPDP). Commission VAPT, Red Team Assessment, and MSSP engagement.",
+        "url": "https://isecurion.com/cyber-attack-breach-response-guide#phases-title"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What should my business do in the first hour after discovering a cyber attack?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Immediately isolate affected systems from the network — disconnect network cables or disable network interfaces — without powering them off. Activate your incident response team, begin documenting every action with timestamps, and contact ISECURION's emergency response line for expert guidance. Do not attempt to wipe or rebuild systems before forensic evidence is preserved. The actions taken in the first hour determine how effectively the breach can be contained and investigated. ISECURION provides emergency IR deployment within 4 hours, 24/7/365."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to report a data breach to CERT-In in India? What is the timeline?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Under the CERT-In Cybersecurity Directions of April 2022, all organisations in India — private companies, government bodies, and intermediaries — must report any cybersecurity incident to CERT-In within 6 hours of noticing it. This applies even if the incident is not yet fully confirmed. Reports are submitted to incident@cert-in.org.in or via the CERT-In portal. As a CERT-In empanelled firm, ISECURION manages the complete CERT-In reporting process on behalf of clients during an engagement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I pay the ransomware demand?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This decision should never be made without expert guidance. Paying a ransom does not guarantee data recovery, does not prevent the attacker from selling your data, and may expose you to legal risk in some jurisdictions relating to sanctions compliance. Before any payment is considered, ISECURION's ransomware negotiation specialists evaluate whether free decryptors are available, assess the reliability of the attacker's decryptor, negotiate on your behalf to reduce the demand, and explore all recovery options from backups. Payment should be an absolute last resort and never taken without professional guidance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Incident Response (IR) and Digital Forensics & Incident Response (DFIR)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Incident Response (IR) covers the tactical response to a security incident: containment, eradication, and recovery. Digital Forensics and Incident Response (DFIR) adds a forensic investigation component — determining precisely how the attacker gained access, what they did during their dwell period, what data was accessed or exfiltrated, and preserving forensic evidence with chain of custody for regulatory and legal purposes. ISECURION provides both as an integrated service, with certified digital forensics specialists using court-admissible evidence preservation techniques."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does a DFIR investigation typically take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The timeline depends on the scope and complexity of the breach. For contained incidents affecting a small number of systems, an initial DFIR report can typically be delivered within 5-10 business days. Complex incidents involving large enterprise environments, cloud infrastructure, and potential nation-state actors may take 4-8 weeks for a full forensic investigation. ISECURION provides continuous status updates throughout the investigation and delivers preliminary findings as they become available so containment and remediation can proceed in parallel."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does VAPT help prevent future cyber attacks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Vulnerability Assessment and Penetration Testing (VAPT) systematically identifies exploitable vulnerabilities in your environment before attackers do. A comprehensive VAPT covers web applications, internal networks, cloud infrastructure, APIs, and endpoints — simulating real attacker techniques to find weaknesses that automated scanning tools miss. Post-breach, ISECURION's VAPT identifies residual vulnerabilities and gaps beyond those exploited in the original attack. Regular VAPT — at least annually, plus after every major change — is the foundation of a proactive security programme."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a Red Team Assessment and how is it different from VAPT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A VAPT is a structured assessment that systematically identifies and validates vulnerabilities across a defined scope. A Red Team Assessment is an unannounced, adversarial simulation that tests your organisation's overall security posture — including technical vulnerabilities, detection capabilities, incident response speed, physical security, and human susceptibility to social engineering. The red team uses the same tools and techniques as real threat actors to determine whether they can achieve a defined objective without being detected, providing a far more realistic picture of resilience than a traditional VAPT."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ISECURION serve companies outside India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ISECURION delivers incident response, DFIR, VAPT, Red Team Assessment, Breach Attack Simulation, Phishing Simulation, MSSP, and vCISO services across India (Bengaluru, Mumbai, Delhi NCR, Hyderabad, Chennai, Pune, Kolkata), UAE, GCC (Saudi Arabia, Qatar, Bahrain, Oman, Kuwait), USA, UK, Singapore, and Australia. Our follow-the-sun SOC model and globally distributed team ensure 24/7 coverage and emergency deployment capability regardless of location or time zone."
+        }
+      }
+    ]
+  }
+]
