@@ -42,6 +42,14 @@ import {
   // ahmedabadVaptServices,
   noidaVaptServices,
   kolkataVaptServices,
+  whyMsspImportant,
+  cyberAttackBreachResponse,
+  owaspGenaiSecurity,
+  certInFiuCryptoCompliance,
+  mumbaiVaptServices,
+  ahmedabadVaptServices,
+  uaeVaptCyberSecurityCompliance,
+  qatarVaptServices,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -262,36 +270,11 @@ export const BangaloreVaptServicesEndpoint: Endpoint = {
   method: 'post',
   handler: bangaloreVaptServices,
 }
-
-// export const certInFiuCryptoComplianceEndpoint: Endpoint = {
-//   path: '/cert-in-fiu-crypto-compliance',
-//   method: 'post',
-//   handler: certInFiuCryptoCompliance,
-// }
-
-// export const owaspGenaiSecurityEndpoint: Endpoint = {
-//   path: '/owasp-genai-security',
-//   method: 'post',
-//   handler: owaspGenaiSecurity,
-// }
-
-// export const cyberAttackBreachResponseEndpoint: Endpoint = {
-//   path: '/cyber-attack-breach-response',
-//   method: 'post',
-//   handler: cyberAttackBreachResponse,
-// }
-
-// export const whyMsspImportantEndpoint: Endpoint = {
-//   path: '/why-mssp-important',
-//   method: 'post',
-//   handler: whyMsspImportant,
-// }
-
-// export const ahmedabadVaptServicesEndpoint: Endpoint = {
-//   path: '/cybersecurity-vapt-services-ahmedabad',
-//   method: 'post',
-//   handler: ahmedabadVaptServices,
-// }
+export const mumbaiVaptServicesEndpoint: Endpoint = {
+  path: '/cybersecurity-vapt-services-mumbai',
+  method: 'post',
+  handler: mumbaiVaptServices,
+}
 
 export const noidaVaptServicesEndpoint: Endpoint = {
   path: '/cybersecurity-vapt-services-noida',
@@ -303,4 +286,46 @@ export const kolkataVaptServicesEndpoint: Endpoint = {
   path: '/cybersecurity-vapt-services-kolkata',
   method: 'post',
   handler: kolkataVaptServices,
+}
+
+export const certInFiuCryptoComplianceEndpoint: Endpoint = {
+  path: '/cert-in-fiu-crypto-compliance',
+  method: 'post',
+  handler: certInFiuCryptoCompliance,
+}
+
+export const owaspGenaiSecurityEndpoint: Endpoint = {
+  path: '/owasp-genai-security',
+  method: 'post',
+  handler: owaspGenaiSecurity,
+}
+
+export const cyberAttackBreachResponseEndpoint: Endpoint = {
+  path: '/cyber-attack-breach-response',
+  method: 'post',
+  handler: cyberAttackBreachResponse,
+}
+
+export const whyMsspImportantEndpoint: Endpoint = {
+  path: '/why-mssp-important',
+  method: 'post',
+  handler: whyMsspImportant,
+}
+
+export const ahmedabadVaptServicesEndpoint: Endpoint = {
+  path: '/cybersecurity-vapt-services-ahmedabad',
+  method: 'post',
+  handler: ahmedabadVaptServices,
+}
+
+export const uaeVaptCyberSecurityComplianceEndpoint: Endpoint = {
+  path: '/vapt-cybersecurity-compliance-uae',
+  method: 'post',
+  handler: uaeVaptCyberSecurityCompliance,
+}
+
+export const qatarVaptServicesEndpoint: Endpoint = {
+  path: '/cybersecurity-vapt-services-qatar',
+  method: 'post',
+  handler: qatarVaptServices,
 }
