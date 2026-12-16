@@ -1,0 +1,79 @@
+[
+ {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "DevSecOps Services",
+    "alternateName": ["DevSecOps Consulting", "Secure CI/CD Services", "DevSecOps Implementation", "Cloud DevSecOps", "Secure SDLC Services"],
+    "description": "ISECURION DevSecOps Services embed security into every phase of the SDLC - CI/CD pipelines, cloud infrastructure, containers, Kubernetes, IaC, and application security - with compliance automation for ISO 27001, SOC 2, PCI DSS, RBI, HIPAA, GDPR and DORA.",
+    "provider": {
+      "@type": "Organization",
+      "name": "ISECURION",
+      "url": "https://www.isecurion.com",
+      "logo": "https://isecurion.com/images/isecurion1.png",
+      "telephone": "+91-88612-01570",
+      "email": "info@isecurion.com",
+      "address": [
+        {"@type": "PostalAddress", "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560109", "addressCountry": "IN"},
+        {"@type": "PostalAddress", "streetAddress": "Arch Square, 8th Floor, Unit No-809, Tower 1, Salt Lake City, Sector-V", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "postalCode": "700091", "addressCountry": "IN"}
+      ],
+      "sameAs": ["https://www.linkedin.com/company/isecurion","https://twitter.com/ISECURION","https://www.facebook.com/ISECURION/"]
+    },
+    "serviceType": ["DevSecOps","CI/CD Security","Secure SDLC","Cloud Security","Container Security","Kubernetes Security","IaC Security","Compliance Automation","Shift-Left Security","MLOps Security"],
+    "areaServed": [
+      {"@type": "Country", "name": "India"},
+      {"@type": "Country", "name": "United States"},
+      {"@type": "Country", "name": "United Kingdom"},
+      {"@type": "Country", "name": "United Arab Emirates"},
+      {"@type": "Country", "name": "Saudi Arabia"},
+      {"@type": "Country", "name": "Singapore"},
+      {"@type": "Country", "name": "Australia"},
+      {"@type": "Country", "name": "Germany"},
+      {"@type": "Country", "name": "Netherlands"},
+      {"@type": "Country", "name": "Canada"}
+    ],
+    "audience": {"@type": "Audience", "audienceType": ["Startups","SaaS Companies","FinTech","BFSI","Healthcare","E-commerce","Enterprises","Cloud-Native Teams","DevOps Teams","CISOs","CTOs"]},
+    "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "url": "https://isecurion.com/contact"},
+    "url": "https://isecurion.com/services/devsecops",
+    "keywords": ["DevSecOps services India","DevSecOps services USA","DevSecOps services UK","DevSecOps services UAE","DevSecOps services Singapore","DevSecOps services Australia","CI/CD security","secure SDLC","cloud DevSecOps","Kubernetes security","container security","IaC security Terraform","SAST DAST SCA pipeline","shift-left security","DevSecOps ISO 27001","DevSecOps SOC 2","DevSecOps PCI DSS","DevSecOps RBI","Jenkins security","GitHub Actions security","Azure DevOps security","GitLab CI security","MLOps security","microservices security","API security DevOps","secrets management","policy as code","compliance automation DevSecOps","cloud security AWS Azure GCP","DevSecOps consulting Bangalore"]
+  },
+ {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "ISECURION",
+    "url": "https://www.isecurion.com",
+    "logo": "https://isecurion.com/images/isecurion1.png",
+    "description": "ISECURION is a CERT-In Empanelled and ISO 27001 certified cybersecurity company offering VAPT, DevSecOps, Red Teaming, Compliance Audits, and AI Security services globally.",
+    "telephone": ["+91-88612-01570","+91-98305-54255"],
+    "email": "info@isecurion.com",
+    "address": {"@type": "PostalAddress", "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560109", "addressCountry": "IN"},
+    "areaServed": ["IN","US","GB","AU","SG","AE","SA","DE","NL","CA"],
+    "sameAs": ["https://www.linkedin.com/company/isecurion","https://twitter.com/ISECURION","https://www.facebook.com/ISECURION/"]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://isecurion.com/services/devsecops"},
+      {"@type": "ListItem", "position": 3, "name": "DevSecOps Services", "item": "https://isecurion.com/services/devsecops"}
+    ]
+  },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "What is DevSecOps?", "acceptedAnswer": {"@type": "Answer", "text": "DevSecOps integrates security into every phase of the SDLC and automates protection across development, testing, deployment, and operations - ensuring applications are built, tested, and deployed securely without slowing engineering velocity."}},
+      {"@type": "Question", "name": "Why should companies in India, US, UK, UAE, Singapore and Australia adopt DevSecOps?", "acceptedAnswer": {"@type": "Answer", "text": "DevSecOps reduces vulnerabilities, accelerates release cycles, improves compliance with ISO 27001, SOC 2, PCI DSS, RBI, HIPAA, GDPR, DORA, and PDPA, and enables secure cloud-native and microservices-based development across all geographies."}},
+      {"@type": "Question", "name": "How long does DevSecOps implementation take?", "acceptedAnswer": {"@type": "Answer", "text": "A typical DevSecOps implementation takes 4–8 weeks depending on CI/CD pipeline complexity, cloud infrastructure, and organizational maturity."}},
+      {"@type": "Question", "name": "What DevSecOps tools do you integrate?", "acceptedAnswer": {"@type": "Answer", "text": "We integrate SAST (SonarQube, Semgrep, Checkmarx), DAST (OWASP ZAP, Burp Suite), SCA (Snyk), container security (Trivy, Aqua, Falco), IaC scanning (Checkov, tfsec), secrets management (HashiCorp Vault, AWS Secrets Manager), and cloud security (Prisma Cloud, Wiz)."}},
+      {"@type": "Question", "name": "Do you support all CI/CD platforms?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We support GitHub Actions, GitLab CI/CD, Jenkins, Azure DevOps, CircleCI, Bitbucket Pipelines, AWS CodePipeline, ArgoCD, Tekton, and more."}},
+      {"@type": "Question", "name": "Can DevSecOps help with compliance?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We enable continuous compliance automation for ISO 27001, SOC 2, PCI DSS, HIPAA, GDPR, RBI, DORA, PDPA (Singapore), NDB (Australia), and UAE NESA."}},
+      {"@type": "Question", "name": "Will DevSecOps slow down deployment speed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Our approach uses automation and optimized security gates that enable faster, safer releases - security becomes an accelerator, not a bottleneck."}},
+      {"@type": "Question", "name": "Do you provide ongoing support after implementation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We provide continuous monitoring, pipeline upgrades, compliance tracking, and ongoing DevSecOps optimization support."}},
+      {"@type": "Question", "name": "Can DevSecOps work with legacy applications?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We integrate security controls into both modern cloud-native and legacy systems with minimal disruption to existing workflows."}},
+      {"@type": "Question", "name": "What is shift-left security?", "acceptedAnswer": {"@type": "Answer", "text": "Shift-left security means moving security checks earlier into design and coding stages rather than post-deployment - reducing remediation cost significantly."}},
+      {"@type": "Question", "name": "What is IaC security in DevSecOps?", "acceptedAnswer": {"@type": "Answer", "text": "IaC security scans Terraform, CloudFormation, Helm, and Ansible for misconfigurations and policy violations before cloud resources are provisioned."}},
+      {"@type": "Question", "name": "What industries do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "We serve SaaS, fintech, BFSI, healthcare, e-commerce, technology companies, and regulated sectors across India, US, UK, EU, GCC, Singapore, and Australia."}}
+    ]
+  }
+]
