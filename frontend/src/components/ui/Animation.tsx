@@ -178,15 +178,15 @@ function GradientIcon({
 interface WordRevealProps {
   text: string;
   className?: string;
-  as?: "h1" | "span";
+  as?: "h2" | "span";
 }
 
 export default function WordReveal({
   text,
   className = "",
-  as = "h1",
+  as = "h2",
 }: WordRevealProps) {
-  const MotionTag = as === "span" ? motion.span : motion.h1;
+  const MotionTag = as === "span" ? motion.span : motion.h2;
   const words = text.split(" ");
 
   return (

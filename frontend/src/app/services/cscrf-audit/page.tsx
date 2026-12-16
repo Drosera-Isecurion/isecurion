@@ -14,7 +14,7 @@ import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useFormRedirect } from "../../../lib/formRedirect";
-import { irda } from "../../../services/api/contact";
+import { cscrfAudit } from "../../../services/api/contact";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -25,6 +25,7 @@ interface ContactFormData {
   city: string;
   entitytype: string;
   turnstileToken: string;
+  consent: boolean;
 }
 
 const objectives = [
@@ -454,7 +455,7 @@ function page() {
         toast.error("Please complete CAPTCHA verification.");
         return;
       }
-      const response = await irda({ ...data, turnstileToken });
+      const response = await cscrfAudit({ ...data, turnstileToken });
       if (response.status === 200) {
         success();
         reset();
@@ -586,10 +587,14 @@ function page() {
                       className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : ""}`}
                       {...register("email", {
                         required: "Email is required",
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Enter a valid email address",
+                        },
                       })}
                     />
                     {errors.email && (
-                      <p className="text-sm font-normal text-red-500">
+                      <p className="text-xs font-normal mt-1 text-red-500">
                         {errors.email.message}
                       </p>
                     )}
@@ -600,7 +605,7 @@ function page() {
                       htmlFor="companyName"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      Company Name
+                      Company Name<span className="text-[#E42F23]">*</span>
                     </label>
 
                     <input
@@ -608,9 +613,20 @@ function page() {
                       name="companyName"
                       type="text"
                       placeholder="Company name"
-                      className="h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] "
-                      {...register("companyName")}
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.companyName ? "border border-red-500" : ""}`}
+                      {...register("companyName", {
+                        required: "Company Name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]*$/,
+                          message: "Please enter a valid company name",
+                        },
+                      })}
                     />
+                    {errors.companyName && (
+                      <p className="text-xs font-normal mt-1 text-red-500">
+                        {errors.companyName.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -620,7 +636,7 @@ function page() {
                       htmlFor="phone"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      Phone Number
+                      Phone Number <span className="text-[#E42F23]">*</span>
                     </label>
 
                     <input
@@ -628,11 +644,17 @@ function page() {
                       name="phone"
                       type="mobile"
                       placeholder="+91..."
-                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : ""}`}
-                      {...register("phone")}
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.phone ? "border border-red-500" : ""}`}
+                      {...register("phone", {
+                        required: "Phone Number is required",
+                        pattern: {
+                          value: /^\+?[0-9\s-]{7,}$/,
+                          message: "Enter a valid phone number",
+                        },
+                      })}
                     />
                     {errors.phone && (
-                      <p className="text-sm font-normal text-red-500">
+                      <p className="text-xs font-normal mt-1 text-red-500">
                         {errors.phone.message}
                       </p>
                     )}
@@ -643,17 +665,31 @@ function page() {
                       htmlFor="city"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      City
+                      City <span className="text-[#E42F23]">*</span>
                     </label>
 
-                    <input
-                      id="city"
-                      name="city"
-                      type="text"
-                      placeholder="Select your City"
-                      className="h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] "
-                      {...register("city")}
-                    />
+                    <select
+                      name=""
+                      id=""
+                      {...register("city", { required: "City is required" })}
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-[#858585] outline-none placeholder:text-[#858585] ${errors.city ? "border border-red-500" : ""}`}
+                    >
+                      <option value="">Select Your City</option>
+                      <option value="Bangalore">Bangalore</option>
+                      <option value="Mumbai">Mumbai</option>
+                      <option value="Kolkata">Kolkata</option>
+                      <option value="Delhi / NCR">Delhi / NCR</option>
+                      <option value="Hyderabad">Hyderabad</option>
+                      <option value="Chennai">Chennai</option>
+                      <option value="Pune">Pune</option>
+                      <option value="Ahmedabad">Ahmedabad</option>
+                      <option value="Other City">Other City</option>
+                    </select>
+                    {errors.city && (
+                      <p className="text-xs font-normal mt-1  text-red-500">
+                        {errors.city.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -704,7 +740,7 @@ function page() {
                       <option value="Other">Other SEBI Regulated Entity</option>
                     </select>
                     {errors.entitytype && (
-                      <p className="text-sm font-normal text-red-500">
+                      <p className="text-xs font-normal mt-1 text-red-500">
                         {errors.entitytype.message}
                       </p>
                     )}
@@ -740,7 +776,10 @@ function page() {
                     id="consent"
                     name="consent"
                     type="checkbox"
-                    required
+                    {...register("consent", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
                     className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
                   />
 
@@ -755,6 +794,11 @@ function page() {
                     content requested.
                   </label>
                 </div>
+                {errors.consent && (
+                  <p className="mt-1 text-[11px] text-[#EF5555]">
+                    {errors.consent.message}
+                  </p>
+                )}
 
                 {/* Submit */}
                 <button
@@ -876,7 +920,9 @@ function page() {
               ></WordReveal>
               <Animation>
                 <p className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] max-w-[780px]">
-                  The framework applies to SEBI-regulated entities, with requirements varying according to their category and classification.
+                  The framework applies to SEBI-regulated entities, with
+                  requirements varying according to their category and
+                  classification.
                 </p>
               </Animation>
             </div>
@@ -930,12 +976,11 @@ function page() {
             <p className="text-center text-[14px] font-semibold uppercase leading-[18px] tracking-[0.2px] text-[#0F66EA] sm:text-base lg:text-left">
               Framework Overview
             </p>
-            <h2 className="mt-4 text-white ">
-              The Five Pillars of SEBI CSCRF
-            </h2>
+            <h2 className="mt-4 text-white ">The Five Pillars of SEBI CSCRF</h2>
             <p className="lg:max-w-4xl leading-[1.7] text-[#D1D1D1] sectionDescription mt-4">
               ISECURION audits your cybersecurity posture across all five CSCRF
-              pillars - ensuring complete framework coverage for SEBI compliance.
+              pillars - ensuring complete framework coverage for SEBI
+              compliance.
             </p>
           </div>
 
@@ -991,7 +1036,8 @@ function page() {
               className="mx-auto mt-4 max-w-[780px] text-[14px] leading-5 text-[#D1D1D1] sm:text-[17px] sm:leading-[26px] animate-hero-reveal"
               style={{ animationDelay: "700ms" }}
             >
-              We assess the technical and governance controls that support your organisation's cybersecurity and operational resilience.
+              We assess the technical and governance controls that support your
+              organisation's cybersecurity and operational resilience.
             </p>
           </div>
 
@@ -1038,7 +1084,9 @@ function page() {
             ></WordReveal>
 
             <p className="mx-auto mt-3 max-w-4xl text-xs font-normal leading-[19px] text-[#D1D1D1] sm:text-[17px] sm:leading-[28px]">
-              A systematic assessment process that moves from regulatory understanding to technical validation and actionable audit outcomes.
+              A systematic assessment process that moves from regulatory
+              understanding to technical validation and actionable audit
+              outcomes.
             </p>
           </div>
 
@@ -1057,10 +1105,11 @@ function page() {
                   {/* Left content */}
 
                   <div
-                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${item.side === "left"
-                      ? "sm:pr-7 sm:text-right lg:pr-8"
-                      : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
-                      }`}
+                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${
+                      item.side === "left"
+                        ? "sm:pr-7 sm:text-right lg:pr-8"
+                        : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
+                    }`}
                   >
                     {item.side === "left" && (
                       <>
@@ -1085,10 +1134,11 @@ function page() {
                   {/* Right content */}
 
                   <div
-                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${item.side === "right"
-                      ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
-                      : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
-                      }`}
+                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${
+                      item.side === "right"
+                        ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
+                        : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
+                    }`}
                   >
                     {item.side === "right" && (
                       <>
@@ -1111,7 +1161,6 @@ function page() {
         </div>
       </section>
 
-
       <section className="w-full py-14 bg-[#060D1B]">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row px-6 sm:px-10 gap-8 lg:gap-15">
           <div className="w-full space-y-4 text-center lg:sticky lg:top-24 lg:h-fit lg:w-1/2 lg:self-start lg:text-left">
@@ -1123,7 +1172,8 @@ function page() {
                 Complete CSCRF Audit Deliverables
               </h2>
               <p className="mt-4 text-base sm:text-lg font-normal leading-[25px] md:leading-[31px] text-[#D1D1D1] lg:max-w-[500px]">
-                Everything your SEBI regulated entity needs for SEBI submission, board reporting, and ongoing compliance.
+                Everything your SEBI regulated entity needs for SEBI submission,
+                board reporting, and ongoing compliance.
               </p>
             </LeftAnimation>
           </div>
@@ -1160,7 +1210,6 @@ function page() {
         </div>
       </section>
 
-
       <section className="w-full pt-4 pb-14  bg-[#060D1B]">
         <div className="max-w-7xl mx-auto px-6  overflow-hidden">
           {/* heading  */}
@@ -1178,7 +1227,9 @@ function page() {
             <RightAnimation>
               <div className="w-full text-center lg:text-left">
                 <p className="text-base sm:text-[17px] font-normal leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] max-w-[560px]">
-                  India's capital market entities trust ISECURION - from Mumbai's Dalal Street to Bangalore's fintech ecosystem and Kolkata's trading community.
+                  India's capital market entities trust ISECURION - from
+                  Mumbai's Dalal Street to Bangalore's fintech ecosystem and
+                  Kolkata's trading community.
                 </p>
               </div>
             </RightAnimation>
@@ -1228,45 +1279,48 @@ function page() {
 
       <section className="bg-[#000000] rounded-tr-[42px] rounded-tl-[42px]">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
-
           <div className="relative overflow-hidden rounded-t-[42px] pt-10">
-
             <div className="relative z-10 space-y-5">
               <h3 className="max-w-[500px] font-semibold text-white lg:leading-[45px] sm:text-[32px]">
                 Ready for Your SEBI CSCRF Audit?
               </h3>
 
               <p className="max-w-[1040px] text-[16px] font-medium leading-7 text-[#D1D1D1] sm:text-[18px]">
-                Partner with ISECURION - CERT-In empanelled, ISO 27001:2022 certified - for a CSCRF audit that is thorough, SEBI submission-ready, and genuinely improves your security posture.
+                Partner with ISECURION - CERT-In empanelled, ISO 27001:2022
+                certified - for a CSCRF audit that is thorough, SEBI
+                submission-ready, and genuinely improves your security posture.
               </p>
 
               <div className="flex flex-col gap-4 py-3 sm:flex-row">
-                <Link href="/company/contact" >
+                <Link href="/company/contact">
                   <button className="flex gap-2 cursor-pointer items-center justify-center rounded-lg bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] px-5 py-3 text-base font-medium text-white shadow-[0_6px_20px_rgba(45,100,180,0.25)] transition-all duration-200 hover:brightness-110">
-                    Schedule My CSCRF Audit 
-                    <span><Icon icon="ep:right" width={20} /> </span>
+                    Schedule My CSCRF Audit
+                    <span>
+                      <Icon icon="ep:right" width={20} />{" "}
+                    </span>
                   </button>
                 </Link>
-                <Link href="tel:+918861201570" target="_blank" >
+                <Link href="tel:+918861201570" target="_blank">
                   <button className="flex gap-2 cursor-pointer items-center justify-center rounded-lg px-5 py-3 text-base font-medium text-white border border-[#FFFFFF29]  transition-all duration-200 ">
-                    <span><Icon icon="andrsrxn:phone-incoming" width={20} /> </span>
+                    <span>
+                      <Icon icon="andrsrxn:phone-incoming" width={20} />{" "}
+                    </span>
                     Call India (Bangalore): +91- 8861201570
                   </button>
                 </Link>
-                <Link href="tel:+919830554255" target="_blank" >
+                <Link href="tel:+919830554255" target="_blank">
                   <button className="flex gap-2 cursor-pointer items-center justify-center rounded-lg px-5 py-3 text-base font-medium text-white border border-[#FFFFFF29]  transition-all duration-200">
-                    <span><Icon icon="andrsrxn:phone-incoming" width={20} /> </span>
-                    Call India (Kolkata): +91- 9830554255 
+                    <span>
+                      <Icon icon="andrsrxn:phone-incoming" width={20} />{" "}
+                    </span>
+                    Call India (Kolkata): +91- 9830554255
                   </button>
                 </Link>
-
               </div>
             </div>
-
           </div>
         </div>
       </section>
-
     </div>
   );
 }

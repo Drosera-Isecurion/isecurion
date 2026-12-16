@@ -50,6 +50,9 @@ import {
   ahmedabadVaptServices,
   uaeVaptCyberSecurityCompliance,
   qatarVaptServices,
+  cscrfAudit,
+  fiuIndCryptoExchangeAudit,
+  uaeVaspComplianceAdvisory,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -328,4 +331,24 @@ export const qatarVaptServicesEndpoint: Endpoint = {
   path: '/cybersecurity-vapt-services-qatar',
   method: 'post',
   handler: qatarVaptServices,
+}
+
+// services
+
+export const cscrfAauditEndpoint: Endpoint = {
+  path: '/cscrf-audit',
+  method: 'post',
+  handler: cscrfAudit,
+}
+
+export const fiuIndCryptoExchangeAuditEndpoint: Endpoint = {
+  path: '/fiu-ind-crypto-exchange',
+  method: 'post',
+  handler: fiuIndCryptoExchangeAudit,
+}
+
+export const uaeVaspComplianceAdvisoryEndpoint: Endpoint = {
+  path: '/uae-vasp-compliance-advisory',
+  method: 'post',
+  handler: uaeVaspComplianceAdvisory,
 }

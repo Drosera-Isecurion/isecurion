@@ -39,7 +39,7 @@ const serviceDetails = {
             href: "/services/mobile-application-security",
           },
           { label: "Secure Code Review", href: "/services/secure-code-review" },
-          // { label: "DevSecOps", href: "/services/devsecops" },
+          { label: "DevSecOps", href: "/services/devsecops" },
         ],
       },
       {
@@ -124,20 +124,20 @@ const serviceDetails = {
             href: "/services/inhouse-soc",
           },
           { label: "Hybrid SOC Service", href: "/services/hybrid-soc" },
-          // {
-          //   label: "Incident Response & DFIR",
-          //   href: "/services/incident-response-dfir",
-          // },
+          {
+            label: "Incident Response & DFIR",
+            href: "/services/incident-response",
+          },
           // { label: "Ransomware Negotiation", href: "/services/ransomware" },
         ],
       },
       {
         heading: "Adersarial & Resilience Testing",
         links: [
-      //     {
-      //       label: "DDoS Testing Services",
-      //       href: "/services/ddos-testing-service",
-      //     },
+          //     {
+          //       label: "DDoS Testing Services",
+          //       href: "/services/ddos-testing-service",
+          //     },
           {
             label: "MCP Pentesting Services",
             href: "/services/ai-mcp-security-services",
@@ -209,6 +209,14 @@ const serviceDetails = {
             label: "SOC 2 Compliance",
             href: "/services/soc-2-compliance",
           },
+          // {
+          //   label: "ISO 42001 (AIMS)",
+          //   href: "/services/iso42001",
+          // },
+          {
+            label: "AI Compliance Package",
+            href: "/services/ai-security-services",
+          },
           {
             label: "ISO 42001 (AIMS)",
             href: "/services/iso42001",
@@ -241,6 +249,18 @@ const serviceDetails = {
           {
             label: "BSE/NSE Audit Services",
             href: "/services/bse-nse-audit-services",
+          },
+          {
+            label: "FIU-IND for crypto & VDA",
+            href: "/services/fiu-ind-crypto-exchange-audit",
+          },
+          {
+            label: "UAE VASP Compliance Audit",
+            href: "/services/uae-vasp-compliance-advisory",
+          },
+          {
+            label: "UPI Compliance Audit",
+            href: "/services/cert-in-upi-compliance-audit",
           },
           {
             label: "ILDC Audit Services",
