@@ -1,0 +1,230 @@
+[
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://isecurion.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Compliance Audit Services",
+      "item": "https://isecurion.com/compliance-audit-services/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI Security Services"
+    }
+  ]
+},
+ {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://isecurion.com/services/ai-security-services#scope-of-work",
+  "name": "AI Security Services, SOC Compliance & VAPT - ISECURION",
+  "url": "https://isecurion.com/services/ai-security-services",
+  "description": "ISECURION provides AI security testing, AI model penetration testing, SOC 2 compliance, cloud security audits, VAPT, ML system security assessments, GenAI security, and vCISO advisory for AI-driven startups, SaaS companies, and enterprises.",
+  "image": "https://isecurion.com/assets/images/ai-security-hero.jpg",
+
+  "provider": {
+    "@type": "Organization",
+    "name": "ISECURION",
+    "legalName": "ISECURION TECHNOLOGIES",
+    "url": "https://isecurion.com",
+    "logo": "https://isecurion.com/assets/images/isecurion1.png",
+    "sameAs": [
+      "https://www.linkedin.com/company/isecurion",
+      "https://twitter.com/isecurion",
+      "https://www.facebook.com/Isecurion"
+    ]
+  },
+
+  "keywords": [
+    "AI security services",
+    "AI penetration testing",
+    "AI VAPT",
+    "SOC 2 compliance for AI",
+    "Machine learning security",
+    "LLM penetration testing",
+    "GenAI security audit",
+    "AI risk assessment",
+    "Cloud security for AI",
+    "AI model security testing",
+    "AI compliance services",
+    "AI governance and audit",
+    "AI cybersecurity services",
+    "vciso for AI comapnies"
+  ],
+
+  "serviceType": "AI Security Testing, SOC 2 Compliance, VAPT, Cloud Security, AI Risk Assessment, vCISO Advisory",
+
+  "areaServed": [
+    "India",
+    "USA",
+    "UK",
+    "GCC",
+    "EU",
+    "UAE",
+    "Qatar",
+    "Singapore",
+    "Australia",
+
+    "Bangalore",
+    "Mumbai",
+    "Hyderabad",
+    "Pune",
+    "Chennai",
+    "Delhi",
+    "Gurgaon",
+    "Noida",
+    "Kolkata",
+    "Cochin",
+    "Ahmedabad"
+  ],
+
+  "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+918861201570",
+      "contactType": "customer service",
+      "areaServed": ["IN","US","GB","AE","SG"]
+  },
+
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "ISECURION Security Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "AI Security Testing",
+          "description": "AI model security testing, LLM testing, adversarial ML testing and AI-specific vulnerabilities."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "SOC 2 Compliance Services",
+          "description": "SOC 2 readiness, gap analysis, documentation, evidence preparation and audit assistance."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Vulnerability Assessment & Penetration Testing (VAPT)",
+          "description": "Network, web, mobile, cloud and API penetration testing for AI-driven infrastructures."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Cloud Security Assessment",
+          "description": "Cloud posture hardening for AWS, Azure, GCP and AI workloads."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "vCISO Advisory Services",
+          "description": "AI governance, risk management, policy creation, and long-term compliance management."
+        }
+      }
+    ]
+  }
+},
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do AI companies need VAPT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI systems use APIs, cloud infrastructure, and inference endpoints that are vulnerable to injection, poisoning, and adversarial model manipulation. VAPT ensures every attack surface is tested and secured before exploitation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does the VAPT take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A complete VAPT engagement typically takes 1-2 weeks depending on the number of applications, APIs, cloud assets, and overall scope complexity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in the SOC compliance support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SOC compliance support includes readiness assessment, control setup, policy creation, evidence mapping, documentation, and full audit preparation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you help with SOC 2 certification?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ISECURION assists with the entire SOC 2 certification process including readiness, internal audits, gap remediation, and coordination with external auditors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the advantage of having a vCISO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A vCISO provides strategic cybersecurity direction, risk management, policy governance, and incident response leadership at a fraction of the cost of a full-time CISO."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this package suitable for early-stage startups?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The package is designed for Seed, Series A, and growth-stage AI startups that require fast, scalable, and cost-effective security and compliance maturity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you cover cloud security for AI workloads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We assess and secure AWS, Azure, and GCP cloud environments including model storage, GPU clusters, inference pipelines, APIs, containers, Kubernetes nodes, and cloud configurations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the package help with enterprise onboarding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The combined SOC compliance, VAPT, and governance support accelerates enterprise vendor onboarding and meets the security validation requirements of large clients."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you provide remediation support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We provide developer-focused remediation guidance and offer re-testing to verify vulnerabilities are properly patched."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we get started?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can contact ISECURION through the Contact Us page, after which our team will schedule a discovery session and begin the onboarding process."
+      }
+    }
+  ]
+}
+]
