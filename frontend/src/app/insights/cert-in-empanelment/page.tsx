@@ -339,8 +339,8 @@ const faqs = [
       <>
         Yes. Reports from empanelled auditors are structured to align with
         compliance frameworks such as RBI’s Cyber Security Framework, SEBI
-        circulars, and IRDAI guidelines - ensuring faster acceptance and
-        minimal rework.
+        circulars, and IRDAI guidelines - ensuring faster acceptance and minimal
+        rework.
       </>
     ),
   },
@@ -366,17 +366,11 @@ const faqs = [
       <>
         A focused web VAPT might take 1-2 weeks, while full infrastructure and
         compliance audits (like{" "}
-        <a
-          className="inline-link"
-          href="/services/iso-27001"
-        >
+        <a className="inline-link" href="/services/iso-27001">
           ISO 27001
         </a>{" "}
         or{" "}
-        <a
-          className="inline-link"
-          href="/services/soc-2-compliance"
-        >
+        <a className="inline-link" href="/services/soc-2-compliance">
           SOC 2 Compliance
         </a>
         ) can take 3-6 weeks, depending on scope and complexity.
@@ -408,10 +402,7 @@ const faqs = [
       <>
         Many empanelled auditors, including ISECURION, are equipped to perform
         advanced{" "}
-        <a
-          className="inline-link"
-          href="/services/red-team-assessment"
-        >
+        <a className="inline-link" href="/services/red-team-assessment">
           Red Team Assessments
         </a>{" "}
         simulating sophisticated attack scenarios.
@@ -441,10 +432,7 @@ const faqs = [
     answer: (
       <>
         Yes. ISECURION performs{" "}
-        <a
-          className="inline-link"
-          href="/services/cloud-security-assessment"
-        >
+        <a className="inline-link" href="/services/cloud-security-assessment">
           Cloud Security Assessments
         </a>{" "}
         covering AWS, Azure, and Kubernetes environments as part of CERT-In
@@ -457,8 +445,8 @@ const faqs = [
     answer: (
       <>
         Post-audit validation (re-testing) confirms that identified
-        vulnerabilities have been resolved. A final validation report is
-        issued, ready for regulatory submission.
+        vulnerabilities have been resolved. A final validation report is issued,
+        ready for regulatory submission.
       </>
     ),
   },
@@ -476,22 +464,15 @@ const faqs = [
     ),
   },
   {
-    question:
-      "Does ISECURION provide SOC 2 or ISO 27001 readiness services?",
+    question: "Does ISECURION provide SOC 2 or ISO 27001 readiness services?",
     answer: (
       <>
         Yes. Explore our{" "}
-        <a
-          className="inline-link"
-          href="/services/soc-2-compliance"
-        >
+        <a className="inline-link" href="/services/soc-2-compliance">
           SOC 2 Audit
         </a>{" "}
         and{" "}
-        <a
-          className="inline-link"
-          href="/services/iso-27001"
-        >
+        <a className="inline-link" href="/services/iso-27001">
           ISO 27001 Audit
         </a>{" "}
         services to strengthen your information security management systems.
