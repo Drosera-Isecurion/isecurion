@@ -131,19 +131,19 @@ const serviceDetails = {
           // { label: "Ransomware Negotiation", href: "/services/ransomware" },
         ],
       },
-      // {
-      //   heading: "Adersarial & Resilience Testing",
-      //   links: [
+      {
+        heading: "Adersarial & Resilience Testing",
+        links: [
       //     {
       //       label: "DDoS Testing Services",
       //       href: "/services/ddos-testing-service",
       //     },
-      //     {
-      //       label: "MCP Pentesting Services",
-      //       href: "/services/mcp-pentesting-service",
-      //     },
-      //   ],
-      // },
+          {
+            label: "MCP Pentesting Services",
+            href: "/services/ai-mcp-security-services",
+          },
+        ],
+      },
     ],
   },
 
@@ -209,10 +209,10 @@ const serviceDetails = {
             label: "SOC 2 Compliance",
             href: "/services/soc-2-compliance",
           },
-          // {
-          //   label: "ISO 42001 (AIMS)",
-          //   href: "/services/iso42001",
-          // },
+          {
+            label: "ISO 42001 (AIMS)",
+            href: "/services/iso42001",
+          },
           // {
           //   label: "AI Compliance Package",
           //   href: "/services/ai-compliance",
@@ -222,10 +222,10 @@ const serviceDetails = {
       {
         heading: "Regulatory & Industry",
         links: [
-          // {
-          //   label: "CSCRF Audit",
-          //   href: "/services/cscrf-audit",
-          // },
+          {
+            label: "CSCRF Audit",
+            href: "/services/cscrf-audit",
+          },
           {
             label: "Market SOC Audit (MSOC)",
             href: "/services/market-soc-sebi",
@@ -241,6 +241,14 @@ const serviceDetails = {
           {
             label: "BSE/NSE Audit Services",
             href: "/services/bse-nse-audit-services",
+          },
+          {
+            label: "ILDC Audit Services",
+            href: "/services/ildc-audit-services",
+          },
+          {
+            label: "ABDM WASA Testing Services",
+            href: "/services/abdm-wasa-testing",
           },
         ],
       },
