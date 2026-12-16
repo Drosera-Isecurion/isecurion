@@ -10,6 +10,18 @@ import FAQSection from "../../../components/sections/FAQSection";
 import InsightCTA from "../../../components/ui/InsightCTA";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useRef, useState } from "react";
+import { toast } from "react-toastify";
+import { useFormRedirect } from "../../../lib/formRedirect";
+import { useForm } from "react-hook-form";
+import { fiuIndCryptoExchangeAudit } from "../../../services/api/contact";
+interface ContactFormData {
+  email: string;
+  companyName: string;
+  phone: string;
+  message: string;
+  turnstileToken: string;
+  consent: boolean;
+}
 
 const fiuIndCompliance = [
   "CERT-In Empaneled Auditor",
@@ -349,6 +361,40 @@ function CertinCyberAuditFiuInd() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [loading, setLoading] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
+  const { success, failure } = useFormRedirect();
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<ContactFormData>({ mode: "onChange" });
+
+  const submit = async (data: ContactFormData) => {
+    setLoading(true);
+    try {
+      if (!turnstileToken) {
+        toast.error("Please complete CAPTCHA verification.");
+        return;
+      }
+      const response = await fiuIndCryptoExchangeAudit({
+        ...data,
+        turnstileToken,
+      });
+      if (response.status === 200) {
+        success();
+        reset();
+        setTurnstileToken("");
+        turnstileRef.current?.reset();
+      } else {
+        failure();
+      }
+    } catch {
+      failure();
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="bg-[#060D1B]">
@@ -419,7 +465,7 @@ function CertinCyberAuditFiuInd() {
             <p className="text-sm sm:text-base font-medium mt-2 text-[#D9D9D9]">
               High-level gap summary, timeline for CERT-In + FIU audits.
             </p>
-            <form className="space-y-3">
+            <form className="space-y-3 mt-5" onSubmit={handleSubmit(submit)}>
               <div className="flex flex-col sm:flex-row gap-3">
                 <div className="flex flex-col gap-1.5 w-full">
                   <label
@@ -431,8 +477,20 @@ function CertinCyberAuditFiuInd() {
                   <input
                     type="email"
                     placeholder="youremail@gmail.com"
-                    className="text-[13px] font-normal px-3 py-3 outline-none rounded-[10px] text-white placeholder:text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
+                    {...register("email", {
+                      required: "Email is required",
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: "Enter a valid email address",
+                      },
+                    })}
+                    className={`text-[13px] font-normal px-3 py-3 outline-none rounded-[10px] text-white placeholder:text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.email ? "border border-red-500" : ""}`}
                   />
+                  {errors.email && (
+                    <p className="text-xs font-normal text-red-500">
+                      {errors.email.message}
+                    </p>
+                  )}
                 </div>
                 <div className="flex flex-col gap-1.5 w-full">
                   <label
@@ -444,8 +502,20 @@ function CertinCyberAuditFiuInd() {
                   <input
                     type="text"
                     placeholder="Company name"
-                    className="text-[13px] font-normal px-3 py-3 outline-none rounded-[10px] text-white placeholder:text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
+                    {...register("companyName", {
+                      required: "Company Name is required",
+                      pattern: {
+                        value: /^[a-zA-Z0-9\s&.,'-]*$/,
+                        message: "Please enter a valid company name",
+                      },
+                    })}
+                    className={`text-[13px] font-normal px-3 py-3 outline-none rounded-[10px] text-white placeholder:text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.companyName ? "border border-red-500" : ""}`}
                   />
+                  {errors.companyName && (
+                    <p className="text-xs font-normal text-red-500">
+                      {errors.companyName.message}
+                    </p>
+                  )}
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
@@ -459,8 +529,20 @@ function CertinCyberAuditFiuInd() {
                   <input
                     type="tel"
                     placeholder="+91..."
-                    className="text-[13px] font-normal px-3 py-3 outline-none rounded-[10px] text-white placeholder:text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
+                    {...register("phone", {
+                      required: "Phone Number is required",
+                      pattern: {
+                        value: /^\+?[0-9\s-]{7,}$/,
+                        message: "Enter a valid phone number",
+                      },
+                    })}
+                    className={`text-[13px] font-normal px-3 py-3 outline-none rounded-[10px] text-white placeholder:text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.phone ? "border border-red-500" : ""}`}
                   />
+                  {errors.phone && (
+                    <p className="text-xs font-normal text-red-500">
+                      {errors.phone.message}
+                    </p>
+                  )}
                 </div>
               </div>
               <div className="flex flex-col gap-1.5">
@@ -470,7 +552,10 @@ function CertinCyberAuditFiuInd() {
                 >
                   Message
                 </label>
-                <textarea className="w-full outline-none rounded-[10px] bg-[#0A0303] border border-[#262D3D]"></textarea>
+                <textarea
+                  {...register("message")}
+                  className="text-[13px] font-normal px-3 py-2 w-full outline-none rounded-[10px] bg-[#0A0303] text-white border border-[#262D3D]"
+                ></textarea>
               </div>
               <div className="">
                 <div className="flex items-center gap-3">
@@ -483,9 +568,35 @@ function CertinCyberAuditFiuInd() {
                   />
                 </div>
               </div>
+              <div className="flex items-start gap-2 pt-2">
+                <input
+                  id="consent"
+                  type="checkbox"
+                  {...register("consent", {
+                    required:
+                      "Please accept the Terms of Use and Privacy Policy",
+                  })}
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#4D78C4]"
+                />
+                <label
+                  htmlFor="consent"
+                  className="text-[10px] leading-[1.6] text-[#D1D1D1] sm:text-[11px] 2xl:text-[12px]"
+                >
+                  By clicking submit below, you agree to our Terms of Use and
+                  Privacy Policy. Additionally, you consent to allow ISECURION
+                  Technology & Consulting Pvt. Ltd. to store and process the
+                  personal information submitted above to provide you the
+                  content requested.
+                </label>
+              </div>
+              {errors.consent && (
+                <p className="mt-1 text-[11px] text-[#EF5555]">
+                  {errors.consent.message}
+                </p>
+              )}
               <button
                 type="submit"
-                className="mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0"
+                className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
               >
                 Get My Free Gap Snapshot {""}
                 <span className="ml-1.5 text-[18px] leading-none">

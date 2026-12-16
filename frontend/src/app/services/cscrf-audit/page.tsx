@@ -587,10 +587,14 @@ function page() {
                       className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : ""}`}
                       {...register("email", {
                         required: "Email is required",
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Enter a valid email address",
+                        },
                       })}
                     />
                     {errors.email && (
-                      <p className="text-sm font-normal text-red-500">
+                      <p className="text-xs font-normal mt-1 text-red-500">
                         {errors.email.message}
                       </p>
                     )}
@@ -601,7 +605,7 @@ function page() {
                       htmlFor="companyName"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      Company Name
+                      Company Name<span className="text-[#E42F23]">*</span>
                     </label>
 
                     <input
@@ -609,9 +613,20 @@ function page() {
                       name="companyName"
                       type="text"
                       placeholder="Company name"
-                      className="h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] "
-                      {...register("companyName")}
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.companyName ? "border border-red-500" : ""}`}
+                      {...register("companyName", {
+                        required: "Company Name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]*$/,
+                          message: "Please enter a valid company name",
+                        },
+                      })}
                     />
+                    {errors.companyName && (
+                      <p className="text-xs font-normal mt-1 text-red-500">
+                        {errors.companyName.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -621,7 +636,7 @@ function page() {
                       htmlFor="phone"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      Phone Number
+                      Phone Number <span className="text-[#E42F23]">*</span>
                     </label>
 
                     <input
@@ -629,11 +644,17 @@ function page() {
                       name="phone"
                       type="mobile"
                       placeholder="+91..."
-                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : ""}`}
-                      {...register("phone")}
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.phone ? "border border-red-500" : ""}`}
+                      {...register("phone", {
+                        required: "Phone Number is required",
+                        pattern: {
+                          value: /^\+?[0-9\s-]{7,}$/,
+                          message: "Enter a valid phone number",
+                        },
+                      })}
                     />
                     {errors.phone && (
-                      <p className="text-sm font-normal text-red-500">
+                      <p className="text-xs font-normal mt-1 text-red-500">
                         {errors.phone.message}
                       </p>
                     )}
@@ -644,17 +665,31 @@ function page() {
                       htmlFor="city"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      City
+                      City <span className="text-[#E42F23]">*</span>
                     </label>
 
-                    <input
-                      id="city"
-                      name="city"
-                      type="text"
-                      placeholder="Select your City"
-                      className="h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] "
-                      {...register("city")}
-                    />
+                    <select
+                      name=""
+                      id=""
+                      {...register("city", { required: "City is required" })}
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-[#858585] outline-none placeholder:text-[#858585] ${errors.city ? "border border-red-500" : ""}`}
+                    >
+                      <option value="">Select Your City</option>
+                      <option value="Bangalore">Bangalore</option>
+                      <option value="Mumbai">Mumbai</option>
+                      <option value="Kolkata">Kolkata</option>
+                      <option value="Delhi / NCR">Delhi / NCR</option>
+                      <option value="Hyderabad">Hyderabad</option>
+                      <option value="Chennai">Chennai</option>
+                      <option value="Pune">Pune</option>
+                      <option value="Ahmedabad">Ahmedabad</option>
+                      <option value="Other City">Other City</option>
+                    </select>
+                    {errors.city && (
+                      <p className="text-xs font-normal mt-1  text-red-500">
+                        {errors.city.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -705,7 +740,7 @@ function page() {
                       <option value="Other">Other SEBI Regulated Entity</option>
                     </select>
                     {errors.entitytype && (
-                      <p className="text-sm font-normal text-red-500">
+                      <p className="text-xs font-normal mt-1 text-red-500">
                         {errors.entitytype.message}
                       </p>
                     )}
@@ -741,7 +776,10 @@ function page() {
                     id="consent"
                     name="consent"
                     type="checkbox"
-                    required
+                    {...register("consent", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
                     className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
                   />
 
@@ -756,6 +794,11 @@ function page() {
                     content requested.
                   </label>
                 </div>
+                {errors.consent && (
+                  <p className="mt-1 text-[11px] text-[#EF5555]">
+                    {errors.consent.message}
+                  </p>
+                )}
 
                 {/* Submit */}
                 <button
