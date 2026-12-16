@@ -276,7 +276,7 @@ export async function submitContactForm(request: PayloadRequest) {
         Name: validatedData.fullname,
         Email: validatedData.email,
         Company: validatedData.company,
-        service: validatedData.service,
+        Service: validatedData.service,
         PhoneNumber: validatedData.phonenumber,
         Message: validatedData.message,
       },
@@ -827,7 +827,7 @@ export async function dpdp(request: PayloadRequest) {
       fields: {
         Email: validatedData.email,
         Company: validatedData.companyname,
-        Simulation: validatedData.industry,
+        Industry: validatedData.industry,
       },
     })
 
