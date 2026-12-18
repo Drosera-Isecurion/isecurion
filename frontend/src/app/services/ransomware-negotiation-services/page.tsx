@@ -890,7 +890,7 @@ function page() {
                         Most Indian organizations lose the regulatory window because they don't know what to do first.
                         ISECURION handles this from the moment we are engaged.
                     </p>
-                    <div className="mt-6 sm:mt-14 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-4 xl:gap-6">
+                    <div className="mt-6 sm:mt-14 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2 md:gap-4 xl:gap-6">
                         {/* LEFT PANEL: ENGAGEMENT MILESTONES */}
                         <Animation>
                             <div className="h-full rounded-[9px] border border-[#FFFFFF0D] bg-[#0E1623] p-4 sm:p-5 lg:p-5 xl:p-[26px]">

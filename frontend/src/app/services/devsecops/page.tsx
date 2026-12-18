@@ -479,7 +479,7 @@ function DevSecops() {
             </p>
 
             <div>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-2 animate-hero-reveal">
+              <ul className="grid grid-cols-1 lg:grid-cols-2 gap-x-2 gap-y-2 animate-hero-reveal">
                 {devsecopsServices.map((item, index) => (
                   <li
                     key={index}

@@ -521,7 +521,7 @@ function CybersecurityManpowerConsulting() {
             </div>
           </Animation>
           <Animation>
-            <div className="flex gap-10 mt-10">
+            <div className="flex flex-col lg:flex-row gap-10 mt-10">
               <div className="space-y-3">
                 <h3 className="text-base sm:text-lg font-medium text-[#0FEADB]">
                   The Talent Challenge

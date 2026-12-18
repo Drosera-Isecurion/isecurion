@@ -393,7 +393,7 @@ function UaeVaspComplianceAdvisory() {
       <section className="relative w-full py-16 overflow-hidden bg-[#000000]">
         <div className="absolute w-[450px] h-[450px] blur-[150px] bg-[#7D70F075]"></div>
         <div className="relative max-w-7xl mx-auto px-6 sm:px-10 flex flex-col lg:flex-row gap-10">
-          <div className="flex-1 space-y-4">
+          <div className="flex-1 space-y-4 text-center lg:text-left">
             <p className="text-sm sm:text-base font-semibold text-[#7D70F0] sectionheading">
               SCA • VARA • DFSA • FSRA
             </p>
@@ -401,7 +401,7 @@ function UaeVaspComplianceAdvisory() {
               UAE Virtual Asset Service Provider (VASP) Compliance & Regulatory
               Advisory
             </h1>
-            <p className="text-base sm:text-lg font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#D1D1D1] animate-hero-reveal">
+            <p className="text-base sm:text-lg font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#D1D1D1] animate-hero-reveal ">
               ISECURION delivers end-to-end UAE VASP compliance and regulatory
               advisory services, enabling cryptocurrency exchanges, digital
               asset custodians, and Web3 platforms to operate confidently under
@@ -561,7 +561,7 @@ function UaeVaspComplianceAdvisory() {
         </div>
       </section>
       {/* UNDERSTANDING UAE VASP COMPLIANCE  */}
-      <section className="w-full py-14">
+      <section className="w-full py-14 text-center lg:text-left">
         <Animation>
           <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-4">
             <p className="text-sm sm:text-base font-semibold  text-[#7D70F0]">
@@ -593,13 +593,13 @@ function UaeVaspComplianceAdvisory() {
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <Animation>
             <div className="space-y-4">
-              <p className="text-sm sm:text-base font-semibold text-[#7D70F0] uppercase">
+              <p className="text-sm sm:text-base font-semibold text-[#7D70F0] uppercase text-center lg:text-left">
                 Regulatory Framework
               </p>
-              <h2 className="max-w-3xl text-white ">
+              <h2 className="max-w-3xl text-white text-center lg:text-left">
                 UAE VASP Regulatory Landscape - Who Regulates What?
               </h2>
-              <p className="sectionDescription text-[#D1D1D1] ">
+              <p className="sectionDescription text-[#D1D1D1] text-center lg:text-left">
                 Understanding the correct regulator is the first and most
                 critical step in UAE VASP compliance.
               </p>
@@ -628,7 +628,7 @@ function UaeVaspComplianceAdvisory() {
           </div>
 
           <Animation>
-            <p className="mt-10 sectionDescription text-[#D1D1D1] ">
+            <p className="mt-10 sectionDescription text-[#D1D1D1] text-center lg:text-left">
               <span className="font-semibold text-white">
                 ISECURION conducts a jurisdiction and regulatory applicability
                 assessment{" "}
@@ -645,13 +645,13 @@ function UaeVaspComplianceAdvisory() {
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <Animation>
             <div className="space-y-4">
-              <p className="text-sm sm:text-base font-semibold text-[#7D70F0] sectionheading">
+              <p className="text-sm sm:text-base font-semibold text-[#7D70F0] sectionheading text-center lg:text-left">
                 WHO WE HELP
               </p>
-              <h2 className="text-[#FFFFFF]">
+              <h2 className="text-[#FFFFFF] text-center lg:text-left">
                 Supporting the UAE Digital Asset Ecosystem
               </h2>
-              <p className="sectionDescription text-[#D1D1D1]">
+              <p className="sectionDescription text-[#D1D1D1] text-center lg:text-left">
                 Supporting businesses across the UAE's virtual asset ecosystem
                 with tailored cybersecurity and regulatory compliance services.
               </p>
@@ -685,13 +685,13 @@ function UaeVaspComplianceAdvisory() {
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <div className="space-y-4">
-            <p className="text-sm sm:text-base font-semibold uppercase text-[#7D70F0] sectionheading">
+            <p className="text-sm sm:text-base font-semibold uppercase text-[#7D70F0] sectionheading text-center lg:text-left">
               Our Services
             </p>
-            <h2 className="text-[#FFFFFF]">
+            <h2 className="text-[#FFFFFF] text-center lg:text-left">
               UAE VASP Compliance & Advisory Services
             </h2>
-            <p className="sectionDescription text-[#D1D1D1]">
+            <p className="sectionDescription text-[#D1D1D1] text-center lg:text-left">
               Comprehensive compliance lifecycle coverage from licensing
               readiness to ongoing regulatory support.
             </p>

@@ -535,7 +535,7 @@ function page() {
                 </ul>
 
                 {/* CTA */}
-                <div className="flex gap-5 mt-10 text-center lg:text-left">
+                <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5 lg:items-start lg:justify-start">
                   <Link href="/company/contact">
                     <button
                       type="button"
@@ -1060,15 +1060,15 @@ function page() {
 
       <section className="w-full bg-[#060D1B] py-10 sm:py-12 lg:py-20 ">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[26px]">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.01em] text-[#0F66EA] sm:text-base text-center sm:text-left">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.01em] text-[#0F66EA] sm:text-base text-center lg:text-left">
             ABDM Certification Journey
           </p>
 
-          <h2 className="mb-5 lg:max-w-[720px] text-white text-center sm:text-left">
+          <h2 className="mb-5 lg:max-w-[720px] text-white text-center lg:text-left">
             WASA Security Assessment Across Every ABDM Milestone
           </h2>
 
-          <p className="mb-10 lg:max-w-[820px] text-[15px] leading-[1.8] text-[#D1D1D1] sm:text-[17px] lg:mb-[52px] text-center sm:text-left">
+          <p className="mb-10 lg:max-w-[820px] text-[15px] leading-[1.8] text-[#D1D1D1] sm:text-[17px] lg:mb-[52px] text-center lg:text-left">
             ABDM certification is milestone-based. ISECURION conducts the WASA
             security assessment for each milestone your application implements -
             M1, M2, M3, M4 and other tracks.
@@ -1402,16 +1402,16 @@ function page() {
       </section>
 
       <section className="w-full bg-[#060D1B] py-10 sm:py-12 lg:py-20 ">
-        <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[27px]">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.01em] text-[#2F6BFF] sm:text-base">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[27px] ">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.01em] text-[#2F6BFF] sm:text-base text-center lg:text-left">
             Our Differentiators
           </p>
 
-          <h2 className="mb-5 lg:max-w-[760px] leading-[1.45] text-white">
+          <h2 className="mb-5 lg:max-w-[760px] leading-[1.45] text-white text-center lg:text-left">
             Why Choose ISECURION for ABDM WASA Testing?
           </h2>
 
-          <p className="mb-10 lg:max-w-[850px] text-[16px] leading-[1.7] text-[#D1D1D1] sm:text-[17px] lg:mb-[50px]">
+          <p className="mb-10 lg:max-w-[850px] text-[16px] leading-[1.7] text-[#D1D1D1] sm:text-[17px] lg:mb-[50px] text-center lg:text-left">
             India&apos;s digital health companies trust ISECURION for ABDM WASA
             testing - from Bangalore&apos;s health-tech startups to
             Mumbai&apos;s insurance platforms and Delhi&apos;s hospital

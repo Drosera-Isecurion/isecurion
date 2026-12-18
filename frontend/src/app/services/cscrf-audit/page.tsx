@@ -528,27 +528,25 @@ function page() {
                 </ul>
 
                 {/* CTA */}
-                <div className="flex gap-5 mt-10 text-center lg:text-left">
+                <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5 lg:items-start lg:justify-start">
                   <Link href="/company/contact">
                     <button
                       type="button"
                       className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3]"
                     >
-                      Request a CSCRF Audit{""}
+                      Request a CSCRF Audit
                       <span className="ml-1.5 text-[17px] leading-none text-[#31435C]">
-                        <Icon icon="mdi:arrow-right"></Icon>
+                        <Icon icon="mdi:arrow-right" />
                       </span>
                     </button>
                   </Link>
-                  <Link href="tel:+918861201570" target="_blank">
+
+                  <Link href="tel:+918861201570">
                     <button
-                      className=" text-[15px] font-medium px-4 py-3 flex items-center gap-3 rounded-[10px] cursor-pointer text-[#FFFFFF] border border-[#FFFFFF]/16 animate-hero-reveal"
-                      style={{ animationDelay: "1200ms" }}
+                      type="button"
+                      className="flex h-[45px] items-center justify-center gap-3 rounded-[10px] border border-[#FFFFFF]/16 px-4 text-[15px] font-medium text-white transition-all duration-300 hover:bg-white/10"
                     >
-                      <span>
-                        <Icon icon="flowbite:outgoing-call-outline" />
-                      </span>
-                      {""}
+                      <Icon icon="flowbite:outgoing-call-outline" />
                       Talk to Us
                     </button>
                   </Link>
@@ -1109,8 +1107,8 @@ function page() {
 
                   <div
                     className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${item.side === "left"
-                        ? "sm:pr-7 sm:text-right lg:pr-8"
-                        : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
+                      ? "sm:pr-7 sm:text-right lg:pr-8"
+                      : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
                       }`}
                   >
                     {item.side === "left" && (
@@ -1137,8 +1135,8 @@ function page() {
 
                   <div
                     className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${item.side === "right"
-                        ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
-                        : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
+                      ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
+                      : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
                       }`}
                   >
                     {item.side === "right" && (

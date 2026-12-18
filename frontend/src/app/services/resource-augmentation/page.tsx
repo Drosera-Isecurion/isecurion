@@ -608,16 +608,16 @@ function page() {
                         </Animation>
 
                         <Animation>
-                            <div >
-                                <ul className="mt-6 grid gap-y-2" >
+                            <div className="mt-6">
+                                <ul className="mx-auto grid w-fit gap-y-2 lg:mx-0">
                                     {services.map((item, index) => (
                                         <AnimatedCard
-                                            delay={index * 0.15}
+                                            delay={index * 0.12}
                                             key={index}
-                                            className="text-sm sm:text-[15px] font-normal flex items-center gap-2 text-[#D1D1D1]"
+                                            className="flex items-center justify-start gap-2 text-left text-sm font-normal text-[#D1D1D1] sm:text-[15px]"
                                         >
-                                            <span className=" w-[6px] h-[6px] bg-[#7D70F0]"></span>
-                                            {item}
+                                            <span className="h-[6px] w-[6px] shrink-0 bg-[#7D70F0]" />
+                                            <span>{item}</span>
                                         </AnimatedCard>
                                     ))}
                                 </ul>
@@ -873,9 +873,9 @@ function page() {
             <section className={`w-full bg-[#060D1B] py-12 sm:py-16 lg:py-[63px]`}>
                 <div className="w-full border-y border-[#13304F] bg-[#081528]/60">
                     <div className="mx-auto max-w-[1240px] px-5 py-8 sm:px-8 lg:px-6 lg:py-[28px]">
-                        <dl className="grid grid-cols-1 gap-x-6 gap-y-8 min-[480px]:grid-cols-2 lg:grid-cols-4 lg:gap-x-14">
+                        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 min-[480px]:grid-cols-2 lg:grid-cols-4 lg:gap-x-14">
                             {STATS.map((s, i) => (
-                                <AnimatedCard delay={i*0.15} key={s.value} className="min-w-0 lg:pl-0">
+                                <AnimatedCard delay={i * 0.15} key={s.value} className="min-w-0 lg:pl-0">
                                     <dt
                                         className={`${s.color} mb-2 text-[32px] font-medium leading-[1.1] sm:text-[35px] xl:text-[38px]`}
                                     >
@@ -1455,7 +1455,7 @@ function page() {
                 <div className="pointer-events-none absolute bottom-0 left-1/4 h-32 w-64 rounded-full bg-[#0E1623] blur-3xl" />
 
                 <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-4 xl:gap-6">
+                    <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2 md:gap-4 xl:gap-6">
                         {/* LEFT PANEL: ENGAGEMENT MILESTONES */}
                         <Animation>
                             <div className="h-full rounded-[9px] border border-[#FFFFFF0D] bg-[#0E1623] p-4 sm:p-5 lg:p-5 xl:p-[26px]">
