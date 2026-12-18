@@ -38,8 +38,14 @@ const serviceDetails = {
             label: "Mobile Application Security",
             href: "/services/mobile-application-security",
           },
-          { label: "Secure Code Review", href: "/services/secure-code-review" },
-          { label: "DevSecOps", href: "/services/devsecops" },
+          {
+            label: "Secure Code Review",
+            href: "/services/secure-code-review",
+          },
+          {
+            label: "DevSecOps",
+            href: "/services/devsecops",
+          },
         ],
       },
       {
@@ -81,7 +87,7 @@ const serviceDetails = {
           },
           {
             label: "Automotive Cybersecurity",
-            href: "/services/automotive-cybersecurity-services",
+            href: "/services/automotive-cybersecurity",
           },
         ],
       },
@@ -171,6 +177,10 @@ const serviceDetails = {
           {
             label: "DPDP Compliance",
             href: "/services/dpdp-compliance",
+          },
+          {
+            label: "Resource Augmentation",
+            href: "/services/resource-augmentation",
           },
         ],
       },

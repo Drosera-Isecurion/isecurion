@@ -1,0 +1,338 @@
+[
+  {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Automotive Cybersecurity Services (ISO 21434, AIS 189, AIS 190, TISAX, R155 & R156)",
+  "alternateName": [
+    "Automotive Cybersecurity Compliance Consulting India",
+    "ISO 21434 Consulting India",
+    "AIS 189 CSMS Implementation",
+    "TISAX Assessment India",
+    "UNECE R155 R156 Compliance India",
+    "Automotive Penetration Testing India"
+  ],
+  "description": "ISECURION provides end-to-end automotive cybersecurity services including ISO 21434 compliance consulting, AIS 189 CSMS implementation, AIS 190 SUMS implementation, TISAX assessment support, UNECE R155 and R156 compliance advisory, TARA execution, and automotive penetration testing for OEMs, Tier-1 suppliers, EV manufacturers, and automotive software companies across India and global markets.",
+  "provider": {
+    "@type": "Organization",
+    "name": "ISECURION",
+    "legalName": "ISECURION TECHNOLOGY AND CONSULTING PVT. LTD.",
+    "url": "https://www.isecurion.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://isecurion.com/images/isecurion1.png"
+    },
+    "foundingLocation": {
+      "@type": "Place",
+      "name": "Bengaluru, Karnataka, India"
+    },
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+91-88612-01570",
+        "contactType": "customer service",
+        "areaServed": "IN",
+        "availableLanguage": ["English", "Hindi"]
+      },
+      {
+        "@type": "ContactPoint",
+        "telephone": "+91-98305-54255",
+        "contactType": "sales",
+        "areaServed": "IN",
+        "availableLanguage": ["English", "Hindi", "Bengali"]
+      },
+      {
+        "@type": "ContactPoint",
+        "email": "info@isecurion.com",
+        "contactType": "customer support"
+      }
+    ],
+    "address": [
+      {
+        "@type": "PostalAddress",
+        "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "Karnataka",
+        "postalCode": "560109",
+        "addressCountry": "IN"
+      },
+      {
+        "@type": "PostalAddress",
+        "streetAddress": "Arch Square, 8th Floor, Unit No - 809, Tower 1, Salt Lake City, Sector-V",
+        "addressLocality": "Kolkata",
+        "addressRegion": "West Bengal",
+        "postalCode": "700091",
+        "addressCountry": "IN"
+      }
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/company/isecurion",
+      "https://twitter.com/ISECURION",
+      "https://www.facebook.com/ISECURION/"
+    ],
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "CERT-In Empanelled Cybersecurity Organization"
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "ISO 27001:2022 Aligned Organization"
+      }
+    ]
+  },
+  "serviceType": "Automotive Cybersecurity Consulting, CSMS Implementation, ISO 21434 Compliance, AIS 189 Compliance, AIS 190 SUMS Implementation, TISAX Assessment, UNECE R155 Compliance, UNECE R156 Compliance, Automotive Penetration Testing, TARA Execution, Secure SDLC for Automotive",
+  "category": "Cybersecurity Consulting Services",
+  "audience": {
+    "@type": "Audience",
+    "audienceType": [
+      "Automotive OEMs",
+      "Tier-1 Suppliers",
+      "Tier-2 Suppliers",
+      "Electric Vehicle Manufacturers",
+      "Automotive Software Companies",
+      "Autonomous Vehicle Technology Firms",
+      "ADAS Technology Companies",
+      "Connected Vehicle Platform Providers",
+      "Telematics Service Providers",
+      "Automotive Engineering R&D Firms",
+      "Fleet Management Companies"
+    ]
+  },
+  "areaServed": [
+    {
+      "@type": "Country",
+      "name": "India",
+      "sameAs": "https://www.wikidata.org/wiki/Q668"
+    },
+    {
+      "@type": "Country",
+      "name": "Germany",
+      "sameAs": "https://www.wikidata.org/wiki/Q183"
+    },
+    {
+      "@type": "Country",
+      "name": "Japan",
+      "sameAs": "https://www.wikidata.org/wiki/Q17"
+    },
+    {
+      "@type": "Country",
+      "name": "South Korea",
+      "sameAs": "https://www.wikidata.org/wiki/Q884"
+    },
+    {
+      "@type": "Country",
+      "name": "United Kingdom",
+      "sameAs": "https://www.wikidata.org/wiki/Q145"
+    },
+    {
+      "@type": "Country",
+      "name": "United Arab Emirates",
+      "sameAs": "https://www.wikidata.org/wiki/Q878"
+    },
+    {
+      "@type": "Country",
+      "name": "Singapore",
+      "sameAs": "https://www.wikidata.org/wiki/Q334"
+    },
+    {
+      "@type": "Country",
+      "name": "United States",
+      "sameAs": "https://www.wikidata.org/wiki/Q30"
+    },
+    {
+      "@type": "City",
+      "name": "Bengaluru",
+      "sameAs": "https://www.wikidata.org/wiki/Q1355"
+    },
+    {
+      "@type": "City",
+      "name": "Pune",
+      "sameAs": "https://www.wikidata.org/wiki/Q1538"
+    },
+    {
+      "@type": "City",
+      "name": "Chennai",
+      "sameAs": "https://www.wikidata.org/wiki/Q1352"
+    },
+    {
+      "@type": "City",
+      "name": "Hyderabad",
+      "sameAs": "https://www.wikidata.org/wiki/Q1361"
+    },
+    {
+      "@type": "City",
+      "name": "Delhi",
+      "sameAs": "https://www.wikidata.org/wiki/Q1353"
+    },
+    {
+      "@type": "City",
+      "name": "Mumbai",
+      "sameAs": "https://www.wikidata.org/wiki/Q1156"
+    },
+    {
+      "@type": "City",
+      "name": "Ahmedabad",
+      "sameAs": "https://www.wikidata.org/wiki/Q1070"
+    },
+    {
+      "@type": "City",
+      "name": "Kolkata",
+      "sameAs": "https://www.wikidata.org/wiki/Q1348"
+    }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Automotive Cybersecurity Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "ISO 21434 Compliance Consulting",
+          "description": "End-to-end ISO/SAE 21434 automotive cybersecurity engineering consulting including gap assessment, TARA, cybersecurity goals definition, secure SDLC integration, and compliance documentation."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "AIS 189 CSMS Implementation",
+          "description": "Cybersecurity Management System implementation aligned with India's AIS 189 regulation covering governance, risk management, vulnerability monitoring, incident response, and homologation documentation."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "AIS 190 SUMS Implementation",
+          "description": "Software Update Management System implementation for secure OTA updates covering integrity validation, authentication, rollback controls, and software version traceability aligned with AIS 190 and UNECE R156."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "TISAX Assessment Support",
+          "description": "TISAX readiness gap assessment, information security controls implementation, prototype protection, pre-assessment preparation, and assessment body coordination for automotive suppliers."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "UNECE R155 Compliance Advisory",
+          "description": "CSMS alignment with UNECE R155 requirements for type approval in EU, Japan, and South Korea markets including supply chain cybersecurity governance and threat intelligence processes."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "UNECE R156 Compliance Advisory",
+          "description": "Software Update Management System alignment with UNECE R156 for secure OTA updates, version traceability, and type approval documentation."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Automotive Penetration Testing",
+          "description": "Hands-on security testing of ECUs, infotainment systems, CAN bus, V2X communication, OTA mechanisms, mobile companion apps, and cloud backend infrastructure for connected vehicles."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "TARA (Threat Analysis and Risk Assessment)",
+          "description": "Structured threat analysis and risk assessment for vehicle systems covering asset identification, damage scenarios, threat scenarios, attack paths, risk ratings, and cybersecurity goals."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Secure SDLC for Automotive",
+          "description": "Integration of cybersecurity requirements, design reviews, threat modeling, and security testing gates into automotive software and hardware development workflows."
+        }
+      }
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/InStock",
+    "areaServed": "Worldwide",
+    "seller": {
+      "@type": "Organization",
+      "name": "ISECURION"
+    }
+  },
+  "url": "https://isecurion.com/services/automotive-cybersecurity-services",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://isecurion.com/services/automotive-cybersecurity-services"
+  },
+  "keywords": [
+    "automotive cybersecurity India",
+    "ISO 21434 compliance India",
+    "ISO SAE 21434 consulting Bangalore",
+    "AIS 189 compliance India",
+    "AIS 189 CSMS implementation",
+    "AIS 190 SUMS India",
+    "AIS 190 software update management",
+    "TISAX assessment India",
+    "TISAX compliance Bangalore",
+    "TISAX automotive supplier India",
+    "UNECE R155 compliance India",
+    "UNECE R156 compliance India",
+    "automotive CSMS India",
+    "cybersecurity management system automotive",
+    "vehicle cybersecurity Bangalore",
+    "automotive cybersecurity Pune",
+    "automotive cybersecurity Chennai",
+    "automotive cybersecurity Hyderabad",
+    "automotive cybersecurity Delhi NCR",
+    "connected vehicle security India",
+    "EV cybersecurity India",
+    "electric vehicle cybersecurity compliance",
+    "automotive penetration testing India",
+    "vehicle penetration testing Bangalore",
+    "ECU security testing India",
+    "CAN bus security testing",
+    "infotainment security testing",
+    "V2X security India",
+    "OTA update security vehicles",
+    "TARA automotive India",
+    "threat analysis risk assessment automotive",
+    "automotive supply chain security",
+    "Tier-1 supplier cybersecurity India",
+    "TISAX Tier-1 supplier India",
+    "automotive OEM compliance India",
+    "secure SDLC automotive India",
+    "vehicle type approval cybersecurity",
+    "ADAS cybersecurity India",
+    "autonomous vehicle security India",
+    "automotive software security India",
+    "telematics security India",
+    "fleet cybersecurity India",
+    "automotive cybersecurity consulting India",
+    "CERT-In automotive cybersecurity"
+  ]
+},
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"What is ISO/SAE 21434 and why is it important?","acceptedAnswer":{"@type":"Answer","text":"ISO/SAE 21434 is the international standard for automotive cybersecurity engineering. It defines processes for managing cybersecurity risks across the vehicle lifecycle and forms the technical basis for AIS 189 compliance in India and UNECE R155 compliance in global markets."}},
+      {"@type":"Question","name":"What are AIS 189 and AIS 190 in India?","acceptedAnswer":{"@type":"Answer","text":"AIS 189 defines CSMS requirements for vehicles in India covering governance, TARA, secure development, and incident response. AIS 190 establishes a Software Update Management System (SUMS) for secure OTA updates. Both are mandatory for vehicle homologation in India."}},
+      {"@type":"Question","name":"Who needs automotive cybersecurity compliance in India?","acceptedAnswer":{"@type":"Answer","text":"Automotive OEMs, Tier-1 and Tier-2 suppliers, EV manufacturers, automotive software companies, connected vehicle platform providers, and autonomous vehicle technology firms all require automotive cybersecurity compliance."}},
+      {"@type":"Question","name":"What is TISAX and who needs it?","acceptedAnswer":{"@type":"Answer","text":"TISAX is an information security assessment framework for the automotive supply chain. Global OEMs require Tier-1 suppliers, engineering service providers, and software developers to achieve TISAX compliance before sharing sensitive product data."}},
+      {"@type":"Question","name":"What is TARA in automotive cybersecurity?","acceptedAnswer":{"@type":"Answer","text":"TARA stands for Threat Analysis and Risk Assessment. It is a structured methodology required by ISO 21434 and AIS 189 to identify, evaluate, and prioritize cybersecurity risks affecting vehicle systems and communication interfaces."}},
+      {"@type":"Question","name":"How long does ISO 21434 or AIS 189 compliance take?","acceptedAnswer":{"@type":"Answer","text":"Timelines vary by organization maturity and scope. Typically a gap assessment takes 2-4 weeks, CSMS framework development 6-12 weeks, and full compliance readiness including secure SDLC integration and penetration testing can take 3-6 months."}},
+      {"@type":"Question","name":"Does ISECURION support automotive penetration testing?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION conducts automotive penetration testing covering ECUs, infotainment systems, V2X communication, mobile companion apps, OTA update mechanisms, and cloud backend infrastructure supporting connected vehicles."}},
+      {"@type":"Question","name":"What is UNECE R155 and R156?","acceptedAnswer":{"@type":"Answer","text":"UNECE R155 requires vehicle manufacturers to implement a CSMS managing cyber risks across the vehicle lifecycle - mandatory for type approval in EU, Japan, and South Korea. UNECE R156 requires a Software Update Management System (SUMS) for secure OTA updates and software version traceability."}},
+      {"@type":"Question","name":"Can ISECURION support both Indian and global compliance?","acceptedAnswer":{"@type":"Answer","text":"Yes. ISECURION supports both Indian regulations (AIS 189, AIS 190) and global frameworks (ISO 21434, TISAX, UNECE R155, UNECE R156) in a single integrated engagement to avoid duplication of effort."}},
+      {"@type":"Question","name":"Which cities in India does ISECURION serve for automotive cybersecurity?","acceptedAnswer":{"@type":"Answer","text":"ISECURION serves automotive clients across Bangalore, Pune, Chennai, Hyderabad, Delhi NCR, Mumbai, and Ahmedabad - covering all major automotive manufacturing and R&D hubs in India."}}
+    ]
+  }
+]

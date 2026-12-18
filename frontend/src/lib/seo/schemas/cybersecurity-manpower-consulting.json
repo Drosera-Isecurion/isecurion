@@ -1,0 +1,146 @@
+[
+  {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Cybersecurity Manpower Consulting Services (L1, L2 & L3)",
+  "provider": {
+    "@type": "Organization",
+    "name": "ISECURION",
+    "url": "https://www.isecurion.com"
+  },
+  "areaServed": ["IN", "US", "GB", "AE", "SG"],
+  "serviceType": "Cybersecurity Manpower Consulting, SOC Staffing, Security Staff Augmentation, Managed Security Resources, Incident Response Staffing",
+  "audience": {
+    "@type": "Audience",
+    "audienceType": [
+      "Cybersecurity Companies",
+      "MSSPs",
+      "Enterprises",
+      "Banks",
+      "NBFCs",
+      "FinTech Companies",
+      "Startups",
+      "SaaS Companies",
+      "IT Security Teams"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/InStock"
+  },
+  "url": "https://isecurion.com/services/cybersecurity-manpower-consulting",
+  "keywords": [
+    "cybersecurity manpower consulting India",
+    "SOC staffing services India",
+    "L1 L2 L3 SOC analyst staffing",
+    "cybersecurity staff augmentation India",
+    "security operations center staffing",
+    "managed security staffing services",
+    "incident response team staffing",
+    "VAPT professionals India",
+    "penetration testing experts for hire",
+    "cybersecurity resource deployment",
+    "security engineer staffing India",
+    "cloud security engineer staffing",
+    "threat intelligence analyst staffing",
+    "SIEM engineer staffing",
+    "forensic analyst staffing",
+    "red team blue team staffing",
+    "cybersecurity contract staffing India",
+    "cybersecurity project-based hiring",
+    "security compliance professionals India",
+    "GRC consultant staffing",
+    "CISO as a service India",
+    "DPO as a service India",
+    "cybersecurity talent solutions India",
+    "dedicated security analyst outsourcing",
+    "cybersecurity workforce consulting"
+  ]
+},
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are resources employed by ISECURION?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All cybersecurity professionals remain on ISECURION's payroll, eliminating HR and legal overhead for clients."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this cybersecurity staff augmentation or managed services?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This is manpower consulting and staff augmentation service, not a fully managed SOC. Resources work as an extension of your team."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can resources work remotely or on-site?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Remote, on-site, and hybrid deployment models are fully supported based on your operational requirements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we scale resources during incidents or audits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. Our flexible model supports rapid scaling to meet surge requirements during security incidents, audits, or compliance activities."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are resources trained on compliance frameworks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All professionals receive training aligned with ISO 27001, SOC 2, NIST, CERT-IN, and other relevant compliance frameworks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you manage HR, payroll, and legal compliance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ISECURION manages all HR, payroll, and legal compliance responsibilities. Clients face zero employment overhead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can L3 resources assist with audits and architecture reviews?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Senior L3 experts support security audits, architecture reviews, compliance assessments, and strategic security initiatives."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What cybersecurity roles can be deployed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SOC analysts, incident response specialists, penetration testers, cloud security engineers, compliance professionals, security architects, and more."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How quickly can resources be deployed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Significantly faster than traditional hiring cycles. Deployment typically occurs within 1-2 weeks based on requirements and availability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this suitable for long-term engagements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both long-term strategic placements and short-term project-based deployments are fully supported."
+      }
+    }
+  ]
+}
+]

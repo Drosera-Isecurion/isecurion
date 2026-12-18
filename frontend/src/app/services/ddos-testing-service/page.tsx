@@ -14,7 +14,7 @@ import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useFormRedirect } from "../../../lib/formRedirect";
-import { ddos } from "../../../services/api/contact";
+import { irda } from "../../../services/api/contact";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -68,11 +68,11 @@ const finalQuestion = "How quickly did the environment recover?";
 interface ContactFormData {
   email: string;
   companyName: string;
+  city: string;
   phone: string;
-  location: string;
   testingRequirement: string;
+  requirement: string;
   turnstileToken: string;
-  consent: boolean;
 }
 
 function page() {
@@ -95,7 +95,7 @@ function page() {
         toast.error("Please complete CAPTCHA verification.");
         return;
       }
-      const response = await ddos({ ...data, turnstileToken });
+      const response = await irda({ ...data, turnstileToken });
       if (response.status === 200) {
         success();
         reset();
@@ -752,13 +752,14 @@ function page() {
               <div>
                 <ul className="mt-6 grid gap-y-2">
                   {services.map((item, index) => (
-                    <li
+                    <AnimatedCard
+                      delay={index * 0.12}
                       key={index}
                       className="text-sm sm:text-[15px] font-normal flex items-center gap-2 text-[#D1D1D1]"
                     >
                       <span className=" w-[6px] h-[6px] bg-[#7D70F0]"></span>
                       {item}
-                    </li>
+                    </AnimatedCard>
                   ))}
                 </ul>
               </div>
@@ -815,14 +816,10 @@ function page() {
                       className={`w-full h-[46px] rounded-[8px] outline-none bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 ${errors.email ? "border border-red-500" : ""}`}
                       {...register("email", {
                         required: "Email is required",
-                        pattern: {
-                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                          message: "Enter a valid email address",
-                        },
                       })}
                     />
                     {errors.email && (
-                      <p className="text-xs font-normal mt-1 text-red-500">
+                      <p className="text-sm font-normal text-red-500">
                         {errors.email.message}
                       </p>
                     )}
@@ -839,20 +836,9 @@ function page() {
                       id="company-name"
                       type="text"
                       placeholder="Company name"
-                      className={`w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none ${errors.companyName ? "border border-red-500" : ""}`}
-                      {...register("companyName", {
-                        required: "Company Name is required",
-                        pattern: {
-                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
-                          message: "Please enter a valid company name",
-                        },
-                      })}
+                      className="w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none"
+                      {...register("companyName")}
                     />
-                    {errors.companyName && (
-                      <p className="text-xs font-normal mt-1 text-red-500">
-                        {errors.companyName.message}
-                      </p>
-                    )}
                   </div>
                 </div>
 
@@ -862,25 +848,19 @@ function page() {
                       htmlFor="phone"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      Phone Number <span className="text-[#E24B4A]">*</span>
+                      Phone Number
                     </label>
 
                     <input
                       id="phone"
                       name="phone"
                       type="mobile"
-                      placeholder="+91..."
-                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.phone ? "border border-red-500" : ""}`}
-                      {...register("phone", {
-                        required: "Phone Number is required",
-                        pattern: {
-                          value: /^[0-9]+$/,
-                          message: "Only numbers are allowed",
-                        },
-                      })}
+                      placeholder="Phone Number (for quick callback)"
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : ""}`}
+                      {...register("phone")}
                     />
                     {errors.phone && (
-                      <p className="text-xs font-normal mt-1 text-red-500">
+                      <p className="text-sm font-normal text-red-500">
                         {errors.phone.message}
                       </p>
                     )}
@@ -896,8 +876,8 @@ function page() {
                     <select
                       name=""
                       id=""
-                      className={`text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.location ? "border border-red-500" : ""}`}
-                      {...register("location", {
+                      className="text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
+                      {...register("city", {
                         required: "Location is required",
                       })}
                     >
@@ -923,30 +903,27 @@ function page() {
                         <option>Other</option>
                       </optgroup>
                     </select>
-                    {errors.location && (
-                      <p className="text-xs font-normal mt-1 text-red-500">
-                        {errors.location.message}
+                    {errors.city && (
+                      <p className="text-sm font-normal text-red-500">
+                        {errors.city.message}
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="mt-5 grid grid-cols-1 gap-5 ">
+                <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor=""
                       className="text-sm font-normal text-[#FEFEFE]"
                     >
                       Choose testing requirement{" "}
-                      <span className="text-[#E24B4A]">*</span>
                     </label>
                     <select
                       name=""
                       id=""
-                      className={`mt-2 text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.testingRequirement ? "border border-red-500" : ""}`}
-                      {...register("testingRequirement", {
-                        required: "Select requirement",
-                      })}
+                      className="mt-2 text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
+                      {...register("testingRequirement")}
                     >
                       <option value="">Choose testing requirement</option>
                       <option>Baseline DDoS Readiness Assessment</option>
@@ -964,10 +941,28 @@ function page() {
                     </select>
 
                     {errors.testingRequirement && (
-                      <p className="text-xs font-normal mt-1 text-red-500">
+                      <p className="text-sm font-normal text-red-500">
                         {errors.testingRequirement.message}
                       </p>
                     )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="phone"
+                      className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
+                    >
+                      Brief Requirement (optional)
+                    </label>
+
+                    <input
+                      id=""
+                      name=""
+                      type="text"
+                      placeholder=""
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : ""}`}
+                      {...register("requirement")}
+                    />
                   </div>
                 </div>
 
@@ -990,10 +985,7 @@ function page() {
                     id="consent"
                     name="consent"
                     type="checkbox"
-                    {...register("consent", {
-                      required:
-                        "Please accept the Terms of Use and Privacy Policy",
-                    })}
+                    required
                     className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
                   />
                   <label
@@ -1007,16 +999,10 @@ function page() {
                     content requested.
                   </label>
                 </div>
-                {errors.consent && (
-                  <p className="mt-1 text-[11px] font-normal text-[#EF5555]">
-                    {errors.consent.message}
-                  </p>
-                )}
 
                 {/* SUBMIT BUTTON */}
                 <button
                   type="submit"
-                  disabled={loading}
                   className={`w-full h-[48px] mt-2 inline-flex items-center justify-center gap-2 rounded-[8px] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-medium text-white border-[1.5px] border-[#00000000] transition-all duration-200 shadow-md shadow-[#0F66EA]/20 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                 >
                   <span>{loading ? "Getting" : "Request a DDos Test"}</span>
@@ -1032,8 +1018,12 @@ function page() {
         <div className="w-full border-y border-[#13304F] bg-[#081528]/60">
           <div className="mx-auto max-w-[1240px] px-5 py-8 sm:px-8 lg:px-6 lg:py-[28px]">
             <dl className="grid grid-cols-1 gap-x-6 gap-y-8 min-[480px]:grid-cols-2 lg:grid-cols-4 lg:gap-x-14">
-              {STATS.map((s) => (
-                <div key={s.value} className="min-w-0 lg:pl-0">
+              {STATS.map((s, index) => (
+                <AnimatedCard
+                  delay={index * 0.15}
+                  key={s.value}
+                  className="min-w-0 lg:pl-0"
+                >
                   <dt
                     className={`${s.color} mb-2 text-[32px] font-medium leading-[1.1] sm:text-[35px] xl:text-[38px]`}
                   >
@@ -1042,7 +1032,7 @@ function page() {
                   <dd className="text-[12px] sm:text-[13px] font-light leading-[1.6] text-[#B1B2B4]">
                     {s.label}
                   </dd>
-                </div>
+                </AnimatedCard>
               ))}
             </dl>
           </div>
@@ -1416,8 +1406,9 @@ function page() {
           </p>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {dimensions.map((d) => (
-              <article
+            {dimensions.map((d, index) => (
+              <AnimatedCard
+                delay={index * 0.15}
                 key={d.no}
                 className="relative rounded-[15px] border border-[#F1F5F926] bg-[#060D1B] p-5 lg:px-[21px] lg:py-[22px]"
               >
@@ -1440,7 +1431,7 @@ function page() {
                   <span className="font-bold text-white">Validates:</span>{" "}
                   {d.validates}
                 </div>
-              </article>
+              </AnimatedCard>
             ))}
           </div>
         </div>
@@ -1469,7 +1460,8 @@ function page() {
           {/* journey flow */}
           <ol className="mt-10 flex flex-col items-center gap-1 lg:mt-[76px] lg:flex-row lg:flex-wrap lg:justify-center lg:gap-x-3 lg:gap-y-4 xl:flex-nowrap">
             {journey.map((step, i) => (
-              <li
+              <AnimatedCard
+                delay={i * 0.15}
                 key={step.label}
                 className="flex flex-col items-center gap-1 lg:flex-row lg:gap-3"
               >
@@ -1491,7 +1483,7 @@ function page() {
                     aria-hidden
                   />
                 )}
-              </li>
+              </AnimatedCard>
             ))}
           </ol>
 
@@ -1503,7 +1495,11 @@ function page() {
 
             <ul className="mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-3">
               {feedbackLoop.map((item, i) => (
-                <li key={item} className="flex items-center gap-2">
+                <AnimatedCard
+                  delay={i * 0.15}
+                  key={item}
+                  className="flex items-center gap-2"
+                >
                   <span className="rounded-full border border-[#10B98140] bg-[#10B98114] px-[17px] py-[7px] text-[12px] font-bold text-[#059669]">
                     {item}
                   </span>
@@ -1514,7 +1510,7 @@ function page() {
                       aria-hidden
                     />
                   )}
-                </li>
+                </AnimatedCard>
               ))}
             </ul>
           </div>
@@ -1525,56 +1521,61 @@ function page() {
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[30px]">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-[72px]">
             {/* ---------------- LEFT ---------------- */}
-            <div className="min-w-0">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.01em] text-[#7C6CF0] sm:text-base">
-                The Differentiator
-              </p>
-
-              <h2 className="mb-7 max-w-[540px] text-[30px] font-normal leading-[1.4] text-white sm:text-[36px] lg:text-[40px]">
-                From Traffic Stress to Resilience Intelligence
-              </h2>
-
-              <div className="lg:max-w-[660px] space-y-8 text-[14.5px] leading-[1.95] text-[#D1D1D1] sm:text-[16px] lg:text-[17px]">
-                <p>
-                  A generic stress test reports one number: &quot;the
-                  environment handled 500 Gbps.&quot; That tells you almost
-                  nothing about how you&apos;ll actually fare in a real
-                  incident.
+            <LeftAnimation>
+              <div className="min-w-0">
+                <p className="mb-3 text-sm font-semibold uppercase tracking-[0.01em] text-[#7C6CF0] sm:text-base">
+                  The Differentiator
                 </p>
-                <p>
-                  Our reporting instead traces the full chain of cause and
-                  effect across your infrastructure - turning a DDoS test into a
-                  genuine resilience assessment.
-                </p>
+
+                <h2 className="mb-7 max-w-[540px] text-[30px] font-normal leading-[1.4] text-white sm:text-[36px] lg:text-[40px]">
+                  From Traffic Stress to Resilience Intelligence
+                </h2>
+
+                <div className="lg:max-w-[660px] space-y-8 text-[14.5px] leading-[1.95] text-[#D1D1D1] sm:text-[16px] lg:text-[17px]">
+                  <p>
+                    A generic stress test reports one number: &quot;the
+                    environment handled 500 Gbps.&quot; That tells you almost
+                    nothing about how you&apos;ll actually fare in a real
+                    incident.
+                  </p>
+                  <p>
+                    Our reporting instead traces the full chain of cause and
+                    effect across your infrastructure - turning a DDoS test into
+                    a genuine resilience assessment.
+                  </p>
+                </div>
               </div>
-            </div>
+            </LeftAnimation>
 
             {/* ---------------- RIGHT ---------------- */}
-            <div className="min-w-0 rounded-[18px] border border-[#262c3a] bg-[#DADADA05] px-5 py-6 sm:px-6">
-              <ul className="space-y-[11px]">
-                {questions.map((q) => (
-                  <li
-                    key={q}
-                    className="flex items-start gap-2.5 text-[14px] leading-[1.5] text-white"
-                  >
+            <RightAnimation>
+              <div className="min-w-0 rounded-[18px] border border-[#262c3a] bg-[#DADADA05] px-5 py-6 sm:px-6">
+                <ul className="space-y-[11px]">
+                  {questions.map((q, i) => (
+                    <AnimatedCard
+                      delay={i * 0.1}
+                      key={q}
+                      className="flex items-start gap-2.5 text-[14px] leading-[1.5] text-white"
+                    >
+                      <Icon
+                        icon="mdi:chevron-right"
+                        className="mt-[2px] shrink-0 text-lg text-[#7D70F0]"
+                        aria-hidden
+                      />
+                      <span>{q}</span>
+                    </AnimatedCard>
+                  ))}
+                  <li className="flex items-start gap-2.5 text-[14px] font-bold leading-[1.5] text-[#059669]">
                     <Icon
                       icon="mdi:chevron-right"
-                      className="mt-[2px] shrink-0 text-lg text-[#7D70F0]"
+                      className="mt-[2px] shrink-0 text-lg text-[#059669]"
                       aria-hidden
                     />
-                    <span>{q}</span>
+                    <span>{finalQuestion}</span>
                   </li>
-                ))}
-                <li className="flex items-start gap-2.5 text-[14px] font-bold leading-[1.5] text-[#059669]">
-                  <Icon
-                    icon="mdi:chevron-right"
-                    className="mt-[2px] shrink-0 text-lg text-[#059669]"
-                    aria-hidden
-                  />
-                  <span>{finalQuestion}</span>
-                </li>
-              </ul>
-            </div>
+                </ul>
+              </div>
+            </RightAnimation>
           </div>
         </div>
       </section>
@@ -1582,43 +1583,47 @@ function page() {
       <section className="w-full bg-[#060D1B] py-10 sm:py-12 lg:py-[32px] lg:pb-[64px]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[28px]">
           {/* heading */}
-          <div className="text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.01em] text-[#7D70F0] sm:text-base">
-              Resilience Metrics
-            </p>
-            <h2 className="mb-5 text-white">What We Actually Measure</h2>
-            <p className="mx-auto lg:max-w-[820px] text-[14px] leading-[1.8] text-[#D1D1D1] sm:text-[15px] lg:text-base">
-              Every engagement is scoped around the metrics that matter for your
-              architecture and business impact.
-            </p>
-          </div>
+          <Animation>
+            <div className="text-center">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.01em] text-[#7D70F0] sm:text-base">
+                Resilience Metrics
+              </p>
+              <h2 className="mb-5 text-white">What We Actually Measure</h2>
+              <p className="mx-auto lg:max-w-[820px] text-[14px] leading-[1.8] text-[#D1D1D1] sm:text-[15px] lg:text-base">
+                Every engagement is scoped around the metrics that matter for
+                your architecture and business impact.
+              </p>
+            </div>
+          </Animation>
 
           {/* table frame */}
-          <div className="mx-auto mt-10 max-w-[746px] rounded-[24px] border border-[#1b2231] bg-[#060D1B] p-3 sm:p-[22px] lg:mt-[56px]">
-            <table className="w-full border-collapse overflow-hidden">
-              <caption className="sr-only">
-                Resilience metrics measured in each engagement
-              </caption>
-              <tbody>
-                {metrics.map((m) => (
-                  <tr
-                    key={m.name}
-                    className="border-b border-[#E0DEE61F] odd:bg-[#121926] even:bg-[#272c37] last:border-b-0"
-                  >
-                    <th
-                      scope="row"
-                      className="w-[46%] px-3 py-[11px] text-left align-top text-[12px] font-bold leading-[1.5] text-[#0369A1] sm:w-[52%] sm:text-[13px]"
+          <Animation>
+            <div className="mx-auto mt-10 max-w-[746px] rounded-[24px] border border-[#1b2231] bg-[#060D1B] p-3 sm:p-[22px] lg:mt-[56px]">
+              <table className="w-full border-collapse overflow-hidden">
+                <caption className="sr-only">
+                  Resilience metrics measured in each engagement
+                </caption>
+                <tbody>
+                  {metrics.map((m, i) => (
+                    <tr
+                      key={m.name}
+                      className="border-b border-[#E0DEE61F] odd:bg-[#121926] even:bg-[#272c37] last:border-b-0"
                     >
-                      {m.name}
-                    </th>
-                    <td className="px-3 py-[11px] align-top text-[12px] leading-[1.5] text-[#D1D1D1] sm:text-[13px]">
-                      {m.meaning}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                      <th
+                        scope="row"
+                        className="w-[46%] px-3 py-[11px] text-left align-top text-[12px] font-bold leading-[1.5] text-[#0369A1] sm:w-[52%] sm:text-[13px]"
+                      >
+                        {m.name}
+                      </th>
+                      <td className="px-3 py-[11px] align-top text-[12px] leading-[1.5] text-[#D1D1D1] sm:text-[13px]">
+                        {m.meaning}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Animation>
         </div>
       </section>
 
@@ -1645,86 +1650,90 @@ function page() {
             className="overflow-hidden rounded-[18px] border border-[#1f2736] bg-[#080d18]"
           >
             {/* header (tablet and up) */}
-            <div role="row" className={`hidden md:grid ${GRID}`}>
-              <div
-                role="columnheader"
-                className="bg-[#1e2a3b] px-4 py-[18px] text-[12.5px] font-bold text-white"
-              >
-                Parameter
-              </div>
-              {columns.map((c, i) => (
+            <AnimatedCard>
+              <div role="row" className={`hidden md:grid ${GRID}`}>
                 <div
-                  key={c.label}
                   role="columnheader"
-                  className={`flex items-center justify-center gap-2 px-3 py-[18px] text-center text-[12.5px] font-bold text-white ${
-                    i === 0
-                      ? "bg-[#0a6aa5]"
-                      : i === 1
-                        ? "bg-[#131b29]"
-                        : "bg-[#2b3445]"
-                  }`}
+                  className="bg-[#1e2a3b] px-4 py-[18px] text-[12.5px] font-bold text-white"
                 >
-                  <Icon
-                    icon={c.icon}
-                    className="shrink-0 text-base"
-                    aria-hidden
-                  />
-                  <span>{c.label}</span>
+                  Parameter
                 </div>
-              ))}
-            </div>
-
-            {rows.map((r) => (
-              <div
-                key={r.parameter}
-                role="row"
-                className={`grid grid-cols-1 gap-4 border-t border-[#1f2736] px-5 py-5 first:border-t-0 md:gap-0 md:border-t md:p-0 md:first:border-t ${GRID}`}
-              >
-                <div
-                  role="rowheader"
-                  className="min-w-0 text-[14px] font-bold leading-snug text-white md:flex md:items-center md:px-4 md:py-[18px] md:text-[12.5px]"
-                >
-                  {r.parameter}
-                </div>
-
-                {r.cells.map((cell, i) => (
+                {columns.map((c, i) => (
                   <div
-                    key={i}
-                    role="cell"
-                    className={`min-w-0 md:flex md:border-l md:border-[#1f2736] md:px-3.5 md:py-[16px] ${
-                      cell.status
-                        ? "md:items-start"
-                        : "md:items-center md:justify-center md:text-center"
-                    } ${
-                      cell.status === null && i === 0
-                        ? "font-bold text-[#0a7bc4]"
-                        : "text-[#D1D1D1]"
+                    key={c.label}
+                    role="columnheader"
+                    className={`flex items-center justify-center gap-2 px-3 py-[18px] text-center text-[12.5px] font-bold text-white ${
+                      i === 0
+                        ? "bg-[#0a6aa5]"
+                        : i === 1
+                          ? "bg-[#131b29]"
+                          : "bg-[#2b3445]"
                     }`}
                   >
-                    <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#7d84a6] md:hidden">
-                      {columns[i].label}
-                    </span>
-
-                    <div
-                      className={`flex gap-2 text-[13px] leading-[1.5] md:text-[12.5px] ${
-                        cell.status
-                          ? "items-start"
-                          : "items-center md:justify-center"
-                      }`}
-                    >
-                      {cell.status && (
-                        <Icon
-                          icon={statusIcon[cell.status].icon}
-                          className={`mt-[1px] shrink-0 text-base ${statusIcon[cell.status].cls}`}
-                          aria-hidden
-                        />
-                      )}
-                      <span>{cell.text}</span>
-                    </div>
+                    <Icon
+                      icon={c.icon}
+                      className="shrink-0 text-base"
+                      aria-hidden
+                    />
+                    <span>{c.label}</span>
                   </div>
                 ))}
               </div>
-            ))}
+            </AnimatedCard>
+
+            <AnimatedCard>
+              {rows.map((r) => (
+                <div
+                  key={r.parameter}
+                  role="row"
+                  className={`grid grid-cols-1 gap-4 border-t border-[#1f2736] px-5 py-5 first:border-t-0 md:gap-0 md:border-t md:p-0 md:first:border-t ${GRID}`}
+                >
+                  <div
+                    role="rowheader"
+                    className="min-w-0 text-[14px] font-bold leading-snug text-white md:flex md:items-center md:px-4 md:py-[18px] md:text-[12.5px]"
+                  >
+                    {r.parameter}
+                  </div>
+
+                  {r.cells.map((cell, i) => (
+                    <div
+                      key={i}
+                      role="cell"
+                      className={`min-w-0 md:flex md:border-l md:border-[#1f2736] md:px-3.5 md:py-[16px] ${
+                        cell.status
+                          ? "md:items-start"
+                          : "md:items-center md:justify-center md:text-center"
+                      } ${
+                        cell.status === null && i === 0
+                          ? "font-bold text-[#0a7bc4]"
+                          : "text-[#D1D1D1]"
+                      }`}
+                    >
+                      <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-[#7d84a6] md:hidden">
+                        {columns[i].label}
+                      </span>
+
+                      <div
+                        className={`flex gap-2 text-[13px] leading-[1.5] md:text-[12.5px] ${
+                          cell.status
+                            ? "items-start"
+                            : "items-center md:justify-center"
+                        }`}
+                      >
+                        {cell.status && (
+                          <Icon
+                            icon={statusIcon[cell.status].icon}
+                            className={`mt-[1px] shrink-0 text-base ${statusIcon[cell.status].cls}`}
+                            aria-hidden
+                          />
+                        )}
+                        <span>{cell.text}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </AnimatedCard>
           </div>
         </div>
       </section>
@@ -2024,13 +2033,14 @@ function page() {
                 </div>
 
                 <ul className="list-disc space-y-[9px] pl-[18px] marker:text-[#D1D1D1]">
-                  {c.items.map((item) => (
-                    <li
+                  {c.items.map((item, i) => (
+                    <AnimatedCard
+                      delay={i * 0.15}
                       key={item}
                       className="text-[14px] leading-[1.6] text-[#D1D1D1] sm:text-[15px]"
                     >
                       {item}
-                    </li>
+                    </AnimatedCard>
                   ))}
                 </ul>
               </article>

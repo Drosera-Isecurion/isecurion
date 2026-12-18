@@ -957,67 +957,70 @@ function page() {
         </Animation>
       </section>
 
-      <section className="w-full bg-[#060D1B] py-10 sm:py-12 lg:py-[16px] lg:pb-[60px]">
-        <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[18px]">
-          {/* callout */}
-          <div className="rounded-[10px] border-l-[4px] border-l-[#0F66EA] bg-[#22D3EE12] px-4.5 py-5 text-[14px] leading-[1.65] text-[#D1D1D1] sm:px-5 sm:text-[16px]">
-            If your organization is{" "}
-            <strong className="font-bold text-white">
-              registered with SEBI in any capacity,
-            </strong>{" "}
-            an annual CSCRF cybersecurity audit is mandatory. ISECURION audits
-            entities across all SEBI registration categories, from Mumbai&apos;s
-            financial district to Bangalore&apos;s fintech ecosystem and
-            Kolkata&apos;s trading community.
-          </div>
+      <Animation>
+        <section className="w-full bg-[#060D1B] py-10 sm:py-12 lg:py-[16px] lg:pb-[60px]">
+          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[18px]">
+            {/* callout */}
+            <div className="rounded-[10px] border-l-[4px] border-l-[#0F66EA] bg-[#22D3EE12] px-4.5 py-5 text-[14px] leading-[1.65] text-[#D1D1D1] sm:px-5 sm:text-[16px]">
+              If your organization is{" "}
+              <strong className="font-bold text-white">
+                registered with SEBI in any capacity,
+              </strong>{" "}
+              an annual CSCRF cybersecurity audit is mandatory. ISECURION audits
+              entities across all SEBI registration categories, from Mumbai&apos;s
+              financial district to Bangalore&apos;s fintech ecosystem and
+              Kolkata&apos;s trading community.
+            </div>
 
-          {/* heading */}
-          <div className="mt-14 sm:mt-20 lg:mt-[108px]">
-            <p className="text-center text-[14px] font-semibold uppercase leading-[18px] tracking-[0.2px] text-[#0F66EA] sm:text-base lg:text-left">
-              Framework Overview
-            </p>
-            <h2 className="mt-4 text-white ">The Five Pillars of SEBI CSCRF</h2>
-            <p className="lg:max-w-4xl leading-[1.7] text-[#D1D1D1] sectionDescription mt-4">
-              ISECURION audits your cybersecurity posture across all five CSCRF
-              pillars - ensuring complete framework coverage for SEBI
-              compliance.
-            </p>
-          </div>
+            {/* heading */}
+            <div className="mt-14 sm:mt-20 lg:mt-[108px]">
+              <p className="text-center text-[14px] font-semibold uppercase leading-[18px] tracking-[0.2px] text-[#0F66EA] sm:text-base lg:text-left">
+                Framework Overview
+              </p>
+              <h2 className="mt-4 text-white text-center lg:text-left">The Five Pillars of SEBI CSCRF</h2>
+              <p className="lg:max-w-4xl leading-[1.7] text-[#D1D1D1] sectionDescription mt-4 text-center lg:text-left">
+                ISECURION audits your cybersecurity posture across all five CSCRF
+                pillars - ensuring complete framework coverage for SEBI
+                compliance.
+              </p>
+            </div>
 
-          {/* cards */}
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-[48px] lg:grid-cols-3">
-            {pillars.map((p) => (
-              <article
-                key={p.title}
-                className="rounded-[16px] border border-[#96A5FF29] bg-gradient-to-b from-[#FFFFFF0B] to-[#FFFFFF04] px-6 py-7"
-              >
-                <div className="mb-4 flex items-start justify-between gap-4">
-                  <span
-                    className={`flex h-[48px] w-[48px] items-center justify-center rounded-[9px] bg-gradient-to-br ${p.gradient}`}
-                  >
-                    <Icon
-                      icon={p.icon}
-                      className="h-[25px] w-[25px] text-white"
-                      aria-hidden
-                    />
-                  </span>
-                  {p.label && (
-                    <span className="pt-1 text-[14px] sm:text-[15px] font-medium uppercase tracking-wide text-[#CAC9D1]">
-                      {p.label}
+            {/* cards */}
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-[48px] lg:grid-cols-3">
+              {pillars.map((p, index) => (
+                <AnimatedCard
+                  delay={index * 0.15}
+                  key={p.title}
+                  className="rounded-[16px] border border-[#96A5FF29] bg-gradient-to-b from-[#FFFFFF0B] to-[#FFFFFF04] px-6 py-7"
+                >
+                  <div className="mb-4 flex items-start justify-between gap-4">
+                    <span
+                      className={`flex h-[48px] w-[48px] items-center justify-center rounded-[9px] bg-gradient-to-br ${p.gradient}`}
+                    >
+                      <Icon
+                        icon={p.icon}
+                        className="h-[25px] w-[25px] text-white"
+                        aria-hidden
+                      />
                     </span>
-                  )}
-                </div>
-                <h3 className="mb-3 text-[15px] sm:text-[17px] font-medium leading-snug text-white">
-                  {p.title}
-                </h3>
-                <p className="text-[14px] leading-[1.75] text-[#D1D1D1] sm:text-[15px]">
-                  {p.body}
-                </p>
-              </article>
-            ))}
+                    {p.label && (
+                      <span className="pt-1 text-[14px] sm:text-[15px] font-medium uppercase tracking-wide text-[#CAC9D1]">
+                        {p.label}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="mb-3 text-[15px] sm:text-[17px] font-medium leading-snug text-white">
+                    {p.title}
+                  </h3>
+                  <p className="text-[14px] leading-[1.75] text-[#D1D1D1] sm:text-[15px]">
+                    {p.body}
+                  </p>
+                </AnimatedCard>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </Animation>
 
       <section className="bg-[#060D1B] py-14 text-white sm:py-16 lg:py-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -1105,11 +1108,10 @@ function page() {
                   {/* Left content */}
 
                   <div
-                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${
-                      item.side === "left"
+                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${item.side === "left"
                         ? "sm:pr-7 sm:text-right lg:pr-8"
                         : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
-                    }`}
+                      }`}
                   >
                     {item.side === "left" && (
                       <>
@@ -1134,11 +1136,10 @@ function page() {
                   {/* Right content */}
 
                   <div
-                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${
-                      item.side === "right"
+                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${item.side === "right"
                         ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
                         : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
-                    }`}
+                      }`}
                   >
                     {item.side === "right" && (
                       <>

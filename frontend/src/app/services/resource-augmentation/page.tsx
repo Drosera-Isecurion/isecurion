@@ -611,13 +611,14 @@ function page() {
                             <div >
                                 <ul className="mt-6 grid gap-y-2" >
                                     {services.map((item, index) => (
-                                        <li
+                                        <AnimatedCard
+                                            delay={index * 0.15}
                                             key={index}
                                             className="text-sm sm:text-[15px] font-normal flex items-center gap-2 text-[#D1D1D1]"
                                         >
                                             <span className=" w-[6px] h-[6px] bg-[#7D70F0]"></span>
                                             {item}
-                                        </li>
+                                        </AnimatedCard>
                                     ))}
                                 </ul>
                             </div>
@@ -873,8 +874,8 @@ function page() {
                 <div className="w-full border-y border-[#13304F] bg-[#081528]/60">
                     <div className="mx-auto max-w-[1240px] px-5 py-8 sm:px-8 lg:px-6 lg:py-[28px]">
                         <dl className="grid grid-cols-1 gap-x-6 gap-y-8 min-[480px]:grid-cols-2 lg:grid-cols-4 lg:gap-x-14">
-                            {STATS.map((s) => (
-                                <div key={s.value} className="min-w-0 lg:pl-0">
+                            {STATS.map((s, i) => (
+                                <AnimatedCard delay={i*0.15} key={s.value} className="min-w-0 lg:pl-0">
                                     <dt
                                         className={`${s.color} mb-2 text-[32px] font-medium leading-[1.1] sm:text-[35px] xl:text-[38px]`}
                                     >
@@ -883,7 +884,7 @@ function page() {
                                     <dd className="text-[12px] sm:text-[13px] font-light leading-[1.6] text-[#B1B2B4]">
                                         {s.label}
                                     </dd>
-                                </div>
+                                </AnimatedCard>
                             ))}
                         </dl>
                     </div>

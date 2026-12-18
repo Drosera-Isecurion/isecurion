@@ -14,7 +14,7 @@ import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useFormRedirect } from "../../../lib/formRedirect";
-import { aiMcpSecurityService } from "../../../services/api/contact";
+import { irda } from "../../../services/api/contact";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -42,7 +42,6 @@ interface ContactFormData {
   companyName: string;
   serviceType: string;
   turnstileToken: string;
-  consent: boolean;
 }
 
 const industriesWeServe = [
@@ -383,7 +382,7 @@ function page() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>({ mode: "onChange" });
+  } = useForm<ContactFormData>();
 
   const submit = async (data: ContactFormData) => {
     setLoading(true);
@@ -392,7 +391,7 @@ function page() {
         toast.error("Please complete CAPTCHA verification.");
         return;
       }
-      const response = await aiMcpSecurityService({ ...data, turnstileToken });
+      const response = await irda({ ...data, turnstileToken });
       if (response.status === 200) {
         success();
         reset();
@@ -441,7 +440,7 @@ function page() {
               </div>
             </Animation>
 
-            <Animation>
+            <Animation delay={0.5}>
               <div>
                 <ul className="mt-6 grid grid-cols-2 gap-y-2">
                   {services.map((item, index) => (
@@ -503,14 +502,10 @@ function page() {
                       className={`w-full h-[46px] rounded-[8px] outline-none bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 ${errors.email ? "border border-red-500" : ""}`}
                       {...register("email", {
                         required: "Email is required",
-                        pattern: {
-                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                          message: "Enter a valid email address",
-                        },
                       })}
                     />
                     {errors.email && (
-                      <p className="text-xs font-normal mt-1 text-red-500">
+                      <p className="text-sm font-normal text-red-500">
                         {errors.email.message}
                       </p>
                     )}
@@ -521,26 +516,15 @@ function page() {
                       htmlFor="company-name"
                       className="block text-[13px] text-[#FEFEFE] mb-1.5"
                     >
-                      Company Name <span className="text-[#E24B4A]">*</span>
+                      Company Name
                     </label>
                     <input
                       id="company-name"
                       type="text"
                       placeholder="Company name"
-                      className={`w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none ${errors.companyName ? "border border-red-500" : ""}`}
-                      {...register("companyName", {
-                        required: "Company Name is required",
-                        pattern: {
-                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
-                          message: "Please enter a valid company name",
-                        },
-                      })}
+                      className="w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none"
+                      {...register("companyName")}
                     />
-                    {errors.companyName && (
-                      <p className="text-xs font-normal mt-1 text-red-500">
-                        {errors.companyName.message}
-                      </p>
-                    )}
                   </div>
                 </div>
 
@@ -554,7 +538,7 @@ function page() {
                   <select
                     name=""
                     id=""
-                    className={`text-sm font-normal px-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.serviceType ? "border border-red-500" : ""}`}
+                    className="text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
                     {...register("serviceType", {
                       required: "Service Type is required",
                     })}
@@ -580,7 +564,7 @@ function page() {
                     </option>
                   </select>
                   {errors.serviceType && (
-                    <p className="text-xs font-normal text-red-500">
+                    <p className="text-sm font-normal text-red-500">
                       {errors.serviceType.message}
                     </p>
                   )}
@@ -605,10 +589,7 @@ function page() {
                     id="consent"
                     name="consent"
                     type="checkbox"
-                    {...register("consent", {
-                      required:
-                        "Please accept the Terms of Use and Privacy Policy",
-                    })}
+                    required
                     className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
                   />
                   <label
@@ -622,19 +603,13 @@ function page() {
                     content requested.
                   </label>
                 </div>
-                {errors.consent && (
-                  <p className="text-xs font-normal text-[#EF5555]">
-                    {errors.consent.message}
-                  </p>
-                )}
 
                 {/* SUBMIT BUTTON */}
                 <button
                   type="submit"
-                  disabled={loading}
                   className={`w-full h-[48px] mt-2 inline-flex items-center justify-center gap-2 rounded-[8px] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-medium text-white border-[1.5px] border-[#00000000] transition-all duration-200 shadow-md shadow-[#0F66EA]/20 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                 >
-                  <span>{loading ? "Getting..." : "Get Quote "}</span>
+                  <span>{loading ? "Getting" : "Get Quote "}</span>
                   <Icon icon="lucide:arrow-right" className="h-4 w-4" />
                 </button>
               </form>
@@ -646,70 +621,79 @@ function page() {
       <section className="w-full bg-[#060D1B] py-12 sm:py-14 lg:py-20 ">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[23px]">
           {/* intro */}
-          <h2 className="mb-5 lg:max-w-[710px] text-white text-center lg:text-left">
-            Why MCP Servers Need a Dedicated Penetration Test
-          </h2>
-
-          <p className="sectionDescription text-[#D1D1D1] text-center lg:text-left">
-            The Model Context Protocol (MCP) lets AI assistants and agents call
-            tools, read files, query databases and reach internal systems. Every
-            MCP server is effectively a new, high-privilege API that an AI
-            model, and anyone who can influence that model, can drive.
-            Traditional VAPT does not cover tool poisoning, prompt-driven tool
-            abuse or agent trust boundaries. ISECURION&apos;s CREST accredited
-            team tests MCP servers, clients and the AI workflows around them the
-            way a real attacker would.
-          </p>
+          <Animation>
+            <h2 className="mb-5 lg:max-w-[710px] text-white text-center lg:text-left">
+              Why MCP Servers Need a Dedicated Penetration Test
+            </h2>
+          </Animation>
+          <Animation>
+            <p className="sectionDescription text-[#D1D1D1] text-center lg:text-left">
+              The Model Context Protocol (MCP) lets AI assistants and agents
+              call tools, read files, query databases and reach internal
+              systems. Every MCP server is effectively a new, high-privilege API
+              that an AI model, and anyone who can influence that model, can
+              drive. Traditional VAPT does not cover tool poisoning,
+              prompt-driven tool abuse or agent trust boundaries.
+              ISECURION&apos;s CREST accredited team tests MCP servers, clients
+              and the AI workflows around them the way a real attacker would.
+            </p>
+          </Animation>
 
           {/* two columns */}
           <div className="mt-12 grid grid-cols-1 gap-10 sm:mt-14 md:grid-cols-2 md:gap-12 lg:mt-[64px] lg:gap-[70px]">
-            <div className="min-w-0">
-              <h3 className="mb-5 text-[20px] font-normal text-[#C8912A] sm:text-[22px]">
-                MCP &amp; AI-Specific Risks
-              </h3>
-              <ul className="list-disc space-y-[9px] pl-[18px] marker:text-[#D1D1D1]">
-                {risks.map((item) => (
-                  <li
-                    key={item}
-                    className="text-[15px] leading-[1.6] text-[#D1D1D1] sm:text-[17px]"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="min-w-0">
-              <h3 className="mb-5 text-[20px] font-normal text-[#C8912A] sm:text-[22px]">
-                Business Impact
-              </h3>
-              <div className="max-w-[500px] space-y-6 text-[15px] leading-[1.9] text-[#D1D1D1] sm:text-[17px]">
-                <p>
-                  A compromised MCP server or AI agent can lead to data
-                  breaches, fraudulent actions, regulatory penalties, loss of
-                  customer trust and legal liability from unsafe AI outcomes.
-                </p>
-                <p>
-                  As AI regulations and enterprise procurement requirements
-                  tighten, organizations must demonstrate independent,
-                  framework-aligned AI risk testing.
-                </p>
+            <LeftAnimation>
+              <div className="min-w-0">
+                <h3 className="mb-5 text-[20px] font-normal text-[#C8912A] sm:text-[22px]">
+                  MCP &amp; AI-Specific Risks
+                </h3>
+                <ul className="list-disc space-y-[9px] pl-[18px] marker:text-[#D1D1D1]">
+                  {risks.map((item) => (
+                    <li
+                      key={item}
+                      className="text-[15px] leading-[1.6] text-[#D1D1D1] sm:text-[17px]"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
+            </LeftAnimation>
+
+            <RightAnimation>
+              <div className="min-w-0">
+                <h3 className="mb-5 text-[20px] font-normal text-[#C8912A] sm:text-[22px]">
+                  Business Impact
+                </h3>
+                <div className="max-w-[500px] space-y-6 text-[15px] leading-[1.9] text-[#D1D1D1] sm:text-[17px]">
+                  <p>
+                    A compromised MCP server or AI agent can lead to data
+                    breaches, fraudulent actions, regulatory penalties, loss of
+                    customer trust and legal liability from unsafe AI outcomes.
+                  </p>
+                  <p>
+                    As AI regulations and enterprise procurement requirements
+                    tighten, organizations must demonstrate independent,
+                    framework-aligned AI risk testing.
+                  </p>
+                </div>
+              </div>
+            </RightAnimation>
           </div>
 
           {/* compliance */}
-          <div className="mt-12 sm:mt-14 lg:mt-[72px]">
-            <h3 className="mb-6 text-[20px] font-normal text-[#C8912A] sm:text-[22px]">
-              Compliance Alignment
-            </h3>
-            <p className="max-w-[1120px] text-[15px] leading-[1.9] text-[#D1D1D1] sm:text-[17px]">
-              Our assessments map to the OWASP Top 10 for LLM Applications, the
-              NIST AI Risk Management Framework, ISO/IEC 42001 and secure SDLC
-              practices, so results double as audit and customer-questionnaire
-              evidence.
-            </p>
-          </div>
+          <Animation>
+            <div className="mt-12 sm:mt-14 lg:mt-[72px]">
+              <h3 className="mb-6 text-[20px] font-normal text-[#C8912A] sm:text-[22px]">
+                Compliance Alignment
+              </h3>
+              <p className="max-w-[1120px] text-[15px] leading-[1.9] text-[#D1D1D1] sm:text-[17px]">
+                Our assessments map to the OWASP Top 10 for LLM Applications,
+                the NIST AI Risk Management Framework, ISO/IEC 42001 and secure
+                SDLC practices, so results double as audit and
+                customer-questionnaire evidence.
+              </p>
+            </div>
+          </Animation>
         </div>
       </section>
 
@@ -774,8 +758,9 @@ function page() {
           </h2>
 
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {coverage.map((c) => (
-              <article
+            {coverage.map((c, index) => (
+              <AnimatedCard
+                delay={index * 0.15}
                 key={c.title}
                 className="rounded-[10px] border border-[#18242F] bg-[#0E1623] p-5 sm:p-6 lg:px-[15px] lg:py-[20px] xl:px-6 xl:py-8"
               >
@@ -795,7 +780,7 @@ function page() {
                 <div className="mt-6 text-[#D1D1D1]">
                   <p className="sectionDescription text-[15px]">{c.desc}</p>
                 </div>
-              </article>
+              </AnimatedCard>
             ))}
           </div>
         </div>
@@ -805,7 +790,7 @@ function page() {
         <div className="max-w-7xl mx-auto px-6  overflow-hidden">
           {/* heading  */}
           <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-10">
-            <LeftAnimation>
+            <Animation>
               <div className="w-full lg:w-[500px] text-center lg:text-left space-y-4">
                 <p className="mt-4 sm:mt-0 text-sm sm:text-base font-semibold text-[#C8912A] uppercase">
                   AI in Penetration Testing
@@ -814,7 +799,7 @@ function page() {
                   Human-Led, AI-Assisted Pentesting
                 </h2>
               </div>
-            </LeftAnimation>
+            </Animation>
           </div>
 
           <div className="mt-6 w-full text-center lg:text-left lg:max-w-6xl">
@@ -1078,7 +1063,10 @@ function page() {
                 key={i}
                 className="rounded-[14px] border border-[#18242F] bg-[#0E1623] px-5 py-7 sm:px-[26px] lg:py-[40px]"
               >
-                <ul className="space-y-8 lg:space-y-[34px]">
+                <AnimatedCard
+                  delay={i * 0.15}
+                  className="space-y-8 lg:space-y-[34px]"
+                >
                   {col.map((item) => (
                     <li key={item.title} className="flex items-start gap-4">
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#182331]">
@@ -1098,7 +1086,7 @@ function page() {
                       </div>
                     </li>
                   ))}
-                </ul>
+                </AnimatedCard>
               </div>
             ))}
           </div>
