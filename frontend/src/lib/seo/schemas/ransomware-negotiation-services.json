@@ -1,0 +1,140 @@
+[
+    {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Ransomware Response & Negotiation Services India",
+    "serviceType": [
+      "Ransomware Incident Response",
+      "Ransomware Negotiation",
+      "CERT-In 6-Hour Reporting Support",
+      "Cyber Extortion Response",
+      "Double Extortion Negotiation",
+      "Threat Actor Communication",
+      "Digital Forensics and Incident Response",
+      "Ransomware Recovery",
+      "Ransomware Readiness Assessment",
+      "Business Continuity During Ransomware"
+    ],
+    "provider": {
+      "@type": "Organization",
+      "name": "ISECURION",
+      "url": "https://www.isecurion.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+918861201570",
+        "contactType": "emergency incident response",
+        "areaServed": "IN",
+        "hoursAvailable": "Mo-Su 00:00-24:00"
+      }
+    },
+    "areaServed": [
+      {"@type": "Country","name": "India"},
+      {"@type": "City","name": "Bengaluru"},
+      {"@type": "City","name": "Mumbai"},
+      {"@type": "City","name": "Delhi"},
+      {"@type": "City","name": "Hyderabad"},
+      {"@type": "City","name": "Chennai"},
+      {"@type": "City","name": "Pune"},
+      {"@type": "City","name": "Kolkata"},
+      {"@type": "City","name": "Gurgaon"},
+      {"@type": "City","name": "Noida"},
+      {"@type": "City","name": "Ahmedabad"}
+    ],
+    "audience": {
+      "@type": "Audience",
+      "audienceType": [
+        "Enterprises and Corporates",
+        "Banks and Financial Institutions",
+        "Fintech Companies and NBFCs",
+        "Healthcare Organizations",
+        "Manufacturing Companies",
+        "SaaS and Technology Companies",
+        "Government Organizations",
+        "Legal and Compliance Teams"
+      ]
+    },
+    "url": "https://isecurion.com/services/ransomware-negotiation-services",
+    "keywords": [
+      "ransomware response services India",
+      "ransomware incident response India",
+      "ransomware negotiation India",
+      "CERT-In ransomware reporting India",
+      "CERT-In 6 hour ransomware reporting",
+      "ransomware recovery India",
+      "cyber extortion response India",
+      "CERT-In empanelled ransomware",
+      "ransomware RBI reporting India",
+      "double extortion response India"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the CERT-In 6-hour reporting obligation for ransomware in India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under CERT-In's April 2022 directions, all organizations in India must report ransomware attacks to CERT-In within 6 hours of detection - regardless of sector or company size. Failure to report is itself a compliance violation. ISECURION prepares and submits the CERT-In incident report as part of every ransomware engagement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When should an organization engage ransomware negotiators?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "As soon as ransomware encryption, extortion, or data leak threats are identified. Early engagement preserves leverage, avoids costly mistakes, and allows CERT-In reporting to run in parallel with containment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ISECURION directly communicate with the attackers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ISECURION acts as a controlled, anonymous intermediary ensuring all communications are strategic, documented, and aligned with business and legal considerations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can ransomware negotiation reduce the ransom amount?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In many cases, yes. Structured negotiation often results in reduced demands and extended timelines, helping organizations explore recovery options before any payment decision."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is paying the ransom mandatory during negotiations?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Negotiation does not mean payment. ISECURION provides risk-based advisory so leadership can decide whether payment is necessary or avoidable."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does RBI require banks to report ransomware attacks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Banks and NBFCs must report ransomware incidents to both CERT-In (within 6 hours) and RBI CSITE under RBI's IS Framework. ISECURION handles both notifications simultaneously."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is double extortion ransomware?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Double extortion involves attackers stealing data before encrypting it, then threatening to publicly release it. For Indian organizations, data exfiltration triggers DPDP Act breach notification obligations even if systems are recovered from backups."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is ransomware negotiation legal in India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Negotiation itself is legal. However, regulatory reporting, sanctions screening, and financial compliance obligations apply. ISECURION ensures all actions align with CERT-In, RBI, and applicable laws."
+        }
+      }
+    ]
+  }
+]

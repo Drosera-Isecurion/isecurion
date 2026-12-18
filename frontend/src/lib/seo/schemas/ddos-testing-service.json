@@ -1,0 +1,326 @@
+[
+ {
+  "@context":"https://schema.org",
+  "@type":"Service",
+  "name":"Traffic Engineering & DDoS Resilience Testing in India - USA, UK, Europe, GCC, Singapore, Australia",
+  "description":"ISECURION engineers realistic traffic conditions - volume, connection, request, and distribution patterns - to validate resilience across every infrastructure layer, from edge/CDN to database, in India and globally across the USA, UK, Europe, GCC, Singapore, and Australia.",
+  "keywords":"DDoS testing services India, DDoS simulation testing, DDoS resilience testing, traffic engineering DDoS testing, DDoS resilience engineering, adversarial traffic engineering, Layer 3 Layer 4 DDoS testing, Layer 7 application DDoS testing, volumetric attack simulation, DDoS stress testing, DDoS penetration testing, DDoS test report",
+  "provider":{
+    "@type":"Organization",
+    "name":"ISECURION",
+    "url":"https://isecurion.com",
+    "logo":"https://isecurion.com/images/isecurion1.png",
+    "telephone":"+91-88612-01570",
+    "email":"info@isecurion.com"
+  },
+  "areaServed":[
+    {"@type":"Country","name":"India"},
+    {"@type":"City","name":"Bangalore"},
+    {"@type":"City","name":"Mumbai"},
+    {"@type":"City","name":"Delhi"},
+    {"@type":"City","name":"Noida"},
+    {"@type":"City","name":"Gurgaon"},
+    {"@type":"City","name":"Pune"},
+    {"@type":"City","name":"Hyderabad"},
+    {"@type":"City","name":"Chennai"},
+    {"@type":"City","name":"Kolkata"},
+    {"@type":"City","name":"Ahmedabad"},
+    {"@type":"City","name":"Jaipur"},
+    {"@type":"City","name":"Chandigarh"},
+    {"@type":"City","name":"Kochi"},
+    {"@type":"City","name":"Coimbatore"},
+    {"@type":"City","name":"Indore"},
+    {"@type":"City","name":"Surat"},
+    {"@type":"City","name":"Lucknow"},
+    {"@type":"City","name":"Nagpur"},
+    {"@type":"City","name":"Visakhapatnam"},
+    {"@type":"Country","name":"United States"},
+    {"@type":"City","name":"New York"},
+    {"@type":"City","name":"San Francisco"},
+    {"@type":"City","name":"Chicago"},
+    {"@type":"City","name":"Los Angeles"},
+    {"@type":"City","name":"Houston"},
+    {"@type":"City","name":"Seattle"},
+    {"@type":"City","name":"Boston"},
+    {"@type":"City","name":"Austin"},
+    {"@type":"City","name":"Dallas"},
+    {"@type":"City","name":"Atlanta"},
+    {"@type":"City","name":"Washington DC"},
+    {"@type":"City","name":"Schaumburg"},
+    {"@type":"Country","name":"United Kingdom"},
+    {"@type":"City","name":"London"},
+    {"@type":"City","name":"Manchester"},
+    {"@type":"City","name":"Birmingham"},
+    {"@type":"City","name":"Edinburgh"},
+    {"@type":"Place","name":"Europe"},
+    {"@type":"City","name":"Frankfurt"},
+    {"@type":"City","name":"Berlin"},
+    {"@type":"City","name":"Paris"},
+    {"@type":"City","name":"Amsterdam"},
+    {"@type":"City","name":"Dublin"},
+    {"@type":"City","name":"Madrid"},
+    {"@type":"City","name":"Milan"},
+    {"@type":"Country","name":"United Arab Emirates"},
+    {"@type":"City","name":"Dubai"},
+    {"@type":"City","name":"Abu Dhabi"},
+    {"@type":"Place","name":"GCC"},
+    {"@type":"City","name":"Riyadh"},
+    {"@type":"City","name":"Doha"},
+    {"@type":"City","name":"Kuwait City"},
+    {"@type":"City","name":"Manama"},
+    {"@type":"Country","name":"Singapore"},
+    {"@type":"Country","name":"Australia"},
+    {"@type":"City","name":"Sydney"},
+    {"@type":"City","name":"Melbourne"},
+    {"@type":"City","name":"Brisbane"},
+    {"@type":"City","name":"Perth"}
+  ],
+  "serviceType":"Traffic Engineering and DDoS Resilience Testing",
+  "url":"https://isecurion.com/services/ddos-testing-services"
+},
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "@id":"https://isecurion.com/#organization",
+  "name":"ISECURION",
+  "url":"https://isecurion.com",
+  "logo":"https://isecurion.com/images/isecurion1.png",
+  "description":"ISECURION is a CERT-In Empanelled, ISO 27001:2022 certified cybersecurity consulting firm providing DDoS testing and traffic engineering resilience testing, vCISO, VAPT, compliance, and managed security services in India and globally.",
+  "keywords":"DDoS testing services, traffic engineering, DDoS resilience testing, cybersecurity resource augmentation, VAPT services, vCISO services, ISO 27001 audit, SOC 2 compliance, managed security services, cybersecurity consulting India",
+  "foundingDate":"2014",
+  "telephone":"+91-88612-01570",
+  "email":"info@isecurion.com",
+  "sameAs":[
+    "https://www.linkedin.com/company/isecurion",
+    "https://twitter.com/ISECURION",
+    "https://www.facebook.com/ISECURION/"
+  ],
+  "address":[
+    {
+      "@type":"PostalAddress",
+      "streetAddress":"37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
+      "addressLocality":"Bengaluru",
+      "addressRegion":"Karnataka",
+      "postalCode":"560109",
+      "addressCountry":"IN"
+    }
+  ],
+  "contactPoint":[
+    {
+      "@type":"ContactPoint",
+      "telephone":"+91-88612-01570",
+      "contactType":"customer service",
+      "areaServed":"IN",
+      "availableLanguage":["English","Hindi"]
+    }
+  ]
+},
+{
+  "@context":"https://schema.org",
+  "@type":"LocalBusiness",
+  "name":"ISECURION - Traffic Engineering & DDoS Testing Services Bangalore",
+  "image":"https://isecurion.com/images/isecurion1.png",
+  "@id":"https://isecurion.com/#localbusiness-bangalore",
+  "url":"https://isecurion.com/services/ddos-testing-services",
+  "telephone":"+91-88612-01570",
+  "email":"info@isecurion.com",
+  "priceRange":"$$",
+  "keywords":"DDoS testing India, traffic engineering testing, DDoS simulation services, Layer 7 application DDoS testing, volumetric attack simulation, DDoS readiness assessment, resilience engineering",
+  "address":{
+    "@type":"PostalAddress",
+    "streetAddress":"37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
+    "addressLocality":"Bengaluru",
+    "addressRegion":"Karnataka",
+    "postalCode":"560109",
+    "addressCountry":"IN"
+  },
+  "geo":{
+    "@type":"GeoCoordinates",
+    "latitude":12.9034,
+    "longitude":77.5937
+  },
+  "openingHoursSpecification":{
+    "@type":"OpeningHoursSpecification",
+    "dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens":"09:00",
+    "closes":"18:00"
+  },
+  "hasMap":"https://maps.google.com/?q=ISECURION+Bangalore",
+  "areaServed":[
+    "Bangalore","Mumbai","Delhi NCR","Noida","Gurgaon","Pune","Hyderabad","Chennai","Kolkata","Ahmedabad","Jaipur","Chandigarh","Kochi","Coimbatore","Indore","Surat","Lucknow","Nagpur","Visakhapatnam",
+    "New York","San Francisco","Chicago","Los Angeles","Houston","Seattle","Boston","Austin","Dallas","Atlanta","Washington DC",
+    "London","Manchester","Birmingham","Edinburgh",
+    "Frankfurt","Berlin","Paris","Amsterdam","Dublin","Madrid","Milan",
+    "Dubai","Abu Dhabi","Riyadh","Doha","Kuwait City","Manama",
+    "Singapore",
+    "Sydney","Melbourne","Brisbane","Perth"
+  ],
+  "knowsAbout":["DDoS Testing","Traffic Engineering","DDoS Resilience Testing","Volumetric Attack Testing","Layer 7 Application Attack Testing","DDoS Readiness Assessment","Network Security Testing","Penetration Testing","Incident Response Validation"]
+},
+{
+    "@context":"https://schema.org",
+    "@type":"BreadcrumbList",
+    "itemListElement":[
+      {
+        "@type":"ListItem",
+        "position":1,
+        "name":"Home",
+        "item":"https://isecurion.com/"
+      },
+      {
+        "@type":"ListItem",
+        "position":2,
+        "name":"Technical Services",
+        "item":"https://isecurion.com/"
+      },
+      {
+        "@type":"ListItem",
+        "position":3,
+        "name":"DDoS Testing Services",
+        "item":"https://isecurion.com/services/ddos-testing-services"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is DDoS testing and how is it different from DDoS protection?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DDoS testing is a controlled, pre-agreed simulation of a Distributed Denial of Service attack, conducted to measure how your infrastructure, applications, and existing defences actually respond under real attack conditions. Unlike DDoS protection or mitigation services, which continuously defend live traffic, ISECURION's DDoS testing is a scheduled assessment engagement - similar to a penetration test - that produces a resilience report and remediation recommendations. ISECURION does not provide always-on DDoS protection or mitigation as a managed service."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is DDoS testing safe to run on production systems?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, when performed correctly. ISECURION runs every DDoS test under a strict, pre-agreed scope, controlled attack volumes, defined start/stop windows, and a live kill-switch that immediately halts traffic if any unexpected impact occurs. Tests are typically scheduled during low-traffic windows and coordinated closely with your infrastructure, hosting, and ISP/CDN providers in advance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What types of DDoS attacks does ISECURION simulate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISECURION simulates Layer 3/4 volumetric floods (UDP, ICMP, SYN floods), protocol-level attacks, DNS query floods, and Layer 7 application-layer attacks such as HTTP/HTTPS floods and slow-rate attacks - tailored to the specific architecture and traffic patterns of your website, API, or network."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do we need existing DDoS protection in place before testing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. DDoS testing is valuable both before you have any protection in place - to establish a baseline of your current exposure - and after protection is deployed, to validate that your scrubbing provider, WAF, CDN, and failover mechanisms actually perform as expected under real attack traffic."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does a DDoS testing engagement take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A typical engagement runs 2-4 weeks end-to-end, covering scoping and authorisation, coordination with your hosting/CDN/ISP providers, the test execution window itself (usually a few hours per test scenario), and final reporting. Timelines vary based on the number of attack scenarios and environments in scope."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do we receive at the end of a DDoS test?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You receive a detailed resilience report covering each attack scenario executed, observed impact on availability and performance, how existing defences (if any) responded, time-to-detect and time-to-degrade metrics, and prioritised remediation recommendations to close identified gaps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can DDoS testing help with RBI or CERT-In compliance requirements?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. RBI's cybersecurity framework and CERT-In Directions expect regulated and critical-sector entities to periodically validate resilience against availability attacks, including DDoS. ISECURION's DDoS test reports and remediation documentation help demonstrate this validation as part of your broader compliance evidence."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is DDoS testing different from ordinary load testing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Load testing measures how your systems perform under expected, legitimate peak traffic (such as a sale event). DDoS testing specifically simulates malicious, adversarial traffic patterns - designed to exhaust bandwidth, connections, or application resources the way a real attacker would - and evaluates your detection and mitigation response, not just raw capacity."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you test Layer 7 application-layer DDoS resilience?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ISECURION simulates Layer 7 attacks such as HTTP/HTTPS floods, slow-rate request attacks, and bot-driven request storms targeting specific application endpoints, working alongside your WAF and rate-limiting controls to assess how they hold up under sustained pressure."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which industries commission DDoS testing most often?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Banks and fintech companies, e-commerce platforms ahead of sale events, online gaming platforms, government and public sector entities, and API-heavy SaaS platforms - typically as part of annual security assessment cycles or before a major product launch."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ISECURION coordinate with our hosting provider or CDN before testing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Prior coordination with your hosting provider, ISP, and CDN/WAF vendor is a mandatory part of ISECURION's testing methodology, both to obtain necessary authorisations and to avoid the test being misclassified as a real attack by upstream providers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens during an active DDoS attack?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "As ISECURION provides DDoS testing rather than managed protection, this scenario applies to your incident response provider or DDoS protection vendor. ISECURION's role is to validate, in advance, how your infrastructure and defences would behave under such conditions, and to help you prepare a tested, rehearsed incident response plan."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ISECURION provide DDoS protection or mitigation services?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ISECURION specialises in DDoS testing and simulation - assessing and validating resilience - rather than providing always-on DDoS protection, scrubbing, or mitigation as a managed service. ISECURION's test reports and recommendations can be used to select or configure a suitable DDoS protection or CDN provider separately."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is \"Traffic Engineering\" in a DDoS test?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Traffic Engineering means deliberately shaping and varying simulated traffic - by volume, connection count, request pattern, and distribution across paths/regions - rather than sending one generic high-volume flood. This isolates exactly which infrastructure layer starts to degrade first, and why, instead of just confirming that a large enough attack causes an outage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is this different from a basic DDoS stress test?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A basic stress test typically reports one number, such as the traffic volume an environment can absorb. ISECURION's Traffic Engineering approach traces the full response chain - when latency increased, which layer felt pressure first, whether mitigation controls activated, whether traffic was filtered or passed through, whether autoscaling responded, and how quickly the environment recovered - producing a resilience assessment rather than just a breaking point."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which locations does ISECURION provide DDoS testing services in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISECURION provides DDoS testing and traffic engineering resilience services across Bangalore, Mumbai, Delhi NCR, Pune, Hyderabad, Chennai, Kolkata, Ahmedabad, Noida, and Gurgaon in India, and globally supports clients in the USA, UK, Europe, GCC, Singapore, and Australia."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can we get started with ISECURION's DDoS testing services?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Reach out via the contact page at isecurion.com/contact, call +91-88612-01570, or email info@isecurion.com. ISECURION will review your infrastructure, define a safe testing scope, and propose a tailored DDoS testing plan within 48-72 hours."
+        }
+      }
+    ]
+  }
+]
