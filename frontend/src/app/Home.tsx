@@ -764,14 +764,12 @@ export default function Home() {
             </LeftAnimation>
             <RightAnimation>
               <p className="sectionDescription  lg:max-w-[575px] text-center lg:text-left  text-[#D1D1D1]">
-                ISECURION is a CREST-accredited and CERT-In empanelled cyber
-                security firm serving startups and global enterprises. Our
-                capabilities span AI-driven Offensive Security (Adversary
-                Simulations and Penetration Testing), Defensive Security (24/7
-                SOC, MDR, and DFIR), Risk, Advisory, and Strategy (vCISO,
-                Security Architecture, and Cyber Strategy), and Compliance and
-                Governance (SOC 2 and ISO 27001) to proactively reduce risk,
-                secure cloud infrastructure, and build lasting resilience.
+                ISECURION is a CREST-accredited and CERT-In empanelled
+                cybersecurity firm serving startups and global enterprises
+                through AI-driven offensive security, defensive security, risk
+                advisory, strategic consulting and compliance services to reduce
+                risks, secure digital infrastructure and build lasting cyber
+                resilience.
               </p>
             </RightAnimation>
           </div>

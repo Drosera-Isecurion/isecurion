@@ -79,10 +79,10 @@ const serviceDetails = {
             label: "Industrial Control System Security Assessment",
             href: "/services/industrial-control-systems-security-assessment",
           },
-          // {
-          //   label: "Automotive Cybersecurity",
-          //   href: "/services/automotive-cybersecurity",
-          // },
+          {
+            label: "Automotive Cybersecurity",
+            href: "/services/automotive-cybersecurity-services",
+          },
         ],
       },
     ],
@@ -128,16 +128,19 @@ const serviceDetails = {
             label: "Incident Response & DFIR",
             href: "/services/incident-response",
           },
-          // { label: "Ransomware Negotiation", href: "/services/ransomware" },
+          {
+            label: "Ransomware Negotiation",
+            href: "/services/ransomware-negotiation-services",
+          },
         ],
       },
       {
         heading: "Adersarial & Resilience Testing",
         links: [
-          //     {
-          //       label: "DDoS Testing Services",
-          //       href: "/services/ddos-testing-service",
-          //     },
+          {
+            label: "DDoS Testing Services",
+            href: "/services/ddos-testing-service",
+          },
           {
             label: "MCP Pentesting Services",
             href: "/services/ai-mcp-security-services",
@@ -209,22 +212,14 @@ const serviceDetails = {
             label: "SOC 2 Compliance",
             href: "/services/soc-2-compliance",
           },
-          // {
-          //   label: "ISO 42001 (AIMS)",
-          //   href: "/services/iso42001",
-          // },
-          {
-            label: "AI Compliance Package",
-            href: "/services/ai-security-services",
-          },
           {
             label: "ISO 42001 (AIMS)",
             href: "/services/iso-42001-compliance",
           },
-          // {
-          //   label: "AI Compliance Package",
-          //   href: "/services/ai-compliance",
-          // },
+          {
+            label: "AI Compliance Package",
+            href: "/services/ai-security-services",
+          },
         ],
       },
       {
@@ -844,46 +839,58 @@ function Navbar() {
                         /* All other categories keep their existing data and render normally */
                         <div className="mt-5 grid grid-cols-3 gap-x-6 gap-y-6">
                           {serviceDetails[activeService].sections.map(
-                            (section) => (
-                              <div
-                                key={section.heading}
-                                className="border-r border-[#D8E3EF] pr-5 last:border-r-0"
-                              >
-                                <h3 className="relative mb-4 h-[40px] border-b border-[#E0E7EF] pb-3 text-sm font-medium uppercase text-[#6885B2]">
-                                  {section.heading}
-                                  <span className="absolute bottom-0 left-0 h-[2px] w-10 bg-[#05B9EE]" />
-                                </h3>
+                            (section) => {
+                              const isWide =
+                                section.heading === "Regulatory & Industry";
+                              return (
+                                <div
+                                  key={section.heading}
+                                  className={`border-r border-[#D8E3EF] pr-5 last:border-r-0 ${
+                                    isWide ? "col-span-2" : ""
+                                  }`}
+                                >
+                                  <h3 className="relative mb-4 h-[40px] border-b border-[#E0E7EF] pb-3 text-sm font-medium uppercase text-[#6885B2]">
+                                    {section.heading}
+                                    <span className="absolute bottom-0 left-0 h-[2px] w-10 bg-[#05B9EE]" />
+                                  </h3>
 
-                                <ul className="space-y-2">
-                                  {section.links.map((service) => (
-                                    <li key={service.href}>
-                                      <Link
-                                        href={service.href}
-                                        onClick={closeMenu}
-                                        className="block"
-                                      >
-                                        <span
-                                          className={`relative flex items-center justify-between gap-2 rounded-lg px-1 py-2 text-sm text-[#415675] transition-all duration-200 hover:bg-[#E8F3FF]  ${
-                                            isActive(service.href)
-                                              ? activeLink
-                                              : ""
-                                          }`}
+                                  <ul
+                                    className={
+                                      isWide
+                                        ? "grid grid-cols-2 gap-x-4 gap-y-2"
+                                        : "space-y-2"
+                                    }
+                                  >
+                                    {section.links.map((service) => (
+                                      <li key={service.href}>
+                                        <Link
+                                          href={service.href}
+                                          onClick={closeMenu}
+                                          className="block"
                                         >
-                                          <span className="min-w-0 flex-1">
-                                            {service.label}
-                                          </span>
+                                          <span
+                                            className={`relative flex items-center justify-between gap-2 rounded-lg px-1 py-2 text-sm text-[#415675] transition-all duration-200 hover:bg-[#E8F3FF]  ${
+                                              isActive(service.href)
+                                                ? activeLink
+                                                : ""
+                                            }`}
+                                          >
+                                            <span className="min-w-0 flex-1">
+                                              {service.label}
+                                            </span>
 
-                                          <Icon
-                                            icon="akar-icons:chevron-right-small"
-                                            className="shrink-0 text-[15px] font-semibold text-[#7590B8]"
-                                          />
-                                        </span>
-                                      </Link>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            ),
+                                            <Icon
+                                              icon="akar-icons:chevron-right-small"
+                                              className="shrink-0 text-[15px] font-semibold text-[#7590B8]"
+                                            />
+                                          </span>
+                                        </Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              );
+                            },
                           )}
                         </div>
                       )}

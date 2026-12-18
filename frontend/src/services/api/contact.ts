@@ -2019,7 +2019,7 @@ export const cyberSecurityManpowerConsulting = async (data) => {
 export const automotiveCybersecurityServices = async (data) => {
   try {
     const response = await fetch(
-      `${API_URL}/api/cybersecurity-manpower-consulting`,
+      `${API_URL}/api/automotive-cybersecurity-services`,
       {
         method: "POST",
         headers: {
@@ -2028,6 +2028,72 @@ export const automotiveCybersecurityServices = async (data) => {
         body: JSON.stringify(data),
       },
     );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        status: response.status,
+        message: result.message || "Failed to submit contact form.",
+      };
+    }
+    return {
+      status: response.status,
+      message:
+        result.message ||
+        "Thank you for contacting ISECURION! Our team will get back to you soon.",
+    };
+  } catch (error: unknown) {
+    return {
+      status: 500,
+      message:
+        error instanceof Error ? error.message : "Internal server error.",
+    };
+  }
+};
+
+export const ddos = async (data) => {
+  try {
+    const response = await fetch(`${API_URL}/api/ddos-testing-service`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        status: response.status,
+        message: result.message || "Failed to submit contact form.",
+      };
+    }
+    return {
+      status: response.status,
+      message:
+        result.message ||
+        "Thank you for contacting ISECURION! Our team will get back to you soon.",
+    };
+  } catch (error: unknown) {
+    return {
+      status: 500,
+      message:
+        error instanceof Error ? error.message : "Internal server error.",
+    };
+  }
+};
+
+export const aiMcpSecurityService = async (data) => {
+  try {
+    const response = await fetch(`${API_URL}/api/ai-mcp-security-services`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
 
     const result = await response.json();
 

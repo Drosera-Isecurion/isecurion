@@ -263,7 +263,7 @@ function CybersecurityManpowerConsulting() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     setLoading(true);
@@ -293,24 +293,36 @@ function CybersecurityManpowerConsulting() {
   return (
     <div className="bg-[#060D1B]">
       {/* hero section  */}
-      <section className="relative w-full py-14 bg-[#000000]">
+      <section className="relative w-full py-14 overflow-hidden bg-[#000000]">
         <div className="absolute w-[500px] h-[500px] blur-[100px] rounded-full bg-[#0FEADB3D]"></div>
-        <div className="relative max-w-7xl mx-auto px-6 sm:px-10 flex gap-13">
-          <div className="flex-1 space-y-4">
-            <p className="text-sm sm:text-base font-semibold uppercase text-[#0FEADB] sectionheading">
+        <div className="relative max-w-7xl mx-auto px-6 sm:px-10 flex flex-col lg:flex-row gap-13">
+          <div className="flex-1 space-y-4 text-center lg:text-left">
+            <p
+              className="text-sm sm:text-base font-semibold uppercase text-[#0FEADB] sectionheading animate-hero-reveal"
+              style={{ animationDelay: "150ms" }}
+            >
               Cybersecurity Manpower - SOC Staffing - L1/L2/L3 Resources
             </p>
-            <h1 className="text-[#FFFFFF]">
+            <h1
+              className="text-[#FFFFFF] animate-hero-reveal"
+              style={{ animationDelay: "300ms" }}
+            >
               Cybersecurity Manpower Consulting Services (L1, L2 & L3)
             </h1>
-            <p className="text-sm sm:text-[17px] font-medium leading-[27px] text-[#D1D1D1]">
+            <p
+              className="text-sm sm:text-[17px] font-medium leading-[27px] text-[#D1D1D1] animate-hero-reveal"
+              style={{ animationDelay: "450ms" }}
+            >
               ISECURION delivers managed cybersecurity staffing solutions with
               skilled L1, L2, and L3 security professionals deployed as contract
               resources on our payroll. Access incident-ready talent for SOC
               operations, VAPT, compliance, and security transformation without
               hiring risk.
             </p>
-            <ul className="text-sm font-normal list-disc ml-5 space-y-2 text-[#D1D1D1]">
+            <ul
+              className="text-sm font-normal list-disc ml-5 space-y-2 text-[#D1D1D1] animate-hero-reveal"
+              style={{ animationDelay: "600ms" }}
+            >
               {cyberSecurityManpower.map((item, index) => (
                 <li key={index}>{item}</li>
               ))}
@@ -409,13 +421,19 @@ function CybersecurityManpowerConsulting() {
                     className={`h-[43px] w-full  rounded-[7px] border border-[#29292C] bg-[#090304] px-3 pr-10 text-[13px] text-[#858585] outline-none ${errors.resourcelevel ? "border border-red-500" : ""}`}
                   >
                     <option value="">Select Resource Level</option>
-                    <option value="Bangalore">L1 - SOC Analysts</option>
-                    <option value="Mumbai">L2 - Security Engineers</option>
-                    <option value="Delhi / NCR">
+                    <option value="L1 - SOC Analysts">L1 - SOC Analysts</option>
+                    <option value="L2 - Security Engineers">
+                      L2 - Security Engineers
+                    </option>
+                    <option value=" L3 - Senior Security Specialists">
                       L3 - Senior Security Specialists
                     </option>
-                    <option value="Hyderabad">Mixed Team (L1 + L2)</option>
-                    <option value="Chennai">Full SOC Staffing Solution</option>
+                    <option value="Mixed Team (L1 + L2)">
+                      Mixed Team (L1 + L2)
+                    </option>
+                    <option value="Full SOC Staffing Solution">
+                      Full SOC Staffing Solution
+                    </option>
                   </select>
                   {errors.resourcelevel && (
                     <p className="text-xs font-normal mt-1 text-red-500">
@@ -468,6 +486,7 @@ function CybersecurityManpowerConsulting() {
               {/* Submit */}
               <button
                 type="submit"
+                disabled={loading}
                 className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
               >
                 {loading ? "Request sending" : "Get Quote "}
@@ -482,8 +501,8 @@ function CybersecurityManpowerConsulting() {
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <Animation>
-            <div className="space-y-4">
-              <h2 className="max-w-3xl text-[#FEFEFE]">
+            <div className="space-y-4 text-center lg:text-left">
+              <h2 className="lg:max-w-3xl text-[#FEFEFE]">
                 Managed Cybersecurity Manpower Without Hiring Risk
               </h2>
               <p className="sectionDescription text-[#D1D1D1]">
@@ -549,12 +568,12 @@ function CybersecurityManpowerConsulting() {
       <section className="w-full py-14">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <Animation>
-            <div className="space-y-4">
+            <div className="space-y-4 text-center lg:text-left">
               <p className="text-sm sm:text-base font-semibold sectionheading uppercase text-[#0FEADB]">
                 Who We Help
               </p>
 
-              <h2 className="max-w-2xl text-[#FFFFFF]">
+              <h2 className="lg:max-w-2xl text-[#FFFFFF]">
                 Organizations Seeking Flexible Security Talent
               </h2>
 
@@ -596,12 +615,12 @@ function CybersecurityManpowerConsulting() {
       <section className="w-full py-14">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <Animation>
-            <div className="space-y-4">
+            <div className="space-y-4 text-center lg:text-left">
               <p className="text-sm sm:text-base font-semibold sectionheading uppercase text-[#0FEADB]">
                 Scope of Work
               </p>
 
-              <h2 className="max-w-2xl text-[#FFFFFF]">
+              <h2 className=" text-[#FFFFFF]">
                 L1, L2 & L3 Cybersecurity Resources
               </h2>
             </div>
@@ -636,12 +655,12 @@ function CybersecurityManpowerConsulting() {
       <section className="w-full py-14">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <Animation>
-            <div className="space-y-4">
+            <div className="space-y-4 text-center lg:text-left">
               <p className="text-sm sm:text-base font-semibold sectionheading uppercase text-[#0FEADB]">
                 Methodology
               </p>
 
-              <h2 className="max-w-3xl text-[#FFFFFF]">
+              <h2 className="lg:max-w-3xl text-[#FFFFFF]">
                 Structured Cybersecurity Resource Deployment
               </h2>
 

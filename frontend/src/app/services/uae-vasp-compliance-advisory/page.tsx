@@ -272,70 +272,80 @@ const deliverables = [
 ];
 const faqs = [
   {
-    question: "Why do AI companies need VAPT?",
+    question: "What is a Virtual Asset Service Provider (VASP) in the UAE?",
     answer:
-      "AI systems rely on APIs, cloud infrastructure, and inference endpoints that are vulnerable to injection attacks, model poisoning, adversarial manipulation, and insecure integrations. VAPT ensures all these attack surfaces are identified, tested, and secured proactively.",
+      "A VASP is any entity providing services such as exchange, transfer, custody, brokerage, or issuance of virtual assets in the UAE, including crypto exchanges, wallet providers, custodians, and Web3 platforms.",
   },
   {
-    question: "How long does the VAPT take?",
-    answer: (
-      <>
-        A complete VAPT assessment usually takes <strong>1-2 weeks</strong>,
-        depending on application complexity, number of APIs, cloud workloads,
-        and AI model dependencies.
-      </>
-    ),
-  },
-  {
-    question: "What is included in the SOC compliance support?",
+    question: "Which regulator applies to my VASP?",
     answer:
-      "Our SOC compliance includes readiness assessment, policy setup, control implementation, evidence mapping, documentation, and full audit preparation assistance for SOC 2 Type I and Type II.",
+      "It depends on where you operate: SCA (Mainland/Free Zones), VARA (Dubai), DFSA (DIFC), or FSRA (ADGM). ISECURION helps identify the correct regulator based on your business operations and jurisdiction.",
   },
   {
-    question: "Do you help with SOC 2 certification?",
+    question: "Is SCA applicable to all VASPs?",
     answer:
-      "Yes. We guide your team through the entire SOC 2 certification lifecycle-from readiness, gap assessment, and remediation to coordination with external auditors and final audit support.",
+      "No. SCA does not regulate VASPs in DIFC, ADGM, or VARA-licensed Dubai entities. Each financial free zone has its own regulator.",
   },
   {
-    question: "What is the advantage of having a vCISO?",
+    question: "Is AML/CFT compliance mandatory?",
     answer:
-      "A vCISO provides expert-level cybersecurity strategy, governance, risk management, policy development, and incident response-at a significantly lower cost than hiring a full-time CISO.",
+      "Yes. All UAE VASPs must comply with UAE AML/CFT laws and FATF standards. This includes KYC, transaction monitoring, sanctions screening, and suspicious transaction reporting.",
   },
   {
-    question: "Is this package suitable for early-stage startups?",
+    question: "Are cybersecurity controls mandatory?",
     answer:
-      "Yes. This package is optimized for Seed-stage, Series A, and growth-stage AI startups that require fast, scalable, and affordable security and compliance maturity.",
+      "Yes. Regulators expect strong wallet security, infrastructure protection, incident response capabilities, and robust technology risk management frameworks.",
   },
   {
-    question: "Do you cover cloud security for AI workloads?",
+    question: "Can international VASPs operate in the UAE?",
     answer:
-      "Yes, we secure AWS, Azure, and GCP setups including model storage, inference pipelines, GPUs, container clusters, networking, zero trust, CI/CD pipelines, and IAM configurations.",
+      "Yes, subject to local incorporation, obtaining the appropriate license from the relevant regulator, and demonstrating full compliance readiness.",
   },
   {
-    question: "Will the package help with enterprise onboarding?",
+    question: "Does ISECURION assist with licensing?",
     answer:
-      "Yes. SOC 2 readiness, VAPT, and security governance are the top requirements for enterprise onboarding - our package speeds up the approval process significantly.",
+      "ISECURION provides licensing readiness and compliance advisory services, not regulatory approvals. We prepare your organization to meet all regulatory requirements before submission.",
   },
   {
-    question: "Do you provide remediation support?",
-    answer: (
-      <>
-        Yes. Our team provides developer-friendly remediation guidance and
-        includes <strong>complimentary re-testing</strong> after fixes to
-        validate closure of all vulnerabilities.
-      </>
-    ),
+    question: "How long does compliance preparation take?",
+    answer:
+      "Typically 6-12 weeks, depending on jurisdiction, business complexity, existing controls, and the specific regulator's requirements.",
   },
   {
-    question: "How do we get started?",
-    answer: (
-      <>
-        Simply reach out to us through the{" "}
-        <a href="https://isecurion.com/contact-us.html">ISECURION Contact Us</a>{" "}
-        page. Our team will schedule a discovery call, understand your
-        environment, and start onboarding.
-      </>
-    ),
+    question: "Is ongoing compliance required after licensing?",
+    answer:
+      "Yes. Continuous monitoring, periodic audits, regulatory reporting, and ongoing compliance maintenance are mandatory post-licensing requirements.",
+  },
+  {
+    question: "Why should VASPs choose ISECURION?",
+    answer:
+      "Because we combine regulatory expertise, cybersecurity depth, and audit-ready execution under one trusted partner. We understand both the compliance requirements and the technical complexities of virtual asset operations.",
+  },
+  {
+    question: "What is the difference between VARA and SCA?",
+    answer:
+      "VARA regulates virtual asset activities specifically in Dubai (excluding DIFC), while SCA regulates virtual assets in UAE Mainland and non-financial free zones. The regulatory frameworks and licensing processes differ between the two authorities.",
+  },
+  {
+    question: "Do you assist with custody and wallet security assessments?",
+    answer:
+      "Yes. We conduct comprehensive assessments of custody solutions, private key management, wallet security architectures, and asset segregation controls to ensure regulatory compliance.",
+  },
+  {
+    question:
+      "What happens if my VASP operates across multiple jurisdictions in the UAE?",
+    answer:
+      "You may need to engage with multiple regulators. ISECURION helps you navigate multi-jurisdictional compliance requirements and develop coordinated compliance strategies.",
+  },
+  {
+    question: "Do you provide incident response support for VASPs?",
+    answer:
+      "Yes. We help establish incident response frameworks, breach notification procedures, and forensic readiness aligned with UAE regulatory requirements.",
+  },
+  {
+    question: "Can you help with VASP-to-VASP regulatory alignment?",
+    answer:
+      "Yes. We assist VASPs in establishing compliant relationships with other regulated VASPs, including due diligence, risk assessment, and secure data exchange protocols.",
   },
 ];
 
@@ -868,6 +878,34 @@ function UaeVaspComplianceAdvisory() {
         description="Common questions about UAE VASP compliance, licensing, and regulatory requirements."
         faqs={faqs}
       />
+      <section className="bg-[#000000] rounded-tr-[42px] rounded-tl-[42px]">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
+          <div className="relative overflow-hidden rounded-t-[42px] pt-10">
+            <div className="relative z-10 space-y-5">
+              <h3 className="max-w-[500px] font-semibold text-white lg:leading-[45px] sm:text-[32px]">
+                Ready to Achieve UAE VASP Compliance?
+              </h3>
+
+              <p className="max-w-[1040px] text-[16px] font-medium leading-7 text-[#D1D1D1] sm:text-[18px]">
+                Partner with ISECURION for regulator-aligned,
+                cybersecurity-driven VASP compliance advisory services across
+                SCA, VARA, DFSA, and FSRA frameworks.
+              </p>
+
+              <div className="flex flex-col gap-4 py-3 sm:flex-row">
+                <Link href="/company/contact">
+                  <button className="flex gap-2 cursor-pointer items-center justify-center rounded-lg bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] px-5 py-3 text-base font-medium text-white shadow-[0_6px_20px_rgba(45,100,180,0.25)] transition-all duration-200 hover:brightness-110">
+                    Schedule UAE VASP Consultation
+                    <span>
+                      <Icon icon="ep:right" width={20} />{" "}
+                    </span>
+                  </button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

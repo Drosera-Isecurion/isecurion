@@ -199,12 +199,12 @@ const whatYouRecieve = [
   {
     heading: "Impact Assessment",
     description:
-      "IoCs including file hashes, IP addresses, domains, email addresses, and detection signatures for defensive measures.",
+      "Comprehensive analysis of affected systems, compromised user accounts, and data exposure with business impact.",
   },
   {
     heading: "Indicators of Compromise",
     description:
-      "Zero-trust aligned, cloud-native, scalable reference architecture for applications, APIs, and microservices.",
+      "IoCs including file hashes, IP addresses, domains, email addresses, and detection signatures for defensive measures.",
   },
   {
     heading: "Root Cause Analysis",
@@ -409,10 +409,16 @@ function IncidentResponse() {
             >
               Incident Response - DFIR - Breach Investigation
             </p>
-            <h1 className="text-[#FFFFFF] animate-hero-reveal">
+            <h1
+              className="text-[#FFFFFF] animate-hero-reveal"
+              style={{ animationDelay: "300ms" }}
+            >
               Incident Response & Digital Forensics Services
             </h1>
-            <p className="text-sm sm:text-[17px] font-medium leading-[26px] text-[#D1D1D1] animate-hero-reveal">
+            <p
+              className="text-sm sm:text-[17px] font-medium leading-[26px] text-[#D1D1D1] animate-hero-reveal"
+              style={{ animationDelay: "450ms" }}
+            >
               ISECURION delivers comprehensive Incident Response and Digital
               Forensics & Incident Response (DFIR) services for ransomware
               attacks, business email compromise, data breaches, and cloud
@@ -421,7 +427,10 @@ function IncidentResponse() {
             </p>
 
             <div>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-2 animate-hero-reveal">
+              <ul
+                className="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-2 animate-hero-reveal"
+                style={{ animationDelay: "600ms" }}
+              >
                 {devsecopsServices.map((item, index) => (
                   <li
                     key={index}
@@ -579,9 +588,10 @@ function IncidentResponse() {
               )}
               <button
                 type="submit"
+                disabled={loading}
                 className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] cursor-pointer border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
               >
-                {loading ? "Requesting...." : "Request Consultation"} {""}
+                {loading ? "Requesting...." : "Get Immediate Response "} {""}
                 <span className="ml-1.5 text-[18px] leading-none">
                   <Icon icon="mdi:arrow-right" />
                 </span>
@@ -596,7 +606,7 @@ function IncidentResponse() {
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <Animation>
             <div className="text-center lg:text-left space-y-4">
-              <h2 className="max-w-3xl text-[#FEFEFE]">
+              <h2 className="lg:max-w-3xl text-[#FEFEFE]">
                 Incident Response Built for Modern Breaches
               </h2>
               <p className="sectionDescription text-[#D1D1D1]">
@@ -782,18 +792,20 @@ function IncidentResponse() {
       {/* Engagement Lifecycle  */}
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
-          <div className="text-center lg:text-left space-y-4">
-            <p className="text-sm sm:text-base font-semibold sectionheading uppercase text-[#C8912A]">
-              Engagement Lifecycle
-            </p>
-            <h2 className="text-[#FFFFFF]">
-              Forensic-First & Evidence-Driven Approach
-            </h2>
-            <p className="sectionDescription text-[#D1D1D1]">
-              ISECURION follows structured Incident Response methodology aligned
-              with global DFIR best practices
-            </p>
-          </div>
+          <Animation>
+            <div className="text-center lg:text-left space-y-4">
+              <p className="text-sm sm:text-base font-semibold sectionheading uppercase text-[#C8912A]">
+                Engagement Lifecycle
+              </p>
+              <h2 className="text-[#FFFFFF]">
+                Forensic-First & Evidence-Driven Approach
+              </h2>
+              <p className="sectionDescription text-[#D1D1D1]">
+                ISECURION follows structured Incident Response methodology
+                aligned with global DFIR best practices
+              </p>
+            </div>
+          </Animation>
           <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
             {processSteps.map((item, index) => (
               <AnimatedCard key={item.number} delay={index * 0.15}>
@@ -825,7 +837,7 @@ function IncidentResponse() {
       {/* What You Receive  */}
       <section className="w-full py-14 relative ">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col lg:flex-row justify-between gap-10">
-          <div className="w-full lg:w-[40%] lg:sticky lg:top-24 lg:self-start lg:h-fi">
+          <div className="w-full lg:w-[40%] lg:sticky lg:top-24 lg:self-start lg:h-fit">
             <LeftAnimation>
               <div className="space-y-4 text-center lg:text-left">
                 <p className="text-sm sm:text-base font-semibold uppercase text-[#C8912A] sectionheading">
@@ -869,14 +881,16 @@ function IncidentResponse() {
       {/* Service Vectors  */}
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
-          <div className="space-y-4">
-            <p className="text-sm sm:text-base font-semibold uppercase text-[#C8912A] sectionheading">
-              Service Vectors
-            </p>
-            <h2 className="text-[#FFFFFF]">
-              Specialized Incident Response Capabilities
-            </h2>
-          </div>
+          <Animation>
+            <div className="space-y-4 text-center lg:text-left">
+              <p className="text-sm sm:text-base font-semibold uppercase text-[#C8912A] sectionheading">
+                Service Vectors
+              </p>
+              <h2 className="text-[#FFFFFF]">
+                Specialized Incident Response Capabilities
+              </h2>
+            </div>
+          </Animation>
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-6">
             {serviceVectors.map((item, index) => (
               <AnimatedCard
@@ -909,7 +923,7 @@ function IncidentResponse() {
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <Animation>
             <div className="space-y-4 text-center lg:text-left">
-              <p className="text-sm sm:text-base font-semibold uppercase text-[#C8912A]">
+              <p className="text-sm sm:text-base font-semibold uppercase text-[#C8912A] sectionheading">
                 Why ISECURION
               </p>
               <h2 className="text-[#FEFEFE]">What Sets ISECURION Apart</h2>
@@ -974,7 +988,7 @@ function IncidentResponse() {
                     </span>
                   </button>
                 </Link>
-                <Link href="tel:+918861201570" target="_blank">
+                <Link href="tel:+918861201570" target="_self">
                   <button className="flex gap-2 cursor-pointer items-center justify-center rounded-lg px-5 py-3 text-base font-medium text-white border border-[#FFFFFF29]  transition-all duration-200 ">
                     <span>
                       <Icon icon="andrsrxn:phone-incoming" width={20} />{" "}

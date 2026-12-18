@@ -1,0 +1,520 @@
+[
+   {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "ISO 42001 AI Management System (AIMS) Compliance Services in India",
+    "description": "ISECURION delivers end-to-end ISO 42001 (AIMS) compliance services in India and globally - including gap assessment, AI risk and impact assessments, AIMS framework design, security and privacy controls, internal audits, bias testing, and certification support.",
+    "serviceType": "ISO 42001 AI Management System Compliance",
+    "serviceCategory": "AI Governance, AI Compliance, ISO 42001",
+    "url": "https://isecurion.com/services/iso-42001-compliance",
+    "dateModified": "2026-09-01",
+    "provider": {
+      "@type": "Organization",
+      "name": "ISECURION",
+      "url": "https://isecurion.com",
+      "logo": "https://isecurion.com/images/isecurion1.png",
+      "telephone": "+91-88612-01570",
+      "email": "info@isecurion.com"
+    },
+    "areaServed": [
+      { "@type": "Country", "name": "India" },
+      { "@type": "Country", "name": "United States" },
+      { "@type": "Country", "name": "United Arab Emirates" },
+      { "@type": "Country", "name": "Singapore" },
+      { "@type": "Country", "name": "United Kingdom" },
+      { "@type": "Country", "name": "Australia" },
+      { "@type": "Place", "name": "Europe" },
+      { "@type": "Place", "name": "GCC" },
+      { "@type": "City", "name": "Bengaluru" },
+      { "@type": "City", "name": "Mumbai" },
+      { "@type": "City", "name": "Delhi" },
+      { "@type": "City", "name": "Hyderabad" },
+      { "@type": "City", "name": "Chennai" },
+      { "@type": "City", "name": "Kolkata" },
+      { "@type": "City", "name": "Pune" },
+      { "@type": "City", "name": "Gurugram" },
+      { "@type": "City", "name": "Noida" },
+      { "@type": "City", "name": "Ahmedabad" },
+      { "@type": "City", "name": "Jaipur" },
+      { "@type": "City", "name": "Coimbatore" },
+      { "@type": "City", "name": "Kochi" },
+      { "@type": "City", "name": "Chandigarh" }
+    ],
+    "audience": [
+      { "@type": "Audience", "audienceType": "AI & ML Companies" },
+      { "@type": "Audience", "audienceType": "Enterprises Deploying AI Systems" },
+      { "@type": "Audience", "audienceType": "FinTech & Banking Institutions" },
+      { "@type": "Audience", "audienceType": "Healthcare & MedTech" },
+      { "@type": "Audience", "audienceType": "Government & Regulated Industries" },
+      { "@type": "Audience", "audienceType": "Cloud & SaaS Providers" },
+      { "@type": "Audience", "audienceType": "Manufacturing & Automation" },
+      { "@type": "Audience", "audienceType": "Retail & E-commerce" }
+    ],
+    "keywords": [
+      "ISO 42001",
+      "ISO 42001 Compliance India",
+      "ISO 42001 Certification India",
+      "ISO 42001 Bangalore",
+      "ISO 42001 Mumbai",
+      "ISO 42001 Delhi",
+      "ISO 42001 Hyderabad",
+      "ISO 42001 Chennai",
+      "ISO 42001 Pune",
+      "ISO 42001 Consulting India",
+      "AIMS",
+      "AI Management System",
+      "AI Management System India",
+      "AI Governance India",
+      "AI Compliance India",
+      "AI Risk Assessment India",
+      "AI Impact Assessment",
+      "AIIA",
+      "AI Maturity Assessment",
+      "AI Security Compliance",
+      "Responsible AI Framework",
+      "Trustworthy AI",
+      "EU AI Act Readiness India",
+      "NIST AI RMF Compliance",
+      "AI Policy Framework",
+      "AI Model Governance",
+      "AI Audit India",
+      "AI Controls Implementation",
+      "ISO 42001 Gap Assessment",
+      "ISO 42001 Certification Support",
+      "Artificial Intelligence Management System",
+      "AI Governance Framework India",
+      "AI Regulatory Compliance India",
+      "ISO 42001 Services Bangalore",
+      "ISO 42001 Services Mumbai",
+      "ISO 42001 UAE",
+      "ISO 42001 Singapore",
+      "ISO 42001 USA",
+      "ISO 42001 Australia",
+      "CERT-In empanelled AI compliance",
+      "AI bias testing India",
+      "AI explainability compliance",
+      "ISO 27001 AI integration",
+      "DPDP AI compliance",
+      "AI model risk management"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://isecurion.com/#organization",
+    "name": "ISECURION",
+    "url": "https://isecurion.com",
+    "logo": "https://isecurion.com/images/isecurion1.png",
+    "description": "ISECURION is a CERT-In Empanelled, ISO 27001:2022 certified cybersecurity and AI compliance consulting firm providing ISO 42001, vCISO, VAPT, and managed security services in India and globally.",
+    "foundingDate": "2014",
+    "telephone": "+91-88612-01570",
+    "email": "info@isecurion.com",
+    "sameAs": [
+      "https://www.linkedin.com/company/isecurion",
+      "https://twitter.com/ISECURION",
+      "https://www.facebook.com/ISECURION/"
+    ],
+    "address": [
+      {
+        "@type": "PostalAddress",
+        "name": "ISECURION Bengaluru (HQ)",
+        "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "Karnataka",
+        "postalCode": "560109",
+        "addressCountry": "IN"
+      },
+      {
+        "@type": "PostalAddress",
+        "name": "ISECURION Kolkata",
+        "streetAddress": "Arch Square, 8th Floor, Unit 809, Tower 1, Salt Lake City, Sector-V",
+        "addressLocality": "Kolkata",
+        "addressRegion": "West Bengal",
+        "postalCode": "700091",
+        "addressCountry": "IN"
+      },
+      {
+        "@type": "PostalAddress",
+        "name": "ISECURION Ahmedabad",
+        "streetAddress": "GF-001 Mauryansh Elanza, Shyamal Cross Road, Nr. Parekh Hospital, Satellite",
+        "addressLocality": "Ahmedabad",
+        "addressRegion": "Gujarat",
+        "postalCode": "380015",
+        "addressCountry": "IN"
+      },
+      {
+        "@type": "PostalAddress",
+        "name": "ISECURION Mumbai",
+        "streetAddress": "Millennial POD, A-203, A Wing, Boomerang, Chandivali Farm Road, Andheri East",
+        "addressLocality": "Mumbai",
+        "addressRegion": "Maharashtra",
+        "postalCode": "400072",
+        "addressCountry": "IN"
+      },
+      {
+        "@type": "PostalAddress",
+        "name": "ISECURION Noida",
+        "streetAddress": "5006, 5th Floor, Nukleus Tower, Plot No. 29, Sector 142",
+        "addressLocality": "Noida",
+        "addressRegion": "Uttar Pradesh",
+        "postalCode": "201305",
+        "addressCountry": "IN"
+      },
+      {
+        "@type": "PostalAddress",
+        "name": "ISECURION USA",
+        "streetAddress": "1014 N Plum Grove Road",
+        "addressLocality": "Schaumburg",
+        "addressRegion": "IL",
+        "postalCode": "60173",
+        "addressCountry": "US"
+      }
+    ],
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+91-88612-01570",
+        "contactType": "customer service",
+        "areaServed": "IN",
+        "availableLanguage": ["English", "Hindi"]
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "ISECURION - ISO 42001 & AI Compliance Services Bangalore",
+    "image": "https://isecurion.com/images/isecurion1.png",
+    "@id": "https://isecurion.com/#localbusiness-iso42001-bangalore",
+    "url": "https://isecurion.com/services/iso-42001-compliance",
+    "telephone": "+91-88612-01570",
+    "email": "info@isecurion.com",
+    "priceRange": "$$",
+    "parentOrganization": { "@id": "https://isecurion.com/#organization" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560109",
+      "addressCountry": "IN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 12.9034,
+      "longitude": 77.5937
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    "areaServed": ["Bangalore","Mumbai","Delhi","Pune","Hyderabad","Chennai","Kolkata","Ahmedabad","Noida","Gurugram"],
+    "knowsAbout": ["ISO 42001","AI Management System","AI Governance","AI Compliance","AI Risk Assessment","EU AI Act","NIST AI RMF","DPDP AI Compliance","ISO 27001","CERT-In"]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "ISECURION - ISO 42001 & AI Compliance Services Mumbai",
+    "image": "https://isecurion.com/images/isecurion1.png",
+    "@id": "https://isecurion.com/#localbusiness-iso42001-mumbai",
+    "url": "https://isecurion.com/services/iso-42001-compliance",
+    "telephone": "+91-83560-80559",
+    "email": "sales.mumbai@isecurion.com",
+    "priceRange": "$$",
+    "parentOrganization": { "@id": "https://isecurion.com/#organization" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Millennial POD, A-203, A Wing, Boomerang, Chandivali Farm Road, Andheri East",
+      "addressLocality": "Mumbai",
+      "addressRegion": "Maharashtra",
+      "postalCode": "400072",
+      "addressCountry": "IN"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 19.1197, "longitude": 72.8697 },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    "areaServed": ["Mumbai","Maharashtra","West India"],
+    "knowsAbout": ["ISO 42001","AI Management System","AI Governance","AIMS","FinTech AI Compliance","RBI AI Governance"]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "ISECURION - ISO 42001 & AI Compliance Services Kolkata",
+    "image": "https://isecurion.com/images/isecurion1.png",
+    "@id": "https://isecurion.com/#localbusiness-iso42001-kolkata",
+    "url": "https://isecurion.com/services/iso-42001-compliance",
+    "telephone": "+91-98305-54255",
+    "email": "sales.kol@isecurion.com",
+    "priceRange": "$$",
+    "parentOrganization": { "@id": "https://isecurion.com/#organization" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Arch Square, 8th Floor, Unit 809, Tower 1, Salt Lake City, Sector-V",
+      "addressLocality": "Kolkata",
+      "addressRegion": "West Bengal",
+      "postalCode": "700091",
+      "addressCountry": "IN"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 22.5765, "longitude": 88.4318 },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    "areaServed": ["Kolkata","West Bengal","East India"],
+    "knowsAbout": ["ISO 42001","AI Management System","AI Governance","AIMS","AI Compliance"]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "ISECURION - ISO 42001 & AI Compliance Services Noida / Delhi NCR",
+    "image": "https://isecurion.com/images/isecurion1.png",
+    "@id": "https://isecurion.com/#localbusiness-iso42001-noida",
+    "url": "https://isecurion.com/services/iso-42001-compliance",
+    "telephone": "+91-88612-01570",
+    "email": "info@isecurion.com",
+    "priceRange": "$$",
+    "parentOrganization": { "@id": "https://isecurion.com/#organization" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "5006, 5th Floor, Nukleus Tower, Plot No. 29, Sector 142",
+      "addressLocality": "Noida",
+      "addressRegion": "Uttar Pradesh",
+      "postalCode": "201305",
+      "addressCountry": "IN"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 28.5, "longitude": 77.39 },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    "areaServed": ["Noida","Delhi NCR","Gurugram","Faridabad","North India"],
+    "knowsAbout": ["ISO 42001","AI Management System","AI Governance","AIMS","GovTech AI Compliance"]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "ISECURION - ISO 42001 & AI Compliance Services Ahmedabad",
+    "image": "https://isecurion.com/images/isecurion1.png",
+    "@id": "https://isecurion.com/#localbusiness-iso42001-ahmedabad",
+    "url": "https://isecurion.com/services/iso-42001-compliance",
+    "telephone": "+91-88612-01570",
+    "email": "info@isecurion.com",
+    "priceRange": "$$",
+    "parentOrganization": { "@id": "https://isecurion.com/#organization" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "GF-001 Mauryansh Elanza, Shyamal Cross Road, Nr. Parekh Hospital, Satellite",
+      "addressLocality": "Ahmedabad",
+      "addressRegion": "Gujarat",
+      "postalCode": "380015",
+      "addressCountry": "IN"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 23.0295, "longitude": 72.5217 },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    "areaServed": ["Ahmedabad","Gujarat","West India"],
+    "knowsAbout": ["ISO 42001","AI Management System","AI Governance","AIMS","AI Compliance"]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "ISECURION - ISO 42001 & AI Compliance Services USA",
+    "image": "https://isecurion.com/images/isecurion1.png",
+    "@id": "https://isecurion.com/#localbusiness-iso42001-usa",
+    "url": "https://isecurion.com/services/iso-42001-compliance",
+    "email": "info@isecurion.com",
+    "priceRange": "$$",
+    "parentOrganization": { "@id": "https://isecurion.com/#organization" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1014 N Plum Grove Road",
+      "addressLocality": "Schaumburg",
+      "addressRegion": "IL",
+      "postalCode": "60173",
+      "addressCountry": "US"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 42.0334, "longitude": -88.0834 },
+    "areaServed": ["United States"],
+    "knowsAbout": ["ISO 42001","AI Management System","NIST AI RMF","EU AI Act","SOC 2","HIPAA AI Compliance"]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://isecurion.com/services/iso-42001-compliance#webpage",
+    "url": "https://isecurion.com/services/iso-42001-compliance",
+    "name": "ISO 42001 Compliance Services India | AI Management System (AIMS) | ISECURION",
+    "description": "ISECURION delivers ISO 42001 (AIMS) compliance services in India and globally - gap assessments, AI risk assessments, AIMS framework design, controls, internal audits and certification support.",
+    "datePublished": "2024-06-01",
+    "dateModified": "2026-09-01",
+    "inLanguage": "en-IN",
+    "isPartOf": {
+      "@type": "WebSite",
+      "url": "https://isecurion.com",
+      "name": "ISECURION"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Compliance & Audit Services", "item": "https://isecurion.com/services/" },
+        { "@type": "ListItem", "position": 3, "name": "ISO 42001 AIMS Compliance", "item": "https://isecurion.com/services/iso-42001-compliance" }
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Compliance & Audit Services", "item": "https://isecurion.com/compliance-audit-services/" },
+      { "@type": "ListItem", "position": 3, "name": "ISO 42001 AIMS Compliance", "item": "https://isecurion.com/services/iso-42001-compliance" }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How ISECURION Implements ISO 42001 (AIMS) Compliance",
+    "description": "ISECURION's 5-step methodology to achieve ISO 42001 AI Management System compliance - from discovery and gap assessment to certification.",
+    "totalTime": "P16W",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Discovery & AI Mapping",
+        "text": "Map the AI lifecycle, stakeholders, data flows and existing controls across all AI systems in scope."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Gap Assessment & Maturity Scoring",
+        "text": "Assess current AI governance maturity against ISO 42001 requirements, identify control gaps and prioritise remediation actions."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "AIMS Design & Documentation",
+        "text": "Develop AI governance policies, SOPs, AIIA templates, role definitions and the AIMS manual aligned with ISO 42001 clauses."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Implementation & Validation",
+        "text": "Deploy controls across AI systems, conduct model validation, bias checks, robustness testing and integrate governance into SDLC and CI/CD pipelines."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 5,
+        "name": "Internal Audit & Certification Support",
+        "text": "Conduct internal ISO 42001 audits, close non-conformities, compile the certification evidence pack and coordinate with external certification auditors."
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is ISO 42001?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISO 42001 is the first international standard for Artificial Intelligence Management Systems (AIMS). It provides a structured framework to design, deploy, monitor and govern AI systems responsibly - covering transparency, fairness, accountability, privacy, security, data quality and risk management. ISECURION helps organisations implement ISO 42001 across India and globally."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who needs ISO 42001 certification?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Any organisation developing, deploying, or using AI systems - especially in regulated sectors like finance, healthcare, government, and manufacturing - benefits from ISO 42001. This includes FinTech companies, banks, NBFCs, healthcare and MedTech firms, SaaS providers, and enterprises using AI for decision-making."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does ISO 42001 certification take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Typically 8 to 16 weeks depending on the complexity of your AI systems and your organisation's current readiness. ISECURION provides a gap assessment in the first phase to give you a precise timeline."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the key requirements of ISO 42001?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISO 42001 requires AI governance structures, AI risk assessments, AI impact assessments (AIIA), data quality management, model robustness and bias controls, explainability mechanisms, privacy and security controls, and continuous monitoring of AI systems."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ISO 42001 map to other frameworks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ISO 42001 aligns with EU AI Act principles, NIST AI Risk Management Framework (AI RMF), OECD AI principles, and can be harmonised with DPDP Act obligations and existing ISO 27001 controls - enabling unified control mapping across frameworks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can ISECURION help with model bias testing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ISECURION performs bias evaluation, fairness assessments and mitigation strategies as part of the ISO 42001 AIMS implementation - covering training data bias, model output fairness and explainability checks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is ISO 42001 mandatory?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISO 42001 is not yet globally mandatory, but it is rapidly becoming a baseline expectation from enterprise customers, investors and regulators - particularly as the EU AI Act and India's evolving AI governance frameworks come into force."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What deliverables are included in ISECURION's ISO 42001 engagement?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISECURION delivers a full documentation pack including AIMS manual, policies and SOPs, AI risk register, AIIA templates, gap assessment report, bias testing reports, audit evidence pack, corrective action plan, training materials, and full certification support."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will ISO 42001 improve AI security?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely. ISO 42001 enforces controls for model robustness, access management, secure deployment, adversarial attack mitigation, and incident response planning for AI systems - significantly strengthening AI security posture."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which cities in India does ISECURION serve for ISO 42001 compliance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISECURION provides ISO 42001 compliance services across all major Indian cities including Bangalore, Mumbai, Delhi NCR, Pune, Hyderabad, Chennai, Kolkata, Ahmedabad, Noida, and Gurugram - with remote, hybrid, and on-site engagement models available."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do we get started with ISO 42001 compliance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Contact ISECURION via the form on this page, email info@isecurion.com, or call +91-88612-01570. We begin with a discovery session and AI maturity gap assessment to provide a precise remediation roadmap and timeline."
+        }
+      }
+    ]
+  }  
+]

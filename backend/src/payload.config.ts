@@ -68,6 +68,9 @@ import {
   devSecopsEndpoint,
   incidentResponseEndpoint,
   cybersecurityManpowerConsultingEndpoint,
+  automotiveCyberSecurityServiceEndpoint,
+  ddosEndpoint,
+  aiMcpSecurityServicesEndpoint,
 } from './app/api/contact/contact.endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -141,6 +144,9 @@ export default buildConfig({
     devSecopsEndpoint,
     incidentResponseEndpoint,
     cybersecurityManpowerConsultingEndpoint,
+    automotiveCyberSecurityServiceEndpoint,
+    ddosEndpoint,
+    aiMcpSecurityServicesEndpoint,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
