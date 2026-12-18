@@ -53,6 +53,14 @@ import {
   cscrfAudit,
   fiuIndCryptoExchangeAudit,
   uaeVaspComplianceAdvisory,
+  certinUpiComplianceAudit,
+  abdmWasaTesting,
+  ildcAuditServices,
+  iso42001Compliance,
+  aiSecurityServices,
+  devSecOpsServices,
+  incidentResponseServices,
+  CybersecurityManpowerConsulting,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -351,4 +359,52 @@ export const uaeVaspComplianceAdvisoryEndpoint: Endpoint = {
   path: '/uae-vasp-compliance-advisory',
   method: 'post',
   handler: uaeVaspComplianceAdvisory,
+}
+
+export const certIUpiComplianceAuditEndpoint: Endpoint = {
+  path: '/cert-in-upi-compliance-audit',
+  method: 'post',
+  handler: certinUpiComplianceAudit,
+}
+
+export const abdmWasaTestingEndpoint: Endpoint = {
+  path: '/abdm-wasa-testing',
+  method: 'post',
+  handler: abdmWasaTesting,
+}
+
+export const ildcAuditServiceEndpoint: Endpoint = {
+  path: '/ildc-audit-services',
+  method: 'post',
+  handler: ildcAuditServices,
+}
+
+export const iso42001ComplianceEndpoint: Endpoint = {
+  path: '/iso-42001-compliance',
+  method: 'post',
+  handler: iso42001Compliance,
+}
+
+export const aiSecurityServicesEndpoint: Endpoint = {
+  path: '/ai-security-services',
+  method: 'post',
+  handler: aiSecurityServices,
+}
+
+export const devSecopsEndpoint: Endpoint = {
+  path: '/devsecops',
+  method: 'post',
+  handler: devSecOpsServices,
+}
+
+export const incidentResponseEndpoint: Endpoint = {
+  path: '/incident-response',
+  method: 'post',
+  handler: incidentResponseServices,
+}
+
+export const cybersecurityManpowerConsultingEndpoint: Endpoint = {
+  path: '/cybersecurity-manpower-consulting',
+  method: 'post',
+  handler: CybersecurityManpowerConsulting,
 }

@@ -377,7 +377,7 @@ function AiSecurityServices() {
       {/* hero section  */}
       <section className="relative w-full py-14 sm:py-16 overflow-hidden bg-[#000000]">
         <div className="absolute w-[500px] h-[500px] rounded-full blur-[150px] bg-[#7D70F054]"></div>
-        <div className="relative max-w-7xl mx-auto px-6 sm:px-10 flex flex-col lg:flex-row items-start gap-10">
+        <div className="relative max-w-7xl mx-auto px-6 sm:px-13 flex flex-col lg:flex-row items-start gap-10">
           <div className="flex-1 space-y-4 text-center lg:text-left">
             <p
               className="text-sm sm:text-base font-semibold uppercase text-[#7D70F0] sectionheading animate-hero-reveal"
@@ -547,9 +547,10 @@ function AiSecurityServices() {
               )}
               <button
                 type="submit"
-                className="mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] cursor-pointer border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0"
+                disabled={loading}
+                className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] cursor-pointer border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed" : "cursor-pointer"}`}
               >
-                Request Consultation {""}
+                {loading ? "Requesting..." : " Request Consultation"} {""}
                 <span className="ml-1.5 text-[18px] leading-none">
                   <Icon icon="mdi:arrow-right" />
                 </span>
@@ -561,74 +562,82 @@ function AiSecurityServices() {
 
       {/* OVERVIEW  */}
       <section className="w-full py-14">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col lg:flex-row gap-10">
-          <div className="flex-1 space-y-4 text-center lg:text-left">
-            <p className="text-sm sm:text-base font-semibold sectionheading text-[#7D70F0]">
-              OVERVIEW
-            </p>
-            <h2 className="text-[#FEFEFE]">
-              Security & Compliance Built for AI Innovation.
-            </h2>
-            <p className="sectionDescription text-[#D1D1D1]">
-              AI companies operate in one of the fastest-growing yet most highly
-              scrutinized technology environments. With rising risks such as
-              <span className="font-semibold text-[#FFFFFF]">
-                data leaks, AI model manipulation, prompt injection,
-                hallucination-related damages, cloud misconfigurations
-              </span>{" "}
-              and global compliance mandates, AI startups must establish strong
-              security foundations from Day 1 to earn customer and investor
-              trust.
-            </p>
-            <p className="sectionDescirption text-[#D1D1D1]">
-              ISECURION’s AI Companies & Startups Security & Compliance Package
-              integrates{" "}
-              <span className="underline text-[#0F66EA]">
-                <Link href="/services/vulnerability-assessment-penetration-testing">
-                  VAPT
-                </Link>
-              </span>{" "}
-              <span className="font-semibold text-[#FFFFFF]">(1-2 weeks)</span>,
-              <span className="underline text-[#0F66EA]">
-                {" "}
-                <Link href="/services/soc-2-compliance">SOC 2 Compliance</Link>
-              </span>{" "}
-              <span className="font-semibold text-[#FFFFFF]">(1 month)</span>,
-              Periodic Compliance Reviews, and{" "}
-              <span className="underline text-[#0F66EA]">
-                <Link href="/services/vciso">vCISO governance</Link>
-              </span>{" "}
-              tailored specifically for AI-driven businesses, GenAI platforms,
-              ML pipelines, API-based AI services, and data-centric SaaS
-              products.
-            </p>
-          </div>
-          <div className="flex-1">
-            <p className="text-sm sm:text-base font-semibold text-[#7D70F0] sectionheading">
-              OUR AI SECURITY FRAMEWORK
-            </p>
-            <div className="space-y-3 mt-8">
-              {ourAiSecurityFramework.map((item, index) => (
-                <div key={index} className="flex gap-4">
-                  <div className="w-[48px] h-[48px] rounded-xl flex items-center justify-center shrink-0 bg-[#8D8D8D57]">
-                    <Icon
-                      icon={item.icon}
-                      className="text-2xl text-[#FFFFFF]"
-                    />
+        <Animation>
+          <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col lg:flex-row gap-13">
+            <div className="flex-1 space-y-4 text-center lg:text-left">
+              <p className="text-sm sm:text-base font-semibold sectionheading text-[#7D70F0]">
+                OVERVIEW
+              </p>
+              <h2 className="text-[#FEFEFE]">
+                Security & Compliance Built for AI Innovation.
+              </h2>
+              <p className="sectionDescription text-[#D1D1D1]">
+                AI companies operate in one of the fastest-growing yet most
+                highly scrutinized technology environments. With rising risks
+                such as
+                <span className="font-semibold text-[#FFFFFF]">
+                  data leaks, AI model manipulation, prompt injection,
+                  hallucination-related damages, cloud misconfigurations
+                </span>{" "}
+                and global compliance mandates, AI startups must establish
+                strong security foundations from Day 1 to earn customer and
+                investor trust.
+              </p>
+              <p className="sectionDescirption text-[#D1D1D1]">
+                ISECURION’s AI Companies & Startups Security & Compliance
+                Package integrates{" "}
+                <span className="underline text-[#0F66EA]">
+                  <Link href="/services/vulnerability-assessment-penetration-testing">
+                    VAPT
+                  </Link>
+                </span>{" "}
+                <span className="font-semibold text-[#FFFFFF]">
+                  (1-2 weeks)
+                </span>
+                ,
+                <span className="underline text-[#0F66EA]">
+                  {" "}
+                  <Link href="/services/soc-2-compliance">
+                    SOC 2 Compliance
+                  </Link>
+                </span>{" "}
+                <span className="font-semibold text-[#FFFFFF]">(1 month)</span>,
+                Periodic Compliance Reviews, and{" "}
+                <span className="underline text-[#0F66EA]">
+                  <Link href="/services/vciso">vCISO governance</Link>
+                </span>{" "}
+                tailored specifically for AI-driven businesses, GenAI platforms,
+                ML pipelines, API-based AI services, and data-centric SaaS
+                products.
+              </p>
+            </div>
+            <div className="flex-1">
+              <p className="text-sm sm:text-base font-semibold text-[#7D70F0] sectionheading">
+                OUR AI SECURITY FRAMEWORK
+              </p>
+              <div className="space-y-3 mt-8">
+                {ourAiSecurityFramework.map((item, index) => (
+                  <div key={index} className="flex gap-4">
+                    <div className="w-[48px] h-[48px] rounded-xl flex items-center justify-center shrink-0 bg-[#8D8D8D57]">
+                      <Icon
+                        icon={item.icon}
+                        className="text-2xl text-[#FFFFFF]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <h3 className="text-base sm:text-lg font-medium text-[#FFFFFF]">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm font-normal text-[#D1D1D1]">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
-                  <div className="space-y-2">
-                    <h3 className="text-base sm:text-lg font-medium text-[#FFFFFF]">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm font-normal text-[#D1D1D1]">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        </Animation>
       </section>
 
       {/* Who We Help  */}
@@ -723,7 +732,7 @@ function AiSecurityServices() {
               <p className="text-sm sm:text-base font-semibold uppercase text-[#7D70F0] sectionheading">
                 Scope of Work
               </p>
-              <h2 className="max-w-3xl text-white ">
+              <h2 className="lg:max-w-3xl text-white ">
                 End-to-End Security & Compliance for AI Companies
               </h2>
               <p className="sectionDescription text-[#D1D1D1] ">
@@ -915,7 +924,7 @@ function AiSecurityServices() {
             AI Security & Compliance Package
           </>
         }
-        description="Find clear answers to common questions about DPDP requirements, cybersecurity controls, penalties, compliance timelines, and how ISECURION can help."
+        description="Everything AI startups, SaaS companies, and enterprises ask before beginning their AI Security + SOC + VAPT engagement."
         faqs={aiSecurityfaqs}
       />
     </div>

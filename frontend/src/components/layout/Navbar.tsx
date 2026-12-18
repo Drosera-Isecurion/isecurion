@@ -219,7 +219,7 @@ const serviceDetails = {
           },
           {
             label: "ISO 42001 (AIMS)",
-            href: "/services/iso42001",
+            href: "/services/iso-42001-compliance",
           },
           // {
           //   label: "AI Compliance Package",

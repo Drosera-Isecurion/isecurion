@@ -5207,3 +5207,785 @@ export async function uaeVaspComplianceAdvisory(request: PayloadRequest) {
     )
   }
 }
+
+interface CertinUpiComplianceAudit {
+  email: string
+  companyname: string
+  phoneNumber: string
+  organizationType: string
+  turnstileToken: string
+}
+
+export async function certinUpiComplianceAudit(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, phoneNumber, organizationType, turnstileToken } = body as Record<
+      string,
+      unknown
+    >
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof phoneNumber !== 'string' ||
+      typeof organizationType !== 'string' ||
+      typeof turnstileToken !== 'string'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (!email.trim() || !companyname.trim() || !phoneNumber.trim() || !organizationType.trim()) {
+      return Response.json({ message: 'All fields are required' }, { status: 400 })
+    }
+
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
+
+    if (!phonePattern.test(phoneNumber.trim())) {
+      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(email) ||
+      containsHTML(companyname) ||
+      containsHTML(phoneNumber) ||
+      containsHTML(organizationType)
+    ) {
+      return Response.json({ message: 'HTML tags are not allowed' }, { status: 400 })
+    }
+
+    if (!turnstileToken.trim()) {
+      return Response.json(
+        { success: false, message: 'Please complete CAPTCHA verification.' },
+        { status: 400 },
+      )
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isVerified) {
+      return Response.json(
+        { success: false, message: 'CAPTCHA verification failed. Please try again.' },
+        { status: 400 },
+      )
+    }
+
+    const validatedData: CertinUpiComplianceAudit = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      phoneNumber: phoneNumber.trim(),
+      organizationType: organizationType.trim(),
+      turnstileToken: turnstileToken.trim(),
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'CERT-In UPI Compliance Audit Consultation',
+      fields: {
+        Email: validatedData.email,
+        Company: validatedData.companyname,
+        Phone: validatedData.phoneNumber,
+        'Organization Type': validatedData.organizationType,
+      },
+    })
+
+    return Response.json(
+      { success: true, message: 'Your message has been sent successfully.' },
+      { status: 200 },
+    )
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    return Response.json(
+      { success: false, message: 'Something went wrong. Please try again later.' },
+      { status: 500 },
+    )
+  }
+}
+
+interface AbdmWasaTesting {
+  email: string
+  companyName: string
+  phoneNumber: string
+  city: string
+  milestone: string
+  applicationType: string
+  turnstileToken: string
+}
+
+export async function abdmWasaTesting(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyName, phoneNumber, city, milestone, applicationType, turnstileToken } =
+      body as Record<string, unknown>
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyName !== 'string' ||
+      typeof phoneNumber !== 'string' ||
+      typeof city !== 'string' ||
+      typeof milestone !== 'string' ||
+      typeof applicationType !== 'string' ||
+      typeof turnstileToken !== 'string'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !companyName.trim() ||
+      !phoneNumber.trim() ||
+      !city.trim() ||
+      !milestone.trim() ||
+      !applicationType.trim()
+    ) {
+      return Response.json({ message: 'All fields are required' }, { status: 400 })
+    }
+
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
+
+    if (!phonePattern.test(phoneNumber.trim())) {
+      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(email) ||
+      containsHTML(companyName) ||
+      containsHTML(phoneNumber) ||
+      containsHTML(city) ||
+      containsHTML(milestone) ||
+      containsHTML(applicationType)
+    ) {
+      return Response.json({ message: 'HTML tags are not allowed' }, { status: 400 })
+    }
+
+    if (!turnstileToken.trim()) {
+      return Response.json(
+        { success: false, message: 'Please complete CAPTCHA verification.' },
+        { status: 400 },
+      )
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isVerified) {
+      return Response.json(
+        { success: false, message: 'CAPTCHA verification failed. Please try again.' },
+        { status: 400 },
+      )
+    }
+
+    const validatedData: AbdmWasaTesting = {
+      email: email.trim(),
+      companyName: companyName.trim(),
+      phoneNumber: phoneNumber.trim(),
+      city: city.trim(),
+      milestone: milestone.trim(),
+      applicationType: applicationType.trim(),
+      turnstileToken: turnstileToken.trim(),
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'Abdm Wasa Testing',
+      fields: {
+        Email: validatedData.email,
+        'Company Name': validatedData.companyName,
+        'Phone Number': validatedData.phoneNumber,
+        City: validatedData.city,
+        Milestone: validatedData.milestone,
+        'Application Type': validatedData.applicationType,
+      },
+    })
+
+    return Response.json(
+      { success: true, message: 'Your message has been sent successfully.' },
+      { status: 200 },
+    )
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    return Response.json(
+      { success: false, message: 'Something went wrong. Please try again later.' },
+      { status: 500 },
+    )
+  }
+}
+
+interface IldcAuditService {
+  email: string
+  companyname: string
+  ildccategory: string
+  turnstileToken: string
+  consent: boolean
+}
+
+export async function ildcAuditServices(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, ildccategory, turnstileToken, consent } = body as Record<
+      string,
+      unknown
+    >
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof ildccategory !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (!email.trim() || !companyname.trim() || !ildccategory.trim()) {
+      return Response.json({ message: 'All fields are required' }, { status: 400 })
+    }
+
+    if (!consent) {
+      return Response.json({ message: 'Please accept the consent to continue.' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (containsHTML(email) || containsHTML(companyname) || containsHTML(ildccategory)) {
+      return Response.json({ message: 'HTML tags are not allowed' }, { status: 400 })
+    }
+
+    if (!turnstileToken.trim()) {
+      return Response.json(
+        { success: false, message: 'Please complete CAPTCHA verification.' },
+        { status: 400 },
+      )
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isVerified) {
+      return Response.json(
+        { success: false, message: 'CAPTCHA verification failed. Please try again.' },
+        { status: 400 },
+      )
+    }
+
+    const validatedData: IldcAuditService = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      ildccategory: ildccategory.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'ILDC Audit Services Consultation',
+      fields: {
+        Email: validatedData.email,
+        Company: validatedData.companyname,
+        'ILDC Category': validatedData.ildccategory,
+      },
+    })
+
+    return Response.json(
+      { success: true, message: 'Your message has been sent successfully.' },
+      { status: 200 },
+    )
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    return Response.json(
+      { success: false, message: 'Something went wrong. Please try again later.' },
+      { status: 500 },
+    )
+  }
+}
+
+interface Iso42001Compliance {
+  email: string
+  companyname: string
+  industry: string
+  turnstileToken: string
+}
+
+export async function iso42001Compliance(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, industry, turnstileToken } = body as Record<string, unknown>
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof industry !== 'string' ||
+      typeof turnstileToken !== 'string'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (!email.trim() || !companyname.trim() || !industry.trim()) {
+      return Response.json({ message: 'All fields are required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (containsHTML(email) || containsHTML(companyname) || containsHTML(industry)) {
+      return Response.json({ message: 'HTML tags are not allowed' }, { status: 400 })
+    }
+
+    if (!turnstileToken.trim()) {
+      return Response.json(
+        { success: false, message: 'Please complete CAPTCHA verification.' },
+        { status: 400 },
+      )
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isVerified) {
+      return Response.json(
+        { success: false, message: 'CAPTCHA verification failed. Please try again.' },
+        { status: 400 },
+      )
+    }
+
+    const validatedData: Iso42001Compliance = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      industry: industry.trim(),
+      turnstileToken: turnstileToken.trim(),
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'ISO 42001 Compliance',
+      fields: {
+        Email: validatedData.email,
+        CompanyName: validatedData.companyname,
+        Industry: validatedData.industry,
+      },
+    })
+
+    return Response.json(
+      { success: true, message: 'Your message has been sent successfully.' },
+      { status: 200 },
+    )
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    return Response.json(
+      { success: false, message: 'Something went wrong. Please try again later.' },
+      { status: 500 },
+    )
+  }
+}
+
+interface AisecurityServices {
+  email: string
+  companyname: string
+  scope: string
+  turnstileToken: string
+}
+
+export async function aiSecurityServices(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, scope, turnstileToken } = body as Record<string, unknown>
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof scope !== 'string' ||
+      typeof turnstileToken !== 'string'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (!email.trim() || !companyname.trim() || !scope.trim()) {
+      return Response.json({ message: 'All fields are required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (containsHTML(email) || containsHTML(companyname) || containsHTML(scope)) {
+      return Response.json({ message: 'HTML tags are not allowed' }, { status: 400 })
+    }
+
+    if (!turnstileToken.trim()) {
+      return Response.json(
+        { success: false, message: 'Please complete CAPTCHA verification.' },
+        { status: 400 },
+      )
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isVerified) {
+      return Response.json(
+        { success: false, message: 'CAPTCHA verification failed. Please try again.' },
+        { status: 400 },
+      )
+    }
+
+    const validatedData: AisecurityServices = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      scope: scope.trim(),
+      turnstileToken: turnstileToken.trim(),
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'AI Security Services',
+      fields: {
+        Email: validatedData.email,
+        CompanyName: validatedData.companyname,
+        Scope: validatedData.scope,
+      },
+    })
+
+    return Response.json(
+      { success: true, message: 'Your message has been sent successfully.' },
+      { status: 200 },
+    )
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    return Response.json(
+      { success: false, message: 'Something went wrong. Please try again later.' },
+      { status: 500 },
+    )
+  }
+}
+
+interface Devsecops {
+  email: string
+  companyName: string
+  serviceType: string
+  region: string
+  turnstileToken: string
+}
+
+export async function devSecOpsServices(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    const { email, companyName, serviceType, region, turnstileToken } = body as Record<
+      string,
+      unknown
+    >
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyName !== 'string' ||
+      typeof serviceType !== 'string' ||
+      typeof region !== 'string' ||
+      typeof turnstileToken !== 'string'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const validatedData: Devsecops = {
+      email: email.trim(),
+      companyName: companyName.trim(),
+      serviceType: serviceType.trim(),
+      region: region.trim(),
+      turnstileToken: turnstileToken.trim(),
+    }
+
+    if (
+      !validatedData.email ||
+      !validatedData.companyName ||
+      !validatedData.serviceType ||
+      !validatedData.region ||
+      !validatedData.turnstileToken
+    ) {
+      return Response.json({ message: 'All fields are required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(validatedData.email)) {
+      return Response.json({ message: 'Invalid email address' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(validatedData.email) ||
+      containsHTML(validatedData.companyName) ||
+      containsHTML(validatedData.serviceType) ||
+      containsHTML(validatedData.region)
+    ) {
+      return Response.json({ message: 'HTML content is not allowed' }, { status: 400 })
+    }
+
+    const isHuman = await verifyTurnstile(validatedData.turnstileToken)
+
+    if (!isHuman) {
+      return Response.json({ message: 'Captcha verification failed' }, { status: 400 })
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'DevSecOps Services',
+      fields: {
+        Email: validatedData.email,
+        'Company Name': validatedData.companyName,
+        'Service Type': validatedData.serviceType,
+        Region: validatedData.region,
+      },
+    })
+
+    return Response.json({ message: 'Your message has been sent successfully.' }, { status: 200 })
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+    return Response.json({ message: 'Internal server error' }, { status: 500 })
+  }
+}
+
+interface IncidentResponse {
+  email: string
+  companyname: string
+  incidentType: string
+  consent: boolean
+  turnstileToken: string
+}
+
+export async function incidentResponseServices(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    const { email, companyname, incidentType, consent, turnstileToken } = body as Record<
+      string,
+      unknown
+    >
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof incidentType !== 'string' ||
+      typeof consent !== 'boolean' ||
+      typeof turnstileToken !== 'string'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const validatedData: IncidentResponse = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      incidentType: incidentType.trim(),
+      consent,
+      turnstileToken: turnstileToken.trim(),
+    }
+
+    if (
+      !validatedData.email ||
+      !validatedData.companyname ||
+      !validatedData.incidentType ||
+      !validatedData.turnstileToken
+    ) {
+      return Response.json({ message: 'All fields are required' }, { status: 400 })
+    }
+
+    if (!validatedData.consent) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(validatedData.email)) {
+      return Response.json({ message: 'Invalid email address' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(validatedData.email) ||
+      containsHTML(validatedData.companyname) ||
+      containsHTML(validatedData.incidentType)
+    ) {
+      return Response.json({ message: 'HTML content is not allowed' }, { status: 400 })
+    }
+
+    const isHuman = await verifyTurnstile(validatedData.turnstileToken)
+
+    if (!isHuman) {
+      return Response.json({ message: 'Captcha verification failed' }, { status: 400 })
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'Incident Response Services Consultation',
+      fields: {
+        Email: validatedData.email,
+        'Company Name': validatedData.companyname,
+        'Incident Type': validatedData.incidentType,
+      },
+    })
+
+    return Response.json({ message: 'Request submitted successfully' }, { status: 200 })
+  } catch (error) {
+    console.error('Incident Response controller error:', error)
+
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    return Response.json({ message: 'Internal server error' }, { status: 500 })
+  }
+}
+
+interface CybersecurityManpowerConsulting {
+  email: string
+  companyName: string
+  resourcelevel: string
+  turnstileToken: string
+  consent: boolean
+}
+
+export async function CybersecurityManpowerConsulting(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    const { email, companyName, resourcelevel, turnstileToken, consent } = body as Record<
+      string,
+      unknown
+    >
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyName !== 'string' ||
+      typeof resourcelevel !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const validatedData: CybersecurityManpowerConsulting = {
+      email: email.trim(),
+      companyName: companyName.trim(),
+      resourcelevel: resourcelevel.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
+
+    if (
+      !validatedData.email ||
+      !validatedData.companyName ||
+      !validatedData.resourcelevel ||
+      !validatedData.turnstileToken
+    ) {
+      return Response.json({ message: 'All fields are required' }, { status: 400 })
+    }
+
+    if (!validatedData.consent) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(validatedData.email)) {
+      return Response.json({ message: 'Invalid email address' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(validatedData.email) ||
+      containsHTML(validatedData.companyName) ||
+      containsHTML(validatedData.resourcelevel)
+    ) {
+      return Response.json({ message: 'HTML content is not allowed' }, { status: 400 })
+    }
+
+    const isHuman = await verifyTurnstile(validatedData.turnstileToken)
+
+    if (!isHuman) {
+      return Response.json({ message: 'Captcha verification failed' }, { status: 400 })
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'Cybersecurity Manpower Consulting',
+      fields: {
+        Email: validatedData.email,
+        'Company Name': validatedData.companyName,
+        'Resource Level': validatedData.resourcelevel,
+      },
+    })
+
+    return Response.json({ message: 'Request submitted successfully' }, { status: 200 })
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    return Response.json({ message: 'Internal server error' }, { status: 500 })
+  }
+}
