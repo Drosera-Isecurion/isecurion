@@ -14,7 +14,7 @@ import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useFormRedirect } from "../../../lib/formRedirect";
-import { irda } from "../../../services/api/contact";
+import { ddos, irda } from "../../../services/api/contact";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -68,11 +68,11 @@ const finalQuestion = "How quickly did the environment recover?";
 interface ContactFormData {
   email: string;
   companyName: string;
-  city: string;
+  location: string;
   phone: string;
   testingRequirement: string;
-  requirement: string;
   turnstileToken: string;
+  consent: boolean;
 }
 
 function page() {
@@ -86,7 +86,7 @@ function page() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     setLoading(true);
@@ -95,7 +95,7 @@ function page() {
         toast.error("Please complete CAPTCHA verification.");
         return;
       }
-      const response = await irda({ ...data, turnstileToken });
+      const response = await ddos({ ...data, turnstileToken });
       if (response.status === 200) {
         success();
         reset();
@@ -720,7 +720,7 @@ function page() {
         <div className="absolute w-[650px] h-[650px] left-20 rounded-full blur-[200px] pointer-events-none bg-[#7D70F075]"></div>
 
         <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-10 px-6 sm:px-10 lg:grid-cols-[1.15fr_1.15fr] lg:gap-10 xl:gap-14">
-          <div className="flex-1">
+          <div className="flex-1 flex flex-col items-center lg:items-start">
             <Animation>
               <div className="space-y-4 text-center lg:text-left">
                 <p className="text-sm sm:text-base font-semibold text-[#7D70F0] uppercase">
@@ -749,7 +749,7 @@ function page() {
             </Animation>
 
             <Animation>
-              <div>
+              <div className="w-fit lg:w-full">
                 <ul className="mt-6 grid gap-y-2">
                   {services.map((item, index) => (
                     <AnimatedCard
@@ -816,10 +816,14 @@ function page() {
                       className={`w-full h-[46px] rounded-[8px] outline-none bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 ${errors.email ? "border border-red-500" : ""}`}
                       {...register("email", {
                         required: "Email is required",
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Enter a valid email address",
+                        },
                       })}
                     />
                     {errors.email && (
-                      <p className="text-sm font-normal text-red-500">
+                      <p className="text-xs font-normal mt-1 text-red-500">
                         {errors.email.message}
                       </p>
                     )}
@@ -836,9 +840,20 @@ function page() {
                       id="company-name"
                       type="text"
                       placeholder="Company name"
-                      className="w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none"
-                      {...register("companyName")}
+                      className={`w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none ${errors.companyName ? "border border-red-500" : ""}`}
+                      {...register("companyName", {
+                        required: "Company Name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
+                      })}
                     />
+                    {errors.companyName && (
+                      <p className="text-xs font-normal mt-1 text-red-500">
+                        {errors.companyName.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -848,19 +863,25 @@ function page() {
                       htmlFor="phone"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      Phone Number
+                      Phone Number <span className="text-[#E24B4A]">*</span>
                     </label>
 
                     <input
                       id="phone"
                       name="phone"
                       type="mobile"
-                      placeholder="Phone Number (for quick callback)"
-                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : ""}`}
-                      {...register("phone")}
+                      placeholder="+91..."
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.phone ? "border border-red-500" : ""}`}
+                      {...register("phone", {
+                        required: "Phone Number is required",
+                        pattern: {
+                          value: /^[0-9]+$/,
+                          message: "Only numbers are allowed",
+                        },
+                      })}
                     />
                     {errors.phone && (
-                      <p className="text-sm font-normal text-red-500">
+                      <p className="text-xs font-normal mt-1 text-red-500">
                         {errors.phone.message}
                       </p>
                     )}
@@ -876,8 +897,8 @@ function page() {
                     <select
                       name=""
                       id=""
-                      className="text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
-                      {...register("city", {
+                      className={`text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.location ? "border border-red-500" : ""}`}
+                      {...register("location", {
                         required: "Location is required",
                       })}
                     >
@@ -903,27 +924,30 @@ function page() {
                         <option>Other</option>
                       </optgroup>
                     </select>
-                    {errors.city && (
-                      <p className="text-sm font-normal text-red-500">
-                        {errors.city.message}
+                    {errors.location && (
+                      <p className="text-xs font-normal mt-1 text-red-500">
+                        {errors.location.message}
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="mt-5 grid grid-cols-1 gap-5 ">
                   <div>
                     <label
                       htmlFor=""
                       className="text-sm font-normal text-[#FEFEFE]"
                     >
                       Choose testing requirement{" "}
+                      <span className="text-[#E24B4A]">*</span>
                     </label>
                     <select
                       name=""
                       id=""
-                      className="mt-2 text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
-                      {...register("testingRequirement")}
+                      className={`mt-2 text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.testingRequirement ? "border border-red-500" : ""}`}
+                      {...register("testingRequirement", {
+                        required: "Select requirement",
+                      })}
                     >
                       <option value="">Choose testing requirement</option>
                       <option>Baseline DDoS Readiness Assessment</option>
@@ -941,28 +965,10 @@ function page() {
                     </select>
 
                     {errors.testingRequirement && (
-                      <p className="text-sm font-normal text-red-500">
+                      <p className="text-xs font-normal mt-1 text-red-500">
                         {errors.testingRequirement.message}
                       </p>
                     )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="phone"
-                      className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
-                    >
-                      Brief Requirement (optional)
-                    </label>
-
-                    <input
-                      id=""
-                      name=""
-                      type="text"
-                      placeholder=""
-                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : ""}`}
-                      {...register("requirement")}
-                    />
                   </div>
                 </div>
 
@@ -985,7 +991,10 @@ function page() {
                     id="consent"
                     name="consent"
                     type="checkbox"
-                    required
+                    {...register("consent", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
                     className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
                   />
                   <label
@@ -999,10 +1008,16 @@ function page() {
                     content requested.
                   </label>
                 </div>
+                {errors.consent && (
+                  <p className="mt-1 text-[11px] font-normal text-[#EF5555]">
+                    {errors.consent.message}
+                  </p>
+                )}
 
                 {/* SUBMIT BUTTON */}
                 <button
                   type="submit"
+                  disabled={loading}
                   className={`w-full h-[48px] mt-2 inline-flex items-center justify-center gap-2 rounded-[8px] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-medium text-white border-[1.5px] border-[#00000000] transition-all duration-200 shadow-md shadow-[#0F66EA]/20 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                 >
                   <span>{loading ? "Getting" : "Request a DDos Test"}</span>
@@ -1137,7 +1152,7 @@ function page() {
       <section className="relative w-full py-14 overflow-hidden bg-[#060D1B]">
         <Animation>
           <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8">
-            <div className="max-w-2xl space-y-3 text-center lg:text-left">
+            <div className="lg:max-w-2xl space-y-3 text-center lg:text-left">
               <p className="text-sm sm:text-base font-semibold text-[#7D70F0] uppercase">
                 Who Needs DDoS Testing
               </p>
@@ -1147,7 +1162,7 @@ function page() {
               ></WordReveal>
               <Animation>
                 <p
-                  className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] max-w-[647px] animate-hero-reveal"
+                  className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] lg:max-w-[647px] animate-hero-reveal"
                   style={{ animationDelay: "600ms" }}
                 >
                   If you recognise any one of these situations, DDoS testing
@@ -1186,7 +1201,7 @@ function page() {
         </Animation>
       </section>
 
-      <section className="bg-[#060D1B] py-8 sm:py-10 lg:py-12">
+      <section className="bg-[#060D1B] py-8 sm:py-10 lg:py-12 overflow-hidden">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <LeftAnimation>
             <div className="grid grid-cols-1 overflow-hidden lg:grid-cols-[44%_56%] min-h-[700px]">
@@ -1517,7 +1532,7 @@ function page() {
         </div>
       </section>
 
-      <section className="w-full bg-[#060D1B] py-12 sm:py-16 lg:py-[80px]">
+      <section className="w-full bg-[#060D1B] py-12 sm:py-16 lg:py-[80px] overflow-hidden">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[30px]">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-[72px]">
             {/* ---------------- LEFT ---------------- */}
@@ -2049,7 +2064,7 @@ function page() {
         </div>
       </section>
 
-      <section className="w-full py-14 bg-[#060D1B]">
+      <section className="w-full py-14 overflow-hidden bg-[#060D1B]">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row px-6 sm:px-10 gap-8 lg:gap-15">
           <div className="w-full space-y-4 text-center lg:sticky lg:top-24 lg:h-fit lg:w-1/2 lg:self-start lg:text-left">
             <LeftAnimation>

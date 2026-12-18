@@ -6258,3 +6258,199 @@ export async function aiMcpSecurityServices(request: PayloadRequest) {
     return Response.json({ message: 'Internal server error' }, { status: 500 })
   }
 }
+
+interface Ransomware {
+  email: string
+  companyname: string
+  situation: string
+  consent: boolean
+  turnstileToken: string
+}
+
+export async function ransomwareIncidentResponse(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, situation, consent, turnstileToken } = body as Record<
+      string,
+      unknown
+    >
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof situation !== 'string' ||
+      typeof consent !== 'boolean' ||
+      typeof turnstileToken !== 'string'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (!email.trim() || !companyname.trim() || !situation.trim() || !turnstileToken.trim()) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
+
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (containsHTML(email) || containsHTML(companyname) || containsHTML(situation)) {
+      return Response.json({ message: 'HTML content is not allowed' }, { status: 400 })
+    }
+
+    const isHuman = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isHuman) {
+      return Response.json({ message: 'Captcha verification failed' }, { status: 400 })
+    }
+
+    const validatedData: Ransomware = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      situation: situation.trim(),
+      consent,
+      turnstileToken: turnstileToken.trim(),
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'Ransomware Incident Response Consultation',
+      fields: {
+        Email: validatedData.email,
+        'Company Name': validatedData.companyname,
+        Situation: validatedData.situation,
+      },
+    })
+
+    return Response.json({ message: 'Request submitted successfully' }, { status: 200 })
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    console.error('Ransomware Incident Response Error:', error)
+
+    return Response.json({ message: 'Internal server error' }, { status: 500 })
+  }
+}
+
+interface ResourceAugmentation {
+  email: string
+  companyName: string
+  location: string
+  phone: string
+  role: string
+  turnstileToken: string
+  consent: boolean
+}
+
+export async function resourceAugmentation(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyName, location, phone, role, turnstileToken, consent } = body as Record<
+      string,
+      unknown
+    >
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyName !== 'string' ||
+      typeof location !== 'string' ||
+      typeof phone !== 'string' ||
+      typeof role !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !companyName.trim() ||
+      !location.trim() ||
+      !phone.trim() ||
+      !role.trim() ||
+      !turnstileToken.trim()
+    ) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
+
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (!phonePattern.test(phone.trim())) {
+      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(email) ||
+      containsHTML(companyName) ||
+      containsHTML(location) ||
+      containsHTML(phone) ||
+      containsHTML(role)
+    ) {
+      return Response.json({ message: 'HTML content is not allowed' }, { status: 400 })
+    }
+
+    const isHuman = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isHuman) {
+      return Response.json({ message: 'Captcha verification failed' }, { status: 400 })
+    }
+
+    const validatedData: ResourceAugmentation = {
+      email: email.trim(),
+      companyName: companyName.trim(),
+      location: location.trim(),
+      phone: phone.trim(),
+      role: role.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'Resource Augmentation Consultation',
+      fields: {
+        Email: validatedData.email,
+        'Company Name': validatedData.companyName,
+        Location: validatedData.location,
+        Phone: validatedData.phone,
+        Role: validatedData.role,
+      },
+    })
+
+    return Response.json({ message: 'Request submitted successfully' }, { status: 200 })
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    console.error('Resource Augmentation Error:', error)
+
+    return Response.json({ message: 'Internal server error' }, { status: 500 })
+  }
+}

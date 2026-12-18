@@ -436,7 +436,7 @@ function page() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     setLoading(true);
@@ -467,7 +467,7 @@ function page() {
         <div className="relative z-10 mx-auto w-full max-w-7xl mx-auto px-6 sm:px-10">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-5 xl:gap-8">
             <Animation>
-              <div className="flex flex-col justify-center lg:py-2 text-center md:text-left">
+              <div className="flex flex-col justify-center items-center lg:items-start lg:py-2 text-center md:text-left">
                 {/* Eyebrow */}
                 <p className="text-[13px] sm:text-base font-semibold uppercase leading-7 text-[#0F66EA] text-center lg:text-left lg:max-w-[420px]">
                   NHA Compliance • Ayushman Bharat Digital Mission • M1 | M2 |
@@ -535,7 +535,7 @@ function page() {
                 </ul>
 
                 {/* CTA */}
-                <div className="flex gap-5 mt-10 text-center lg:text-left">
+                <div className="flex gap-5 mt-10 flex-col sm:flex-row text-center lg:text-left">
                   <Link href="/company/contact">
                     <button
                       type="button"
@@ -880,6 +880,7 @@ function page() {
                 {/* Submit */}
                 <button
                   type="submit"
+                  disabled={loading}
                   className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                 >
                   {loading ? "Request sending" : "Get My ABDM WASA Quote"}
@@ -1076,7 +1077,11 @@ function page() {
 
           <ol className="max-w-[980px] space-y-8 lg:space-y-[40px] ">
             {milestones.map((m, index) => (
-              <AnimatedCard delay={index * 0.15} key={m.title} className="flex items-start gap-4 sm:gap-6">
+              <AnimatedCard
+                delay={index * 0.15}
+                key={m.title}
+                className="flex items-start gap-4 sm:gap-6"
+              >
                 <span
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#10B981] font-semibold text-white shadow-[0_6px_16px_rgba(31,209,150,0.22)] ${
                     m.badge === "+" ? "text-xl" : "text-[13px]"
@@ -1171,94 +1176,95 @@ function page() {
 
           {/* table */}
           <AnimatedCard>
-          <div
-            role="table"
-            aria-label="ABDM milestone-wise security assessment coverage"
-            className="overflow-hidden border border-[#DEE2E61F] bg-[#090B21]"
-          >
-            {/* header (tablet and up) */}
             <div
-              role="row"
-              className="hidden bg-white text-[12px] font-semibold text-[#090B21] md:grid md:grid-cols-[minmax(0,0.95fr)_minmax(0,3.2fr)_minmax(0,5.2fr)_minmax(0,0.8fr)] lg:text-[14px]"
+              role="table"
+              aria-label="ABDM milestone-wise security assessment coverage"
+              className="overflow-hidden border border-[#DEE2E61F] bg-[#090B21]"
             >
-              <div role="columnheader" className="px-4 py-[18px] lg:px-[11px]">
-                Milestone
-              </div>
+              {/* header (tablet and up) */}
               <div
-                role="columnheader"
-                className="border-l border-[#d9dbe3] px-4 py-[18px] lg:px-[12px]"
-              >
-                ABDM Flow / Area
-              </div>
-              <div
-                role="columnheader"
-                className="border-l border-[#d9dbe3] px-4 py-[18px] lg:px-[12px]"
-              >
-                Security Assessment Coverage
-              </div>
-              <div
-                role="columnheader"
-                className="border-l border-[#d9dbe3] px-3 py-[18px] leading-snug lg:px-[12px]"
-              >
-                In Scope
-              </div>
-            </div>
-
-            <AnimatedCard > 
-            {rows.map((r, i) => (
-              <div
-                key={i}
                 role="row"
-                className="grid grid-cols-1 gap-3 border-b border-[#171d30] px-5 py-5 last:border-b-0 md:grid-cols-[minmax(0,0.95fr)_minmax(0,3.2fr)_minmax(0,5.2fr)_minmax(0,0.8fr)] md:gap-0 md:border-b-0 md:p-0"
+                className="hidden bg-white text-[12px] font-semibold text-[#090B21] md:grid md:grid-cols-[minmax(0,0.95fr)_minmax(0,3.2fr)_minmax(0,5.2fr)_minmax(0,0.8fr)] lg:text-[14px]"
               >
                 <div
-                  role="cell"
-                  className="min-w-0 text-[14px] font-bold leading-[1.5] text-white md:px-4 md:py-[14px] md:text-[15px] lg:px-[11px] lg:text-[16px]"
+                  role="columnheader"
+                  className="px-4 py-[18px] lg:px-[11px]"
                 >
-                  <span className="mb-1 block text-[11px] sm:text-[12px] font-semibold uppercase tracking-wide text-[#D1D1D1] md:hidden">
-                    Milestone
-                  </span>
-                  {r.milestone}
+                  Milestone
                 </div>
-
                 <div
-                  role="cell"
-                  className="min-w-0 text-[14px] leading-[1.55] text-[#c5cad6] md:border-l md:border-[#1c2232] md:px-4 md:py-[14px] md:text-[15px] lg:px-[12px] lg:text-[16px]"
+                  role="columnheader"
+                  className="border-l border-[#d9dbe3] px-4 py-[18px] lg:px-[12px]"
                 >
-                  <span className="mb-1 block text-[11px] sm:text-[13px]  font-semibold uppercase tracking-wide text-[#D1D1D1] md:hidden">
-                    ABDM Flow / Area
-                  </span>
-                  {r.flow}
+                  ABDM Flow / Area
                 </div>
-
                 <div
-                  role="cell"
-                  className="min-w-0 text-[14px] leading-[1.55] text-[#c5cad6] md:border-l md:border-[#1c2232] md:px-4 md:py-[14px] md:text-[15px] lg:px-[12px] lg:text-[16px]"
+                  role="columnheader"
+                  className="border-l border-[#d9dbe3] px-4 py-[18px] lg:px-[12px]"
                 >
-                  <span className="mb-1 block text-[11px] sm:text-[13px] font-semibold uppercase tracking-wide text-[#D1D1D1] md:hidden">
-                    Security Assessment Coverage
-                  </span>
-                  {r.coverage}
+                  Security Assessment Coverage
                 </div>
-
                 <div
-                  role="cell"
-                  className="flex items-center gap-2 text-[13px] text-[#c5cad6] md:justify-center md:border-l md:border-[#1c2232] md:px-3 md:py-[14px]"
+                  role="columnheader"
+                  className="border-l border-[#d9dbe3] px-3 py-[18px] leading-snug lg:px-[12px]"
                 >
-                  <Icon
-                    icon="mdi:check"
-                    className="text-lg text-[#FFFFFF]"
-                    aria-label="In scope"
-                  />
-                  <span className="md:hidden">In scope</span>
+                  In Scope
                 </div>
               </div>
-             
-            ))}
-            </AnimatedCard>
-          </div>
+
+              <AnimatedCard>
+                {rows.map((r, i) => (
+                  <div
+                    key={i}
+                    role="row"
+                    className="grid grid-cols-1 gap-3 border-b border-[#171d30] px-5 py-5 last:border-b-0 md:grid-cols-[minmax(0,0.95fr)_minmax(0,3.2fr)_minmax(0,5.2fr)_minmax(0,0.8fr)] md:gap-0 md:border-b-0 md:p-0"
+                  >
+                    <div
+                      role="cell"
+                      className="min-w-0 text-[14px] font-bold leading-[1.5] text-white md:px-4 md:py-[14px] md:text-[15px] lg:px-[11px] lg:text-[16px]"
+                    >
+                      <span className="mb-1 block text-[11px] sm:text-[12px] font-semibold uppercase tracking-wide text-[#D1D1D1] md:hidden">
+                        Milestone
+                      </span>
+                      {r.milestone}
+                    </div>
+
+                    <div
+                      role="cell"
+                      className="min-w-0 text-[14px] leading-[1.55] text-[#c5cad6] md:border-l md:border-[#1c2232] md:px-4 md:py-[14px] md:text-[15px] lg:px-[12px] lg:text-[16px]"
+                    >
+                      <span className="mb-1 block text-[11px] sm:text-[13px]  font-semibold uppercase tracking-wide text-[#D1D1D1] md:hidden">
+                        ABDM Flow / Area
+                      </span>
+                      {r.flow}
+                    </div>
+
+                    <div
+                      role="cell"
+                      className="min-w-0 text-[14px] leading-[1.55] text-[#c5cad6] md:border-l md:border-[#1c2232] md:px-4 md:py-[14px] md:text-[15px] lg:px-[12px] lg:text-[16px]"
+                    >
+                      <span className="mb-1 block text-[11px] sm:text-[13px] font-semibold uppercase tracking-wide text-[#D1D1D1] md:hidden">
+                        Security Assessment Coverage
+                      </span>
+                      {r.coverage}
+                    </div>
+
+                    <div
+                      role="cell"
+                      className="flex items-center gap-2 text-[13px] text-[#c5cad6] md:justify-center md:border-l md:border-[#1c2232] md:px-3 md:py-[14px]"
+                    >
+                      <Icon
+                        icon="mdi:check"
+                        className="text-lg text-[#FFFFFF]"
+                        aria-label="In scope"
+                      />
+                      <span className="md:hidden">In scope</span>
+                    </div>
+                  </div>
+                ))}
+              </AnimatedCard>
+            </div>
           </AnimatedCard>
-           
         </div>
       </section>
 
@@ -1426,7 +1432,11 @@ function page() {
               >
                 <ul className="space-y-8 lg:space-y-[34px]">
                   {col.map((item, index) => (
-                    <AnimatedCard delay={index * 0.1} key={item.title} className="flex items-start gap-4">
+                    <AnimatedCard
+                      delay={index * 0.1}
+                      key={item.title}
+                      className="flex items-start gap-4"
+                    >
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#182331]">
                         <Icon
                           icon={item.icon}

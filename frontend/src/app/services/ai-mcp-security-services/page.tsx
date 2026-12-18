@@ -14,7 +14,7 @@ import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useFormRedirect } from "../../../lib/formRedirect";
-import { irda } from "../../../services/api/contact";
+import { aiMcpSecurityService, irda } from "../../../services/api/contact";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -42,6 +42,7 @@ interface ContactFormData {
   companyName: string;
   serviceType: string;
   turnstileToken: string;
+  consent: boolean;
 }
 
 const industriesWeServe = [
@@ -382,7 +383,7 @@ function page() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     setLoading(true);
@@ -391,7 +392,7 @@ function page() {
         toast.error("Please complete CAPTCHA verification.");
         return;
       }
-      const response = await irda({ ...data, turnstileToken });
+      const response = await aiMcpSecurityService({ ...data, turnstileToken });
       if (response.status === 200) {
         success();
         reset();
@@ -502,10 +503,14 @@ function page() {
                       className={`w-full h-[46px] rounded-[8px] outline-none bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 ${errors.email ? "border border-red-500" : ""}`}
                       {...register("email", {
                         required: "Email is required",
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Enter a valid email address",
+                        },
                       })}
                     />
                     {errors.email && (
-                      <p className="text-sm font-normal text-red-500">
+                      <p className="text-xs font-normal mt-1 text-red-500">
                         {errors.email.message}
                       </p>
                     )}
@@ -516,15 +521,26 @@ function page() {
                       htmlFor="company-name"
                       className="block text-[13px] text-[#FEFEFE] mb-1.5"
                     >
-                      Company Name
+                      Company Name <span className="text-[#E24B4A]">*</span>
                     </label>
                     <input
                       id="company-name"
                       type="text"
                       placeholder="Company name"
-                      className="w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none"
-                      {...register("companyName")}
+                      className={`w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none ${errors.companyName ? "border border-red-500" : ""}`}
+                      {...register("companyName", {
+                        required: "Company Name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
+                      })}
                     />
+                    {errors.companyName && (
+                      <p className="text-xs font-normal mt-1 text-red-500">
+                        {errors.companyName.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -538,7 +554,7 @@ function page() {
                   <select
                     name=""
                     id=""
-                    className="text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
+                    className={`text-sm font-normal px-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.serviceType ? "border border-red-500" : ""}`}
                     {...register("serviceType", {
                       required: "Service Type is required",
                     })}
@@ -564,7 +580,7 @@ function page() {
                     </option>
                   </select>
                   {errors.serviceType && (
-                    <p className="text-sm font-normal text-red-500">
+                    <p className="text-xs font-normal text-red-500">
                       {errors.serviceType.message}
                     </p>
                   )}
@@ -589,7 +605,10 @@ function page() {
                     id="consent"
                     name="consent"
                     type="checkbox"
-                    required
+                    {...register("consent", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
                     className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
                   />
                   <label
@@ -603,13 +622,19 @@ function page() {
                     content requested.
                   </label>
                 </div>
+                {errors.consent && (
+                  <p className="text-xs font-normal text-[#EF5555]">
+                    {errors.consent.message}
+                  </p>
+                )}
 
                 {/* SUBMIT BUTTON */}
                 <button
                   type="submit"
+                  disabled={loading}
                   className={`w-full h-[48px] mt-2 inline-flex items-center justify-center gap-2 rounded-[8px] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-medium text-white border-[1.5px] border-[#00000000] transition-all duration-200 shadow-md shadow-[#0F66EA]/20 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                 >
-                  <span>{loading ? "Getting" : "Get Quote "}</span>
+                  <span>{loading ? "Getting..." : "Get Quote "}</span>
                   <Icon icon="lucide:arrow-right" className="h-4 w-4" />
                 </button>
               </form>
@@ -618,7 +643,7 @@ function page() {
         </div>
       </section>
 
-      <section className="w-full bg-[#060D1B] py-12 sm:py-14 lg:py-20 ">
+      <section className="w-full bg-[#060D1B] py-12 sm:py-14 lg:py-20 overflow-hidden">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[23px]">
           {/* intro */}
           <Animation>
