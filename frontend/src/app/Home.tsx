@@ -756,7 +756,7 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row items-start justify-between mt-6 gap-5">
             <LeftAnimation>
               <h2 className="text-center lg:text-left text-white">
-                Security Every Stage of <br /> Growth <br />
+                Securing Every Stage of <br /> Growth <br />
                 <span className="text-[#0F66EA]">
                   From Startups to Global Enterprises
                 </span>

@@ -1,3 +1,4 @@
+"use client";
 import { Icon } from "@iconify/react";
 import {
   AnimatedCard,
@@ -7,6 +8,21 @@ import {
 } from "../../../components/ui/Animation";
 import FAQSection from "../../../components/sections/FAQSection";
 import InsightCTA from "../../../components/ui/InsightCTA";
+import { useRef, useState } from "react";
+import { useFormRedirect } from "../../../lib/formRedirect";
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
+import { devSecops } from "../../../services/api/contact";
+import { toast } from "react-toastify";
+import { useForm } from "react-hook-form";
+
+interface ContactFormData {
+  email: string;
+  companyName: string;
+  serviceType: string;
+  region: string;
+  turnstileToken: string;
+  consent: boolean;
+}
 
 const devsecopsServices = [
   "CI/CD Pipeline Security",
@@ -399,6 +415,41 @@ const devSecOpsFaqs = [
 ];
 
 function DevSecops() {
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [loading, setLoading] = useState(false);
+  const turnstileRef = useRef<TurnstileInstance>(null);
+  const { success, failure } = useFormRedirect();
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<ContactFormData>();
+
+  const submit = async (data: ContactFormData) => {
+    setLoading(true);
+    try {
+      if (!turnstileToken) {
+        toast.error("Please complete CAPTCHA verification.");
+        return;
+      }
+      const response = await devSecops({ ...data, turnstileToken });
+      if (response.status === 200) {
+        success();
+        reset();
+        setTurnstileToken("");
+        turnstileRef.current?.reset();
+      } else {
+        failure();
+      }
+    } catch {
+      failure();
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="bg-[#060D1B]">
       {/* hero section  */}
@@ -451,7 +502,7 @@ function DevSecops() {
                 Get a tailored quote to secure your DevSecOps pipeline.
               </p>
             </div>
-            <form action="" className="mt-5 space-y-5">
+            <form onSubmit={handleSubmit(submit)} className="mt-5 space-y-5">
               <div className="flex flex-col sm:flex-row gap-4">
                 <div className="w-full flex flex-col gap-2">
                   <label
@@ -463,21 +514,45 @@ function DevSecops() {
                   <input
                     type="email"
                     placeholder="youremail@gmail.com"
-                    className="text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D]"
+                    {...register("email", {
+                      required: "Email is required",
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: "Enter a valid email address",
+                      },
+                    })}
+                    className={`text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D] ${errors.email ? "border border-red-500" : ""}`}
                   />
+                  {errors.email && (
+                    <p className="text-xs font-normal text-red-500">
+                      {errors.email.message}
+                    </p>
+                  )}
                 </div>
                 <div className="w-full flex flex-col gap-2">
                   <label
                     htmlFor=""
                     className="text-sm font-normal  text-[#FEFEFE]"
                   >
-                    Company Name
+                    Company Name <span className="text-[#E42F23]">*</span>
                   </label>
                   <input
                     type="text"
                     placeholder="Company name"
-                    className="text-[13px] font-normal  px-3 py-3  rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D]"
+                    {...register("companyName", {
+                      required: "Company Name is required",
+                      pattern: {
+                        value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                        message: "Please enter a valid company name",
+                      },
+                    })}
+                    className={`text-[13px] font-normal  px-3 py-3  rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D] ${errors.companyName ? "border border-red-500" : ""}`}
                   />
+                  {errors.companyName && (
+                    <p className="text-xs font-normal text-red-500">
+                      {errors.companyName.message}
+                    </p>
+                  )}
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row gap-4">
@@ -488,7 +563,12 @@ function DevSecops() {
                   >
                     Service Type <span className="text-[#E42F23]">*</span>
                   </label>
-                  <select className="text-[13px] font-normal  px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D]">
+                  <select
+                    {...register("serviceType", {
+                      required: "Select Service type",
+                    })}
+                    className={`text-[13px] font-normal  px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D] ${errors.serviceType ? "border border-red-500" : ""}`}
+                  >
                     <option value="">Select Service Type</option>
                     <option value="devSecOps maturity assessment">
                       DevSecOps Maturity Assessment
@@ -506,6 +586,11 @@ function DevSecops() {
                       Full DevSecOps Implementation
                     </option>
                   </select>
+                  {errors.serviceType && (
+                    <p className="text-xs font-normal text-red-500">
+                      {errors.serviceType.message}
+                    </p>
+                  )}
                 </div>
                 <div className="w-full flex flex-col gap-2 ">
                   <label
@@ -514,36 +599,45 @@ function DevSecops() {
                   >
                     Region <span className="text-[#E24B4A]">*</span>
                   </label>
-                  <input
-                    type="text"
-                    placeholder="Select Region"
-                    className="text-[13px] font-normal  px-3 py-3  rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D]"
-                  />
+                  <select
+                    name=""
+                    id=""
+                    {...register("region", { required: "Select Region" })}
+                    className={`text-[13px] font-normal  px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D] ${errors.region ? "border border-red-500" : ""}`}
+                  >
+                    <option value="">Region</option>
+                    <option value="India">India</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="UAE / GCC">UAE / GCC</option>
+                    <option value="Singapore / APAC">Singapore / APAC</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Europe (EU)">Europe (EU)</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  {errors.region && (
+                    <p className="text-xs font-normal text-red-500">
+                      {errors.region.message}
+                    </p>
+                  )}
                 </div>
               </div>
-              <div className="">
-                <div className="flex items-center gap-3">
-                  <span className="text-sm leading-5 text-[#E7E7E7]">
-                    Captcha
-                  </span>
-
-                  <span className="flex h-[32px] min-w-[127px] items-center justify-center rounded-[5px] bg-[#E24B4A78] px-5 text-[13px] font-medium tracking-wide text-white">
-                    ZRLD9Y
-                  </span>
+              <div className="flex min-h-[65px] items-center gap-3 mt-7">
+                <div className="min-h-[65px] flex items-center">
+                  <Turnstile
+                    siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+                    onSuccess={(token) => setTurnstileToken(token)}
+                    onExpire={() => setTurnstileToken("")}
+                    onError={() => setTurnstileToken("")}
+                  />
                 </div>
-
-                <input
-                  id="captcha"
-                  name="captcha"
-                  type="text"
-                  placeholder="Enter the text shown above"
-                  required
-                  className="text-sm font-normal mt-3 px-3 py-2.5 w-full rounded-[10px] border border-[#262D3D] bg-[#110404]   text-[#D1D1D1] outline-none placeholder:text-[#858585] "
-                />
               </div>
               <div className="flex gap-3">
                 <input
                   type="checkbox"
+                  {...register("consent", {
+                    required:
+                      "Please accept the Terms of Use and Privacy Policy",
+                  })}
                   className="text-[15px] font-normal border border-[#D1D1D1] bg-none"
                 />
                 <p className="text-xs font-medium leading-[22px] text-[#D1D1D1]">
@@ -554,6 +648,20 @@ function DevSecops() {
                   content requested.
                 </p>
               </div>
+              {errors.consent && (
+                <p className="mt-1 text-[11px] text-red-500">
+                  {errors.consent.message}
+                </p>
+              )}
+              <button
+                type="submit"
+                className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+              >
+                {loading ? "Request sending" : "Get Quote"}
+                <span className="ml-1.5 text-[18px] leading-none">
+                  <Icon icon="mdi:arrow-right" />
+                </span>
+              </button>
             </form>
           </div>
         </div>

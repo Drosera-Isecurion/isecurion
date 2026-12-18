@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useFormRedirect } from "../../../lib/formRedirect";
-import { aiSecurityServices } from "../../../services/api/contact";
+import { certInUpiComplianceAudit } from "../../../services/api/contact";
 import {
   AnimatedCard,
   Animation,
@@ -477,7 +477,10 @@ function CertInUpiComplianceAudit() {
     }
     setLoading(true);
     try {
-      const response = await aiSecurityServices({ ...data, turnstileToken });
+      const response = await certInUpiComplianceAudit({
+        ...data,
+        turnstileToken,
+      });
       if (response.status === 200) {
         success();
         reset();
@@ -525,7 +528,7 @@ function CertInUpiComplianceAudit() {
               resilience.
             </p>
             <ul
-              className="space-y-1 animate-hero-reveal"
+              className="space-y-1 animate-hero-reveal mx-auto w-fit lg:w-full"
               style={{ animationDelay: "500ms" }}
             >
               {upiauditCompliance.map((item, index) => (
@@ -540,9 +543,9 @@ function CertInUpiComplianceAudit() {
             </ul>
 
             <Link
-              href="/company/contact"
+              href="tel:+919830554255"
               style={{ animationDelay: "550ms" }}
-              className="inline-flex items-center justify-center rounded-lg  px-6 py-3 text-white text-[15px] font-medium animate-hero-reveal  border border-[#FFFFFF29]"
+              className="inline-flex items-center justify-center rounded-lg px-6 py-3 text-white text-[15px] font-medium animate-hero-reveal border border-[#FFFFFF29]"
             >
               Talk to Us
             </Link>
@@ -609,12 +612,18 @@ function CertInUpiComplianceAudit() {
                 </div>
               </div>
               <div className="w-full flex flex-col sm:flex-row gap-4">
-                <div className="flex flex-col gap-1.5 w-full">
-                  <label htmlFor="" className="text-sm text-[#FEFEFE]">
+                {/* Phone Number */}
+                <div className="flex flex-1 min-w-0 flex-col gap-1.5">
+                  <label
+                    htmlFor="phoneNumber"
+                    className="text-sm text-[#FEFEFE]"
+                  >
                     Phone / WhatsApp number{" "}
                     <span className="text-[#E42F23]">*</span>
                   </label>
+
                   <input
+                    id="phoneNumber"
                     type="tel"
                     placeholder="+91..."
                     {...register("phoneNumber", {
@@ -624,28 +633,37 @@ function CertInUpiComplianceAudit() {
                         message: "Only numbers are allowed",
                       },
                     })}
-                    className={`text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none text-white placeholder:text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.phoneNumber ? "border border-red-500" : ""}`}
+                    className={`w-full text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none text-white placeholder:text-[#D1D1D1] bg-[#0A0303] border ${
+                      errors.phoneNumber ? "border-red-500" : "border-[#262D3D]"
+                    }`}
                   />
+
                   {errors.phoneNumber && (
                     <p className="text-xs font-normal text-red-500">
                       {errors.phoneNumber.message}
                     </p>
                   )}
                 </div>
-                <div className="flex flex-col gap-1.5 w-full">
+
+                {/* Organization Type */}
+                <div className="flex flex-1 min-w-0 flex-col gap-1.5">
                   <label
-                    htmlFor=""
+                    htmlFor="organizationType"
                     className="text-sm font-medium text-[#FEFEFE]"
                   >
                     Organization Type <span className="text-[#E42F23]">*</span>
                   </label>
+
                   <select
-                    name=""
-                    id=""
+                    id="organizationType"
                     {...register("organizationType", {
-                      required: "Please Organization Type",
+                      required: "Please select Organization Type",
                     })}
-                    className={`text-[13px] font-normal text-white px-3 py-3  rounded-[10px] outline-none placeholder:text-[#D1D1D1]  bg-[#0A0303]  ${errors.organizationType ? "border border-red-500" : "border border-[#262D3D]"}`}
+                    className={`w-full text-[13px] font-normal text-white px-3 py-3 rounded-[10px] outline-none bg-[#0A0303] ${
+                      errors.organizationType
+                        ? "border border-red-500"
+                        : "border border-[#262D3D]"
+                    }`}
                   >
                     <option value="">Select Organization Type</option>
                     <option value="Bank / Financial Institution">
@@ -669,6 +687,7 @@ function CertInUpiComplianceAudit() {
                     </option>
                     <option value="other">Other</option>
                   </select>
+
                   {errors.organizationType && (
                     <p className="text-xs font-normal text-[#E42F23]">
                       {errors.organizationType.message}
@@ -715,9 +734,9 @@ function CertInUpiComplianceAudit() {
               )}
               <button
                 type="submit"
-                className="mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] cursor-pointer border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0"
+                className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] cursor-pointer border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
               >
-                Request Consultation {""}
+                {loading ? "Requesting...." : "Request Consultation"} {""}
                 <span className="ml-1.5 text-[18px] leading-none">
                   <Icon icon="mdi:arrow-right" />
                 </span>
@@ -840,7 +859,7 @@ function CertInUpiComplianceAudit() {
               </AnimatedCard>
             ))}
           </div>
-          <p className="mt-8 sectionDescription text-center md:text-left text-[#D1D1D1]">
+          <p className="mt-8 sectionDescription text-center lg:text-left text-[#D1D1D1]">
             Whether you are{" "}
             <span className="text-[#FFFFFF]">launching a new UPI platform</span>{" "}
             or <span className="text-[#FFFFFF]">scaling an existing one</span>,
@@ -874,11 +893,11 @@ function CertInUpiComplianceAudit() {
                 key={index}
                 className="p-5 rounded-lg space-y-4 bg-[#0E1623] border border-[#18242F]"
               >
-                <div className="flex justify-between">
+                <div className="flex justify-between ">
                   <h3 className="text-sm sm:text-[17px] font-medium max-w-[240px] text-[#FFFFFF]">
                     {item.title}
                   </h3>
-                  <div className="w-[48px] w-[48px] flex items-center justify-center shrink-0 rounded-lg bg-[#182331]">
+                  <div className="w-[48px] w-[48px] flex items-center justify-center p-4  shrink-0 rounded-lg bg-[#182331]">
                     <Icon icon={item.icon} className="text-[#7D70F0]" />
                   </div>
                 </div>
@@ -988,7 +1007,7 @@ function CertInUpiComplianceAudit() {
         <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col lg:flex-row justify-between gap-10">
           <div className="w-full lg:w-[40%]">
             <LeftAnimation>
-              <div className="space-y-4">
+              <div className="space-y-4 text-center lg:text-left">
                 <p className="text-sm sm:text-base font-semibold uppercase text-[#7D70F0] sectionheading">
                   What You Receive
                 </p>
@@ -1004,7 +1023,7 @@ function CertInUpiComplianceAudit() {
               </div>
             </LeftAnimation>
           </div>
-          <div className="w-full space-y-4 pl-10 border-l border-[#B1B1B114] lg:w-[50%]">
+          <div className="w-full space-y-4 pl-5 sm:pl-10 border-l border-[#B1B1B114] lg:w-[50%]">
             {whatYouRecieve.map((item, index) => (
               <AnimatedCard
                 delay={index * 0.15}
@@ -1031,24 +1050,26 @@ function CertInUpiComplianceAudit() {
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           {/* heading section  */}
-          <div className="flex flex-col lg:flex-row justify-between gap-10">
-            {/* left  */}
-            <div className="space-y-4 w-full lg:w-[45%]">
-              <p className="text-sm sm:text-base font-semibold text-[#7D70F0] sectionheading">
-                SECURITY FOCUS AREAS
-              </p>
-              <h2 className="text-[#FEFEFE]">
-                Key Security Areas We Strengthen
-              </h2>
+          <Animation>
+            <div className="flex flex-col lg:flex-row justify-between gap-10">
+              {/* left  */}
+              <div className="space-y-4 w-full text-center lg:text-left lg:w-[45%]">
+                <p className="text-sm sm:text-base font-semibold text-[#7D70F0] sectionheading">
+                  SECURITY FOCUS AREAS
+                </p>
+                <h2 className="text-[#FEFEFE]">
+                  Key Security Areas We Strengthen
+                </h2>
+              </div>
+              {/* right  */}
+              <div className="w-full lg:w-[35%] text-center lg:text-left">
+                <p className="sectionDescription text-[#D1D1D1]">
+                  Comprehensive security improvements across all critical
+                  components of your UPI platform.
+                </p>
+              </div>
             </div>
-            {/* right  */}
-            <div className="w-full lg:w-[35%]">
-              <p className="sectionDescription text-[#D1D1D1]">
-                Comprehensive security improvements across all critical
-                components of your UPI platform.
-              </p>
-            </div>
-          </div>
+          </Animation>
           <div className="mt-10">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 ">
               {upiBenefitItems.map((item, index) => (
@@ -1076,11 +1097,11 @@ function CertInUpiComplianceAudit() {
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <Animation>
-            <div className="space-y-4">
-              <p className="text-sm sm:text-base   text-[#7D70F0] uppercase">
+            <div className="space-y-4 text-center lg:text-left">
+              <p className="text-sm sm:text-base font-semibold  text-[#7D70F0] uppercase sectionheading">
                 Our Differentiators
               </p>
-              <h2 className="max-w-3xl text-white">
+              <h2 className="lg:max-w-3xl text-white">
                 Why Choose ISECURION for CERT-In UPI Compliance Audit
               </h2>
               <p className="sectionDescription text-[#D1D1D1] ">

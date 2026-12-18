@@ -92,37 +92,37 @@ const whoWeHelp = [
 
 const certInItems = [
   {
-    icon: "lucide:network",
+    icon: "ph:tree-structure-bold",
     title: "Infrastructure & Cloud",
     description:
       "Architecture, network segmentation, IAM, encryption and workload isolation.",
   },
   {
-    icon: "lucide:shield-plus",
+    icon: "icon-park-outline:api-app",
     title: "Application & API Security",
     description:
       "Web, mobile & API pentesting, OWASP Top 10, business logic abuse, trading engine security, session & authentication controls.",
   },
   {
-    icon: "lucide:file-check",
+    icon: "iconmind:mark-scheme-outline-regular",
     title: "Blockchain & Node Security",
     description:
       "Node hardening, RPC endpoint protection, mempool monitoring, chain reorg resilience & double-spend prevention.",
   },
   {
-    icon: "lucide:wallet",
+    icon: "akar-icons:wallet",
     title: "Wallet & Key Management",
     description:
       "HSM setups, multi-sig, MPC wallets, seed backup procedures, cold/warm/hot wallet segregation & access governance.",
   },
   {
-    icon: "lucide:list-checks",
+    icon: "coolicons:logs-fill",
     title: "Monitoring & Logs",
     description:
       "SIEM, IDS/IPS, threat hunting, anomaly detection, CERT-In mandated 180-day log retention & forensic readiness.",
   },
   {
-    icon: "lucide:fingerprint",
+    icon: "boxicons:fingerprint",
     title: "Incident Response & Forensics",
     description:
       "CERT-In incident reporting processes, wallet compromise playbooks, chain-of-custody procedures & forensic evidence preservation.",
@@ -131,37 +131,37 @@ const certInItems = [
 
 const fiuIndItems = [
   {
-    icon: "lucide:share-2",
+    icon: "akar-icons:network",
     title: "FIU Registration",
     description:
       "Reporting entity validation, FIU-IND onboarding, FINnet 2.0 readiness & compliance documentation review.",
   },
   {
-    icon: "lucide:server",
+    icon: "boxicons:server",
     title: "AML/CFT Policy",
     description:
       "Alignment with PMLA obligations, risk scoring, sanctions screening (UNSC/OFAC), politically exposed person (PEP) checks.",
   },
   {
-    icon: "lucide:contact",
+    icon: "iconmind:identity-outline-regular",
     title: "KYC / CDD / KYB",
     description:
       "User onboarding audits, identity verification, ongoing due diligence, enhanced due diligence (EDD) for high-risk profiles.",
   },
   {
-    icon: "lucide:shield-plus",
+    icon: "icon-park-outline:api-app",
     title: "Transaction Monitoring (TMS)",
     description:
       "Rule-based models, velocity checks, structuring detection, layering identification, suspicious behaviour patterns & automated alert workflows.",
   },
   {
-    icon: "lucide:clipboard-check",
+    icon: "iconmind:mark-scheme-outline-regular",
     title: "STR/CTR/NTR",
     description:
       "Suspicious transaction reports, cash transaction reports, non-profit transaction reports, format compliance & test submissions via FINnet portal.",
   },
   {
-    icon: "lucide:presentation",
+    icon: "material-symbols:cast-for-education-outline",
     title: "Governance & Training",
     description:
       "Principal officer & designated director validation, AML/CFT training verification, periodic audit checks & governance scorecard.",
@@ -400,7 +400,7 @@ function CertinCyberAuditFiuInd() {
     <div className="bg-[#060D1B]">
       {/* hero section  */}
       <section className="w-full py-16 bg-[#000000]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col items-start lg:flex-row gap-10">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col items-start lg:flex-row gap-13">
           {/* left  */}
           <div className="w-full lg:flex-1 space-y-4 flex flex-col items-center lg:items-start text-center lg:text-left">
             <p
@@ -553,9 +553,20 @@ function CertinCyberAuditFiuInd() {
                   Message
                 </label>
                 <textarea
-                  {...register("message")}
-                  className="text-[13px] font-normal px-3 py-2 w-full outline-none rounded-[10px] bg-[#0A0303] text-white border border-[#262D3D]"
+                  placeholder="Brief requirement (optional)"
+                  {...register("message", {
+                    pattern: {
+                      value: /^[^<>]*$/,
+                      message: "HTML tags are not allowed",
+                    },
+                  })}
+                  className=" placeholder:text-[#D1D1D1] text-[13px] font-normal px-3 py-2 w-full outline-none rounded-[10px] bg-[#0A0303] text-white border border-[#262D3D]"
                 ></textarea>
+                {errors.message && (
+                  <p className="text-xs font-normal text-red-500">
+                    {errors.message.message}
+                  </p>
+                )}
               </div>
               <div className="">
                 <div className="flex items-center gap-3">
@@ -596,9 +607,10 @@ function CertinCyberAuditFiuInd() {
               )}
               <button
                 type="submit"
+                disabled={loading}
                 className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
               >
-                Get My Free Gap Snapshot {""}
+                {loading ? "Getting..." : "Get My Snapshot"} {""}
                 <span className="ml-1.5 text-[18px] leading-none">
                   <Icon icon="mdi:arrow-right" />
                 </span>
@@ -610,10 +622,10 @@ function CertinCyberAuditFiuInd() {
       {/* OVERVIEW  */}
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 ">
-          <div className="flex flex-col lg:flex-row gap-10">
+          <div className="flex flex-col lg:flex-row gap-10 justify-between">
             {/* left  */}
 
-            <div className="flex-1">
+            <div className="w-full lg:w-[50%]">
               <LeftAnimation>
                 <div className="space-y-4 text-center lg:text-left">
                   <p className="text-sm sm:text-base font-semibold text-[#0F66EA] sectionheading">
@@ -635,7 +647,7 @@ function CertinCyberAuditFiuInd() {
             </div>
 
             {/* right  */}
-            <div className="flex-1">
+            <div className="w-full lg:w-[40%]">
               <h3 className="text-sm sm:text-base font-semibold uppercase sectionheading text-[#0F66EA]">
                 Why CSCRF Compliance Is Critical
               </h3>
@@ -685,7 +697,7 @@ function CertinCyberAuditFiuInd() {
               <p className="text-sm sm:text-base font-semibold uppercase text-[#0F66EA] sectionheading">
                 Who We Help
               </p>
-              <h2 className="max-w-3xl text-[#FFFFFF]">
+              <h2 className="lg:max-w-3xl text-[#FFFFFF]">
                 Designed for Every Organisation Handling Virtual Digital Assets
                 (VDAs)
               </h2>
@@ -742,7 +754,7 @@ function CertinCyberAuditFiuInd() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
             {complianceColumns.map((column, index) => (
               <AnimatedCard key={column.label} delay={index * 0.15}>
-                <div className="h-full rounded-lg border border-[#D1D1D124] bg-[#060D1B] p-6 sm:p-8">
+                <div className="h-full rounded-lg border border-[#18242F] bg-[#0E1623] p-6 sm:p-8">
                   <div className="flex items-center gap-3">
                     <span className="h-px w-8 bg-[#0F66EA]" />
                     <h3 className="text-xs sm:text-[13px] font-medium tracking-[0.15em] text-[#0F66EA] uppercase">
@@ -757,7 +769,7 @@ function CertinCyberAuditFiuInd() {
                   <div className="mt-6 flex flex-col gap-5">
                     {column.items.map((item, itemIndex) => (
                       <div key={item.title} className="flex items-start gap-4">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D1D1D124] bg-[#D1D1D112]">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg  bg-[#182331]">
                           <Icon
                             icon={item.icon}
                             className="h-5 w-5 text-[#D1D1D1]"
