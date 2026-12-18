@@ -747,8 +747,9 @@ function page() {
           </p>
 
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {coverage.map((c) => (
-              <article
+            {coverage.map((c, index) => (
+              <AnimatedCard
+              delay={index * 0.15}
                 key={c.title}
                 className="rounded-[10px] border border-[#18242F] bg-[#0E1623] p-5 sm:p-6 lg:px-[15px] lg:py-[20px] xl:px-6 xl:py-8"
               >
@@ -775,7 +776,7 @@ function page() {
                     </li>
                   ))}
                 </ul>
-              </article>
+              </AnimatedCard>
             ))}
           </div>
         </div>
@@ -935,8 +936,9 @@ function page() {
 
             {/* ---------------- RIGHT ---------------- */}
             <ul className="min-w-0 divide-y divide-[#2b303b] lg:max-w-[500px] lg:justify-self-end">
-              {reasons.map((r) => (
-                <li
+              {reasons.map((r, index) => (
+                <AnimatedCard
+                  delay={index * 0.15}
                   key={r.title}
                   className="flex items-start gap-4 py-6 first:pt-0 last:pb-0 sm:gap-6 sm:py-8"
                 >
@@ -955,7 +957,7 @@ function page() {
                       {r.body}
                     </p>
                   </div>
-                </li>
+                </AnimatedCard>
               ))}
             </ul>
           </div>

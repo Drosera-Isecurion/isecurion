@@ -280,83 +280,83 @@ const columns = [
 
 
 const faqs = [
-  {
-    question: "What is MCP server penetration testing?",
-    answer:
-      "MCP server penetration testing is a hands-on security assessment of Model Context Protocol servers and clients. We test authentication, authorization, tool permissions, input handling, prompt injection, tool poisoning and trust boundaries to show how an attacker could abuse the tools, data and systems an AI agent can reach.",
-  },
-  {
-    question: "Why do MCP servers need a dedicated pentest?",
-    answer:
-      "MCP servers give AI models the ability to act on files, databases, APIs and internal systems. A weakness such as over-privileged tools, missing authorization, token misuse or injectable tool descriptions can turn a single malicious prompt into real-world data access or command execution. Standard web VAPT does not cover these AI-specific attack paths.",
-  },
-  {
-    question: "Is ISECURION CREST accredited?",
-    answer:
-      "Yes. ISECURION is CREST accredited for penetration testing. ISECURION is also CERT-In empanelled and ISO 27001:2022 aligned, so MCP and AI security assessments follow an independently recognised, quality-assured methodology.",
-  },
-  {
-    question: "How is AI used in penetration testing at ISECURION?",
-    answer:
-      "ISECURION uses AI to augment experienced testers, speeding up reconnaissance, attack surface mapping, payload generation, attack path analysis and report drafting. Every finding is manually validated and exploited by a human tester, so clients get depth and speed without false positives.",
-  },
-  {
-    question: "Does AI replace human penetration testers?",
-    answer:
-      "No. AI improves coverage and efficiency, but business logic flaws, chained exploits and risk judgement still need skilled human testers. Our approach is human-led and AI-assisted.",
-  },
-  {
-    question:
-      "What is the difference between AI security testing and AI in penetration testing?",
-    answer:
-      "AI security testing assesses the security of your AI systems, such as LLM apps, agents and MCP servers. AI in penetration testing means using AI as a tool to make penetration testing of any application, network or cloud environment faster and more thorough. ISECURION provides both.",
-  },
-  {
-    question: "How is AI pentesting different from traditional VAPT?",
-    answer:
-      "AI pentesting focuses on adversarial inputs, model behaviour, AI agents, MCP servers and governance risks beyond standard application security testing. Traditional VAPT remains essential for the surrounding web, API, cloud and network layers, and ISECURION covers both in one engagement.",
-  },
-  {
-    question: "Do you test GenAI, LLM applications and RAG systems?",
-    answer:
-      "Yes. We assess GenAI applications, large language models, AI agents, copilots and RAG (Retrieval-Augmented Generation) systems for prompt injection, data leakage, insecure tool use and model abuse.",
-  },
-  {
-    question: "Which standards and frameworks do you align with?",
-    answer:
-      "Our testing and reporting align with the OWASP Top 10 for LLM Applications, the NIST AI Risk Management Framework (Govern, Map, Measure, Manage), ISO/IEC 42001 and secure SDLC practices. Findings are mapped to these frameworks so they can be used as audit evidence.",
-  },
-  {
-    question: "Do you help with ISO/IEC 42001 and AI compliance audits?",
-    answer:
-      "Yes. We provide ISO/IEC 42001 gap assessments, control implementation support, audit-ready documentation, control mappings and compliance evidence, and we support regulatory and customer audits.",
-  },
-  {
-    question: "Do you perform AI red teaming?",
-    answer:
-      "Yes. We simulate real-world AI abuse scenarios, adversarial attacks and agent exploitation to find security gaps before attackers do.",
-  },
-  {
-    question: "Can you secure existing CI/CD and MLOps pipelines?",
-    answer:
-      "Yes. We embed DevSecOps and MLOps controls into existing pipelines, covering secrets, dependencies, infrastructure-as-code, containers and model registries, without disrupting development workflows or release velocity.",
-  },
-  {
-    question: "Is MCP and AI security suitable for startups?",
-    answer:
-      "Yes. We scale assessments based on maturity, budget and risk profile, making the services accessible to AI startups as well as large enterprises.",
-  },
-  {
-    question: "What industries and regions do you serve?",
-    answer:
-      "We serve SaaS, fintech, BFSI, healthcare, e-commerce, technology companies and regulated sectors across India, the United States, the United Kingdom, the UAE, Singapore and other regions.",
-  },
-  {
-    question:
-      "How long does an MCP pentest or AI security engagement take?",
-    answer:
-      "Standard assessments typically take 2-4 weeks. Timelines vary with the number of MCP servers, tools, agents and integrations in scope, and with your compliance requirements.",
-  },
+    {
+        question: "What is MCP server penetration testing?",
+        answer:
+            "MCP server penetration testing is a hands-on security assessment of Model Context Protocol servers and clients. We test authentication, authorization, tool permissions, input handling, prompt injection, tool poisoning and trust boundaries to show how an attacker could abuse the tools, data and systems an AI agent can reach.",
+    },
+    {
+        question: "Why do MCP servers need a dedicated pentest?",
+        answer:
+            "MCP servers give AI models the ability to act on files, databases, APIs and internal systems. A weakness such as over-privileged tools, missing authorization, token misuse or injectable tool descriptions can turn a single malicious prompt into real-world data access or command execution. Standard web VAPT does not cover these AI-specific attack paths.",
+    },
+    {
+        question: "Is ISECURION CREST accredited?",
+        answer:
+            "Yes. ISECURION is CREST accredited for penetration testing. ISECURION is also CERT-In empanelled and ISO 27001:2022 aligned, so MCP and AI security assessments follow an independently recognised, quality-assured methodology.",
+    },
+    {
+        question: "How is AI used in penetration testing at ISECURION?",
+        answer:
+            "ISECURION uses AI to augment experienced testers, speeding up reconnaissance, attack surface mapping, payload generation, attack path analysis and report drafting. Every finding is manually validated and exploited by a human tester, so clients get depth and speed without false positives.",
+    },
+    {
+        question: "Does AI replace human penetration testers?",
+        answer:
+            "No. AI improves coverage and efficiency, but business logic flaws, chained exploits and risk judgement still need skilled human testers. Our approach is human-led and AI-assisted.",
+    },
+    {
+        question:
+            "What is the difference between AI security testing and AI in penetration testing?",
+        answer:
+            "AI security testing assesses the security of your AI systems, such as LLM apps, agents and MCP servers. AI in penetration testing means using AI as a tool to make penetration testing of any application, network or cloud environment faster and more thorough. ISECURION provides both.",
+    },
+    {
+        question: "How is AI pentesting different from traditional VAPT?",
+        answer:
+            "AI pentesting focuses on adversarial inputs, model behaviour, AI agents, MCP servers and governance risks beyond standard application security testing. Traditional VAPT remains essential for the surrounding web, API, cloud and network layers, and ISECURION covers both in one engagement.",
+    },
+    {
+        question: "Do you test GenAI, LLM applications and RAG systems?",
+        answer:
+            "Yes. We assess GenAI applications, large language models, AI agents, copilots and RAG (Retrieval-Augmented Generation) systems for prompt injection, data leakage, insecure tool use and model abuse.",
+    },
+    {
+        question: "Which standards and frameworks do you align with?",
+        answer:
+            "Our testing and reporting align with the OWASP Top 10 for LLM Applications, the NIST AI Risk Management Framework (Govern, Map, Measure, Manage), ISO/IEC 42001 and secure SDLC practices. Findings are mapped to these frameworks so they can be used as audit evidence.",
+    },
+    {
+        question: "Do you help with ISO/IEC 42001 and AI compliance audits?",
+        answer:
+            "Yes. We provide ISO/IEC 42001 gap assessments, control implementation support, audit-ready documentation, control mappings and compliance evidence, and we support regulatory and customer audits.",
+    },
+    {
+        question: "Do you perform AI red teaming?",
+        answer:
+            "Yes. We simulate real-world AI abuse scenarios, adversarial attacks and agent exploitation to find security gaps before attackers do.",
+    },
+    {
+        question: "Can you secure existing CI/CD and MLOps pipelines?",
+        answer:
+            "Yes. We embed DevSecOps and MLOps controls into existing pipelines, covering secrets, dependencies, infrastructure-as-code, containers and model registries, without disrupting development workflows or release velocity.",
+    },
+    {
+        question: "Is MCP and AI security suitable for startups?",
+        answer:
+            "Yes. We scale assessments based on maturity, budget and risk profile, making the services accessible to AI startups as well as large enterprises.",
+    },
+    {
+        question: "What industries and regions do you serve?",
+        answer:
+            "We serve SaaS, fintech, BFSI, healthcare, e-commerce, technology companies and regulated sectors across India, the United States, the United Kingdom, the UAE, Singapore and other regions.",
+    },
+    {
+        question:
+            "How long does an MCP pentest or AI security engagement take?",
+        answer:
+            "Standard assessments typically take 2-4 weeks. Timelines vary with the number of MCP servers, tools, agents and integrations in scope, and with your compliance requirements.",
+    },
 ];
 
 function page() {
@@ -426,7 +426,7 @@ function page() {
                             </div>
                         </Animation>
 
-                        <Animation>
+                        <Animation delay={0.5}>
                             <div >
                                 <ul className="mt-6 grid grid-cols-2 gap-y-2" >
                                     {services.map((item, index) => (
@@ -596,70 +596,79 @@ function page() {
             <section className="w-full bg-[#060D1B] py-12 sm:py-14 lg:py-20 ">
                 <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[23px]">
                     {/* intro */}
-                    <h2 className="mb-5 lg:max-w-[710px] text-white text-center lg:text-left">
-                        Why MCP Servers Need a Dedicated Penetration Test
-                    </h2>
-
-                    <p className="sectionDescription text-[#D1D1D1] text-center lg:text-left">
-                        The Model Context Protocol (MCP) lets AI assistants and agents call
-                        tools, read files, query databases and reach internal systems. Every
-                        MCP server is effectively a new, high-privilege API that an AI model,
-                        and anyone who can influence that model, can drive. Traditional VAPT
-                        does not cover tool poisoning, prompt-driven tool abuse or agent trust
-                        boundaries. ISECURION&apos;s CREST accredited team tests MCP servers,
-                        clients and the AI workflows around them the way a real attacker
-                        would.
-                    </p>
+                    <Animation>
+                        <h2 className="mb-5 lg:max-w-[710px] text-white text-center lg:text-left">
+                            Why MCP Servers Need a Dedicated Penetration Test
+                        </h2>
+                    </Animation>
+                    <Animation>
+                        <p className="sectionDescription text-[#D1D1D1] text-center lg:text-left">
+                            The Model Context Protocol (MCP) lets AI assistants and agents call
+                            tools, read files, query databases and reach internal systems. Every
+                            MCP server is effectively a new, high-privilege API that an AI model,
+                            and anyone who can influence that model, can drive. Traditional VAPT
+                            does not cover tool poisoning, prompt-driven tool abuse or agent trust
+                            boundaries. ISECURION&apos;s CREST accredited team tests MCP servers,
+                            clients and the AI workflows around them the way a real attacker
+                            would.
+                        </p>
+                    </Animation>
 
                     {/* two columns */}
                     <div className="mt-12 grid grid-cols-1 gap-10 sm:mt-14 md:grid-cols-2 md:gap-12 lg:mt-[64px] lg:gap-[70px]">
-                        <div className="min-w-0">
-                            <h3 className="mb-5 text-[20px] font-normal text-[#C8912A] sm:text-[22px]">
-                                MCP &amp; AI-Specific Risks
-                            </h3>
-                            <ul className="list-disc space-y-[9px] pl-[18px] marker:text-[#D1D1D1]">
-                                {risks.map((item) => (
-                                    <li
-                                        key={item}
-                                        className="text-[15px] leading-[1.6] text-[#D1D1D1] sm:text-[17px]"
-                                    >
-                                        {item}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-
-                        <div className="min-w-0">
-                            <h3 className="mb-5 text-[20px] font-normal text-[#C8912A] sm:text-[22px]">
-                                Business Impact
-                            </h3>
-                            <div className="max-w-[500px] space-y-6 text-[15px] leading-[1.9] text-[#D1D1D1] sm:text-[17px]">
-                                <p>
-                                    A compromised MCP server or AI agent can lead to data breaches,
-                                    fraudulent actions, regulatory penalties, loss of customer trust
-                                    and legal liability from unsafe AI outcomes.
-                                </p>
-                                <p>
-                                    As AI regulations and enterprise procurement requirements
-                                    tighten, organizations must demonstrate independent,
-                                    framework-aligned AI risk testing.
-                                </p>
+                        <LeftAnimation>
+                            <div className="min-w-0">
+                                <h3 className="mb-5 text-[20px] font-normal text-[#C8912A] sm:text-[22px]">
+                                    MCP &amp; AI-Specific Risks
+                                </h3>
+                                <ul className="list-disc space-y-[9px] pl-[18px] marker:text-[#D1D1D1]">
+                                    {risks.map((item) => (
+                                        <li
+                                            key={item}
+                                            className="text-[15px] leading-[1.6] text-[#D1D1D1] sm:text-[17px]"
+                                        >
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
-                        </div>
+                        </LeftAnimation>
+
+                        <RightAnimation>
+                            <div className="min-w-0">
+                                <h3 className="mb-5 text-[20px] font-normal text-[#C8912A] sm:text-[22px]">
+                                    Business Impact
+                                </h3>
+                                <div className="max-w-[500px] space-y-6 text-[15px] leading-[1.9] text-[#D1D1D1] sm:text-[17px]">
+                                    <p>
+                                        A compromised MCP server or AI agent can lead to data breaches,
+                                        fraudulent actions, regulatory penalties, loss of customer trust
+                                        and legal liability from unsafe AI outcomes.
+                                    </p>
+                                    <p>
+                                        As AI regulations and enterprise procurement requirements
+                                        tighten, organizations must demonstrate independent,
+                                        framework-aligned AI risk testing.
+                                    </p>
+                                </div>
+                            </div>
+                        </RightAnimation>
                     </div>
 
                     {/* compliance */}
-                    <div className="mt-12 sm:mt-14 lg:mt-[72px]">
-                        <h3 className="mb-6 text-[20px] font-normal text-[#C8912A] sm:text-[22px]">
-                            Compliance Alignment
-                        </h3>
-                        <p className="max-w-[1120px] text-[15px] leading-[1.9] text-[#D1D1D1] sm:text-[17px]">
-                            Our assessments map to the OWASP Top 10 for LLM Applications, the
-                            NIST AI Risk Management Framework, ISO/IEC 42001 and secure SDLC
-                            practices, so results double as audit and customer-questionnaire
-                            evidence.
-                        </p>
-                    </div>
+                    <Animation>
+                        <div className="mt-12 sm:mt-14 lg:mt-[72px]">
+                            <h3 className="mb-6 text-[20px] font-normal text-[#C8912A] sm:text-[22px]">
+                                Compliance Alignment
+                            </h3>
+                            <p className="max-w-[1120px] text-[15px] leading-[1.9] text-[#D1D1D1] sm:text-[17px]">
+                                Our assessments map to the OWASP Top 10 for LLM Applications, the
+                                NIST AI Risk Management Framework, ISO/IEC 42001 and secure SDLC
+                                practices, so results double as audit and customer-questionnaire
+                                evidence.
+                            </p>
+                        </div>
+                    </Animation>
                 </div>
             </section>
 
@@ -722,8 +731,9 @@ function page() {
                     </h2>
 
                     <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-                        {coverage.map((c) => (
-                            <article
+                        {coverage.map((c, index) => (
+                            <AnimatedCard 
+                                delay={index * 0.15}
                                 key={c.title}
                                 className="rounded-[10px] border border-[#18242F] bg-[#0E1623] p-5 sm:p-6 lg:px-[15px] lg:py-[20px] xl:px-6 xl:py-8"
                             >
@@ -744,7 +754,7 @@ function page() {
                                     <p className="sectionDescription text-[15px]">{c.desc}</p>
 
                                 </div>
-                            </article>
+                            </AnimatedCard>
                         ))}
                     </div>
                 </div>
@@ -754,7 +764,7 @@ function page() {
                 <div className="max-w-7xl mx-auto px-6  overflow-hidden">
                     {/* heading  */}
                     <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-10">
-                        <LeftAnimation>
+                        <Animation>
                             <div className="w-full lg:w-[500px] text-center lg:text-left space-y-4">
                                 <p className="mt-4 sm:mt-0 text-sm sm:text-base font-semibold text-[#C8912A] uppercase">
                                     AI in Penetration Testing
@@ -765,7 +775,7 @@ function page() {
 
                             </div>
 
-                        </LeftAnimation>
+                        </Animation>
                     </div>
 
                     <div className="mt-6 w-full text-center lg:text-left lg:max-w-6xl">
@@ -968,7 +978,7 @@ function page() {
                             Value Adds
                         </p>
                         <h2 className="text-[#FFFFFF] mx-auto text-center">
-                           More Than Testing. <br></br> A Partner in Security Transformation.
+                            More Than Testing. <br></br> A Partner in Security Transformation.
                         </h2>
                         <p className="sectionDescription text-[#D1D1D1] lg:max-w-[890px] mx-auto text-center">
                             From strategic guidance and engineering enablement to continuous improvement, we help organizations build stronger security capabilities and long-term cyber resilience.
@@ -999,7 +1009,7 @@ function page() {
             <section className="w-full bg-[#060D1B] py-10 sm:py-12 lg:py-20 ">
                 <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[27px]">
                     <p className="mb-3 text-sm font-semibold uppercase tracking-[0.01em] text-[#C8912A] sm:text-base text-center lg:text-left">
-                       Why ISECURION
+                        Why ISECURION
                     </p>
 
                     <h2 className="mb-5 lg:max-w-[760px] leading-[1.45] text-white text-center lg:text-left">
@@ -1007,7 +1017,7 @@ function page() {
                     </h2>
 
                     <p className="mb-10 lg:max-w-[950px] text-[16px] leading-[1.7] text-[#D1D1D1] sm:text-[17px] lg:mb-[50px] text-center lg:text-left">
-                        ISECURION combines CREST-accredited expertise, deep AI security capabilities and practical engineering knowledge to help organizations secure AI systems, 
+                        ISECURION combines CREST-accredited expertise, deep AI security capabilities and practical engineering knowledge to help organizations secure AI systems,
                         meet evolving standards and manage emerging risks with confidence.
                     </p>
 
@@ -1017,7 +1027,7 @@ function page() {
                                 key={i}
                                 className="rounded-[14px] border border-[#18242F] bg-[#0E1623] px-5 py-7 sm:px-[26px] lg:py-[40px]"
                             >
-                                <ul className="space-y-8 lg:space-y-[34px]">
+                                <AnimatedCard delay={i * 0.15} className="space-y-8 lg:space-y-[34px]">
                                     {col.map((item) => (
                                         <li key={item.title} className="flex items-start gap-4">
                                             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#182331]">
@@ -1037,7 +1047,7 @@ function page() {
                                             </div>
                                         </li>
                                     ))}
-                                </ul>
+                                </AnimatedCard>
                             </div>
                         ))}
                     </div>
@@ -1073,7 +1083,7 @@ function page() {
                             <div className="flex flex-col gap-4 py-3 sm:flex-row">
                                 <Link href="/company/contact" >
                                     <button className="flex gap-2 cursor-pointer items-center justify-center rounded-lg bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] px-5 py-3 text-base font-medium text-white shadow-[0_6px_20px_rgba(45,100,180,0.25)] transition-all duration-200 hover:brightness-110">
-                                        Get Started Today 
+                                        Get Started Today
                                         <span><Icon icon="ep:right" width={20} /> </span>
                                     </button>
                                 </Link>

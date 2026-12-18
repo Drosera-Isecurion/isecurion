@@ -1075,8 +1075,8 @@ function page() {
           </p>
 
           <ol className="max-w-[980px] space-y-8 lg:space-y-[40px] ">
-            {milestones.map((m) => (
-              <li key={m.title} className="flex items-start gap-4 sm:gap-6">
+            {milestones.map((m, index) => (
+              <AnimatedCard delay={index * 0.15} key={m.title} className="flex items-start gap-4 sm:gap-6">
                 <span
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#10B981] font-semibold text-white shadow-[0_6px_16px_rgba(31,209,150,0.22)] ${
                     m.badge === "+" ? "text-xl" : "text-[13px]"
@@ -1094,7 +1094,7 @@ function page() {
                     Objective: {m.body}
                   </p>
                 </div>
-              </li>
+              </AnimatedCard>
             ))}
           </ol>
           <div className="py-10 lg:py-14">
@@ -1125,8 +1125,9 @@ function page() {
           </p>
 
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {coverage.map((c) => (
-              <article
+            {coverage.map((c, index) => (
+              <AnimatedCard
+                delay={index * 0.15}
                 key={c.title}
                 className="rounded-[10px] border border-[#18242F] bg-[#0E1623] p-5 sm:p-6 lg:px-[15px] lg:py-[20px] xl:px-6 xl:py-8"
               >
@@ -1146,7 +1147,7 @@ function page() {
                 <div className="mt-6 text-[#D1D1D1]">
                   <p className="sectionDescription text-[15px]">{c.desc}</p>
                 </div>
-              </article>
+              </AnimatedCard>
             ))}
           </div>
         </div>
@@ -1169,6 +1170,7 @@ function page() {
           </div>
 
           {/* table */}
+          <AnimatedCard>
           <div
             role="table"
             aria-label="ABDM milestone-wise security assessment coverage"
@@ -1202,6 +1204,7 @@ function page() {
               </div>
             </div>
 
+            <AnimatedCard > 
             {rows.map((r, i) => (
               <div
                 key={i}
@@ -1250,8 +1253,12 @@ function page() {
                   <span className="md:hidden">In scope</span>
                 </div>
               </div>
+             
             ))}
+            </AnimatedCard>
           </div>
+          </AnimatedCard>
+           
         </div>
       </section>
 
@@ -1418,8 +1425,8 @@ function page() {
                 className="rounded-[14px] border border-[#18242F] bg-[#0E1623] px-5 py-7 sm:px-[26px] lg:py-[40px]"
               >
                 <ul className="space-y-8 lg:space-y-[34px]">
-                  {col.map((item) => (
-                    <li key={item.title} className="flex items-start gap-4">
+                  {col.map((item, index) => (
+                    <AnimatedCard delay={index * 0.1} key={item.title} className="flex items-start gap-4">
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[#182331]">
                         <Icon
                           icon={item.icon}
@@ -1435,7 +1442,7 @@ function page() {
                           {item.body}
                         </p>
                       </div>
-                    </li>
+                    </AnimatedCard>
                   ))}
                 </ul>
               </div>

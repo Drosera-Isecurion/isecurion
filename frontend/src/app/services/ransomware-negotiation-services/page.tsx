@@ -809,10 +809,13 @@ function page() {
             <section className="w-full bg-[#060D1B] py-12 sm:py-14 lg:py-20 ">
                 <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[23px]">
                     {/* intro */}
+                    <Animation>
                     <h2 className="mb-5 lg:max-w-[710px] text-white text-center lg:text-left">
                         Ransomware in India Is a Regulatory Crisis, Not Just a Technical One
                     </h2>
+                    </Animation>
 
+                    <Animation>
                     <p className="sectionDescription text-[#D1D1D1] text-center lg:text-left">
                         When ransomware hits an Indian organization, it immediately triggers obligations that go far beyond IT recovery.
                         CERT-In mandatory 6-hour reporting, RBI CSITE notifications, SEBI obligations, and DPDP Act breach duties can all
@@ -820,9 +823,11 @@ function page() {
                         ISECURION's ransomware response team is built specifically for India: CERT-In empanelled, with direct experience in BFSI,
                         healthcare, manufacturing, and government sector incidents where regulatory obligations stack within the same 6-hour window.
                     </p>
+                    </Animation>
 
                     {/* two columns */}
                     <div className="mt-12 grid grid-cols-1 gap-10 sm:mt-14 md:grid-cols-2 md:gap-12 lg:mt-[64px] lg:gap-[70px]">
+                        <LeftAnimation>
                         <div className="min-w-0">
                             <h3 className="mb-5 text-[20px] font-normal text-[#0FEADB] sm:text-[22px] text-center sm:text-left">
                                 India's Unique Regulatory Stack
@@ -835,7 +840,9 @@ function page() {
                             </div>
 
                         </div>
+                        </LeftAnimation>
 
+                        <RightAnimation>
                         <div className="min-w-0">
                             <h3 className="mb-5 text-[20px] font-normal text-[#0FEADB] sm:text-[22px] text-center sm:text-left">
                                 Why Professional Negotiation Matters
@@ -847,9 +854,11 @@ function page() {
                                 </p>
                             </div>
                         </div>
+                        </RightAnimation>
                     </div>
 
                     {/* compliance */}
+                    <Animation>
                     <div className="mt-12 sm:mt-14 lg:mt-[72px]">
                         <h3 className="mb-6 text-[20px] font-normal text-[#0FEADB] sm:text-[22px] text-center sm:text-left">
                             CERT-In Empanelled - Not Optional
@@ -859,6 +868,7 @@ function page() {
                             Non-empanelled firms cannot produce reports that satisfy regulatory requirements. ISECURION is on the official CERT-In empanelment list.
                         </p>
                     </div>
+                    </Animation>
                 </div>
             </section>
 
@@ -1057,8 +1067,8 @@ function page() {
 
                     {/* cards */}
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-[20px]">
-                        {cards.map((c) => (
-                            <article
+                        {cards.map((c, i) => (
+                            <AnimatedCard delay={i * 0.15}
                                 key={c.title}
                                 className={`min-w-0 rounded-t-[18px] border-t-2 px-1 pt-5 sm:px-5 ${c.topBorder}`}
                             >
@@ -1087,7 +1097,7 @@ function page() {
                                         </li>
                                     ))}
                                 </ul>
-                            </article>
+                            </AnimatedCard>
                         ))}
                     </div>
                 </div>
@@ -1104,8 +1114,9 @@ function page() {
                     </h2>
 
                     <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-                        {coverage.map((c) => (
-                            <article
+                        {coverage.map((c, i) => (
+                            <AnimatedCard
+                                delay={i * 0.15}
                                 key={c.title}
                                 className="rounded-[10px] border border-[#18242F] bg-[#0E1623] p-5 sm:p-6 lg:px-[15px] lg:py-[20px] xl:px-6 xl:py-8"
                             >
@@ -1126,7 +1137,7 @@ function page() {
                                     <p className="sectionDescription text-[15px]">{c.desc}</p>
 
                                 </div>
-                            </article>
+                            </AnimatedCard>
                         ))}
                     </div>
                 </div>
@@ -1272,8 +1283,9 @@ function page() {
                     </h2>
 
                     <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-                        {capabilities.map((c) => (
-                            <article
+                        {capabilities.map((c, i) => (
+                            <AnimatedCard
+                                delay={i* 0.15}
                                 key={c.title}
                                 className="rounded-[10px] border border-[#18242F] bg-[#0E1623] p-5 sm:p-6 lg:px-[15px] lg:py-[20px] xl:px-6 xl:py-8"
                             >
@@ -1294,7 +1306,7 @@ function page() {
                                     <p className="sectionDescription text-[15px]">{c.desc}</p>
 
                                 </div>
-                            </article>
+                            </AnimatedCard>
                         ))}
                     </div>
                 </div>

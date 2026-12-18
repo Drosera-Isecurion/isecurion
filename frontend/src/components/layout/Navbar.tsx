@@ -38,8 +38,14 @@ const serviceDetails = {
             label: "Mobile Application Security",
             href: "/services/mobile-application-security",
           },
-          { label: "Secure Code Review", href: "/services/secure-code-review" },
-          { label: "DevSecOps", href: "/services/devsecops" },
+          { 
+            label: "Secure Code Review", 
+            href: "/services/secure-code-review" 
+          },
+          { 
+            label: "DevSecOps", 
+            href: "/services/devsecops" 
+          },
         ],
       },
       {
@@ -79,10 +85,10 @@ const serviceDetails = {
             label: "Industrial Control System Security Assessment",
             href: "/services/industrial-control-systems-security-assessment",
           },
-          // {
-          //   label: "Automotive Cybersecurity",
-          //   href: "/services/automotive-cybersecurity",
-          // },
+          {
+            label: "Automotive Cybersecurity",
+            href: "/services/automotive-cybersecurity",
+          },
         ],
       },
     ],
@@ -123,7 +129,8 @@ const serviceDetails = {
             label: "In-House SOC Service",
             href: "/services/inhouse-soc",
           },
-          { label: "Hybrid SOC Service", href: "/services/hybrid-soc" },
+          { label: "Hybrid SOC Service", 
+            href: "/services/hybrid-soc" },
           {
             label: "Incident Response & DFIR",
             href: "/services/incident-response",
@@ -171,6 +178,10 @@ const serviceDetails = {
           {
             label: "DPDP Compliance",
             href: "/services/dpdp-compliance",
+          },
+          {
+            label: "Resource Augmentation",
+            href: "/services/resource-augmentation",
           },
         ],
       },
@@ -220,14 +231,6 @@ const serviceDetails = {
             label: "AI Compliance Package",
             href: "/services/ai-security-services",
           },
-          {
-            label: "ISO 42001 (AIMS)",
-            href: "/services/iso-42001-compliance",
-          },
-          // {
-          //   label: "AI Compliance Package",
-          //   href: "/services/ai-compliance",
-          // },
         ],
       },
       {

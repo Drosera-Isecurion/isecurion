@@ -736,13 +736,14 @@ function page() {
                             <div >
                                 <ul className="mt-6 grid gap-y-2" >
                                     {services.map((item, index) => (
-                                        <li
+                                        <AnimatedCard
+                                            delay={index * 0.12}
                                             key={index}
                                             className="text-sm sm:text-[15px] font-normal flex items-center gap-2 text-[#D1D1D1]"
                                         >
                                             <span className=" w-[6px] h-[6px] bg-[#7D70F0]"></span>
                                             {item}
-                                        </li>
+                                        </AnimatedCard>
                                     ))}
                                 </ul>
                             </div>
@@ -998,8 +999,8 @@ function page() {
                 <div className="w-full border-y border-[#13304F] bg-[#081528]/60">
                     <div className="mx-auto max-w-[1240px] px-5 py-8 sm:px-8 lg:px-6 lg:py-[28px]">
                         <dl className="grid grid-cols-1 gap-x-6 gap-y-8 min-[480px]:grid-cols-2 lg:grid-cols-4 lg:gap-x-14">
-                            {STATS.map((s) => (
-                                <div key={s.value} className="min-w-0 lg:pl-0">
+                            {STATS.map((s, index) => (
+                                <AnimatedCard delay={index * 0.15} key={s.value} className="min-w-0 lg:pl-0">
                                     <dt
                                         className={`${s.color} mb-2 text-[32px] font-medium leading-[1.1] sm:text-[35px] xl:text-[38px]`}
                                     >
@@ -1008,7 +1009,7 @@ function page() {
                                     <dd className="text-[12px] sm:text-[13px] font-light leading-[1.6] text-[#B1B2B4]">
                                         {s.label}
                                     </dd>
-                                </div>
+                                </AnimatedCard>
                             ))}
                         </dl>
                     </div>
@@ -1366,8 +1367,9 @@ function page() {
                     </p>
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-                        {dimensions.map((d) => (
-                            <article
+                        {dimensions.map((d, index) => (
+                            <AnimatedCard
+                                delay={index * 0.15}
                                 key={d.no}
                                 className="relative rounded-[15px] border border-[#F1F5F926] bg-[#060D1B] p-5 lg:px-[21px] lg:py-[22px]"
                             >
@@ -1390,7 +1392,7 @@ function page() {
                                     <span className="font-bold text-white">Validates:</span>{" "}
                                     {d.validates}
                                 </div>
-                            </article>
+                            </AnimatedCard>
                         ))}
                     </div>
                 </div>
@@ -1419,7 +1421,8 @@ function page() {
                     {/* journey flow */}
                     <ol className="mt-10 flex flex-col items-center gap-1 lg:mt-[76px] lg:flex-row lg:flex-wrap lg:justify-center lg:gap-x-3 lg:gap-y-4 xl:flex-nowrap">
                         {journey.map((step, i) => (
-                            <li
+                            <AnimatedCard
+                                delay={i * 0.15}
                                 key={step.label}
                                 className="flex flex-col items-center gap-1 lg:flex-row lg:gap-3"
                             >
@@ -1441,7 +1444,7 @@ function page() {
                                         aria-hidden
                                     />
                                 )}
-                            </li>
+                            </AnimatedCard>
                         ))}
                     </ol>
 
@@ -1453,7 +1456,7 @@ function page() {
 
                         <ul className="mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-3">
                             {feedbackLoop.map((item, i) => (
-                                <li key={item} className="flex items-center gap-2">
+                                <AnimatedCard delay={i*0.15} key={item} className="flex items-center gap-2">
                                     <span className="rounded-full border border-[#10B98140] bg-[#10B98114] px-[17px] py-[7px] text-[12px] font-bold text-[#059669]">
                                         {item}
                                     </span>
@@ -1464,7 +1467,7 @@ function page() {
                                             aria-hidden
                                         />
                                     )}
-                                </li>
+                                </AnimatedCard>
                             ))}
                         </ul>
                     </div>
@@ -1475,6 +1478,7 @@ function page() {
                 <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[30px]">
                     <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-[72px]">
                         {/* ---------------- LEFT ---------------- */}
+                        <LeftAnimation>
                         <div className="min-w-0">
                             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.01em] text-[#7C6CF0] sm:text-base">
                                 The Differentiator
@@ -1497,12 +1501,15 @@ function page() {
                                 </p>
                             </div>
                         </div>
+                        </LeftAnimation>
 
                         {/* ---------------- RIGHT ---------------- */}
+                        <RightAnimation>
                         <div className="min-w-0 rounded-[18px] border border-[#262c3a] bg-[#DADADA05] px-5 py-6 sm:px-6">
                             <ul className="space-y-[11px]">
-                                {questions.map((q) => (
-                                    <li
+                                {questions.map((q, i) => (
+                                    <AnimatedCard
+                                    delay={i * 0.1}
                                         key={q}
                                         className="flex items-start gap-2.5 text-[14px] leading-[1.5] text-white"
                                     >
@@ -1512,7 +1519,7 @@ function page() {
                                             aria-hidden
                                         />
                                         <span>{q}</span>
-                                    </li>
+                                    </AnimatedCard>
                                 ))}
                                 <li className="flex items-start gap-2.5 text-[14px] font-bold leading-[1.5] text-[#059669]">
                                     <Icon
@@ -1524,6 +1531,7 @@ function page() {
                                 </li>
                             </ul>
                         </div>
+                        </RightAnimation>
                     </div>
                 </div>
             </section>
@@ -1531,6 +1539,7 @@ function page() {
             <section className="w-full bg-[#060D1B] py-10 sm:py-12 lg:py-[32px] lg:pb-[64px]">
                 <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[28px]">
                     {/* heading */}
+                    <Animation>
                     <div className="text-center">
                         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.01em] text-[#7D70F0] sm:text-base">
                             Resilience Metrics
@@ -1543,15 +1552,17 @@ function page() {
                             architecture and business impact.
                         </p>
                     </div>
+                    </Animation>
 
                     {/* table frame */}
+                    <Animation>
                     <div className="mx-auto mt-10 max-w-[746px] rounded-[24px] border border-[#1b2231] bg-[#060D1B] p-3 sm:p-[22px] lg:mt-[56px]">
                         <table className="w-full border-collapse overflow-hidden">
                             <caption className="sr-only">
                                 Resilience metrics measured in each engagement
                             </caption>
                             <tbody>
-                                {metrics.map((m) => (
+                                {metrics.map((m, i) => (
                                     <tr
                                         key={m.name}
                                         className="border-b border-[#E0DEE61F] odd:bg-[#121926] even:bg-[#272c37] last:border-b-0"
@@ -1570,6 +1581,7 @@ function page() {
                             </tbody>
                         </table>
                     </div>
+                    </Animation>
                 </div>
             </section>
 
@@ -1596,6 +1608,7 @@ function page() {
                         className="overflow-hidden rounded-[18px] border border-[#1f2736] bg-[#080d18]"
                     >
                         {/* header (tablet and up) */}
+                        <AnimatedCard>
                         <div role="row" className={`hidden md:grid ${GRID}`}>
                             <div
                                 role="columnheader"
@@ -1619,7 +1632,9 @@ function page() {
                                 </div>
                             ))}
                         </div>
-
+                        </AnimatedCard>
+                        
+                        <AnimatedCard>
                         {rows.map((r) => (
                             <div
                                 key={r.parameter}
@@ -1666,6 +1681,7 @@ function page() {
                                 ))}
                             </div>
                         ))}
+                        </AnimatedCard>
                     </div>
                 </div>
             </section>
@@ -1964,13 +1980,14 @@ function page() {
                                 </div>
 
                                 <ul className="list-disc space-y-[9px] pl-[18px] marker:text-[#D1D1D1]">
-                                    {c.items.map((item) => (
-                                        <li
+                                    {c.items.map((item, i) => (
+                                        <AnimatedCard 
+                                            delay={i * 0.15}
                                             key={item}
                                             className="text-[14px] leading-[1.6] text-[#D1D1D1] sm:text-[15px]"
                                         >
                                             {item}
-                                        </li>
+                                        </AnimatedCard>
                                     ))}
                                 </ul>
                             </article>
