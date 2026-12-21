@@ -64,6 +64,8 @@ import {
   automotiveCyberSecurityServices,
   ddos,
   aiMcpSecurityServices,
+  ransomwareIncidentResponse,
+  resourceAugmentation,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -428,4 +430,16 @@ export const aiMcpSecurityServicesEndpoint: Endpoint = {
   path: '/ai-mcp-security-services',
   method: 'post',
   handler: aiMcpSecurityServices,
+}
+
+export const ransomwareIncidentResponseEndpoint: Endpoint = {
+  path: '/ransomware-negotiation-services',
+  method: 'post',
+  handler: ransomwareIncidentResponse,
+}
+
+export const resourceAugmentationEndpoint: Endpoint = {
+  path: '/resource-augmentation',
+  method: 'post',
+  handler: resourceAugmentation,
 }

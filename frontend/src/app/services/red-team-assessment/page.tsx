@@ -32,6 +32,8 @@ interface ContactFormData {
   email: string;
   companyName: string;
   assessment: string;
+  consent: boolean;
+  turnstileToken: string;
 }
 
 const redTeamAssessmentFAQs = [
@@ -99,7 +101,7 @@ export default function RedTeamAssessmentPage() {
     reset,
     handleSubmit,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     setLoading(true);
@@ -115,7 +117,6 @@ export default function RedTeamAssessmentPage() {
         reset();
         setTurnstileToken("");
         turnstileRef.current?.reset();
-        reset();
       } else {
         failure();
       }
@@ -161,7 +162,7 @@ export default function RedTeamAssessmentPage() {
 
                 {/* CTA BUTTON */}
                 <div
-                  className="flex mt-8 animate-hero-reveal gap-4"
+                  className="flex mt-8 animate-hero-reveal gap-4 flex-col sm:flex-row items-center justify-center lg:justify-start"
                   style={{ animationDelay: "1050ms" }}
                 >
                   <Link href="/company/contact">
@@ -231,7 +232,7 @@ export default function RedTeamAssessmentPage() {
               </div>
             </Animation>
 
-            <div className="w-full rounded-[20px] bg-[#202123] p-[30px] shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:p-[32px] lg:h-[580px] lg:p-[25px] xl:p-[30px]">
+            <div className="w-full rounded-[20px] bg-[#202123] p-[30px] shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:p-[32px] lg:p-[25px] xl:p-[30px]">
               <div>
                 <h2 className="text-[18px] font-medium leading-[1.3] text-white sm:text-[19px]">
                   Request a Red Team Quote
@@ -261,6 +262,10 @@ export default function RedTeamAssessmentPage() {
                       className={`h-[43px] w-full rounded-[7px]  bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : "border border-[#29292C]"}`}
                       {...register("email", {
                         required: "Email is required",
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Enter a valid email address",
+                        },
                       })}
                     />
                     {errors.email && (
@@ -286,6 +291,10 @@ export default function RedTeamAssessmentPage() {
                       className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.companyName ? "border border-red-500" : "border border-[#29292C]"}`}
                       {...register("companyName", {
                         required: "Company name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
                       })}
                     />
                     {errors.companyName && (
@@ -314,9 +323,7 @@ export default function RedTeamAssessmentPage() {
                         required: "Assessment is required",
                       })}
                     >
-                      <option value="" disabled>
-                        Select Assessment Type
-                      </option>
+                      <option value="">Select Assessment Type</option>
 
                       <option value="external">
                         External Attack Simulation
@@ -363,6 +370,10 @@ export default function RedTeamAssessmentPage() {
                     id="consent"
                     name="consent"
                     type="checkbox"
+                    {...register("consent", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
                     className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
                   />
 
@@ -377,10 +388,16 @@ export default function RedTeamAssessmentPage() {
                     content requested.
                   </label>
                 </div>
+                {errors.consent && (
+                  <p className="mt-1 text-[11px] text-red-500">
+                    {errors.consent.message}
+                  </p>
+                )}
 
                 {/* Submit */}
                 <button
                   type="submit"
+                  disabled={loading}
                   className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                 >
                   Get Quote{""}
@@ -405,14 +422,14 @@ export default function RedTeamAssessmentPage() {
               className="leading-[1.2]  text-white text-center lg:text-left"
             />
             <Animation>
-              <p className="mt-7 text-[14px] font-normal leading-[1.8] text-[#D1D1D1] sm:text-[15px] lg:text-[18px] max-w-[700px] text-center lg:text-left">
+              <p className="mt-7 text-[14px] font-normal leading-[1.8] text-[#D1D1D1] sm:text-[15px] lg:text-[18px] lg:max-w-[700px] text-center lg:text-left">
                 Red Team assessments are goal-oriented attack simulations
                 designed to test how well your people, processes, and technology
                 can withstand a targeted attack.
               </p>
             </Animation>
             <Animation delay={0.5}>
-              <p className="mt-10 text-[14px] font-normal leading-[1.8] text-[#D1D1D1] sm:text-[15px] lg:text-[18px] max-w-[700px] text-center lg:text-left">
+              <p className="mt-10 text-[14px] font-normal leading-[1.8] text-[#D1D1D1] sm:text-[15px] lg:text-[18px] lg:max-w-[700px] text-center lg:text-left">
                 Unlike traditional penetration testing, Red Team exercises
                 mirror real adversary tactics to achieve objectives such as data
                 exfiltration, system compromise, or physical access.
@@ -602,7 +619,7 @@ export default function RedTeamAssessmentPage() {
           {/* Content */}
           <Animation>
             <div className="mx-auto max-w-7xl overflow-hidden relative z-10 flex min-h-[385px] items-center px-7 py-14 sm:min-h-[410px] sm:px-10 sm:py-16 lg:min-h-[385px] lg:px-7 lg:py-12 xl:px-7">
-              <div className="lg:max-w-[430px] text-center lg:text-left">
+              <div className=" text-center lg:text-left">
                 {/* Eyebrow */}
                 <p className="text-sm sm:text-base font-semibold uppercase text-[#E24B4A] sm:text-base text-center lg:text-left">
                   What We Assess

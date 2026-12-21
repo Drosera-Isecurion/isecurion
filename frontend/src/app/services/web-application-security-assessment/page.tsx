@@ -69,8 +69,7 @@ const webApplicationFAQs = [
   },
   {
     question: "How often should web applications be tested?",
-    answer:
-      "At least once a year, or after major updates or feature releases.",
+    answer: "At least once a year, or after major updates or feature releases.",
   },
   {
     question: "What types of vulnerabilities are tested?",
@@ -172,22 +171,36 @@ function page() {
                   Web Application Security Assessment
                 </h1>
 
-                <p className="mt-4 max-w-[650px] text-[#D9D9D9] sectionDescription animate-hero-reveal" style={{ animationDelay: "650ms" }}>
-                  Identify vulnerabilities, uncover real-world attack risks, and protect your web applications with expert-led web application security
-                  assessments from a CREST Member (accredited for Penetration Testing), CERT-In empanelled, ISO 27001:2022 certified company.
+                <p
+                  className="mt-4 max-w-[650px] text-[#D9D9D9] sectionDescription animate-hero-reveal"
+                  style={{ animationDelay: "650ms" }}
+                >
+                  Identify vulnerabilities, uncover real-world attack risks, and
+                  protect your web applications with expert-led web application
+                  security assessments from a CREST Member (accredited for
+                  Penetration Testing), CERT-In empanelled, ISO 27001:2022
+                  certified company.
                 </p>
 
-                <p className="mt-4 max-w-[650px] text-[#D9D9D9] sectionDescription animate-hero-reveal" style={{ animationDelay: "850ms" }}>
-                  Web applications are increasingly targeted by cybercriminals. Despite firewalls and intrusion detection systems, attackers often exploit application-level vulnerabilities. With Web 2.0 technologies and social platforms, applications
-                  carry valuable user data and business-critical information, making them prime targets for data theft, tampering with functionality, and service disruption.
+                <p
+                  className="mt-4 max-w-[650px] text-[#D9D9D9] sectionDescription animate-hero-reveal"
+                  style={{ animationDelay: "850ms" }}
+                >
+                  Web applications are increasingly targeted by cybercriminals.
+                  Despite firewalls and intrusion detection systems, attackers
+                  often exploit application-level vulnerabilities. With Web 2.0
+                  technologies and social platforms, applications carry valuable
+                  user data and business-critical information, making them prime
+                  targets for data theft, tampering with functionality, and
+                  service disruption.
                 </p>
                 <Link href="/company/contact">
                   <button
                     type="button"
-                    className="mt-8 inline-flex h-[54px] items-center justify-center rounded-[10px] bg-white px-7 text-sm sm:text-[16px] font-medium text-[#31435C] transition hover:bg-gray-100 cursor-pointer"
+                    style={{ animationDelay: "950ms" }}
+                    className="mt-8 inline-flex h-[54px] items-center justify-center rounded-[10px] bg-white px-7 text-sm sm:text-[16px] font-medium text-[#31435C] transition hover:bg-gray-100 cursor-pointer  animate-hero-reveal"
                   >
                     Schedule a Consultation{""}
-
                     <span className="ml-2">
                       <Icon icon="mdi:arrow-right" width={20} />
                     </span>
@@ -203,17 +216,20 @@ function page() {
         <Animation>
           <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12 lg:py-16">
             {/* Heading */}
-            <WordReveal text="What is Web Application Security Assessment?" className="leading-8 sm:leading-12 text-white">
-
-            </WordReveal>
+            <WordReveal
+              text="What is Web Application Security Assessment?"
+              className="text-center md:text-left leading-8 sm:leading-12 text-white"
+            ></WordReveal>
 
             {/* Introduction */}
-            <p className="mt-7 max-w-[540px] text-[#D1D1D1] sectionDescription text-center md:text-left animate-hero-reveal" style={{ animationDelay: "400ms" }}>
+            <p
+              className="mt-7 md:max-w-[540px] text-[#D1D1D1] sectionDescription text-center md:text-left animate-hero-reveal"
+              style={{ animationDelay: "400ms" }}
+            >
               Web Application Security Assessment is a systematic evaluation of
               a web application to identify, validate, and assess security
               vulnerabilities that attackers could exploit.
             </p>
-
 
             {/* Information Points */}
             <div className="mt-5 max-w-[720px] space-y-4">
@@ -260,13 +276,10 @@ function page() {
                     />
                   </motion.div>
 
-                  <p className="text-[#D1D1D1] sectionDescription">
-                    {point}
-                  </p>
+                  <p className="text-[#D1D1D1] sectionDescription">{point}</p>
                 </motion.div>
               ))}
             </div>
-
 
             <Animation>
               <div className="mt-10 flex justify-center sm:mt-12 lg:mt-14">
@@ -326,12 +339,20 @@ function page() {
             <div className="relative mx-auto max-w-7xl px-6 pt-16 text-center sm:px-10 lg:px-12 lg:pt-20">
               <div className="pointer-events-none absolute right-0 top-0 h-[280px] w-[280px] rounded-full bg-cyan-500/10 blur-[100px]" />
 
-              <WordReveal text="Our Security Assessment Methodology" className="relative text-3xl font-normal leading-tight text-white sm:text-4xl lg:text-[36px]">
-              </WordReveal>
+              <WordReveal
+                text="Our Security Assessment Methodology"
+                className="relative text-3xl font-normal leading-tight text-white sm:text-4xl lg:text-[36px]"
+              ></WordReveal>
 
-              <p className="relative mx-auto mt-5 max-w-[850px] text-sm leading-7 text-white/70 sm:text-base animate-hero-reveal" style={{ animationDelay: "600ms" }}>
-                Our methodology is based on internationally recognized standards and frameworks such as OWASP Top 10, SANS, and ISO 27001 guidelines. 
-                We combine automated tools with expert-led manual testing to deliver actionable insights that protect your web applications from real-world threats.
+              <p
+                className="relative mx-auto mt-5 max-w-[850px] text-sm leading-7 text-white/70 sm:text-base animate-hero-reveal"
+                style={{ animationDelay: "600ms" }}
+              >
+                Our methodology is based on internationally recognized standards
+                and frameworks such as OWASP Top 10, SANS, and ISO 27001
+                guidelines. We combine automated tools with expert-led manual
+                testing to deliver actionable insights that protect your web
+                applications from real-world threats.
               </p>
             </div>
           </Animation>

@@ -23,6 +23,7 @@ interface ContactFormData {
   companyName: string;
   organizationtype: string;
   turnstileToken: string;
+  consent: boolean;
 }
 
 const objectives = [
@@ -401,7 +402,7 @@ function page() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     setLoading(true);
@@ -444,12 +445,18 @@ function page() {
                 </p>
 
                 {/* Heading */}
-                <h1 className="mt-5 lg:max-w-[550px] font-semibold leading-[1.4] tracking-[-0.02em] text-white text-center lg:text-left animate-hero-reveal" style={{ animationDelay: "600ms" }}>
+                <h1
+                  className="mt-5 lg:max-w-[550px] font-semibold leading-[1.4] tracking-[-0.02em] text-white text-center lg:text-left animate-hero-reveal"
+                  style={{ animationDelay: "600ms" }}
+                >
                   IRDAI ISNP Audit Services for Digital Insurance Platforms
                 </h1>
 
                 {/* Description */}
-                <p className="mt-4 lg:max-w-[500px] text-[15px] leading-[1.8] text-[#D9D9D9] sm:text-[16px] text-center lg:text-left animate-hero-reveal" style={{ animationDelay: "850ms" }}>
+                <p
+                  className="mt-4 lg:max-w-[500px] text-[15px] leading-[1.8] text-[#D9D9D9] sm:text-[16px] text-center lg:text-left animate-hero-reveal"
+                  style={{ animationDelay: "850ms" }}
+                >
                   Strengthen the security and compliance of your digital
                   insurance ecosystem with a structured IRDAI ISNP audit. Assess
                   cybersecurity controls, protect policyholder data, and improve
@@ -473,7 +480,6 @@ function page() {
                         delay: index * 0.25,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-
                       className="flex items-center justify-center lg:justify-start gap-3 text-sm sm:text-base font-normal tracking-[0.04em] leading-4.5 text-[#D1D1D1]"
                     >
                       <span className="mt-[5px] h-[6px] w-[6px] shrink-0 bg-[#7D70F0]" />
@@ -485,15 +491,15 @@ function page() {
                 {/* CTA */}
                 <div className="mt-10 text-center lg:text-left">
                   <Link href="/company/contact">
-                  <button
-                    type="button"
-                    className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3]"
-                  >
-                    Request Consultation{""}
-                    <span className="ml-1.5 text-[17px] leading-none text-[#31435C]">
-                      <Icon icon="mdi:arrow-right"></Icon>
-                    </span>
-                  </button>
+                    <button
+                      type="button"
+                      className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3]"
+                    >
+                      Request Consultation{""}
+                      <span className="ml-1.5 text-[17px] leading-none text-[#31435C]">
+                        <Icon icon="mdi:arrow-right"></Icon>
+                      </span>
+                    </button>
                   </Link>
                 </div>
               </div>
@@ -529,6 +535,10 @@ function page() {
                       className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : ""}`}
                       {...register("email", {
                         required: "Email is required",
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Enter a valid email address",
+                        },
                       })}
                     />
                     {errors.email && (
@@ -543,7 +553,7 @@ function page() {
                       htmlFor="companyName"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      Company Name
+                      Company Name <span className="text-[#E42F23]">*</span>
                     </label>
 
                     <input
@@ -551,9 +561,20 @@ function page() {
                       name="companyName"
                       type="text"
                       placeholder="Company name"
-                      className="h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] "
-                      {...register("companyName")}
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585]  ${errors.companyName ? "border border-red-500" : ""}`}
+                      {...register("companyName", {
+                        required: "Company name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
+                      })}
                     />
+                    {errors.companyName && (
+                      <p className="text-sm font-normal text-red-500">
+                        {errors.companyName.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -562,8 +583,7 @@ function page() {
                     htmlFor="assessmentType"
                     className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                   >
-                    Organization Type{" "}
-                    <span className="text-[#F04444]">*</span>
+                    Organization Type <span className="text-[#F04444]">*</span>
                   </label>
 
                   <div className="relative">
@@ -612,12 +632,7 @@ function page() {
                     )}
 
                     <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#777]">
-                      <svg
-                        width="14"
-                        height="8"
-                        viewBox="0 0 14 8"
-                        fill="none"
-                      >
+                      <svg width="14" height="8" viewBox="0 0 14 8" fill="none">
                         <path
                           d="M1 1L7 7L13 1"
                           stroke="currentColor"
@@ -632,7 +647,6 @@ function page() {
 
                 {/* CAPTCHA */}
                 <div className="flex min-h-[65px] items-center gap-3 mt-7">
-          
                   <div className="min-h-[65px] flex items-center">
                     <Turnstile
                       siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
@@ -648,7 +662,10 @@ function page() {
                     id="consent"
                     name="consent"
                     type="checkbox"
-                    required
+                    {...register("consent", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
                     className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
                   />
 
@@ -656,17 +673,23 @@ function page() {
                     htmlFor="consent"
                     className="text-[10px] leading-[1.7] text-[#BDBDBD] sm:text-[11px]"
                   >
-                    By clicking submit below, you agree to our Terms of Use
-                    and Privacy Policy. Additionally, you consent to allow
-                    ISECURION Technology & Consulting Pvt. Ltd. to store and
-                    process the personal information submitted above to
-                    provide you the content requested.
+                    By clicking submit below, you agree to our Terms of Use and
+                    Privacy Policy. Additionally, you consent to allow ISECURION
+                    Technology & Consulting Pvt. Ltd. to store and process the
+                    personal information submitted above to provide you the
+                    content requested.
                   </label>
                 </div>
+                {errors.consent && (
+                  <p className="text-sm font-normal text-red-500">
+                    {errors.consent.message}
+                  </p>
+                )}
 
                 {/* Submit */}
                 <button
                   type="submit"
+                  disabled={loading}
                   className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                 >
                   {loading
@@ -692,29 +715,36 @@ function page() {
                   UNDERSTANDING IRDAI ISNP AUDITS
                 </p>
 
-                <WordReveal text="Protecting Policyholder Data in the Digital Insurance Ecosystem" className="mx-auto mt-4 max-w-[570px] text-center text-[28px] font-medium leading-[1.3] tracking-[-0.02em] text-white sm:text-[34px] lg:text-left lg:mx-0 lg:text-[36px] xl:text-[40px]">
-
-                </WordReveal>
+                <WordReveal
+                  text="Protecting Policyholder Data in the Digital Insurance Ecosystem"
+                  className="mx-auto mt-4 max-w-[570px] text-center text-[28px] font-medium leading-[1.3] tracking-[-0.02em] text-white sm:text-[34px] lg:text-left lg:mx-0 lg:text-[36px] xl:text-[40px]"
+                ></WordReveal>
 
                 <div className="mx-auto mt-[22px] max-w-[535px] space-y-5 text-center text-[15px] font-normal leading-[1.72] text-[#D1D1D1] sm:text-[16px] lg:text-left lg:mx-0 lg:text-[16px] xl:text-[17px]">
                   <Animation>
-                    <p className="animate-hero-reveal" style={{ animationDelay: "750ms" }}>
-                      Digital insurance platforms support online policy issuance,
-                      premium payments, claims processing, and customer servicing.
-                      These interconnected systems handle sensitive policyholder
-                      information and require effective security and operational
-                      controls.
+                    <p
+                      className="animate-hero-reveal"
+                      style={{ animationDelay: "750ms" }}
+                    >
+                      Digital insurance platforms support online policy
+                      issuance, premium payments, claims processing, and
+                      customer servicing. These interconnected systems handle
+                      sensitive policyholder information and require effective
+                      security and operational controls.
                     </p>
                   </Animation>
 
                   <Animation delay={0.5}>
-                    <p className="animate-hero-reveal" style={{ animationDelay: "1050ms" }}>
+                    <p
+                      className="animate-hero-reveal"
+                      style={{ animationDelay: "1050ms" }}
+                    >
                       An IRDAI Information Security and Network Platform (ISNP)
-                      audit evaluates relevant security controls, infrastructure,
-                      applications, data protection practices, and operational
-                      processes against applicable regulatory requirements. It
-                      helps organizations identify gaps, strengthen safeguards,
-                      and improve audit readiness.
+                      audit evaluates relevant security controls,
+                      infrastructure, applications, data protection practices,
+                      and operational processes against applicable regulatory
+                      requirements. It helps organizations identify gaps,
+                      strengthen safeguards, and improve audit readiness.
                     </p>
                   </Animation>
                 </div>
@@ -767,8 +797,10 @@ function page() {
               <p className="text-sm sm:text-base font-semibold text-[#7D70F0] ">
                 INSURANCE ECOSYSTEM COVERAGE
               </p>
-              <WordReveal text="IRDAI Audit Support Across Insurance Organizations" className="text-[#FFFFFF] max-w-[700px]">
-              </WordReveal>
+              <WordReveal
+                text="IRDAI Audit Support Across Insurance Organizations"
+                className="text-[#FFFFFF] max-w-[700px]"
+              ></WordReveal>
               <p className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] max-w-[750px] animate-hero-reveal">
                 Support security and compliance needs across organizations
                 operating digital insurance services.
@@ -780,8 +812,9 @@ function page() {
                   <AnimatedCard
                     delay={index * 0.13}
                     key={index}
-                    className={`relative flex flex-col justify-between p-5 space-y-4 rounded-lg bg-[#66666614] border border-[#0B15301F] py-8  ${index === 7 ? "lg:col-span-2" : ""
-                      }`}
+                    className={`relative flex flex-col justify-between p-5 space-y-4 rounded-lg bg-[#66666614] border border-[#0B15301F] py-8  ${
+                      index === 7 ? "lg:col-span-2" : ""
+                    }`}
                   >
                     <div className="absolute left-0 w-[2.5px] h-[23px] rounded-tr-2xl rounded-br-2xl bg-[#7D70F0]"></div>
                     <div className="flex items-center justify-between gap-8">
@@ -815,10 +848,17 @@ function page() {
             </p>
 
             <h2 className="">
-              <WordReveal as="span" text="Comprehensive IRDAI ISNP Audit "></WordReveal><br /> <WordReveal as="span" text="Framework"></WordReveal>
+              <WordReveal
+                as="span"
+                text="Comprehensive IRDAI ISNP Audit "
+              ></WordReveal>
+              <br /> <WordReveal as="span" text="Framework"></WordReveal>
             </h2>
 
-            <p className="mx-auto mt-4 text-[14px] leading-5 text-[#D1D1D1] sm:text-[17px] sm:leading-[26px] animate-hero-reveal" style={{ animationDelay: "900ms" }}>
+            <p
+              className="mx-auto mt-4 text-[14px] leading-5 text-[#D1D1D1] sm:text-[17px] sm:leading-[26px] animate-hero-reveal"
+              style={{ animationDelay: "900ms" }}
+            >
               Evaluate the technical, administrative, and operational controls
               supporting secure digital insurance operations.
             </p>
@@ -891,10 +931,11 @@ function page() {
                   {/* Left content */}
 
                   <div
-                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${item.side === "left"
-                      ? "sm:pr-7 sm:text-right lg:pr-8"
-                      : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
-                      }`}
+                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${
+                      item.side === "left"
+                        ? "sm:pr-7 sm:text-right lg:pr-8"
+                        : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
+                    }`}
                   >
                     {item.side === "left" && (
                       <>
@@ -919,10 +960,11 @@ function page() {
                   {/* Right content */}
 
                   <div
-                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${item.side === "right"
-                      ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
-                      : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
-                      }`}
+                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${
+                      item.side === "right"
+                        ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
+                        : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
+                    }`}
                   >
                     {item.side === "right" && (
                       <>
@@ -1004,9 +1046,10 @@ function page() {
                 <p className="mt-4 sm:mt-0 text-sm sm:text-base font-semibold text-[#7D70F0] uppercase">
                   SECURITY FOCUS AREAS
                 </p>
-                <WordReveal text="Strengthen the Controls Protecting Insurance Platforms" className=" text-[#FEFEFE] lg:max-w-[418px]">
-
-                </WordReveal>
+                <WordReveal
+                  text="Strengthen the Controls Protecting Insurance Platforms"
+                  className=" text-[#FEFEFE] lg:max-w-[418px]"
+                ></WordReveal>
               </div>
             </LeftAnimation>
             <RightAnimation>
@@ -1036,10 +1079,16 @@ function page() {
                         className="text-xl text-[#FFFFFF]"
                       />
                     </div>
-                    <h3 className="mt-3 text-[15px] font-medium text-[#F5F0E8] animate-hero-reveal" style={{ animationDelay: "600ms" }}>
+                    <h3
+                      className="mt-3 text-[15px] font-medium text-[#F5F0E8] animate-hero-reveal"
+                      style={{ animationDelay: "600ms" }}
+                    >
                       {item.heading}
                     </h3>
-                    <p className="text-[13px] font-normal leading-[22px] text-[#D1D1D1D6] max-w-full animate-hero-reveal" style={{ animationDelay: "1500px" }}>
+                    <p
+                      className="text-[13px] font-normal leading-[22px] text-[#D1D1D1D6] max-w-full animate-hero-reveal"
+                      style={{ animationDelay: "1500px" }}
+                    >
                       {item.description}
                     </p>
                   </div>

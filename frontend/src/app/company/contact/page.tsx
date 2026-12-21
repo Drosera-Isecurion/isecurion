@@ -24,6 +24,7 @@ interface ContactFormData {
   message: string;
   service: string;
   turnstileToken: string;
+  consent: boolean;
 }
 const enquiredata = [
   {
@@ -172,7 +173,7 @@ function Contact() {
     reset,
     setValue,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   // this is the api calling
   const submit = async (data: ContactFormData) => {
@@ -364,6 +365,10 @@ function Contact() {
                       placeholder="Company name"
                       {...register("company", {
                         required: "Company is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
                       })}
                     />
                     {errors.company && (
@@ -528,8 +533,16 @@ function Contact() {
                       rows={3}
                       className="text-sm font-normal px-4 py-2.5 w-full rounded-[10px] outline-none border-[1.14px] border-[#262D3D] text-[#D1D1D1]"
                       placeholder="Leave us a message..."
-                      {...register("message")}
+                      {...register("message", {
+                        validate: (value) =>
+                          !/[<>]/.test(value) || "Invalid input",
+                      })}
                     />
+                    {errors.message && (
+                      <p className="text-sm font-normal text-red-500">
+                        {errors.message.message}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div className="max-w-[300px] overflow-hidden flex flex-col gap-2">
@@ -545,6 +558,10 @@ function Contact() {
                 <div className="flex gap-3">
                   <input
                     type="checkbox"
+                    {...register("consent", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
                     className="appearance-auto not-checked:appearance-none w-4 h-4 rounded-sm cursor-pointer shrink-0 text-white border-[1.4px] border-[#D1D1D1] bg-[#000C1C] "
                   />
 
@@ -556,8 +573,14 @@ function Contact() {
                     content requested.
                   </p>
                 </div>
+                {errors.consent && (
+                  <p className="text-sm font-normal text-red-500">
+                    {errors.consent.message}
+                  </p>
+                )}
                 <button
                   type="submit"
+                  disabled={loading}
                   className={`flex w-full items-center justify-center gap-2 rounded-[10px] border-[2px] border-[#3263B1] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] py-3 text-base font-semibold text-white ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                 >
                   <span>{loading ? "Sending..." : "Send Message"}</span>

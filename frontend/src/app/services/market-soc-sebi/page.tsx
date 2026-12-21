@@ -221,7 +221,7 @@ function page() {
                 className="mt-8 flex flex-col items-center gap-4 lg:flex-row lg:items-start lg:justify-start animate-hero-reveal"
                 style={{ animationDelay: "1000ms" }}
               >
-                <Link href="/comapany/contact">
+                <Link href="/company/contact">
                   <button className="flex h-[54px] items-center justify-center gap-2 rounded-[10px] bg-white px-6 py-3.5 text-[15px] font-medium text-[#31435C] shadow-lg transition-all duration-200 hover:bg-gray-100 cursor-pointer">
                     <span>Request a Market SOC Assessment </span>
                     <Icon icon="lucide:arrow-right" className="h-4 w-4" />

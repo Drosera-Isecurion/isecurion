@@ -675,12 +675,12 @@ function CrestAccrediationPenetrationTesting() {
         turnstileToken,
       });
       if (response.status === 200) {
-          success();
+        success();
         reset();
         setTurnstileToken("");
         turnstileRef.current?.reset();
       } else {
-          failure();
+        failure();
       }
     } catch {
       failure();
@@ -693,256 +693,258 @@ function CrestAccrediationPenetrationTesting() {
     <div className="bg-[#060D1B]">
       {/* hero section  */}
       <section className="w-full py-14">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col lg:flex-row items-start gap-10">
-          {/* left side  */}
-          <div className="space-y-4 flex-1 text-center lg:text-left flex flex-col items-center lg:items-start">
-            <InsightBreadcrumb currentPage="CREST Accredited for Penetration Testing" />
-            <h1 className=" text-[#FFFFFF]">
-              ISECURION Is CREST Accredited for Penetration Testing: What It
-              Means and Why It Matters
-            </h1>
-            <p className="sectionDescription text-[#D1D1D1]">
-              When a business hands its applications, networks and cloud
-              environments to an outside team to be attacked, it is trusting
-              that team with its most sensitive weaknesses. The question every
-              security and procurement leader should ask is: “How do I know this
-              penetration testing company is genuinely competent, ethical and
-              consistent?”
-            </p>
-            <p className="sectionDescription text-[#D1D1D1]">
-              One of the strongest answers is CREST accreditation. CREST is an
-              international, not-for-profit accreditation and certification body
-              for the cybersecurity industry, and ISECURION is proud to be CREST
-              accredited for Penetration Testing. It is independent,
-              internationally recognised proof that our people, processes and
-              methodology meet a demanding global standard.
-            </p>
-            <div className="mt-3">
-              <ul className="space-y-1">
-                {youWillLearn.map((item, index) => (
-                  <li
-                    key={index}
-                    className="text-sm sm:text-base font-normal text-[#9AA6CB]"
-                  >
-                    <span className="flex items-center gap-3">
-                      <Icon
-                        icon="mdi:check-circle"
-                        className="text-[#A4C75F]"
-                      />
-                      {item}
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 ">
+          <div className="flex flex-col lg:flex-row items-start gap-10">
+            {/* left side  */}
+            <div className="space-y-4 flex-1 text-center lg:text-left flex flex-col items-center lg:items-start">
+              <InsightBreadcrumb currentPage="CREST Accredited for Penetration Testing" />
+              <h1 className=" text-[#FFFFFF]">
+                ISECURION Is CREST Accredited for Penetration Testing: What It
+                Means and Why It Matters
+              </h1>
+              <p className="sectionDescription text-[#D1D1D1]">
+                When a business hands its applications, networks and cloud
+                environments to an outside team to be attacked, it is trusting
+                that team with its most sensitive weaknesses. The question every
+                security and procurement leader should ask is: “How do I know
+                this penetration testing company is genuinely competent, ethical
+                and consistent?”
+              </p>
+              <p className="sectionDescription text-[#D1D1D1]">
+                One of the strongest answers is CREST accreditation. CREST is an
+                international, not-for-profit accreditation and certification
+                body for the cybersecurity industry, and ISECURION is proud to
+                be CREST accredited for Penetration Testing. It is independent,
+                internationally recognised proof that our people, processes and
+                methodology meet a demanding global standard.
+              </p>
+              <div className="mt-3">
+                <ul className="space-y-1">
+                  {youWillLearn.map((item, index) => (
+                    <li
+                      key={index}
+                      className="text-sm sm:text-base font-normal text-[#9AA6CB]"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Icon
+                          icon="mdi:check-circle"
+                          className="text-[#A4C75F]"
+                        />
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/company/contact">
+                  <button className="text-[15px] font-medium flex items-center gap-3 px-4 py-3 rounded-[10px] cursor-pointer text-[#31435C] bg-[#FFFFFF]">
+                    Get a Free Quote{" "}
+                    <span>
+                      <Icon icon="akar-icons:arrow-right" />
                     </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/company/contact">
-                <button className="text-[15px] font-medium flex items-center gap-3 px-4 py-3 rounded-[10px] cursor-pointer text-[#31435C] bg-[#FFFFFF]">
-                  Get a Free Quote{" "}
-                  <span>
-                    <Icon icon="akar-icons:arrow-right" />
-                  </span>
-                </button>
-              </Link>
-              <Link
-                href="/services/vulnerability-assessment-penetration-testing"
-                className="px-3 py-3 rounded-[10px] text-[#FFFFFF] border border-[#FFFFFF29]"
-              >
-                Explore VAPT services
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-              <div className="w-fit flex items-center gap-3 p-3 rounded-[100px] opacity-100 border border-[#96A5FF29]  bg-[#FFFFFF0D]">
-                <span>
-                  <Icon
-                    icon="keyline-icons:badge-check-fill"
-                    className="text-[#22D3EE]"
-                  />
-                </span>
-                <p className="text-[13px] font-semibold text-[#E9EDFA]">
-                  CREST Accredited: Penetration Testing
-                </p>
+                  </button>
+                </Link>
+                <Link
+                  href="/services/vulnerability-assessment-penetration-testing"
+                  className="px-3 py-3 rounded-[10px] text-[#FFFFFF] border border-[#FFFFFF29]"
+                >
+                  Explore VAPT services
+                </Link>
               </div>
-              <div className="w-fit flex items-center gap-3 p-3 rounded-[100px] opacity-100 border border-[#96A5FF29]  bg-[#FFFFFF0D]">
-                <span>
-                  <Icon icon="bi:shield-check" className="text-[#22D3EE]" />
-                </span>
-                <p className="text-[13px] font-semibold text-[#E9EDFA]">
-                  CERT-In Empanelled
-                </p>
-              </div>
-              <div className="w-fit flex items-center gap-3 p-3 rounded-[100px] opacity-100 border border-[#96A5FF29]  bg-[#FFFFFF0D]">
-                <span>
-                  <Icon icon="bi:globe2" className="text-[#22D3EE]" />
-                </span>
-                <p className="text-[13px] font-semibold text-[#E9EDFA]">
-                  Serving clients worldwide
-                </p>
+            </div>
+            {/* right side  */}
+            <div className="w-full flex-1 rounded-3xl px-5 sm:px-8 py-3 sm:py-5 bg-[#202123]">
+              <div>
+                <div className="space-y-1">
+                  <h3 className="text-base sm:text-lg font-semibold text-[#FFFFFF]">
+                    Request a CREST Penetration Testing Quote
+                  </h3>
+                  <p className="text-sm sm:text-base font-medium text-[#D9D9D9]">
+                    Get a customised, internationally recognised penetration
+                    testing plan.
+                  </p>
+                </div>
+                <form
+                  action=""
+                  className="mt-5 space-y-4"
+                  onSubmit={handleSubmit(submit)}
+                >
+                  <div className="flex flex-col md:flex-row gap-3">
+                    <div className="w-full flex flex-col gap-1.5">
+                      <label
+                        htmlFor=""
+                        className="text-sm font-medium text-[#FEFEFE]"
+                      >
+                        Work Email <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        placeholder="youremail@gmail.com"
+                        {...register("email", {
+                          required: "Email is required",
+                          pattern: {
+                            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                            message: "Please enter a valid email address",
+                          },
+                        })}
+                        className={`text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] placeholder:text-[#D1D1D1] border border-[#262D3D] bg-[#0A0303] ${errors.email ? "border border-red-500" : ""}`}
+                      />
+                      {errors.email && (
+                        <p className="text-[13px] font-normal  text-red-500">
+                          {errors.email.message}
+                        </p>
+                      )}
+                    </div>
+                    <div className="w-full flex flex-col gap-1.5">
+                      <label
+                        htmlFor=""
+                        className="text-sm font-medium text-[#FEFEFE]"
+                      >
+                        Company Name <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Company name"
+                        {...register("companyname", {
+                          required: "Companyname is required",
+                          pattern: {
+                            value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                            message: "Please enter a valid company name",
+                          },
+                        })}
+                        className={`text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] placeholder:text-[#D1D1D1] border border-[#262D3D] bg-[#0A0303] ${errors.companyname ? "border border-red-500" : ""}`}
+                      />
+                      {errors.companyname && (
+                        <p className="text-[13px] font-normal text-red-500">
+                          {errors.companyname.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="w-full flex flex-col gap-1.5">
+                      <label
+                        htmlFor=""
+                        className="text-sm font-medium text-[#FEFEFE]"
+                      >
+                        Assessment type <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        name=""
+                        id=""
+                        {...register("assementtype", {
+                          required: "Assessment type is required",
+                        })}
+                        className={`text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#0A0303] ${errors.assementtype ? "border border-red-500" : ""}`}
+                      >
+                        <option value="">Select Assessment type</option>
+                        <option value=" Web Application Penetration Testing">
+                          Web Application Penetration Testing
+                        </option>
+                        <option value="Mobile Application Penetration Testing">
+                          Mobile Application Penetration Testing
+                        </option>
+                        <option value="Network / Infrastructure Penetration Testing">
+                          Network / Infrastructure Penetration Testing
+                        </option>
+                        <option value="API Penetration Testing">
+                          API Penetration Testing
+                        </option>
+                        <option value="Cloud & Container Security Testing">
+                          Cloud & Container Security Testing
+                        </option>
+                        <option value="Red Team Assessment">
+                          Red Team Assessment
+                        </option>
+                      </select>
+                      {errors.assementtype && (
+                        <p className="text-[13px] font-normal text-red-500">
+                          {errors.assementtype.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Turnstile
+                      ref={turnstileRef}
+                      siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+                      onSuccess={(token) => setTurnstileToken(token)}
+                      onExpire={() => setTurnstileToken("")}
+                      onError={() => setTurnstileToken("")}
+                    />
+                  </div>
+                  <div className="flex gap-3">
+                    <input
+                      type="checkbox"
+                      {...register("consent", {
+                        required:
+                          "Please accept the Terms of Use and Privacy Policy",
+                      })}
+                      className="appearance-auto not-checked:appearance-none w-4 h-4 rounded-sm cursor-pointer shrink-0 text-white border-[1.4px] border-[#D1D1D1] bg-[#000C1C]"
+                    />
+
+                    <div>
+                      <p className="text-[11px] font-medium text-[#D1D1D1] max-w-[500px]">
+                        By clicking submit below, you agree to our Terms of Use
+                        and Privacy Policy. Additionally, you consent to allow
+                        ISECURION Technology & Consulting Pvt. Ltd. to store and
+                        process the personal information submitted above to
+                        provide you the content requested.
+                      </p>
+
+                      {errors.consent && (
+                        <p className="mt-1 text-xs text-red-500">
+                          {errors.consent.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className={`flex w-full items-center justify-center gap-2 rounded-[10px] border-[2px] border-[#3263B1] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] py-3 text-base font-semibold text-white ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+                  >
+                    <span>{loading ? "Requesting..." : "Get Quote"}</span>
+
+                    {!loading && (
+                      <Icon
+                        icon="at-icons:arrow-right"
+                        className="h-[15px] w-[15px]"
+                      />
+                    )}
+                  </button>
+                </form>
               </div>
             </div>
           </div>
-          {/* right side  */}
-          <div className="w-full flex-1 rounded-3xl px-5 sm:px-8 py-3 sm:py-5 bg-[#202123]">
-            <div>
-              <div className="space-y-1">
-                <h3 className="text-base sm:text-lg font-semibold text-[#FFFFFF]">
-                  Request a CREST Penetration Testing Quote
-                </h3>
-                <p className="text-sm sm:text-base font-medium text-[#D9D9D9]">
-                  Get a customised, internationally recognised penetration
-                  testing plan.
-                </p>
-              </div>
-              <form
-                action=""
-                className="mt-5 space-y-4"
-                onSubmit={handleSubmit(submit)}
-              >
-                <div className="flex flex-col md:flex-row gap-3">
-                  <div className="w-full flex flex-col gap-1.5">
-                    <label
-                      htmlFor=""
-                      className="text-sm font-medium text-[#FEFEFE]"
-                    >
-                      Work Email <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      placeholder="youremail@gmail.com"
-                      {...register("email", {
-                        required: "Email is required",
-                        pattern: {
-                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                          message: "Please enter a valid email address",
-                        },
-                      })}
-                      className={`text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] placeholder:text-[#D1D1D1] border border-[#262D3D] bg-[#0A0303] ${errors.email ? "border border-red-500" : ""}`}
-                    />
-                    {errors.email && (
-                      <p className="text-[13px] font-normal  text-red-500">
-                        {errors.email.message}
-                      </p>
-                    )}
-                  </div>
-                  <div className="w-full flex flex-col gap-1.5">
-                    <label
-                      htmlFor=""
-                      className="text-sm font-medium text-[#FEFEFE]"
-                    >
-                      Company Name <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Company name"
-                      {...register("companyname", {
-                        required: "Companyname is required",
-                        pattern: {
-                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
-                          message: "Please enter a valid company name",
-                        },
-                      })}
-                      className={`text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] placeholder:text-[#D1D1D1] border border-[#262D3D] bg-[#0A0303] ${errors.companyname ? "border border-red-500" : ""}`}
-                    />
-                    {errors.companyname && (
-                      <p className="text-[13px] font-normal text-red-500">
-                        {errors.companyname.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-                <div>
-                  <div className="w-full flex flex-col gap-1.5">
-                    <label
-                      htmlFor=""
-                      className="text-sm font-medium text-[#FEFEFE]"
-                    >
-                      Assessment type <span className="text-red-500">*</span>
-                    </label>
-                    <select
-                      name=""
-                      id=""
-                      {...register("assementtype", {
-                        required: "Assessment type is required",
-                      })}
-                      className={`text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#0A0303] ${errors.assementtype ? "border border-red-500" : ""}`}
-                    >
-                      <option value="">Select Assessment type</option>
-                      <option value=" Web Application Penetration Testing">
-                        Web Application Penetration Testing
-                      </option>
-                      <option value="Mobile Application Penetration Testing">
-                        Mobile Application Penetration Testing
-                      </option>
-                      <option value="Network / Infrastructure Penetration Testing">
-                        Network / Infrastructure Penetration Testing
-                      </option>
-                      <option value="API Penetration Testing">
-                        API Penetration Testing
-                      </option>
-                      <option value="Cloud & Container Security Testing">
-                        Cloud & Container Security Testing
-                      </option>
-                      <option value="Red Team Assessment">
-                        Red Team Assessment
-                      </option>
-                    </select>
-                    {errors.assementtype && (
-                      <p className="text-[13px] font-normal text-red-500">
-                        {errors.assementtype.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Turnstile
-                    ref={turnstileRef}
-                    siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
-                    onSuccess={(token) => setTurnstileToken(token)}
-                    onExpire={() => setTurnstileToken("")}
-                    onError={() => setTurnstileToken("")}
-                  />
-                </div>
-                <div className="flex gap-3">
-                  <input
-                    type="checkbox"
-                    {...register("consent", {
-                      required:
-                        "Please accept the Terms of Use and Privacy Policy",
-                    })}
-                    className="appearance-auto not-checked:appearance-none w-4 h-4 rounded-sm cursor-pointer shrink-0 text-white border-[1.4px] border-[#D1D1D1] bg-[#000C1C]"
-                  />
-
-                  <div>
-                    <p className="text-[11px] font-medium text-[#D1D1D1] max-w-[500px]">
-                      By clicking submit below, you agree to our Terms of Use
-                      and Privacy Policy. Additionally, you consent to allow
-                      ISECURION Technology & Consulting Pvt. Ltd. to store and
-                      process the personal information submitted above to
-                      provide you the content requested.
-                    </p>
-
-                    {errors.consent && (
-                      <p className="mt-1 text-xs text-red-500">
-                        {errors.consent.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className={`flex w-full items-center justify-center gap-2 rounded-[10px] border-[2px] border-[#3263B1] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] py-3 text-base font-semibold text-white ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
-                >
-                  <span>{loading ? "Requesting..." : "Get Quote"}</span>
-
-                  {!loading && (
-                    <Icon
-                      icon="at-icons:arrow-right"
-                      className="h-[15px] w-[15px]"
-                    />
-                  )}
-                </button>
-              </form>
+          <div className="flex flex-col md:flex-row gap-2 mt-10">
+            <div className="w-fit flex items-center gap-3 p-3 rounded-[100px] opacity-100 border border-[#96A5FF29]  bg-[#FFFFFF0D]">
+              <span>
+                <Icon
+                  icon="keyline-icons:badge-check-fill"
+                  className="text-[#22D3EE]"
+                />
+              </span>
+              <p className="text-[13px] font-semibold text-[#E9EDFA]">
+                CREST Accredited: Penetration Testing
+              </p>
+            </div>
+            <div className="w-fit flex items-center gap-3 p-3 rounded-[100px] opacity-100 border border-[#96A5FF29]  bg-[#FFFFFF0D]">
+              <span>
+                <Icon icon="bi:shield-check" className="text-[#22D3EE]" />
+              </span>
+              <p className="text-[13px] font-semibold text-[#E9EDFA]">
+                CERT-In Empanelled
+              </p>
+            </div>
+            <div className="w-fit flex items-center gap-3 p-3 rounded-[100px] opacity-100 border border-[#96A5FF29]  bg-[#FFFFFF0D]">
+              <span>
+                <Icon icon="bi:globe2" className="text-[#22D3EE]" />
+              </span>
+              <p className="text-[13px] font-semibold text-[#E9EDFA]">
+                Serving clients worldwide
+              </p>
             </div>
           </div>
         </div>

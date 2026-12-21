@@ -464,22 +464,34 @@ function DevSecops() {
             >
               DEVSECOPS & CI/CD SECURITY
             </p>
-            <h1 className="text-[#FFFFFF] animate-hero-reveal">
+            <h1
+              className="text-[#FFFFFF] animate-hero-reveal"
+              style={{ animationDelay: "300ms" }}
+            >
               Build Secure. Deploy Faster. Scale with Confidence.
             </h1>
-            <p className="text-sm sm:text-[17px] font-medium leading-[26px] text-[#D1D1D1] animate-hero-reveal">
+            <p
+              className="text-sm sm:text-[17px] font-medium leading-[26px] text-[#D1D1D1] animate-hero-reveal"
+              style={{ animationDelay: "450ms" }}
+            >
               Integrate security into every stage of your software development
               lifecycle with automated testing, secure pipelines, and
               cloud-native protection.
             </p>
-            <p className="text-sm sm:text-[17px] font-medium leading-[26px] text-[#D1D1D1] animate-hero-reveal">
+            <p
+              className="text-sm sm:text-[17px] font-medium leading-[26px] text-[#D1D1D1] animate-hero-reveal"
+              style={{ animationDelay: "550ms" }}
+            >
               ISECURION helps engineering teams identify vulnerabilities
               earlier, protect software supply chains, and accelerate secure
               releases without compromising development speed.
             </p>
 
             <div>
-              <ul className="grid grid-cols-1 lg:grid-cols-2 gap-x-2 gap-y-2 animate-hero-reveal">
+              <ul
+                className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 animate-hero-reveal"
+                style={{ animationDelay: "650ms" }}
+              >
                 {devsecopsServices.map((item, index) => (
                   <li
                     key={index}
@@ -493,7 +505,7 @@ function DevSecops() {
             </div>
           </div>
           {/* right  */}
-          <div className="w-full lg:flex-1 rounded-3xl px-8 py-4 bg-[#202123]">
+          <div className="w-full lg:flex-1 rounded-3xl px-6 sm:px-8 py-4 bg-[#202123]">
             <div className="space-y-2">
               <h3 className="text-lg font-semibold text-[#FFFFFF]">
                 Request DevSecOps Assessment Quote

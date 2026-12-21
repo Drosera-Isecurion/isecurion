@@ -125,8 +125,7 @@ const secureCodeFAQs = [
       "Before release, after major changes, and as part of a secure SDLC.",
   },
   {
-    question:
-      "What do we receive? ",
+    question: "What do we receive? ",
     answer:
       "Documented findings prioritized by severity and business impact, with clear remediation guidance and a re-review to verify fixes.",
   },
@@ -157,8 +156,10 @@ function SecureCode() {
               transition={{ duration: 0.8, delay: 0.15 }}
               className="text-base sm:text-lg font-medium leading-7 md:leading-8 text-[#D9D9D9]"
             >
-              Identify vulnerabilities in source code early through automated static analysis (SAST) and expert-led manual code review, 
-              helping development teams build more secure, resilient applications. Delivered by a CERT-In empanelled, ISO 27001:2022 certified team.
+              Identify vulnerabilities in source code early through automated
+              static analysis (SAST) and expert-led manual code review, helping
+              development teams build more secure, resilient applications.
+              Delivered by a CERT-In empanelled, ISO 27001:2022 certified team.
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 80 }}
@@ -169,17 +170,17 @@ function SecureCode() {
               Secure SDLC · SAST · Manual Code Review · Vulnerability Analysis
             </motion.p>
             <Link href="/company/contact">
-            <motion.button
-              initial={{ opacity: 0, y: 80 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.15 }}
-              className="text-base font-medium flex items-center justify-center px-5 py-3 mt-5 gap-3 rounded-[10px] cursor-pointer  text-[#31435C] bg-[#FFFFFF]"
-            >
-              Secure Your Code {""}
-              <span>
-                <Icon icon="akar-icons:arrow-right" className="text-xl" />
-              </span>
-            </motion.button>
+              <motion.button
+                initial={{ opacity: 0, y: 80 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.15 }}
+                className="text-base font-medium flex items-center justify-center px-5 py-3 mt-5 gap-3 rounded-[10px] cursor-pointer  text-[#31435C] bg-[#FFFFFF]"
+              >
+                Secure Your Code {""}
+                <span>
+                  <Icon icon="akar-icons:arrow-right" className="text-xl" />
+                </span>
+              </motion.button>
             </Link>
           </div>
           <div className="flex-1">
@@ -200,8 +201,11 @@ function SecureCode() {
                 Secure code, from the start.
               </h2>
               <p className="text-base sm:text-lg font-normal leading-[25px] md:leading-[31px] lg:max-w-2xl text-[#D1D1D1]">
-                Secure code review is the process of inspecting, scanning and evaluating source code for defects and weaknesses. It applies secure coding practices 
-                and security considerations to defend software from attacks, identifying vulnerabilities and insecure coding before they become exploitable risks.
+                Secure code review is the process of inspecting, scanning and
+                evaluating source code for defects and weaknesses. It applies
+                secure coding practices and security considerations to defend
+                software from attacks, identifying vulnerabilities and insecure
+                coding before they become exploitable risks.
               </p>
               <p className="text-base sm:text-lg font-normal leading-[25px] md:leading-[31px] lg:max-w-2xl text-[#D1D1D1]">
                 At ISECURION, we combine automated static analysis with
@@ -338,16 +342,16 @@ function SecureCode() {
       </section>
 
       <FAQSection
-              title={
-                <>
-                  Frequently Asked Questions - 
-                  <br className="hidden sm:block" />
-                  Secure Code Review
-                </>
-              }
-              description="Common questions from organizations across Bangalore, Mumbai, Hyderabad, Kolkata, Ahmedabad, Noida, and globally."
-              faqs={secureCodeFAQs}
-            />
+        title={
+          <>
+            Frequently Asked Questions -
+            <br className="hidden sm:block" />
+            Secure Code Review
+          </>
+        }
+        description="Common questions from organizations across Bangalore, Mumbai, Hyderabad, Kolkata, Ahmedabad, Noida, and globally."
+        faqs={secureCodeFAQs}
+      />
     </div>
   );
 }

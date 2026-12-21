@@ -22,9 +22,10 @@ interface ContactFormData {
   email: string;
   companyname: string;
   phonenumber: string;
-  country: string;
+  region: string;
   target: string;
   turnstileToken: string;
+  consent: boolean;
 }
 
 const trustServices = [
@@ -51,14 +52,46 @@ const trustServices = [
 ];
 
 const socLocations = [
-  { name: "Bangalore", Icon: "reicon:city", desc: "India's Silicon Valley SaaS and IT hub; we serve 100+ Bangalore-based tech companies." },
-  { name: "Mumbai", Icon: "game-icons:tower-bridge", desc: "FinTech, BFSI and cloud service providers." },
-  { name: "Hyderabad", Icon: "fluent:building-mosque-12-regular", desc: "HITEC City's IT companies seeking SOC 2 readiness and Type II audits." },
-  { name: "Chennai", Icon: "icon-park-outline:city-one", desc: "Automotive, manufacturing tech and IT services firms scaling to enterprise." },
-  { name: "Pune", Icon: "icon-park-outline:city-gate", desc: "Hinjewadi IT park companies and product startups; gap assessments on demand." },
-  { name: "Kochi", Icon: "lucide:tree-palm", desc: "Infopark and Technopark companies pursuing global enterprise customers." },
-  { name: "Kolkata", Icon: "game-icons:arch-bridge", desc: "Sector V and Salt Lake tech companies; local office in Kolkata." },
-  { name: "Pan-India Coverage", Icon: "iconmind:canvas-pan-outline-regular", desc: "Delhi, Ahmedabad, Noida, Gurgaon and more, fully remote-capable." },
+  {
+    name: "Bangalore",
+    Icon: "reicon:city",
+    desc: "India's Silicon Valley SaaS and IT hub; we serve 100+ Bangalore-based tech companies.",
+  },
+  {
+    name: "Mumbai",
+    Icon: "game-icons:tower-bridge",
+    desc: "FinTech, BFSI and cloud service providers.",
+  },
+  {
+    name: "Hyderabad",
+    Icon: "fluent:building-mosque-12-regular",
+    desc: "HITEC City's IT companies seeking SOC 2 readiness and Type II audits.",
+  },
+  {
+    name: "Chennai",
+    Icon: "icon-park-outline:city-one",
+    desc: "Automotive, manufacturing tech and IT services firms scaling to enterprise.",
+  },
+  {
+    name: "Pune",
+    Icon: "icon-park-outline:city-gate",
+    desc: "Hinjewadi IT park companies and product startups; gap assessments on demand.",
+  },
+  {
+    name: "Kochi",
+    Icon: "lucide:tree-palm",
+    desc: "Infopark and Technopark companies pursuing global enterprise customers.",
+  },
+  {
+    name: "Kolkata",
+    Icon: "game-icons:arch-bridge",
+    desc: "Sector V and Salt Lake tech companies; local office in Kolkata.",
+  },
+  {
+    name: "Pan-India Coverage",
+    Icon: "iconmind:canvas-pan-outline-regular",
+    desc: "Delhi, Ahmedabad, Noida, Gurgaon and more, fully remote-capable.",
+  },
 ];
 
 const globalRegions = [
@@ -393,12 +426,22 @@ function SocCompliance() {
                   className="mt-4 lg:max-w-[450px] text-[15px] leading-[1.8] text-[#D9D9D9] sm:text-[16px] text-center lg:text-left animate-hero-reveal"
                   style={{ animationDelay: "650ms" }}
                 >
-                  ISECURION delivers fully remote SOC 2 compliance services to companies headquartered in the United States, United Kingdom, UAE (including Dubai and Abu Dhabi), Australia (Sydney, Melbourne) and Singapore. Our engagement model is timezone-flexible and tool-agnostic, designed to fit the procurement and audit
-                  timelines of global buyers. We coordinate directly with AICPA-licensed CPA firms on your behalf and manage the full PBC (Prepared by Client) evidence delivery process.
+                  ISECURION delivers fully remote SOC 2 compliance services to
+                  companies headquartered in the United States, United Kingdom,
+                  UAE (including Dubai and Abu Dhabi), Australia (Sydney,
+                  Melbourne) and Singapore. Our engagement model is
+                  timezone-flexible and tool-agnostic, designed to fit the
+                  procurement and audit timelines of global buyers. We
+                  coordinate directly with AICPA-licensed CPA firms on your
+                  behalf and manage the full PBC (Prepared by Client) evidence
+                  delivery process.
                 </p>
 
                 {/* CTA */}
-                <div className="mt-6 text-center lg:text-left animate-hero-reveal" style={{ animationDelay: "780ms" }}>
+                <div
+                  className="mt-6 text-center lg:text-left animate-hero-reveal"
+                  style={{ animationDelay: "780ms" }}
+                >
                   <Link href="tel:+918861201570" target="_blank">
                     <button
                       type="button"
@@ -462,9 +505,9 @@ function SocCompliance() {
             <Animation>
               <div className="w-full rounded-[20px] bg-[#202123] p-[30px] shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:p-[32px] lg:p-[30px] xl:p-[40px]">
                 <div>
-                  <h2 className="text-[18px] font-medium leading-[1.3] text-white sm:text-[19px]">
+                  <h3 className="text-[18px] font-medium leading-[1.3] text-white sm:text-[19px]">
                     Request a Free SOC 2 Gap Snapshot
-                  </h2>
+                  </h3>
 
                   <p className="mt-3 text-[14px] leading-[1.5] text-[#D9D9D9]">
                     Free Gap Summary, Timeline & Effort Estimate.
@@ -487,15 +530,18 @@ function SocCompliance() {
                         name="workEmail"
                         type="email"
                         placeholder="youremail@gmail.com"
-                        required
                         className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : "border-[1.14px] border-[#262D3D] "}`}
                         {...register("email", {
                           required: "Email is required",
+                          pattern: {
+                            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                            message: "Enter a valid email address",
+                          },
                         })}
                       />
 
                       {errors.email && (
-                        <p className="text-sm font-normal  text-red-500">
+                        <p className="text-sm font-normal mt-1  text-red-500">
                           {errors.email.message}
                         </p>
                       )}
@@ -506,7 +552,7 @@ function SocCompliance() {
                         htmlFor="companyname"
                         className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                       >
-                        Company Name
+                        Company Name <span className="text-[#E42F23]">*</span>
                       </label>
 
                       <input
@@ -514,9 +560,20 @@ function SocCompliance() {
                         name="companyname"
                         type="text"
                         placeholder="Company name"
-                        className="h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585]"
-                        {...register("companyname")}
+                        className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.companyname ? "border border-red-500" : ""}`}
+                        {...register("companyname", {
+                          required: "Company Name is required",
+                          pattern: {
+                            value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                            message: "Please enter a valid company name",
+                          },
+                        })}
                       />
+                      {errors.companyname && (
+                        <p className="text-sm font-normal mt-1  text-red-500">
+                          {errors.companyname.message}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -534,7 +591,6 @@ function SocCompliance() {
                         name="phone"
                         type="tel"
                         placeholder="Phone / WhatsApp Number "
-                        required
                         className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.phonenumber ? "border border-red-500" : "border-[1.14px] border-[#262D3D] "}`}
                         {...register("phonenumber", {
                           required: "Phone number is required",
@@ -563,10 +619,9 @@ function SocCompliance() {
                         <select
                           id="country"
                           name="country"
-                          required
-                          className={`h-[43px] w-full appearance-none rounded-[7px] border border-[#29292C] bg-[#090304] px-3 pr-10 text-[13px] text-[#858585] outline-none ${errors.country ? "border border-red-500" : "border-[1.14px] border-[#262D3D] "}`}
-                          {...register("country", {
-                            required: "Country is required",
+                          className={`h-[43px] w-full appearance-none rounded-[7px] border border-[#29292C] bg-[#090304] px-3 pr-10 text-[13px] text-[#858585] outline-none ${errors.region ? "border border-red-500" : "border-[1.14px] border-[#262D3D] "}`}
+                          {...register("region", {
+                            required: "region is required",
                           })}
                         >
                           <option value="" disabled>
@@ -574,6 +629,7 @@ function SocCompliance() {
                           </option>
 
                           <optgroup label="India">
+                            <option value="">Select Your Region</option>
                             <option value="Bangalore">Bangalore</option>
                             <option value="Mumbai">Mumbai</option>
                             <option value="Hyderabad">Hyderabad</option>
@@ -613,9 +669,9 @@ function SocCompliance() {
                           </svg>
                         </span>
                       </div>
-                      {errors.country && (
+                      {errors.region && (
                         <p className="text-sm font-normal text-red-500">
-                          {errors.country.message}
+                          {errors.region.message}
                         </p>
                       )}
                     </div>
@@ -633,18 +689,15 @@ function SocCompliance() {
                       <select
                         id="target"
                         name="target"
-                        required
                         className={`h-[43px] w-full appearance-none rounded-[7px] border border-[#29292C] bg-[#090304] px-3 pr-10 text-[13px] text-[#858585] outline-none ${errors.target ? "border border-red-500" : "border-[1.14px] border-[#262D3D] "}`}
                         {...register("target", {
                           required: "Target is required",
                         })}
                       >
-                        <option value="" disabled>
-                          What's your target?
-                        </option>
+                        <option value="">What's your target?</option>
 
-                        <option value="external">SOC 2 Type I</option>
-                        <option value="internal">SOC 2 Type II</option>
+                        <option>SOC 2 Type I</option>
+                        <option>SOC 2 Type II</option>
 
                         <option value="web">Not sure yet</option>
                       </select>
@@ -676,7 +729,6 @@ function SocCompliance() {
                   {/* Captcha */}
                   <div className="mt-7">
                     <div className="flex items-center gap-3">
-        
                       <Turnstile
                         ref={turnstileRef}
                         siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
@@ -693,7 +745,10 @@ function SocCompliance() {
                       id="consent"
                       name="consent"
                       type="checkbox"
-                      required
+                      {...register("consent", {
+                        required:
+                          "Please accept the Terms of Use and Privacy Policy",
+                      })}
                       className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
                     />
 
@@ -708,13 +763,19 @@ function SocCompliance() {
                       provide you the content requested.
                     </label>
                   </div>
+                  {errors.consent && (
+                    <p className="text-sm font-normal text-red-500">
+                      {errors.consent.message}
+                    </p>
+                  )}
 
                   {/* Submit */}
                   <button
                     type="submit"
-                    className="mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0"
+                    disabled={loading}
+                    className={`mt-8 flex h-[51px] cursor-pointer w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : ""}`}
                   >
-                    Get My Free Gap Snapshot {""}
+                    {loading ? "Gettting..." : "Get My Free Gap Snapshot"} {""}
                     <span className="ml-1.5 text-[18px] leading-none">
                       <Icon icon="mdi:arrow-right" />
                     </span>
@@ -836,14 +897,17 @@ function SocCompliance() {
                   <AnimatedCard
                     delay={index * 0.1}
                     key={location.name}
-                    className={`flex min-w-0 flex-col items-center justify-center gap-3 px-2 py-5 sm:py-6 ${index < 4
+                    className={`flex min-w-0 flex-col items-center justify-center gap-3 px-2 py-5 sm:py-6 ${
+                      index < 4
                         ? "border-b border-[#FFFFFF0D] sm:border-b-0"
                         : ""
-                      } ${index % 4 !== 3 ? "sm:border-r sm:border-[#FFFFFF05]" : ""
-                      } ${index % 2 === 0
+                    } ${
+                      index % 4 !== 3 ? "sm:border-r sm:border-[#FFFFFF05]" : ""
+                    } ${
+                      index % 2 === 0
                         ? "border-r border-[#FFFFFF08] sm:border-r-0"
                         : ""
-                      } ${index >= 4 ? "sm:border-t sm:border-[#FFFFFF0D]" : ""}`}
+                    } ${index >= 4 ? "sm:border-t sm:border-[#FFFFFF0D]" : ""}`}
                   >
                     <GradientIcon Icon={location.Icon} />
 
@@ -885,28 +949,28 @@ function SocCompliance() {
 
               {/* Global Regions */}
               <div className="w-full flex-2 ">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                              {globalRegions.map((item, index) => (
-                                <AnimatedCard
-                                  key={index}
-                                  delay={index * 0.15}
-                                  className={`w-full flex flex-col items-center gap-3 px-3 ${index !== globalRegions.length - 1 ? "border-[#2B3756] lg:border-r" : ""}`}
-                                >
-                                  <GradientIcon Icon={item.icon} />
-              
-                                  <h3 className="text-center text-base font-normal text-[#D1D1D1]">
-                                    {item.code}
-                                  </h3>
-              
-                                  <div className="h-[2px] w-[30px] rounded-[1px] border border-[#455F6DB5] bg-[#0F66EA]" />
-              
-                                  <p className="text-center text-sm font-normal text-[#D1D1D1] sm:text-base">
-                                    {item.name}
-                                  </p>
-                                </AnimatedCard>
-                              ))}
-                            </div>
-                          </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                  {globalRegions.map((item, index) => (
+                    <AnimatedCard
+                      key={index}
+                      delay={index * 0.15}
+                      className={`w-full flex flex-col items-center gap-3 px-3 ${index !== globalRegions.length - 1 ? "border-[#2B3756] lg:border-r" : ""}`}
+                    >
+                      <GradientIcon Icon={item.icon} />
+
+                      <h3 className="text-center text-base font-normal text-[#D1D1D1]">
+                        {item.code}
+                      </h3>
+
+                      <div className="h-[2px] w-[30px] rounded-[1px] border border-[#455F6DB5] bg-[#0F66EA]" />
+
+                      <p className="text-center text-sm font-normal text-[#D1D1D1] sm:text-base">
+                        {item.name}
+                      </p>
+                    </AnimatedCard>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -925,10 +989,10 @@ function SocCompliance() {
               </p>
               <WordReveal
                 text="Built for Modern Tech Teams in India & Globally"
-                className="text-[#FFFFFF] max-w-[700px]"
+                className="text-[#FFFFFF] lg:max-w-[700px]"
               ></WordReveal>
               <Animation>
-                <p className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] max-w-[780px]">
+                <p className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] lg:max-w-[780px]">
                   Support your SOC 2 journey with security assessments and audit
                   readiness tailored to your industry, technology stack, and
                   enterprise requirements.
@@ -985,7 +1049,7 @@ function SocCompliance() {
                   governance, and align security with key compliance frameworks.
                 </p>
 
-                <Link href="">
+                <Link href="/services/iso-27001">
                   <p className="cursor-pointer mt-8 inline-flex items-center gap-1 text-sm font-medium text-[#0F66EA] underline underline-offset-4">
                     Explore ISO 27001 + SOC 2 bundle
                     <Icon icon="mdi:arrow-right" className="text-lg" />
@@ -1153,10 +1217,11 @@ function SocCompliance() {
                   {/* Left content */}
 
                   <div
-                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${item.side === "left"
+                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${
+                      item.side === "left"
                         ? "sm:pr-7 sm:text-right lg:pr-8"
                         : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
-                      }`}
+                    }`}
                   >
                     {item.side === "left" && (
                       <>
@@ -1181,10 +1246,11 @@ function SocCompliance() {
                   {/* Right content */}
 
                   <div
-                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${item.side === "right"
+                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${
+                      item.side === "right"
                         ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
                         : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
-                      }`}
+                    }`}
                   >
                     {item.side === "right" && (
                       <>

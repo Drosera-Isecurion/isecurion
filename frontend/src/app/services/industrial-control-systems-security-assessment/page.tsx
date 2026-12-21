@@ -1,9 +1,12 @@
-"use client"
+"use client";
 import React from "react";
 import { Icon } from "@iconify/react";
 import icsBg from "../../../assets/services/ot-security-illustration-colorful.png";
 import { main } from "framer-motion/m";
-import WordReveal, { AnimatedCard, Animation } from "../../../components/ui/Animation";
+import WordReveal, {
+  AnimatedCard,
+  Animation,
+} from "../../../components/ui/Animation";
 import MethodologySection from "../../../components/sections/MethodologySection";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -99,8 +102,7 @@ const governanceCards = [
 const industrialSystemSteps = [
   {
     title: "Reconnaissance",
-    description:
-      "Identify remote and local entry points. ",
+    description: "Identify remote and local entry points. ",
     icon: <Icon icon="fluent:search-16-filled" />,
   },
   {
@@ -152,24 +154,36 @@ function page() {
             className="relative z-10 mx-auto flex  max-w-7xl items-center px-6 py-16 sm:px-8  md:px-10
                      lg:px-[26px] lg:py-[48px]"
           >
-            <div className="w-full max-w-[590px] md:max-w-[560px] lg:max-w-[570px] text-center md:text-left">
+            <div className="w-full  text-center md:text-left">
               {/* EYEBROW */}
               <p className="text-[12px] sm:text-base font-semibold uppercase leading-[18px] text-[#0F66EA] sm:text-[14px]">
                 Industrial Control System Security Assessment
               </p>
 
               {/* HEADING */}
-              <h1 className="mt-[18px] max-w-[570px] font-semibold leading-[1.4] tracking-[-0.02em] text-white lg:mt-[22px] lg:leading-[1.4] animate-hero-reveal" style={{ animationDelay: "650ms" }}>
+              <h1
+                className="mt-[18px] md:max-w-[570px] font-semibold leading-[1.4] tracking-[-0.02em] text-white lg:mt-[22px] lg:leading-[1.4] animate-hero-reveal"
+                style={{ animationDelay: "650ms" }}
+              >
                 Secure your ICS/SCADA before vulnerabilities impact operations.
               </h1>
 
               {/*DESCRIPTION */}
-              <p className="mt-[24px] max-w-[460px] text-[#D1D1D1] lg:mt-[26px] sectionDescription animate-hero-reveal" style={{ animationDelay: "800ms" }}>
-                ISECURION helps identify, assess, and prioritize security risks across critical industrial systems, SCADA networks, applications, and infrastructure. 
-                Delivered by a CREST Member (accredited for Penetration Testing), CERT-In empanelled, ISO 27001:2022 certified team.
+              <p
+                className="mt-[24px] md:max-w-[460px] text-[#D1D1D1] lg:mt-[26px] sectionDescription animate-hero-reveal"
+                style={{ animationDelay: "800ms" }}
+              >
+                ISECURION helps identify, assess, and prioritize security risks
+                across critical industrial systems, SCADA networks,
+                applications, and infrastructure. Delivered by a CREST Member
+                (accredited for Penetration Testing), CERT-In empanelled, ISO
+                27001:2022 certified team.
               </p>
 
-              <div className="mt-[30px] sm:mt-[34px] animate-hero-reveal" style={{ animationDelay: "1080ms" }}>
+              <div
+                className="mt-[30px] sm:mt-[34px] animate-hero-reveal"
+                style={{ animationDelay: "1080ms" }}
+              >
                 <Link href="/company/contact">
                   <button className="inline-flex h-[54px] items-center justify-center rounded-[9px] bg-white px-[20px] py-[12px] text-[13px] sm:text-[15px] font-medium text-[#31435C] transition-all duration-200 hover:bg-[#F3F5F8] sm:min-h-[54px] sm:px-[21px] lg:px-[20px] cursor-pointer">
                     <span>Schedule an ICS Assessment</span>
@@ -194,21 +208,34 @@ function page() {
                 OVERVIEW
               </p>
 
-              <WordReveal text=" What Is ICS Security Assessment?" className="mt-3 text-2xl font-semibold text-white sm:text-3xl lg:text-[32px]" />
+              <WordReveal
+                text=" What Is ICS Security Assessment?"
+                className="mt-3 text-2xl font-semibold text-white sm:text-3xl lg:text-[32px]"
+              />
 
-              <p className="mt-4 max-w-[680px] text-[#D1D1D1] sectionDescription animate-hero-reveal" style={{ animationDelay: "850ms" }}>
+              <p
+                className="mt-4 max-w-[680px] text-[#D1D1D1] sectionDescription animate-hero-reveal"
+                style={{ animationDelay: "850ms" }}
+              >
                 Modern ICS/SCADA environments are increasingly connected to
                 corporate networks and the Internet, creating new opportunities
                 for cyber threats. ISECURION assesses these environments to
                 identify vulnerabilities and security gaps before they can
                 impact critical operations.
               </p>
-              <p className="mt-4 max-w-[680px] text-[#D1D1D1] sectionDescription animate-hero-reveal" style={{ animationDelay: "850ms" }}>
-                Industrial control systems play a fundamental role in modern society, supporting telecommunications, transportation, water 
-                and electricity services. As ICS/SCADA systems connect to TCP/IP corporate networks and the Internet, they gain efficiency 
-                and lower costs but also face growing cyber risk, and attacks on critical infrastructure are a growing problem. Events such 
-                as the Stuxnet virus alerted governments to the consequences. 
-                ISECURION helps organizations identify and prioritize risks to their ICS/SCADA environments and mitigate critical 
+              <p
+                className="mt-4 max-w-[680px] text-[#D1D1D1] sectionDescription animate-hero-reveal"
+                style={{ animationDelay: "850ms" }}
+              >
+                Industrial control systems play a fundamental role in modern
+                society, supporting telecommunications, transportation, water
+                and electricity services. As ICS/SCADA systems connect to TCP/IP
+                corporate networks and the Internet, they gain efficiency and
+                lower costs but also face growing cyber risk, and attacks on
+                critical infrastructure are a growing problem. Events such as
+                the Stuxnet virus alerted governments to the consequences.
+                ISECURION helps organizations identify and prioritize risks to
+                their ICS/SCADA environments and mitigate critical
                 vulnerabilities before they are exploited.
               </p>
             </div>
@@ -235,7 +262,7 @@ function page() {
                   "Boundary defense policies ",
                   "Account monitoring and control ",
                   "Application software security ",
-                  "Critical controls for industrial control systems"
+                  "Critical controls for industrial control systems",
                 ].map((item, index) => (
                   <motion.li
                     key={item}
@@ -300,11 +327,15 @@ function page() {
             </p>
 
             <h2 className="mt-[16px] text-[28px] font-medium leading-[1.4] tracking-[-0.02em] text-white sm:text-[32px] lg:text-[38px]">
-              <WordReveal as="span" text="Audit the Control."></WordReveal> <br />
+              <WordReveal as="span" text="Audit the Control."></WordReveal>{" "}
+              <br />
               <WordReveal as="span" text="Test the Attack Path."></WordReveal>
             </h2>
 
-            <p className="mt-[18px] text-[#D1D1D1] max-w-[850px] sectionDescription animate-hero-reveal" style={{ animationDelay: "600ms" }}>
+            <p
+              className="mt-[18px] text-[#D1D1D1] max-w-[850px] sectionDescription animate-hero-reveal"
+              style={{ animationDelay: "600ms" }}
+            >
               A dual-track methodology combining compliance assurance and
               controlled offensive testing for industrial control environments.
             </p>
@@ -321,7 +352,9 @@ function page() {
               </p>
             </div>
             <p className="mt-2 text-[14px] sm:text-base text-[#D1D1D1]">
-              Our experts audit the key compliance processes driving your ICS security program, focusing on NESA, NIST SP 800-82 and ISO 27001:2022. 
+              Our experts audit the key compliance processes driving your ICS
+              security program, focusing on NESA, NIST SP 800-82 and ISO
+              27001:2022.
             </p>
 
             {/* 4 CARDS GRID */}
@@ -369,11 +402,16 @@ function page() {
               </p>
             </div>
             <p className="mt-2 text-[14px] sm:text-base text-[#D1D1D1] max-w-4xl">
-              Our methodology combines vulnerability assessment tools with practical manual testing, derived from recognised standards such as OSSTMM and OWASP.
+              Our methodology combines vulnerability assessment tools with
+              practical manual testing, derived from recognised standards such
+              as OSSTMM and OWASP.
             </p>
             <p className="mt-2 text-[14px] sm:text-base text-[#D1D1D1] max-w-2xl">
-              Assessments on industrial control systems are done with extreme caution because of the criticality of the systems in scope. 
-              We advise clients to provide test beds or identify redundant live systems for testing, and a thorough impact analysis is done before any assessment begins.
+              Assessments on industrial control systems are done with extreme
+              caution because of the criticality of the systems in scope. We
+              advise clients to provide test beds or identify redundant live
+              systems for testing, and a thorough impact analysis is done before
+              any assessment begins.
             </p>
           </div>
         </div>

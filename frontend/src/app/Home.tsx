@@ -753,7 +753,7 @@ export default function Home() {
               </span>
             </p>
           </LeftAnimation>
-          <div className="flex flex-col lg:flex-row items-start justify-between mt-6 gap-5">
+          <div className="flex flex-col lg:flex-row items-center justify-between mt-6 gap-5">
             <LeftAnimation>
               <h2 className="text-center lg:text-left text-white">
                 Securing Every Stage of <br /> Growth <br />

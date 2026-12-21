@@ -27,6 +27,8 @@ interface ContactFormData {
   location: string;
   engagement: string;
   message: string;
+  consent: boolean;
+  turnstileToken: string;
 }
 
 const services = [
@@ -125,8 +127,7 @@ const whoNeedsDpo = [
   {
     Icon: "charm:shield-warning",
     heading: "Vendor / Customer Contract Requirement",
-    description:
-      "Enterprise clients or DPAs requiring a named DPO contact.",
+    description: "Enterprise clients or DPAs requiring a named DPO contact.",
   },
   {
     Icon: "charm:shield-warning",
@@ -193,7 +194,8 @@ const engagementMilestones = [
     number: "02",
     period: "Month 1",
     title: "DPO appointed & registered",
-    description: "Formal appointment letter, regulator registration where required, privacy notice and consent framework drafted.",
+    description:
+      "Formal appointment letter, regulator registration where required, privacy notice and consent framework drafted.",
   },
   {
     number: "03",
@@ -431,7 +433,7 @@ function page() {
     reset,
     handleSubmit,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     console.log(data, "this is the data of dpo service");
@@ -468,7 +470,8 @@ function page() {
             <Animation>
               <div className="space-y-4 text-center lg:text-left">
                 <p className="text-sm sm:text-base font-semibold text-[#0F66EA]">
-                  OUTSOURCED DPO SERVICES IN INDIA & GLOBALLY | VIRTUAL DATA PROTECTION OFFICER
+                  OUTSOURCED DPO SERVICES IN INDIA & GLOBALLY | VIRTUAL DATA
+                  PROTECTION OFFICER
                 </p>
                 <h1
                   className="text-[#FFFFFF] lg:max-w-3xl animate-hero-reveal"
@@ -476,10 +479,16 @@ function page() {
                 >
                   Expert Privacy Leadership. Without the Full-Time Overhead.
                 </h1>
-                <p className="text-base sm:text-[17px] font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#D1D1D1] lg:max-w-[530px] animate-hero-reveal"
-                  style={{ animationDelay: "800ms" }}>
-                  ISECURION delivers a fully qualified Outsourced Data Protection Officer (DPO) service across India and globally, including the USA, UK, EU, GCC, Singapore and Australia.
-                  Get on-demand privacy leadership and DPDP Act, GDPR, RBI, SEBI and PDPA compliance expertise, without the overhead of a full-time in-house DPO.
+                <p
+                  className="text-base sm:text-[17px] font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#D1D1D1] lg:max-w-[530px] animate-hero-reveal"
+                  style={{ animationDelay: "800ms" }}
+                >
+                  ISECURION delivers a fully qualified Outsourced Data
+                  Protection Officer (DPO) service across India and globally,
+                  including the USA, UK, EU, GCC, Singapore and Australia. Get
+                  on-demand privacy leadership and DPDP Act, GDPR, RBI, SEBI and
+                  PDPA compliance expertise, without the overhead of a full-time
+                  in-house DPO.
                 </p>
                 <p
                   className="text-base sm:text-[17px] font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#D1D1D1] lg:max-w-[530px] animate-hero-reveal"
@@ -564,7 +573,7 @@ function page() {
           <div className="flex-1 px-8 py-10 rounded-3xl space-y-5 bg-linear-to-r from-[#7B6FE860] to-[#7B6FE839] ">
             <form className="space-y-3" onSubmit={handleSubmit(submit)}>
               <div className="flex flex-col sm:flex-row gap-6">
-                <div className="flex flex-col w-full gap-3">
+                <div className="flex flex-col w-full gap-1.5">
                   <label
                     htmlFor=""
                     className="text-[#FEFEFE] text-sm font-normal"
@@ -577,6 +586,10 @@ function page() {
                     className={`text-sm font-normal  px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C] ${errors.fullname ? "border border-red-500" : ""}`}
                     {...register("fullname", {
                       required: "Full name is required",
+                      pattern: {
+                        value: /^[A-Za-z\s]+$/,
+                        message: "Invalid  name",
+                      },
                     })}
                   />
                   {errors.fullname && (
@@ -585,24 +598,35 @@ function page() {
                     </p>
                   )}
                 </div>
-                <div className="flex flex-col w-full gap-3">
+                <div className="flex flex-col w-full gap-1.5">
                   <label
                     htmlFor=""
                     className="text-[#FEFEFE] text-[15px] font-normal"
                   >
-                    Company Name
+                    Company Name <span className="text-[#E42F23]">*</span>
                   </label>
                   <input
                     type="text"
                     placeholder="Company name"
-                    className=" text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C]"
-                    {...register("companyname")}
+                    className={` text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C] ${errors.companyname ? "border border-red-500" : ""}`}
+                    {...register("companyname", {
+                      required: "Company Name is required",
+                      pattern: {
+                        value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                        message: "Please enter a valid company name",
+                      },
+                    })}
                   />
+                  {errors.companyname && (
+                    <p className="text-sm font-normal text-red-500">
+                      {errors.companyname.message}
+                    </p>
+                  )}
                 </div>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-6">
-                <div className="flex flex-col w-full gap-3">
+                <div className="flex flex-col w-full gap-1.5">
                   <label
                     htmlFor=""
                     className="text-[#FEFEFE] text-[15px] font-medium"
@@ -613,7 +637,13 @@ function page() {
                     type="email"
                     placeholder="youremail@gmail.com"
                     className={`text-sm font-normal  px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C] ${errors.email ? "border border-red-500" : ""}`}
-                    {...register("email", { required: "Email is required" })}
+                    {...register("email", {
+                      required: "Email is required",
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: "Enter a valid email address",
+                      },
+                    })}
                   />
                   {errors.email && (
                     <p className="text-sm font-normal text-red-500">
@@ -621,7 +651,7 @@ function page() {
                     </p>
                   )}
                 </div>
-                <div className="flex flex-col w-full gap-3">
+                <div className="flex flex-col w-full gap-1.5">
                   <label
                     htmlFor=""
                     className="text-[#FEFEFE] text-[15px] font-medium"
@@ -634,6 +664,10 @@ function page() {
                     className={`text-sm font-normal  px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C] ${errors.phonenumber ? "border border-red-500" : ""}`}
                     {...register("phonenumber", {
                       required: "Phone number is required",
+                      pattern: {
+                        value: /^[0-9]+$/,
+                        message: "Only numbers are allowed",
+                      },
                     })}
                   />
                   {errors.phonenumber && (
@@ -645,18 +679,20 @@ function page() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-6">
-                <div className="flex flex-col w-full gap-3">
+                <div className="flex flex-col w-full gap-1.5">
                   <label
                     htmlFor=""
                     className="text-[#FEFEFE] text-[15px] font-medium"
                   >
-                    Location
+                    Location <span className="text-[#E42F23]">*</span>
                   </label>
                   <select
                     name=""
                     id=""
-                    className={`text-sm font-normal  h-12 w-full px-3 rounded-[10px] cursor-pointer outline-none  text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C]`}
-                    {...register("location")}
+                    className={`text-sm font-normal  h-12 w-full px-3 rounded-[10px] cursor-pointer outline-none  text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C] ${errors.location ? "border border-red-500" : ""}`}
+                    {...register("location", {
+                      required: "Location is required",
+                    })}
                   >
                     <option value="">Select your location</option>
 
@@ -692,19 +728,26 @@ function page() {
                       <option value="Other">Other</option>
                     </optgroup>
                   </select>
+                  {errors.location && (
+                    <p className="text-sm font-normal text-red-500">
+                      {errors.location.message}
+                    </p>
+                  )}
                 </div>
-                <div className="flex flex-col w-full gap-3 ">
+                <div className="flex flex-col w-full gap-1.5 ">
                   <label
                     htmlFor=""
                     className="text-[#FEFEFE] text-[15px] font-medium"
                   >
-                    Engagement Type
+                    Engagement Type <span className="text-[#E42F23]">*</span>
                   </label>
                   <select
                     name=""
                     id=""
-                    className="text-sm font-normal  h-12 w-full px-2 rounded-[10px] cursor-pointer outline-none text-[#D1D1D1] bg-[#000C1C]"
-                    {...register("engagement")}
+                    className={`text-sm font-normal  h-12 w-full px-2 rounded-[10px] cursor-pointer outline-none text-[#D1D1D1] bg-[#000C1C] ${errors.engagement ? "border border-red-500" : ""}`}
+                    {...register("engagement", {
+                      required: "Engagement is required",
+                    })}
                   >
                     <option value="">Choose enagament type</option>
                     <option value="Foundational DPO (Startup / SME)">
@@ -726,6 +769,11 @@ function page() {
                       GDPR Article 37 DPO Appointment
                     </option>
                   </select>
+                  {errors.engagement && (
+                    <p className="text-sm font-normal text-red-500">
+                      {errors.engagement.message}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -742,15 +790,20 @@ function page() {
                   id=""
                   className="text-sm font-normal  px-3 py-3 w-full rounded-[10px] text-[#D1D1D1] bg-[#000C1C] border border-[#262D3D] outline-none"
                   rows={2}
-                  {...register("message")}
+                  {...register("message", {
+                    validate: (value) => !/[<>]/.test(value) || "Invalid input",
+                  })}
                 ></textarea>
+                {errors.message && (
+                  <p className="text-sm font-normal text-red-500">
+                    {errors.message.message}
+                  </p>
+                )}
               </div>
 
               {/* Captcha */}
               <div className="mt-7">
                 <div className="flex items-center gap-3">
-               
-
                   <Turnstile
                     ref={turnstileRef}
                     siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
@@ -764,6 +817,10 @@ function page() {
               <div className="flex gap-3">
                 <input
                   type="checkbox"
+                  {...register("consent", {
+                    required:
+                      "Please accept the Terms of Use and Privacy Policy",
+                  })}
                   className="border border-[#D1D1D1] bg-none"
                 />
                 <p className="text-xs font-medium leading-[22px] text-[#D1D1D1]">
@@ -774,12 +831,18 @@ function page() {
                   content requested.
                 </p>
               </div>
+              {errors.consent && (
+                <p className="mt-1 text-sm font-normal text-red-500">
+                  {errors.consent.message}
+                </p>
+              )}
 
               <button
                 type="submit"
+                disabled={loading}
                 className={`mt-6 text-base sm:text-lg font-medium flex items-center justify-center py-3 w-full rounded-[10px]  text-[#FFFFFF] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] border-2 border-[#577bbd] h-[54px] ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
               >
-                Request Consultation{" "}
+                {loading ? "Requesting..." : "Request Consultation"}{" "}
                 <span>
                   <Icon icon="akar-icons:arrow-right" className="text-lg" />
                 </span>{" "}
@@ -825,8 +888,16 @@ function page() {
                 className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] lg:max-w-[670px] animate-hero-reveal"
                 style={{ animationDelay: "1200ms" }}
               >
-                A Data Protection Officer (DPO) is an independent privacy expert responsible for monitoring an organisation's compliance with data protection law, advising on lawful processing, managing data subject requests, and acting as the designated point of contact for regulators and individuals. An Outsourced DPO delivers this function on a part-time, remote or retainer basis, without the cost or key-person risk of a full-time hire.
-                ISECURION's team acts as a seamless extension of your organisation, backed by certified privacy and security professionals rather than a single individual.
+                A Data Protection Officer (DPO) is an independent privacy expert
+                responsible for monitoring an organisation's compliance with
+                data protection law, advising on lawful processing, managing
+                data subject requests, and acting as the designated point of
+                contact for regulators and individuals. An Outsourced DPO
+                delivers this function on a part-time, remote or retainer basis,
+                without the cost or key-person risk of a full-time hire.
+                ISECURION's team acts as a seamless extension of your
+                organisation, backed by certified privacy and security
+                professionals rather than a single individual.
               </p>
             </div>
           </Animation>
@@ -1251,10 +1322,11 @@ function page() {
                   {/* Timeline Badge */}
                   <div className="mt-5 pt-0">
                     <span
-                      className={`inline-flex min-h-[30px] items-center justify-center whitespace-nowrap rounded-[6px] border px-3.5 py-1 text-[13px] font-medium leading-5 ${index === engagementLifecycle.length - 1
+                      className={`inline-flex min-h-[30px] items-center justify-center whitespace-nowrap rounded-[6px] border px-3.5 py-1 text-[13px] font-medium leading-5 ${
+                        index === engagementLifecycle.length - 1
                           ? "border-[#526F69] bg-[#A4FFCF38] text-white"
                           : "border-[#343B50] bg-[#514F6E40] text-white"
-                        }`}
+                      }`}
                     >
                       {
                         [
@@ -1322,10 +1394,11 @@ function page() {
                       <AnimatedCard
                         delay={index * 0.1}
                         key={item.number}
-                        className={`grid min-h-[75px] grid-cols-[68px_minmax(0,1fr)] gap-x-2 sm:grid-cols-[76px_minmax(0,1fr)] sm:gap-x-3 ${index !== engagementMilestones.length - 1
+                        className={`grid min-h-[75px] grid-cols-[68px_minmax(0,1fr)] gap-x-2 sm:grid-cols-[76px_minmax(0,1fr)] sm:gap-x-3 ${
+                          index !== engagementMilestones.length - 1
                             ? "border-b border-[#172338] pb-3"
                             : ""
-                          }`}
+                        }`}
                       >
                         <div className="pt-[30px]">
                           <p className="text-[12px] font-medium leading-5 text-[#22D3EE] sm:text-[13px]">
@@ -1439,14 +1512,17 @@ function page() {
                   <AnimatedCard
                     delay={index * 0.1}
                     key={location.name}
-                    className={`flex min-w-0 flex-col items-center justify-center gap-3 px-2 py-5 sm:py-6 ${index < 4
+                    className={`flex min-w-0 flex-col items-center justify-center gap-3 px-2 py-5 sm:py-6 ${
+                      index < 4
                         ? "border-b border-[#FFFFFF0D] sm:border-b-0"
                         : ""
-                      } ${index % 4 !== 3 ? "sm:border-r sm:border-[#FFFFFF05]" : ""
-                      } ${index % 2 === 0
+                    } ${
+                      index % 4 !== 3 ? "sm:border-r sm:border-[#FFFFFF05]" : ""
+                    } ${
+                      index % 2 === 0
                         ? "border-r border-[#FFFFFF08] sm:border-r-0"
                         : ""
-                      } ${index >= 4 ? "sm:border-t sm:border-[#FFFFFF0D]" : ""}`}
+                    } ${index >= 4 ? "sm:border-t sm:border-[#FFFFFF0D]" : ""}`}
                   >
                     <GradientIcon Icon={location.Icon} />
 
@@ -1489,18 +1565,23 @@ function page() {
                   <AnimatedCard
                     delay={index * 0.1}
                     key={region.code}
-                    className={`flex min-w-0 flex-col items-center justify-center px-2 py-5 text-center sm:px-3 lg:py-3 ${index % 2 === 0 ? "border-r border-[#243849]" : ""
-                      } ${index === 1 || index === 3
+                    className={`flex min-w-0 flex-col items-center justify-center px-2 py-5 text-center sm:px-3 lg:py-3 ${
+                      index % 2 === 0 ? "border-r border-[#243849]" : ""
+                    } ${
+                      index === 1 || index === 3
                         ? "sm:border-r sm:border-[#243849]"
                         : ""
-                      } ${index < 3 ? "border-b border-[#243849] sm:border-b-0" : ""
-                      } ${index === 2
+                    } ${
+                      index < 3 ? "border-b border-[#243849] sm:border-b-0" : ""
+                    } ${
+                      index === 2
                         ? "sm:border-r sm:border-[#243849] lg:border-r lg:border-[#243849]"
                         : ""
-                      } ${index === 3
+                    } ${
+                      index === 3
                         ? "sm:border-r-0 lg:border-r lg:border-[#243849]"
                         : ""
-                      } ${index === 4 ? "col-span-2 sm:col-span-1" : ""}`}
+                    } ${index === 4 ? "col-span-2 sm:col-span-1" : ""}`}
                   >
                     <GradientIcon
                       Icon={region.icon}

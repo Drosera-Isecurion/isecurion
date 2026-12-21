@@ -21,10 +21,13 @@ import { useFormRedirect } from "../../../lib/formRedirect";
 import { motion } from "framer-motion";
 
 interface ContactFormData {
+  fullName: string;
   email: string;
   companyName: string;
-  simulation: string;
+  country: string;
+  service: string[];
   turnstileToken: string;
+  consent: boolean;
 }
 const services = [
   {
@@ -416,7 +419,7 @@ function PhishingSimulation() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     setLoading(true);
@@ -560,129 +563,204 @@ function PhishingSimulation() {
             </div>
 
             <div className="">
-              <form
-                className="mt-6 space-y-4.5"
-                onSubmit={handleSubmit(submit)}
-              >
-                {/* WORK EMAIL & COMPANY NAME */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="block text-[13px] text-[#FEFEFE] mb-1.5"
-                    >
-                      Work Email <span className="text-[#E24B4A]">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      placeholder="youremail@gmail.com"
-                      className={`w-full h-[46px] rounded-[8px] outline-none bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 ${errors.email ? "border border-red-500" : ""}`}
-                      {...register("email", {
-                        required: "Email is required",
-                      })}
-                    />
-                    {errors.email && (
-                      <p className="text-sm font-normal text-red-500">
-                        {errors.email.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="company-name"
-                      className="block text-[13px] text-[#FEFEFE] mb-1.5"
-                    >
-                      Company Name
-                    </label>
-                    <input
-                      id="company-name"
-                      type="text"
-                      placeholder="Company name"
-                      className="w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none"
-                      {...register("companyName")}
-                    />
-                  </div>
-                </div>
-
-                {/* SIMULATION TYPE DROPDOWN */}
-                <div>
-                  <label
-                    htmlFor="simulation-type"
-                    className="block text-[13px] text-[#FEFEFE] mb-1.5"
-                  >
-                    Simulation Type <span className="text-[#E24B4A]">*</span>
-                  </label>
-                  <div className="relative">
-                    <select
-                      className={`w-full h-[46px] appearance-none rounded-[8px] bg-[#110404] border border-[#262D3D] outline-none px-3.5 text-[13px] text-[#D1D1D1]  ${errors.simulation ? "border border-red-500" : ""} `}
-                      {...register("simulation", {
-                        required: "Simulation is required",
-                      })}
-                    >
-                      <option value="">Select Simulation Type</option>
-                      <option value="external">
-                        Standard Phishing Simulation
-                      </option>
-                      <option value="internal">Targeted Spear-Phishing</option>
-                      <option value="cloud">Vishing & Smishing Add-on</option>
-                      <option value="full">Continuous Phishing Program</option>
-                    </select>
-                    <Icon
-                      icon="lucide:chevron-down"
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none"
-                    />
-                    {errors.simulation && (
-                      <p className="text-sm font-normal text-red-500">
-                        {errors.simulation.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {/* Captcha */}
-                <div className="mt-7">
-                  <div className="flex items-center gap-3">
-                    <Turnstile
-                      ref={turnstileRef}
-                      siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
-                      onSuccess={(token) => setTurnstileToken(token)}
-                      onExpire={() => setTurnstileToken("")}
-                      onError={() => setTurnstileToken("")}
-                    />
-                  </div>
-                </div>
-
-                {/* TERMS & PRIVACY CHECKBOX */}
-                <div className="flex items-start gap-2.5 pt-1">
-                  <input
-                    id="consent"
-                    name="consent"
-                    type="checkbox"
-                    required
-                    className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
-                  />
-                  <label
-                    htmlFor="terms"
-                    className="text-[11px] leading-relaxed text-[#D1D1D1] max-w-[490px]"
-                  >
-                    By clicking submit below, you agree to our Terms of Use and
-                    Privacy Policy. Additionally, you consent to allow ISECURION
-                    Technology &amp; Consulting Pvt. Ltd. to store and process
-                    the personal information submitted above to provide you the
-                    content requested.
-                  </label>
-                </div>
-
-                {/* SUBMIT BUTTON */}
-                <button
-                  type="submit"
-                  className={`w-full h-[48px] mt-2 inline-flex items-center justify-center gap-2 rounded-[8px] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-medium text-white border-[1.5px] border-[#00000000] transition-all duration-200 shadow-md shadow-[#0F66EA]/20 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+              <div className="">
+                <form
+                  className="mt-6 space-y-4.5"
+                  onSubmit={handleSubmit(submit)}
                 >
-                  <span>{loading ? "Getting" : "Get Quote"}</span>
-                  <Icon icon="lucide:arrow-right" className="h-4 w-4" />
-                </button>
-              </form>
+                  {/* FULL NAME */}
+                  <div>
+                    <label className="block text-[13px] text-[#FEFEFE] mb-1.5">
+                      Full Name <span className="text-[#E24B4A]">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Full Name"
+                      className={`w-full h-[46px] rounded-[8px] outline-none bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 ${errors.fullName ? "border border-red-500" : ""}`}
+                      {...register("fullName", {
+                        required: "Full Name is required",
+                        pattern: {
+                          value: /^[A-Za-z\s]+$/,
+                          message: "Invalid  name",
+                        },
+                      })}
+                    />
+                    {errors.fullName && (
+                      <p className="text-sm font-normal text-red-500">
+                        {errors.fullName.message}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* BUSINESS EMAIL & COMPANY NAME */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="email"
+                        className="block text-[13px] text-[#FEFEFE] mb-1.5"
+                      >
+                        Business Email <span className="text-[#E24B4A]">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        placeholder="youremail@gmail.com"
+                        className={`w-full h-[46px] rounded-[8px] outline-none bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 ${errors.email ? "border border-red-500" : ""}`}
+                        {...register("email", {
+                          required: "Email is required",
+                          pattern: {
+                            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                            message: "Enter a valid email address",
+                          },
+                        })}
+                      />
+                      {errors.email && (
+                        <p className="text-sm font-normal text-red-500">
+                          {errors.email.message}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="companyName"
+                        className="block text-[13px] text-[#FEFEFE] mb-1.5"
+                      >
+                        Company Name <span className="text-[#E24B4A]">*</span>
+                      </label>
+                      <input
+                        id="companyName"
+                        type="text"
+                        placeholder="Company name"
+                        className={`w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none ${errors.companyName ? "border border-red-500" : ""}`}
+                        {...register("companyName", {
+                          required: "Company Name is required",
+                          pattern: {
+                            value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                            message: "Please enter a valid company name",
+                          },
+                        })}
+                      />
+                      {errors.companyName && (
+                        <p className="text-sm font-normal text-red-500">
+                          {errors.companyName.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* COUNTRY */}
+                  <div>
+                    <label
+                      htmlFor="country"
+                      className="block text-[13px] text-[#FEFEFE] mb-1.5"
+                    >
+                      Country <span className="text-[#E24B4A]">*</span>
+                    </label>
+                    <input
+                      id="country"
+                      type="text"
+                      placeholder="Country"
+                      className={`w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none ${errors.country ? "border border-red-500" : ""}`}
+                      {...register("country", {
+                        required: "Country is required",
+                      })}
+                    />
+                    {errors.country && (
+                      <p className="text-sm font-normal text-red-500">
+                        {errors.country.message}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* SERVICES */}
+                  <div>
+                    <label className="block text-[13px] text-[#FEFEFE] mb-2">
+                      Service <span className="text-[#E24B4A]">*</span>
+                    </label>
+
+                    <div className="flex flex-col gap-3">
+                      {[
+                        "Phishing Simulation",
+                        "LMS Platform",
+                        "Security Awareness Training Content for existing LMS",
+                      ].map((service) => (
+                        <label
+                          key={service}
+                          className="flex items-center gap-2 text-[13px] text-[#D1D1D1]"
+                        >
+                          <input
+                            type="checkbox"
+                            value={service}
+                            {...register("service", {
+                              required: "Service is required",
+                            })}
+                            className="h-3 w-3 appearance-none rounded-full border border-[#858585] checked:border-[#3263B1] checked:bg-[#3263B1] checked:ring-1 checked:ring-[#3263B1] checked:ring-offset-1 checked:ring-offset-[#090304]"
+                          />
+                          {service}
+                        </label>
+                      ))}
+                    </div>
+
+                    {errors.service && (
+                      <p className="text-sm font-normal text-red-500">
+                        {errors.service.message}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* CAPTCHA */}
+                  <div className="mt-7">
+                    <div className="flex items-center gap-3">
+                      <Turnstile
+                        ref={turnstileRef}
+                        siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+                        onSuccess={(token) => setTurnstileToken(token)}
+                        onExpire={() => setTurnstileToken("")}
+                        onError={() => setTurnstileToken("")}
+                      />
+                    </div>
+                  </div>
+
+                  {/* TERMS & PRIVACY CHECKBOX */}
+                  <div className="flex items-start gap-2.5 pt-1">
+                    <input
+                      id="consent"
+                      name="consent"
+                      type="checkbox"
+                      {...register("consent", {
+                        required:
+                          "Please accept the Terms of Use and Privacy Policy",
+                      })}
+                      className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8]"
+                    />
+                    <label
+                      htmlFor="consent"
+                      className="text-[11px] leading-relaxed text-[#D1D1D1] max-w-[490px]"
+                    >
+                      By clicking submit below, you agree to our Terms of Use
+                      and Privacy Policy. Additionally, you consent to allow
+                      ISECURION Technology &amp; Consulting Pvt. Ltd. to store
+                      and process the personal information submitted above to
+                      provide you the content requested.
+                    </label>
+                  </div>
+                  {errors.consent && (
+                    <p className="text-sm font-normal text-red-500">
+                      {errors.consent.message}
+                    </p>
+                  )}
+
+                  {/* SUBMIT BUTTON */}
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className={`w-full h-[48px] mt-2 inline-flex items-center justify-center gap-2 rounded-[8px] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-medium text-white border-[1.5px] border-[#00000000] transition-all duration-200 shadow-md shadow-[#0F66EA]/20 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+                  >
+                    <span>{loading ? "Getting" : "Get Quote"}</span>
+                    <Icon icon="lucide:arrow-right" className="h-4 w-4" />
+                  </button>
+                </form>
+              </div>
             </div>
           </div>
         </div>

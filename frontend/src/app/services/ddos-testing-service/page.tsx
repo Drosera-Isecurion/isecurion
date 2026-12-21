@@ -14,7 +14,7 @@ import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useFormRedirect } from "../../../lib/formRedirect";
-import { irda } from "../../../services/api/contact";
+import { ddos, irda } from "../../../services/api/contact";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -66,13 +66,13 @@ const questions = [
 const finalQuestion = "How quickly did the environment recover?";
 
 interface ContactFormData {
-    email: string;
-    companyName: string;
-    city: string;
-    phone: string;
-    testingRequirement: string;
-    requirement: string;
-    turnstileToken: string;
+  email: string;
+  companyName: string;
+  location: string;
+  phone: string;
+  testingRequirement: string;
+  turnstileToken: string;
+  consent: boolean;
 }
 
 function page() {
@@ -81,35 +81,35 @@ function page() {
     const turnstileRef = useRef<TurnstileInstance>(null);
     const { success, failure } = useFormRedirect();
 
-    const {
-        register,
-        handleSubmit,
-        reset,
-        formState: { errors },
-    } = useForm<ContactFormData>();
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
-    const submit = async (data: ContactFormData) => {
-        setLoading(true);
-        try {
-            if (!turnstileToken) {
-                toast.error("Please complete CAPTCHA verification.");
-                return;
-            }
-            const response = await irda({ ...data, turnstileToken });
-            if (response.status === 200) {
-                success();
-                reset();
-                setTurnstileToken("");
-                turnstileRef.current?.reset();
-            } else {
-                failure();
-            }
-        } catch {
-            failure();
-        } finally {
-            setLoading(false);
-        }
-    };
+  const submit = async (data: ContactFormData) => {
+    setLoading(true);
+    try {
+      if (!turnstileToken) {
+        toast.error("Please complete CAPTCHA verification.");
+        return;
+      }
+      const response = await ddos({ ...data, turnstileToken });
+      if (response.status === 200) {
+        success();
+        reset();
+        setTurnstileToken("");
+        turnstileRef.current?.reset();
+      } else {
+        failure();
+      }
+    } catch {
+      failure();
+    } finally {
+      setLoading(false);
+    }
+  };
 
     const objectives = [
         {
@@ -719,51 +719,51 @@ function page() {
             <section className="relative overflow-hidden py-10 lg:py-20 flex items-center  bg-[#000000]">
                 <div className="absolute w-[650px] h-[650px] left-20 rounded-full blur-[200px] pointer-events-none bg-[#7D70F075]"></div>
 
-                <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-10 px-6 sm:px-10 lg:grid-cols-[1.15fr_1.15fr] lg:gap-10 xl:gap-14">
-                    <div className="flex-1">
-                        <Animation>
-                            <div className="space-y-4 text-center lg:text-left">
-                                <p className="text-sm sm:text-base font-semibold text-[#7D70F0] uppercase">
-                                    India's Trusted DDoS Testing Partner
-                                </p>
-                                <h1
-                                    className="text-[#FFFFFF] animate-hero-reveal lg:max-w-[470px]"
-                                    style={{ animationDelay: "550px" }}
-                                >
-                                    Traffic Engineering & DDoS Resilience Testing
-                                </h1>
-                                <p
-                                    className="text-base sm:text-[17px] font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#D1D1D1] lg:max-w-[500px] animate-hero-reveal"
-                                    style={{ animationDelay: "700ms" }}
-                                >
-                                    ISECURION engineers realistic traffic conditions - volumetric,
-                                    connection, request, and distribution patterns - to validate
-                                    every layer of your resilience architecture, from edge to
-                                    database. This isn't "how much traffic can we generate." It's{" "}
-                                    <span className="text-white font-semibold">
-                                        how does your entire network infrastructure respond when
-                                        demand becomes abnormal.
-                                    </span>
-                                </p>
-                            </div>
-                        </Animation>
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-10 px-6 sm:px-10 lg:grid-cols-[1.15fr_1.15fr] lg:gap-10 xl:gap-14">
+          <div className="flex-1 flex flex-col items-center lg:items-start">
+            <Animation>
+              <div className="space-y-4 text-center lg:text-left">
+                <p className="text-sm sm:text-base font-semibold text-[#7D70F0] uppercase">
+                  India's Trusted DDoS Testing Partner
+                </p>
+                <h1
+                  className="text-[#FFFFFF] animate-hero-reveal lg:max-w-[470px]"
+                  style={{ animationDelay: "550px" }}
+                >
+                  Traffic Engineering & DDoS Resilience Testing
+                </h1>
+                <p
+                  className="text-base sm:text-[17px] font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#D1D1D1] lg:max-w-[500px] animate-hero-reveal"
+                  style={{ animationDelay: "700ms" }}
+                >
+                  ISECURION engineers realistic traffic conditions - volumetric,
+                  connection, request, and distribution patterns - to validate
+                  every layer of your resilience architecture, from edge to
+                  database. This isn't "how much traffic can we generate." It's{" "}
+                  <span className="text-white font-semibold">
+                    how does your entire network infrastructure respond when
+                    demand becomes abnormal.
+                  </span>
+                </p>
+              </div>
+            </Animation>
 
-                        <Animation>
-                            <div className="mt-6">
-                                <ul className="mx-auto grid w-fit gap-y-2 lg:mx-0">
-                                    {services.map((item, index) => (
-                                        <AnimatedCard
-                                            delay={index * 0.12}
-                                            key={index}
-                                            className="flex items-center justify-start gap-2 text-left text-sm font-normal text-[#D1D1D1] sm:text-[15px]"
-                                        >
-                                            <span className="h-[6px] w-[6px] shrink-0 bg-[#7D70F0]" />
-                                            <span>{item}</span>
-                                        </AnimatedCard>
-                                    ))}
-                                </ul>
-                            </div>
-                        </Animation>
+            <Animation>
+              <div className="w-fit lg:w-full">
+                <ul className="mt-6 grid gap-y-2">
+                  {services.map((item, index) => (
+                    <AnimatedCard
+                      delay={index * 0.12}
+                      key={index}
+                      className="text-sm sm:text-[15px] font-normal flex items-center gap-2 text-[#D1D1D1]"
+                    >
+                      <span className=" w-[6px] h-[6px] bg-[#7D70F0]"></span>
+                      {item}
+                    </AnimatedCard>
+                  ))}
+                </ul>
+              </div>
+            </Animation>
 
                         <Animation>
                             <div
@@ -796,175 +796,181 @@ function page() {
                             </p>
                         </div>
 
-                        <div className="">
-                            <form
-                                className="mt-6 space-y-4.5"
-                                onSubmit={handleSubmit(submit)}
-                            >
-                                {/* WORK EMAIL & COMPANY NAME */}
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
-                                        <label
-                                            htmlFor="email"
-                                            className="block text-[13px] text-[#FEFEFE] mb-1.5"
-                                        >
-                                            Work Email <span className="text-[#E24B4A]">*</span>
-                                        </label>
-                                        <input
-                                            type="email"
-                                            placeholder="youremail@gmail.com"
-                                            className={`w-full h-[46px] rounded-[8px] outline-none bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 ${errors.email ? "border border-red-500" : ""}`}
-                                            {...register("email", {
-                                                required: "Email is required",
-                                            })}
-                                        />
-                                        {errors.email && (
-                                            <p className="text-sm font-normal text-red-500">
-                                                {errors.email.message}
-                                            </p>
-                                        )}
-                                    </div>
+            <div className="">
+              <form
+                className="mt-6 space-y-4.5"
+                onSubmit={handleSubmit(submit)}
+              >
+                {/* WORK EMAIL & COMPANY NAME */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      htmlFor="email"
+                      className="block text-[13px] text-[#FEFEFE] mb-1.5"
+                    >
+                      Work Email <span className="text-[#E24B4A]">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      placeholder="youremail@gmail.com"
+                      className={`w-full h-[46px] rounded-[8px] outline-none bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 ${errors.email ? "border border-red-500" : ""}`}
+                      {...register("email", {
+                        required: "Email is required",
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Enter a valid email address",
+                        },
+                      })}
+                    />
+                    {errors.email && (
+                      <p className="text-xs font-normal mt-1 text-red-500">
+                        {errors.email.message}
+                      </p>
+                    )}
+                  </div>
 
-                                    <div>
-                                        <label
-                                            htmlFor="company-name"
-                                            className="block text-[13px] text-[#FEFEFE] mb-1.5"
-                                        >
-                                            Company Name
-                                        </label>
-                                        <input
-                                            id="company-name"
-                                            type="text"
-                                            placeholder="Company name"
-                                            className="w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none"
-                                            {...register("companyName")}
-                                        />
-                                    </div>
-                                </div>
+                  <div>
+                    <label
+                      htmlFor="company-name"
+                      className="block text-[13px] text-[#FEFEFE] mb-1.5"
+                    >
+                      Company Name
+                    </label>
+                    <input
+                      id="company-name"
+                      type="text"
+                      placeholder="Company name"
+                      className={`w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none ${errors.companyName ? "border border-red-500" : ""}`}
+                      {...register("companyName", {
+                        required: "Company Name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
+                      })}
+                    />
+                    {errors.companyName && (
+                      <p className="text-xs font-normal mt-1 text-red-500">
+                        {errors.companyName.message}
+                      </p>
+                    )}
+                  </div>
+                </div>
 
-                                <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                                    <div>
-                                        <label
-                                            htmlFor="phone"
-                                            className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
-                                        >
-                                            Phone Number
-                                        </label>
+                <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="phone"
+                      className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
+                    >
+                      Phone Number <span className="text-[#E24B4A]">*</span>
+                    </label>
 
-                                        <input
-                                            id="phone"
-                                            name="phone"
-                                            type="mobile"
-                                            placeholder="Phone Number (for quick callback)"
-                                            className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : ""}`}
-                                            {...register("phone")}
-                                        />
-                                        {errors.phone && (
-                                            <p className="text-sm font-normal text-red-500">
-                                                {errors.phone.message}
-                                            </p>
-                                        )}
-                                    </div>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="mobile"
+                      placeholder="+91..."
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.phone ? "border border-red-500" : ""}`}
+                      {...register("phone", {
+                        required: "Phone Number is required",
+                        pattern: {
+                          value: /^[0-9]+$/,
+                          message: "Only numbers are allowed",
+                        },
+                      })}
+                    />
+                    {errors.phone && (
+                      <p className="text-xs font-normal mt-1 text-red-500">
+                        {errors.phone.message}
+                      </p>
+                    )}
+                  </div>
 
-                                    <div>
-                                        <label
-                                            htmlFor=""
-                                            className="text-sm font-normal text-[#FEFEFE]"
-                                        >
-                                            Location <span className="text-[#E24B4A]">*</span>
-                                        </label>
-                                        <select
-                                            name=""
-                                            id=""
-                                            className="text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
-                                            {...register("city", {
-                                                required: "Location is required",
-                                            })}
-                                        >
-                                            <option value="">Select Your Location</option>
-                                            <optgroup label="India">
-                                                <option>India - Bangalore</option>
-                                                <option>India - Mumbai</option>
-                                                <option>India - Delhi NCR</option>
-                                                <option>India - Pune</option>
-                                                <option>India - Hyderabad</option>
-                                                <option>India - Chennai</option>
-                                                <option>India - Other</option>
-                                            </optgroup>
-                                            <optgroup label="Global">
-                                                <option>USA</option>
-                                                <option>UK</option>
-                                                <option>Singapore</option>
-                                                <option>UAE - Dubai</option>
-                                                <option>UAE - Abu Dhabi</option>
-                                                <option>Australia</option>
-                                                <option>Europe - Other</option>
-                                                <option>GCC - Other</option>
-                                                <option>Other</option>
-                                            </optgroup>
-                                        </select>
-                                        {errors.city && (
-                                            <p className="text-sm font-normal text-red-500">
-                                                {errors.city.message}
-                                            </p>
-                                        )}
-                                    </div>
-                                </div>
+                  <div>
+                    <label
+                      htmlFor=""
+                      className="text-sm font-normal text-[#FEFEFE]"
+                    >
+                      Location <span className="text-[#E24B4A]">*</span>
+                    </label>
+                    <select
+                      name=""
+                      id=""
+                      className={`text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.location ? "border border-red-500" : ""}`}
+                      {...register("location", {
+                        required: "Location is required",
+                      })}
+                    >
+                      <option value="">Select Your Location</option>
+                      <optgroup label="India">
+                        <option>India - Bangalore</option>
+                        <option>India - Mumbai</option>
+                        <option>India - Delhi NCR</option>
+                        <option>India - Pune</option>
+                        <option>India - Hyderabad</option>
+                        <option>India - Chennai</option>
+                        <option>India - Other</option>
+                      </optgroup>
+                      <optgroup label="Global">
+                        <option>USA</option>
+                        <option>UK</option>
+                        <option>Singapore</option>
+                        <option>UAE - Dubai</option>
+                        <option>UAE - Abu Dhabi</option>
+                        <option>Australia</option>
+                        <option>Europe - Other</option>
+                        <option>GCC - Other</option>
+                        <option>Other</option>
+                      </optgroup>
+                    </select>
+                    {errors.location && (
+                      <p className="text-xs font-normal mt-1 text-red-500">
+                        {errors.location.message}
+                      </p>
+                    )}
+                  </div>
+                </div>
 
-                                <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                                    <div>
-                                        <label
-                                            htmlFor=""
-                                            className="text-sm font-normal text-[#FEFEFE]"
-                                        >
-                                            Choose testing requirement{" "}
-                                        </label>
-                                        <select
-                                            name=""
-                                            id=""
-                                            className="mt-2 text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
-                                            {...register("testingRequirement")}
-                                        >
-                                            <option value="">Choose testing requirement</option>
-                                            <option>Baseline DDoS Readiness Assessment</option>
-                                            <option>Volumetric (Layer 3/4) Attack Simulation</option>
-                                            <option>Layer 7 / Application-Layer Testing</option>
-                                            <option>
-                                                Traffic Engineering / Resilience Validation
-                                            </option>
-                                            <option>
-                                                Validate Existing DDoS Protection / CDN Setup
-                                            </option>
-                                            <option>Pre-Launch / Pre-Sale-Event Testing</option>
-                                            <option>RBI / CERT-In Compliance-Driven Testing</option>
-                                            <option>Other / Not Sure</option>
-                                        </select>
+                <div className="mt-5 grid grid-cols-1 gap-5 ">
+                  <div>
+                    <label
+                      htmlFor=""
+                      className="text-sm font-normal text-[#FEFEFE]"
+                    >
+                      Choose testing requirement{" "}
+                      <span className="text-[#E24B4A]">*</span>
+                    </label>
+                    <select
+                      name=""
+                      id=""
+                      className={`mt-2 text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.testingRequirement ? "border border-red-500" : ""}`}
+                      {...register("testingRequirement", {
+                        required: "Select requirement",
+                      })}
+                    >
+                      <option value="">Choose testing requirement</option>
+                      <option>Baseline DDoS Readiness Assessment</option>
+                      <option>Volumetric (Layer 3/4) Attack Simulation</option>
+                      <option>Layer 7 / Application-Layer Testing</option>
+                      <option>
+                        Traffic Engineering / Resilience Validation
+                      </option>
+                      <option>
+                        Validate Existing DDoS Protection / CDN Setup
+                      </option>
+                      <option>Pre-Launch / Pre-Sale-Event Testing</option>
+                      <option>RBI / CERT-In Compliance-Driven Testing</option>
+                      <option>Other / Not Sure</option>
+                    </select>
 
-                                        {errors.testingRequirement && (
-                                            <p className="text-sm font-normal text-red-500">
-                                                {errors.testingRequirement.message}
-                                            </p>
-                                        )}
-                                    </div>
-
-                                    <div>
-                                        <label
-                                            htmlFor="phone"
-                                            className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
-                                        >
-                                            Brief Requirement (optional)
-                                        </label>
-
-                                        <input
-                                            id=""
-                                            name=""
-                                            type="text"
-                                            placeholder=""
-                                            className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : ""}`}
-                                            {...register("requirement")}
-                                        />
-                                    </div>
-                                </div>
+                    {errors.testingRequirement && (
+                      <p className="text-xs font-normal mt-1 text-red-500">
+                        {errors.testingRequirement.message}
+                      </p>
+                    )}
+                  </div>
+                </div>
 
                                 {/* Captcha */}
                                 <div className="mt-7">
@@ -979,40 +985,49 @@ function page() {
                                     </div>
                                 </div>
 
-                                {/* TERMS & PRIVACY CHECKBOX */}
-                                <div className="flex items-start gap-2.5 pt-1">
-                                    <input
-                                        id="consent"
-                                        name="consent"
-                                        type="checkbox"
-                                        required
-                                        className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
-                                    />
-                                    <label
-                                        htmlFor="terms"
-                                        className="text-[11px] leading-relaxed text-[#D1D1D1] max-w-[490px]"
-                                    >
-                                        By clicking submit below, you agree to our Terms of Use and
-                                        Privacy Policy. Additionally, you consent to allow ISECURION
-                                        Technology &amp; Consulting Pvt. Ltd. to store and process
-                                        the personal information submitted above to provide you the
-                                        content requested.
-                                    </label>
-                                </div>
-
-                                {/* SUBMIT BUTTON */}
-                                <button
-                                    type="submit"
-                                    className={`w-full h-[48px] mt-2 inline-flex items-center justify-center gap-2 rounded-[8px] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-medium text-white border-[1.5px] border-[#00000000] transition-all duration-200 shadow-md shadow-[#0F66EA]/20 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
-                                >
-                                    <span>{loading ? "Getting" : "Request a DDos Test"}</span>
-                                    <Icon icon="lucide:arrow-right" className="h-4 w-4" />
-                                </button>
-                            </form>
-                        </div>
-                    </div>
+                {/* TERMS & PRIVACY CHECKBOX */}
+                <div className="flex items-start gap-2.5 pt-1">
+                  <input
+                    id="consent"
+                    name="consent"
+                    type="checkbox"
+                    {...register("consent", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
+                    className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
+                  />
+                  <label
+                    htmlFor="terms"
+                    className="text-[11px] leading-relaxed text-[#D1D1D1] max-w-[490px]"
+                  >
+                    By clicking submit below, you agree to our Terms of Use and
+                    Privacy Policy. Additionally, you consent to allow ISECURION
+                    Technology &amp; Consulting Pvt. Ltd. to store and process
+                    the personal information submitted above to provide you the
+                    content requested.
+                  </label>
                 </div>
-            </section>
+                {errors.consent && (
+                  <p className="mt-1 text-[11px] font-normal text-[#EF5555]">
+                    {errors.consent.message}
+                  </p>
+                )}
+
+                {/* SUBMIT BUTTON */}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className={`w-full h-[48px] mt-2 inline-flex items-center justify-center gap-2 rounded-[8px] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-medium text-white border-[1.5px] border-[#00000000] transition-all duration-200 shadow-md shadow-[#0F66EA]/20 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+                >
+                  <span>{loading ? "Getting" : "Request a DDos Test"}</span>
+                  <Icon icon="lucide:arrow-right" className="h-4 w-4" />
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
 
             <section className={`w-full bg-[#060D1B] py-12 sm:py-16 lg:py-[63px]`}>
                 <div className="w-full border-y border-[#13304F] bg-[#081528]/60">
@@ -1134,63 +1149,63 @@ function page() {
                 </div>
             </section>
 
-            <section className="relative w-full py-14 overflow-hidden bg-[#060D1B]">
-                <Animation>
-                    <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8">
-                        <div className="max-w-2xl space-y-3 text-center lg:text-left">
-                            <p className="text-sm sm:text-base font-semibold text-[#7D70F0] uppercase">
-                                Who Needs DDoS Testing
-                            </p>
-                            <WordReveal
-                                text="Is Your Business Exposed to DDoS Attacks?"
-                                className="text-[#FFFFFF]"
-                            ></WordReveal>
-                            <Animation>
-                                <p
-                                    className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] max-w-[647px] animate-hero-reveal"
-                                    style={{ animationDelay: "600ms" }}
-                                >
-                                    If you recognise any one of these situations, DDoS testing
-                                    should be a priority - not an afterthought.
-                                </p>
-                            </Animation>
-                        </div>
-                        <div className="mt-10">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                                {scopeOfWork.map((item, index) => (
-                                    <AnimatedCard
-                                        delay={index * 0.2}
-                                        key={index}
-                                        className="relative flex flex-col justify-between p-5 space-y-4 rounded-lg bg-[#66666614] border border-[#0B15301F]  lg:pb-10"
-                                    >
-                                        <div className="absolute left-0 w-[2.5px] h-[23px] rounded-tr-2xl rounded-br-2xl bg-[#7D70F0]"></div>
-                                        <div className="flex items-center justify-between gap-10">
-                                            <h3 className="text-base sm:text-lg text-[#FFFFFF]">
-                                                {item.heading}
-                                            </h3>
-                                            <span>
-                                                <Icon
-                                                    icon={item.Icon}
-                                                    className="w-[25px] h-[25px] text-[#7D70F0]"
-                                                />
-                                            </span>
-                                        </div>
-                                        <p className="text-[15px] font-normal leading-[24px] text-[#D1D1D1] max-w-[338px]">
-                                            {item.description}
-                                        </p>
-                                    </AnimatedCard>
-                                ))}
-                            </div>
-                        </div>
+      <section className="relative w-full py-14 overflow-hidden bg-[#060D1B]">
+        <Animation>
+          <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8">
+            <div className="lg:max-w-2xl space-y-3 text-center lg:text-left">
+              <p className="text-sm sm:text-base font-semibold text-[#7D70F0] uppercase">
+                Who Needs DDoS Testing
+              </p>
+              <WordReveal
+                text="Is Your Business Exposed to DDoS Attacks?"
+                className="text-[#FFFFFF]"
+              ></WordReveal>
+              <Animation>
+                <p
+                  className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] lg:max-w-[647px] animate-hero-reveal"
+                  style={{ animationDelay: "600ms" }}
+                >
+                  If you recognise any one of these situations, DDoS testing
+                  should be a priority - not an afterthought.
+                </p>
+              </Animation>
+            </div>
+            <div className="mt-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {scopeOfWork.map((item, index) => (
+                  <AnimatedCard
+                    delay={index * 0.2}
+                    key={index}
+                    className="relative flex flex-col justify-between p-5 space-y-4 rounded-lg bg-[#66666614] border border-[#0B15301F]  lg:pb-10"
+                  >
+                    <div className="absolute left-0 w-[2.5px] h-[23px] rounded-tr-2xl rounded-br-2xl bg-[#7D70F0]"></div>
+                    <div className="flex items-center justify-between gap-10">
+                      <h3 className="text-base sm:text-lg text-[#FFFFFF]">
+                        {item.heading}
+                      </h3>
+                      <span>
+                        <Icon
+                          icon={item.Icon}
+                          className="w-[25px] h-[25px] text-[#7D70F0]"
+                        />
+                      </span>
                     </div>
-                </Animation>
-            </section>
+                    <p className="text-[15px] font-normal leading-[24px] text-[#D1D1D1] max-w-[338px]">
+                      {item.description}
+                    </p>
+                  </AnimatedCard>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Animation>
+      </section>
 
-            <section className="bg-[#060D1B] py-8 sm:py-10 lg:py-12">
-                <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <LeftAnimation>
-                        <div className="grid grid-cols-1 overflow-hidden lg:grid-cols-[44%_56%] min-h-[700px]">
-                            {/* LEFT: STATISTICS */}
+      <section className="bg-[#060D1B] py-8 sm:py-10 lg:py-12 overflow-hidden">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <LeftAnimation>
+            <div className="grid grid-cols-1 overflow-hidden lg:grid-cols-[44%_56%] min-h-[700px]">
+              {/* LEFT: STATISTICS */}
 
                             <div className="relative flex flex-col justify-center gap-8 border-l border-[#FFFFFF1A] bg-[#030707] px-7 py-10 sm:gap-10 sm:px-10 sm:py-12 lg:gap-8 lg:px-10 lg:py-10 xl:px-14">
                                 {/* Vertical divider */}
@@ -1517,15 +1532,15 @@ function page() {
                 </div>
             </section>
 
-            <section className="w-full bg-[#060D1B] py-12 sm:py-16 lg:py-[80px]">
-                <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[30px]">
-                    <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-[72px]">
-                        {/* ---------------- LEFT ---------------- */}
-                        <LeftAnimation>
-                            <div className="min-w-0">
-                                <p className="mb-3 text-sm font-semibold uppercase tracking-[0.01em] text-[#7C6CF0] sm:text-base">
-                                    The Differentiator
-                                </p>
+      <section className="w-full bg-[#060D1B] py-12 sm:py-16 lg:py-[80px] overflow-hidden">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[30px]">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-[72px]">
+            {/* ---------------- LEFT ---------------- */}
+            <LeftAnimation>
+              <div className="min-w-0">
+                <p className="mb-3 text-sm font-semibold uppercase tracking-[0.01em] text-[#7C6CF0] sm:text-base">
+                  The Differentiator
+                </p>
 
                                 <h2 className="mb-7 max-w-[540px] text-[30px] font-normal leading-[1.4] text-white sm:text-[36px] lg:text-[40px]">
                                     From Traffic Stress to Resilience Intelligence
@@ -2042,22 +2057,22 @@ function page() {
                 </div>
             </section>
 
-            <section className="w-full py-14 bg-[#060D1B]">
-                <div className="max-w-7xl mx-auto flex flex-col lg:flex-row px-6 sm:px-10 gap-8 lg:gap-15">
-                    <div className="w-full space-y-4 text-center lg:sticky lg:top-24 lg:h-fit lg:w-1/2 lg:self-start lg:text-left">
-                        <LeftAnimation>
-                            <p className="mt-10 text-sm sm:text-base font-semibold text-[#7D70F0] uppercase">
-                                What You Receive
-                            </p>
-                            <h2 className="mt-2 font-medium leading-[40px] md:leading-[55px] text-[#FFFFFF] sm:max-w-[490px]">
-                                DDoS Testing Deliverables
-                            </h2>
-                            <p className="mt-3 text-base sm:text-[17px] text-[#D1D1D1] lg:max-w-[405px] leading-7">
-                                A documented, evidence-based engagement - not just an attack
-                                tool pointed at your IP.
-                            </p>
-                        </LeftAnimation>
-                    </div>
+      <section className="w-full py-14 overflow-hidden bg-[#060D1B]">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row px-6 sm:px-10 gap-8 lg:gap-15">
+          <div className="w-full space-y-4 text-center lg:sticky lg:top-24 lg:h-fit lg:w-1/2 lg:self-start lg:text-left">
+            <LeftAnimation>
+              <p className="mt-10 text-sm sm:text-base font-semibold text-[#7D70F0] uppercase">
+                What You Receive
+              </p>
+              <h2 className="mt-2 font-medium leading-[40px] md:leading-[55px] text-[#FFFFFF] sm:max-w-[490px]">
+                DDoS Testing Deliverables
+              </h2>
+              <p className="mt-3 text-base sm:text-[17px] text-[#D1D1D1] lg:max-w-[405px] leading-7">
+                A documented, evidence-based engagement - not just an attack
+                tool pointed at your IP.
+              </p>
+            </LeftAnimation>
+          </div>
 
                     <div className="flex-1">
                         <div className="relative mt-8">

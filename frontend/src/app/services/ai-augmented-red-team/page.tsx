@@ -26,6 +26,7 @@ interface ContactFormData {
   country: string;
   aifootprint: string;
   turnstileToken: string;
+  consent: boolean;
 }
 
 const whyRedTeamDifferent = [
@@ -380,7 +381,7 @@ function AiaugmentedRedTeam() {
     reset,
     register,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   // this is the api calling
   const submit = async (data: ContactFormData) => {
@@ -417,7 +418,8 @@ function AiaugmentedRedTeam() {
               className=" text-[#FFFFFF] animate-hero-reveal text-[26px] sm:text-[36px]"
               style={{ animationDelay: "600ms" }}
             >
-              AI-Augmented Red Team Services: Testing AI as the Target, the Weapon, and the Attack Surface, Worldwide
+              AI-Augmented Red Team Services: Testing AI as the Target, the
+              Weapon, and the Attack Surface, Worldwide
             </h1>
 
             <div className="text-center lg:text-left">
@@ -425,8 +427,16 @@ function AiaugmentedRedTeam() {
                 className="text-base sm:text-[17px] font-medium leading-[26px] sm:leading-[32px]  text-[#D1D1D1] animate-hero-reveal"
                 style={{ animationDelay: "750ms" }}
               >
-                ISECURION's AI-Augmented Red Team goes beyond traditional network and human-focused red teaming to test the attack paths that matter now: AI supply chain compromise, LLM and agent exploitation, deepfake-driven social engineering, and AI-accelerated reconnaissance. Delivered by CERT-In empanelled red team specialists with dedicated AI/ML security expertise to enterprises across the United States, United Kingdom, Europe, the GCC, Singapore, Australia, and India,
-                remotely or on-site. Available as a standalone engagement or as an add-on module to your existing VAPT/RTaaS retainer.
+                ISECURION's AI-Augmented Red Team goes beyond traditional
+                network and human-focused red teaming to test the attack paths
+                that matter now: AI supply chain compromise, LLM and agent
+                exploitation, deepfake-driven social engineering, and
+                AI-accelerated reconnaissance. Delivered by CERT-In empanelled
+                red team specialists with dedicated AI/ML security expertise to
+                enterprises across the United States, United Kingdom, Europe,
+                the GCC, Singapore, Australia, and India, remotely or on-site.
+                Available as a standalone engagement or as an add-on module to
+                your existing VAPT/RTaaS retainer.
               </p>
               <p
                 className="text-base sm:text-lg leading-7.5 md:leading-8 text-[#D1D1D1] animate-hero-reveal"
@@ -494,10 +504,14 @@ function AiaugmentedRedTeam() {
                       className={`text-sm font-normal px-3 py-3  rounded-[10px] outline-none text-[#D1D1D1]  bg-[#0A0303] ${errors.email ? "border border-red-500" : "border-[1.14px] border-[#262D3D] "}`}
                       {...register("email", {
                         required: "Email is required",
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Enter a valid email address",
+                        },
                       })}
                     />
                     {errors.email && (
-                      <p className="text-sm font-normal  text-red-500">
+                      <p className="text-[11px] font-normal text-red-500">
                         {errors.email.message}
                       </p>
                     )}
@@ -516,10 +530,14 @@ function AiaugmentedRedTeam() {
                       className={`text-sm font-normal px-3 py-3  rounded-[10px] outline-none text-[#D1D1D1]  bg-[#0A0303] ${errors.orgname ? "border border-red-500" : "border-[1.14px] border-[#262D3D] "}`}
                       {...register("orgname", {
                         required: "Oraganization name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
                       })}
                     />
                     {errors.orgname && (
-                      <p className="text-sm font-normal text-red-500">
+                      <p className="text-[11px] font-normal text-red-500">
                         {errors.orgname.message}
                       </p>
                     )}
@@ -547,7 +565,7 @@ function AiaugmentedRedTeam() {
                       })}
                     />
                     {errors.phonenumber && (
-                      <p className="text-sm font-normal text-red-500">
+                      <p className="text-[11px] font-normal text-red-500">
                         {errors.phonenumber.message}
                       </p>
                     )}
@@ -583,7 +601,7 @@ function AiaugmentedRedTeam() {
                       <option value="Other">Other</option>
                     </select>
                     {errors.country && (
-                      <p className="text-sm font-normal text-red-500">
+                      <p className="text-[11px] font-normal text-red-500">
                         {errors.country.message}
                       </p>
                     )}
@@ -608,7 +626,7 @@ function AiaugmentedRedTeam() {
                     >
                       <option value="">Select your AI Footprint</option>
 
-                      <option value="United States">United States</option>
+                      {/* <option value="United States">United States</option> */}
                       <option value="LLM-Powered Chatbot / Copilot">
                         LLM-Powered Chatbot / Copilot
                       </option>
@@ -629,7 +647,7 @@ function AiaugmentedRedTeam() {
                       </option>
                     </select>
                     {errors.aifootprint && (
-                      <p className="text-sm font-normal text-red-500">
+                      <p className="text-[11px] font-normal text-red-500">
                         {errors.aifootprint.message}
                       </p>
                     )}
@@ -638,7 +656,6 @@ function AiaugmentedRedTeam() {
                 {/* Captcha */}
                 <div className="mt-7">
                   <div className="flex items-center gap-3">
-
                     <Turnstile
                       ref={turnstileRef}
                       siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
@@ -651,7 +668,10 @@ function AiaugmentedRedTeam() {
                 <div className="flex gap-5">
                   <input
                     type="checkbox"
-                    required
+                    {...register("consent", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
                     className="appearance-auto not-checked:appearance-none w-4 h-4 rounded-sm shrink-0 cursor-pointer  text-white border-[1.4px] border-[#D1D1D1] bg-[#202123] "
                   />{" "}
                   <p className="text-xs font-medium leading-[22px] text-[#D1D1D1]">
@@ -662,11 +682,17 @@ function AiaugmentedRedTeam() {
                     content requested.
                   </p>
                 </div>
+                {errors.consent && (
+                  <p className="mt-1 text-[11px] font-normal text-red-500">
+                    {errors.consent.message}
+                  </p>
+                )}
                 <button
                   type="submit"
+                  disabled={loading}
                   className={`flex items-center gap-3 w-full px-4 py-3 justify-center rounded-[10px] text-[#FFFFFF] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                 >
-                  Get My AI Red Team Quote{" "}
+                  {loading ? "Getting..." : "Get My AI Red Team Quote"}{" "}
                   <span>
                     <Icon icon="akar-icons:arrow-right" />
                   </span>
@@ -691,16 +717,24 @@ function AiaugmentedRedTeam() {
               ></WordReveal>
               <div className="space-y-4 flex flex-col items-center lg:items-start">
                 <p className="sectionDescription text-[#D1D1D1]">
-                  Traditional red team engagements test human and network attack paths: phishing, network pivoting, physical access.
-                  AI systems introduce new ones: malicious model or dataset references injected into ML pipelines, prompt injection against
-                  LLM-powered products, agents with tool-calling access steered into unintended actions, and AI-cloned voices used to bypass financial approval controls.
-                  These risks apply equally to enterprises in New York, London, Frankfurt, Dubai, Singapore, Sydney, or Bangalore.
+                  Traditional red team engagements test human and network attack
+                  paths: phishing, network pivoting, physical access. AI systems
+                  introduce new ones: malicious model or dataset references
+                  injected into ML pipelines, prompt injection against
+                  LLM-powered products, agents with tool-calling access steered
+                  into unintended actions, and AI-cloned voices used to bypass
+                  financial approval controls. These risks apply equally to
+                  enterprises in New York, London, Frankfurt, Dubai, Singapore,
+                  Sydney, or Bangalore.
                 </p>
                 <p className="sectionDescription text-[#D1D1D1]">
-                  Each of the four modules combines functional testing of guardrails, approval gates, and detection pipelines
-                  with hands-on attack simulation, so you learn not just whether an attack is possible, but whether your controls actually catch it.
-                  Engagements are scoped to local regulatory requirements: GDPR in Europe, DPDP in India,
-                  and equivalent frameworks in the GCC, Singapore, and Australia.{""}
+                  Each of the four modules combines functional testing of
+                  guardrails, approval gates, and detection pipelines with
+                  hands-on attack simulation, so you learn not just whether an
+                  attack is possible, but whether your controls actually catch
+                  it. Engagements are scoped to local regulatory requirements:
+                  GDPR in Europe, DPDP in India, and equivalent frameworks in
+                  the GCC, Singapore, and Australia.{""}
                 </p>
                 <div className="mt-2 h-[3px] w-[104px] rounded-[3px] bg-[#E24B4A]"></div>
               </div>
@@ -914,8 +948,9 @@ function AiaugmentedRedTeam() {
                   ].map((title, i) => (
                     <div
                       key={title}
-                      className={`bg-[#071329] border border-white/20 px-4 py-3 text-[13px] font-medium text-[#E5E5E5] ${i === 3 ? "text-center" : ""
-                        }`}
+                      className={`bg-[#071329] border border-white/20 px-4 py-3 text-[13px] font-medium text-[#E5E5E5] ${
+                        i === 3 ? "text-center" : ""
+                      }`}
                     >
                       {title}
                     </div>

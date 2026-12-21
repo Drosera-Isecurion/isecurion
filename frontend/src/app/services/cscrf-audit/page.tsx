@@ -446,7 +446,7 @@ function page() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     setLoading(true);
@@ -801,6 +801,7 @@ function page() {
                 {/* Submit */}
                 <button
                   type="submit"
+                  disabled={loading}
                   className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                 >
                   {loading ? "Request sending" : "Get My CSCRF Audit Quote"}
@@ -965,9 +966,9 @@ function page() {
                 registered with SEBI in any capacity,
               </strong>{" "}
               an annual CSCRF cybersecurity audit is mandatory. ISECURION audits
-              entities across all SEBI registration categories, from Mumbai&apos;s
-              financial district to Bangalore&apos;s fintech ecosystem and
-              Kolkata&apos;s trading community.
+              entities across all SEBI registration categories, from
+              Mumbai&apos;s financial district to Bangalore&apos;s fintech
+              ecosystem and Kolkata&apos;s trading community.
             </div>
 
             {/* heading */}
@@ -975,10 +976,12 @@ function page() {
               <p className="text-center text-[14px] font-semibold uppercase leading-[18px] tracking-[0.2px] text-[#0F66EA] sm:text-base lg:text-left">
                 Framework Overview
               </p>
-              <h2 className="mt-4 text-white text-center lg:text-left">The Five Pillars of SEBI CSCRF</h2>
+              <h2 className="mt-4 text-white text-center lg:text-left">
+                The Five Pillars of SEBI CSCRF
+              </h2>
               <p className="lg:max-w-4xl leading-[1.7] text-[#D1D1D1] sectionDescription mt-4 text-center lg:text-left">
-                ISECURION audits your cybersecurity posture across all five CSCRF
-                pillars - ensuring complete framework coverage for SEBI
+                ISECURION audits your cybersecurity posture across all five
+                CSCRF pillars - ensuring complete framework coverage for SEBI
                 compliance.
               </p>
             </div>
@@ -1106,10 +1109,11 @@ function page() {
                   {/* Left content */}
 
                   <div
-                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${item.side === "left"
-                      ? "sm:pr-7 sm:text-right lg:pr-8"
-                      : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
-                      }`}
+                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${
+                      item.side === "left"
+                        ? "sm:pr-7 sm:text-right lg:pr-8"
+                        : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
+                    }`}
                   >
                     {item.side === "left" && (
                       <>
@@ -1134,10 +1138,11 @@ function page() {
                   {/* Right content */}
 
                   <div
-                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${item.side === "right"
-                      ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
-                      : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
-                      }`}
+                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${
+                      item.side === "right"
+                        ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
+                        : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
+                    }`}
                   >
                     {item.side === "right" && (
                       <>

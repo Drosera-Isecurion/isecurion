@@ -46,28 +46,28 @@ const helpCards = [
       "ECU, embedded systems, and vehicle software suppliers needing TISAX compliance, ISO 21434 cybersecurity engineering alignment, and supply chain security documentation for OEM contracts.",
   },
   {
-    title: "Banks, NBFCs & FinTech Companies",
-    icon: "boxicons:bank",
+    title: "Electric Vehicle Manufacturers",
+    icon: "boxicons:thunder",
     description:
-      "Meet regulatory cybersecurity requirements, support continuous monitoring and incident response, and deploy experienced L2/L3 professionals quickly for compliance initiatives.",
+      "EV startups and established EV manufacturers integrating connected technologies, OTA updates, charging infrastructure, and battery management systems requiring AIS 189 and AIS 190 compliance.",
   },
   {
-    title: "Startups & SaaS Companies",
-    icon: "charm:rocket",
+    title: "Automotive Software Companies",
+    icon: "boxicons:code-alt-filled",
     description:
-      "Access enterprise-grade cybersecurity talent, control costs during growth phases, and build security maturity without full-time hires or long-term commitments.",
+      "Organizations developing automotive OS, AUTOSAR stacks, middleware, and connected vehicle applications that must demonstrate cybersecurity engineering to global OEM customers.",
   },
   {
-    title: "Organizations Scaling SOC Operations",
-    icon: "at-icons:line-graph",
+    title: "ADAS & Autonomous Vehicle Firms",
+    icon: "coolicons:agent-round",
     description:
-      "Rapidly expand SOC teams to meet 24/7 monitoring requirements, handle increased alert volumes, and support threat hunting and incident response capabilities.",
+      "Companies building advanced driver assistance systems, sensor fusion platforms, and autonomous driving software requiring comprehensive cybersecurity risk assessment and secure development practices.",
   },
   {
-    title: "Audit & Compliance Programs",
-    icon: "iconmind:compliance-outline-bold",
+    title: "Connected Vehicle Platform Providers",
+    icon: "akar-icons:cloud",
     description:
-      "Deploy compliance-focused professionals for ISO 27001, SOC 2, RBI, SEBI, CERT-IN audits, and regulatory assessments without disrupting core operations.",
+      "Telematics, fleet management, and remote diagnostics platform providers needing cloud security assessments, OTA security architecture, and V2X security evaluations.",
   },
 ];
 
@@ -325,7 +325,7 @@ function AutomotiveCyberSecurityServices() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     setLoading(true);
@@ -559,6 +559,7 @@ function AutomotiveCyberSecurityServices() {
               {/* Submit */}
               <button
                 type="submit"
+                disabled={loading}
                 className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
               >
                 {loading ? "Request sending" : "Get Quote "}
@@ -913,10 +914,10 @@ function AutomotiveCyberSecurityServices() {
           <>
             Frequently Asked Questions -
             <br className="hidden sm:block" />
-            Manpower Consulting
+            Automotive Cybersecurity
           </>
         }
-        description="Find answers to common questions about cybersecurity staffing, resource deployment and engagement models."
+        description="Find answers to common questions about automotive cybersecurity, regulatory compliance, vehicle security assessments and ongoing protection."
         faqs={faqs}
       />
 

@@ -25,6 +25,8 @@ interface ContactFormData {
   phonenumber: string;
   scope: string;
   industry: string;
+  consent: boolean;
+  turnstileToken: string;
 }
 
 const iso27001Services = [
@@ -369,7 +371,7 @@ function Iso27001() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data) => {
     setLoading(true);
@@ -412,14 +414,20 @@ function Iso27001() {
               className="text-[#FFFFFF] opacity-0 animate-hero-reveal"
               style={{ animationDelay: "300ms" }}
             >
-              ISO/IEC 27001:2022 Audit, Implementation & Certification Consulting
+              ISO/IEC 27001:2022 Audit, Implementation & Certification
+              Consulting
             </h1>
             <p
               className="text-base sm:text-lg font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#D1D1D1] opacity-0 animate-hero-reveal max-w-[540px]"
               style={{ animationDelay: "450ms" }}
             >
-              India's trusted ISO 27001 consultants. We guide you from ISMS scoping and gap analysis through risk treatment, documentation, internal audit and certification, so you protect sensitive data, satisfy enterprise buyers and comply with RBI, SEBI, DPDP and global regulations. Serving clients in
-              Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, Pune and Kolkata, and internationally across the USA, UK, EU, UAE, GCC, Singapore and Australia.
+              India's trusted ISO 27001 consultants. We guide you from ISMS
+              scoping and gap analysis through risk treatment, documentation,
+              internal audit and certification, so you protect sensitive data,
+              satisfy enterprise buyers and comply with RBI, SEBI, DPDP and
+              global regulations. Serving clients in Bengaluru, Mumbai, Delhi,
+              Hyderabad, Chennai, Pune and Kolkata, and internationally across
+              the USA, UK, EU, UAE, GCC, Singapore and Australia.
             </p>
             {/* <Link href="/company/contact">
             <button
@@ -477,8 +485,14 @@ function Iso27001() {
                   <input
                     type="email"
                     placeholder="youremail@gmail.com"
-                    className="text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D]"
-                    {...register("email", { required: "Email is required" })}
+                    className={`text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D] ${errors.email ? "border border-red-500" : ""}`}
+                    {...register("email", {
+                      required: "Email is required",
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: "Enter a valid email address",
+                      },
+                    })}
                   />
                   {errors.email && (
                     <p className="text-sm font-normal text-red-500">
@@ -491,14 +505,25 @@ function Iso27001() {
                     htmlFor=""
                     className="text-sm font-normal  text-[#FEFEFE]"
                   >
-                    Company Name
+                    Company Name <span className="text-[#E42F23]">*</span>
                   </label>
                   <input
                     type="text"
                     placeholder="Company name"
-                    className="text-sm font-normal px-3 py-3  rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D]"
-                    {...register("companyname")}
+                    className={`text-sm font-normal px-3 py-3  rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D] ${errors.companyname ? "border border-red-500" : ""}`}
+                    {...register("companyname", {
+                      required: "Company Name is required",
+                      pattern: {
+                        value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                        message: "Please enter a valid company name",
+                      },
+                    })}
                   />
+                  {errors.companyname && (
+                    <p className="text-sm font-normal text-red-500">
+                      {errors.companyname.message}
+                    </p>
+                  )}
                 </div>
               </div>
               {/* phone number+scope  */}
@@ -513,9 +538,13 @@ function Iso27001() {
                   <input
                     type="tel"
                     placeholder="Phone / WhatsApp Number"
-                    className="text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D]"
+                    className={`text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D] ${errors.phonenumber ? "border border-red-500" : ""}`}
                     {...register("phonenumber", {
                       required: "Phone number is required",
+                      pattern: {
+                        value: /^[0-9]+$/,
+                        message: "Only numbers are allowed",
+                      },
                     })}
                   />
                   {errors.phonenumber && (
@@ -534,7 +563,7 @@ function Iso27001() {
                   <select
                     name=""
                     id=""
-                    className="text-sm font-normal px-3 py-3 w-full  rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
+                    className={`text-sm font-normal px-3 py-3 w-full  rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.scope ? "border border-red-500" : ""}`}
                     {...register("scope", { required: "Scope is required" })}
                   >
                     <option value="">What's your Scope?</option>
@@ -566,7 +595,7 @@ function Iso27001() {
                 <select
                   name=""
                   id=""
-                  className="text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
+                  className={`text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.industry ? "border border-red-500" : ""}`}
                   {...register("industry", {
                     required: "Industry is required",
                   })}
@@ -606,6 +635,10 @@ function Iso27001() {
               <div className="flex gap-3">
                 <input
                   type="checkbox"
+                  {...register("consent", {
+                    required:
+                      "Please accept the Terms of Use and Privacy Policy",
+                  })}
                   className="rounded-[23px] border-[1.4px] border-[#D1D1D1]"
                 />{" "}
                 <p className="text-xs font-medium text-[#D1D1D1]">
@@ -616,8 +649,14 @@ function Iso27001() {
                   content requested.
                 </p>
               </div>
+              {errors.consent && (
+                <p className="text-sm font-normal text-red-500">
+                  {errors.consent.message}
+                </p>
+              )}
               <button
                 type="submit"
+                disabled={loading}
                 className={`mt-6 w-full text-sm sm:text-base font-semibold flex items-center justify-center py-2.5 gap-2 rounded-[10px]  text-[#FFFFFF] border-2 border-[#00000000] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
               >
                 Get My Free Gap Snapshot{" "}
@@ -656,8 +695,11 @@ function Iso27001() {
                     improving an Information Security Management System.
                   </p>
                   <p className="sectionDescription text-[#D1D1D1]">
-                    ISO/IEC 27001:2022 is the international standard for Information Security Management Systems (ISMS), published by the International Organization for Standardization.
-                    The 2022 edition introduced 11 new controls and reduced the Annex A control set from 114 to 93 controls across four themes.
+                    ISO/IEC 27001:2022 is the international standard for
+                    Information Security Management Systems (ISMS), published by
+                    the International Organization for Standardization. The 2022
+                    edition introduced 11 new controls and reduced the Annex A
+                    control set from 114 to 93 controls across four themes.
                   </p>
                   <p className="sectionDescription text-[#D1D1D1]">
                     It helps organisations identify security risks, protect
@@ -762,7 +804,8 @@ function Iso27001() {
                   Turn Security Compliance into Business Confidence
                 </h2>
                 <p className="sectionDescription text-[#D1D1D1]">
-                  ISO 27001 turns security from a cost into a sales and trust advantage. Here is what certification gives your business.
+                  ISO 27001 turns security from a cost into a sales and trust
+                  advantage. Here is what certification gives your business.
                 </p>
               </div>
             </LeftAnimation>
@@ -900,10 +943,11 @@ function Iso27001() {
 
                     {/* Left card */}
                     <div
-                      className={`col-start-2 flex flex-col ${isLeft
+                      className={`col-start-2 flex flex-col ${
+                        isLeft
                           ? "items-start pl-0 text-left sm:col-start-1 sm:items-end sm:pr-10 sm:text-right"
                           : "hidden sm:col-start-1 sm:block sm:invisible"
-                        }`}
+                      }`}
                     >
                       {isLeft && (
                         <div className="space-y-3">
@@ -924,10 +968,11 @@ function Iso27001() {
 
                     {/* Right card */}
                     <div
-                      className={`col-start-2 flex flex-col justify-start ${!isLeft
+                      className={`col-start-2 flex flex-col justify-start ${
+                        !isLeft
                           ? "items-start pl-0 text-left sm:col-start-2 sm:pl-10"
                           : "hidden sm:col-start-2 sm:block sm:invisible"
-                        }`}
+                      }`}
                     >
                       {!isLeft && (
                         <div className="space-y-3">

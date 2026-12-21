@@ -29,6 +29,7 @@ interface ContactFormData {
   location: string;
   engagement: string;
   message: string;
+  consent: boolean;
 }
 
 const cisoServices = [
@@ -296,32 +297,32 @@ const locations = [
   {
     location: "Bangalore",
     Icon: "reicon:city",
-    desc: "IT exporters, SaaS and fintech firms needing ISO 27001, SOC 2 and DPDP compliance"
+    desc: "IT exporters, SaaS and fintech firms needing ISO 27001, SOC 2 and DPDP compliance",
   },
   {
     location: "Mumbai",
     Icon: "game-icons:tower-bridge",
-    desc: "Banks, NBFCs, insurers and stockbrokers under RBI, SEBI and IRDAI"
+    desc: "Banks, NBFCs, insurers and stockbrokers under RBI, SEBI and IRDAI",
   },
   {
     location: "Hyderabad",
     Icon: "fluent:building-mosque-12-regular",
-    desc: "Healthcare IT, pharma-tech and SaaS (HITEC City, Gachibowli)"
+    desc: "Healthcare IT, pharma-tech and SaaS (HITEC City, Gachibowli)",
   },
   {
     location: "Chennai",
     Icon: "la:vihara",
-    desc: "IT/ITES exporters, BPO and banking technology"
+    desc: "IT/ITES exporters, BPO and banking technology",
   },
   {
     location: "Pune",
     Icon: "icon-park-outline:city-gate",
-    desc: "IT services, engineering and automotive technology"
+    desc: "IT services, engineering and automotive technology",
   },
   {
     location: "Delhi NCR",
     Icon: "hugeicons:india-gate",
-    desc: "Government contractors, PSUs and enterprise technology firms (Gurugram, Noida, Faridabad)"
+    desc: "Government contractors, PSUs and enterprise technology firms (Gurugram, Noida, Faridabad)",
   },
 ];
 const globalLocations = [
@@ -546,7 +547,7 @@ function Vicso() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     setLoading(true);
@@ -595,8 +596,13 @@ function Vicso() {
                 className="text-base sm:text-lg font-medium leading-[27px] sm:leading-[30px] md:leading-[32px] text-[#D1D1D1] opacity-0 animate-hero-reveal"
                 style={{ animationDelay: "450ms" }}
               >
-                ISECURION delivers enterprise-grade Virtual Chief Information Security Officer (vCISO) services across India (Bangalore, Mumbai, Delhi and beyond) and globally, in the USA, Singapore, UAE, Europe and Australia. As one of India's most experienced CISO advisory companies,
-                we bring on-demand cybersecurity leadership and RBI, CERT-In, DPDP and SEBI compliance expertise, without the overhead of a full-time CISO hire.
+                ISECURION delivers enterprise-grade Virtual Chief Information
+                Security Officer (vCISO) services across India (Bangalore,
+                Mumbai, Delhi and beyond) and globally, in the USA, Singapore,
+                UAE, Europe and Australia. As one of India's most experienced
+                CISO advisory companies, we bring on-demand cybersecurity
+                leadership and RBI, CERT-In, DPDP and SEBI compliance expertise,
+                without the overhead of a full-time CISO hire.
               </p>
             </div>
             <div
@@ -631,9 +637,9 @@ function Vicso() {
                   </span>
                 </button>
               </Link>
-              <button className="text-[15px] font-medium px-4 py-4  rounded-[10px] cursor-pointer text-[#FFFFFF] border border-[#FFFFFF29]">
+              {/* <button className="text-[15px] font-medium px-4 py-4  rounded-[10px] cursor-pointer text-[#FFFFFF] border border-[#FFFFFF29]">
                 View Scope of Work{" "}
-              </button>
+              </button> */}
             </div>
           </div>
           <div className="flex-1  px-7 py-10 rounded-3xl space-y-3 bg-linear-to-r from-[#7B6FE829] to-[#090B21]">
@@ -643,7 +649,7 @@ function Vicso() {
               onSubmit={handleSubmit(submit)}
             >
               <div className="flex flex-col sm:flex-row gap-6">
-                <div className="flex flex-col w-full gap-3">
+                <div className="flex flex-col w-full gap-1.5">
                   <label
                     htmlFor=""
                     className="text-[#FEFEFE] text-sm font-normal"
@@ -653,9 +659,13 @@ function Vicso() {
                   <input
                     type="text"
                     placeholder="First name"
-                    className="text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C]"
+                    className={`text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C] ${errors.fullname ? "border border-red-500" : ""}`}
                     {...register("fullname", {
                       required: "Full name is required",
+                      pattern: {
+                        value: /^[A-Za-z\s]+$/,
+                        message: "Invalid  name",
+                      },
                     })}
                   />
                   {errors.fullname && (
@@ -664,7 +674,7 @@ function Vicso() {
                     </p>
                   )}
                 </div>
-                <div className="flex flex-col w-full gap-2">
+                <div className="flex flex-col w-full gap-1.5">
                   <label
                     htmlFor=""
                     className="text-[#FEFEFE] text-[15px] font-normal"
@@ -674,13 +684,24 @@ function Vicso() {
                   <input
                     type="text"
                     placeholder="Company name"
-                    className="text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C]"
-                    {...register("companyname")}
+                    className={`text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C] ${errors.companyname ? "border border-red-500" : ""}`}
+                    {...register("companyname", {
+                      required: "Company name is required",
+                      pattern: {
+                        value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                        message: "Please enter a valid company name",
+                      },
+                    })}
                   />
+                  {errors.companyname && (
+                    <p className="text-sm font-normal text-red-500">
+                      {errors.companyname.message}
+                    </p>
+                  )}
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row gap-6">
-                <div className="flex flex-col w-full gap-2">
+                <div className="flex flex-col w-full gap-1.5">
                   <label
                     htmlFor=""
                     className="text-[#FEFEFE] text-[15px] font-medium"
@@ -690,8 +711,14 @@ function Vicso() {
                   <input
                     type="email"
                     placeholder="youremail@gmail.com"
-                    className="text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C]"
-                    {...register("email", { required: "Email is required" })}
+                    className={`text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C] ${errors.email ? "border border-red-500" : ""}`}
+                    {...register("email", {
+                      required: "Email is required",
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: "Enter a valid email address",
+                      },
+                    })}
                   />
                   {errors.email && (
                     <p className="text-sm font-normal text-red-500">
@@ -699,7 +726,7 @@ function Vicso() {
                     </p>
                   )}
                 </div>
-                <div className="flex flex-col w-full gap-2">
+                <div className="flex flex-col w-full gap-1.5">
                   <label
                     htmlFor=""
                     className="text-[#FEFEFE] text-[15px] font-medium"
@@ -709,9 +736,13 @@ function Vicso() {
                   <input
                     type="tel"
                     placeholder="+91 987-654-321"
-                    className="text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C]"
+                    className={`text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C] ${errors.phonenumber ? "border border-red-500" : ""}`}
                     {...register("phonenumber", {
                       required: "Phone number is required",
+                      pattern: {
+                        value: /^[0-9]+$/,
+                        message: "Only numbers are allowed",
+                      },
                     })}
                   />
                   {errors.phonenumber && (
@@ -722,18 +753,20 @@ function Vicso() {
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row gap-6">
-                <div className="flex flex-col w-full gap-2">
+                <div className="flex flex-col w-full gap-1.5">
                   <label
                     htmlFor=""
                     className="text-[#FEFEFE] text-[15px] font-medium"
                   >
-                    Location
+                    Location <span className="text-[#E42F23]">*</span>
                   </label>
                   <select
                     name=""
                     id=""
-                    className=" text-sm font-normal  py-3 w-full px-3 rounded-[10px] cursor-pointer outline-none  text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C]"
-                    {...register("location")}
+                    className={`text-sm font-normal  py-3 w-full px-3 rounded-[10px] cursor-pointer outline-none  text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C] ${errors.location ? "border border-red-500" : ""}`}
+                    {...register("location", {
+                      required: "Location is required",
+                    })}
                   >
                     <option value="">Select your loaction</option>
                     <optgroup label="India">
@@ -764,8 +797,13 @@ function Vicso() {
                       <option value="Other">Other</option>
                     </optgroup>
                   </select>
+                  {errors.location && (
+                    <p className="text-sm font-normal text-red-500">
+                      {errors.location.message}
+                    </p>
+                  )}
                 </div>
-                <div className="flex flex-col w-full gap-2">
+                <div className="flex flex-col w-full gap-1.5">
                   <label
                     htmlFor=""
                     className="text-[#FEFEFE] text-[15px] font-medium"
@@ -776,7 +814,7 @@ function Vicso() {
                   <select
                     name=""
                     id=""
-                    className="  text-sm font-normal  py-3 w-full px-3 rounded-[10px] cursor-pointer outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C]"
+                    className={` text-sm font-normal  py-3 w-full px-3 rounded-[10px] cursor-pointer outline-none text-[#D1D1D1] border border-[#262D3D] bg-[#000C1C] ${errors.engagement ? "border border-red-500" : ""}`}
                     {...register("engagement", {
                       required: "Engagement type is required",
                     })}
@@ -808,7 +846,7 @@ function Vicso() {
                   )}
                 </div>
               </div>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor=""
                   className="text-[#FEFEFE] text-[15px] font-medium"
@@ -820,13 +858,19 @@ function Vicso() {
                   name=""
                   id=""
                   className="text-sm font-normal px-3 py-3 w-full rounded-[10px] text-[#D1D1D1] bg-[#000C1C] border border-[#262D3D] outline-none"
-                  {...register("message")}
+                  {...register("message", {
+                    validate: (value) => !/[<>]/.test(value) || "Invalid input",
+                  })}
                 ></textarea>
+                {errors.message && (
+                  <p className="text-sm font-normal text-red-500">
+                    {errors.message.message}
+                  </p>
+                )}
               </div>
               {/* Captcha */}
               <div className="mt-7">
                 <div className="flex items-center gap-3">
-
                   <Turnstile
                     ref={turnstileRef}
                     siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
@@ -836,9 +880,13 @@ function Vicso() {
                   />
                 </div>
               </div>
-              <div className="flex gap-3">
+              <div className="flex gap-2">
                 <input
                   type="checkbox"
+                  {...register("consent", {
+                    required:
+                      "Please accept the Terms of Use and Privacy Policy",
+                  })}
                   className="border border-[#D1D1D1] bg-none"
                 />
                 <p className="text-xs font-medium leading-[22px] text-[#D1D1D1]">
@@ -849,8 +897,14 @@ function Vicso() {
                   content requested.
                 </p>
               </div>
+              {errors.consent && (
+                <p className="text-sm font-normal text-red-500">
+                  {errors.consent.message}
+                </p>
+              )}
               <button
                 type="submit"
+                disabled={loading}
                 className={`mt-5 text-base sm:text-lg font-medium flex items-center justify-center gap-3 py-3 w-full rounded-[10px] text-[#FFFFFF] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] border-2 border-[#577bbd] ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
               >
                 Request Consultation{" "}
@@ -876,8 +930,16 @@ function Vicso() {
                 business.
               </h2>
               <p className="sectionDescription text-[#D1D1D1]">
-                A Virtual Chief Information Security Officer (vCISO) is a highly experienced cybersecurity professional who serves as your organisation's security leader on a part-time, remote or contract basis. The vCISO works alongside your management and technical teams to define strategic security goals, build governance frameworks, and oversee compliance, risk management and incident response. ISECURION's vCISO team acts as a seamless extension of your
-                organisation, combining strategic CISO advisory services with hands-on execution, so recommendations become implemented controls, not a report on a shelf.
+                A Virtual Chief Information Security Officer (vCISO) is a highly
+                experienced cybersecurity professional who serves as your
+                organisation's security leader on a part-time, remote or
+                contract basis. The vCISO works alongside your management and
+                technical teams to define strategic security goals, build
+                governance frameworks, and oversee compliance, risk management
+                and incident response. ISECURION's vCISO team acts as a seamless
+                extension of your organisation, combining strategic CISO
+                advisory services with hands-on execution, so recommendations
+                become implemented controls, not a report on a shelf.
               </p>
               <p className="sectionDescription text-[#D1D1D1]">
                 From risk management and security policies to compliance and
@@ -1226,7 +1288,6 @@ function Vicso() {
 
               <div className="mt-8">
                 <div className="relative flex flex-col gap-7">
-
                   {/* Single continuous vertical timeline */}
                   <div className="absolute left-[21px] top-[21px] bottom-[21px] w-[2px] bg-[#38A8F580]" />
 
@@ -1245,10 +1306,11 @@ function Vicso() {
 
                       {/* Milestone Content */}
                       <div
-                        className={`flex min-w-0 flex-1 flex-col gap-2 pb-5 sm:flex-row sm:gap-6 ${index !== engagementMilestones.length - 1
-                          ? "border-b border-[#13304F5E]"
-                          : ""
-                          }`}
+                        className={`flex min-w-0 flex-1 flex-col gap-2 pb-5 sm:flex-row sm:gap-6 ${
+                          index !== engagementMilestones.length - 1
+                            ? "border-b border-[#13304F5E]"
+                            : ""
+                        }`}
                       >
                         {/* Period */}
                         <div className="w-full shrink-0 sm:w-[80px]">
@@ -1271,7 +1333,6 @@ function Vicso() {
                   ))}
                 </div>
               </div>
-
             </div>
             <div className="flex-1 p-6 rounded-lg border border-[#18242F] bg-[#0E1623]">
               <div className="space-y-3 text-center lg:text-left">
@@ -1346,7 +1407,6 @@ function Vicso() {
               </LeftAnimation>
             </div>
 
-
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -1373,7 +1433,6 @@ function Vicso() {
                 ))}
               </div>
             </motion.div>
-
           </div>
           {/* global coverage  */}
           <div className="flex flex-col lg:flex-row items-center py-10 px-6 sm:px-10 mt-10 rounded-[19px] gap-10  border border-gray-700 bg-linear-to-r from-[#1D1E2A]/4 to-[#3B9E6A]/25">

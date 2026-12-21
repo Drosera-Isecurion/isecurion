@@ -14,7 +14,7 @@ import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useFormRedirect } from "../../../lib/formRedirect";
-import { irda } from "../../../services/api/contact";
+import { aiMcpSecurityService, irda } from "../../../services/api/contact";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -38,10 +38,11 @@ const risks = [
 ];
 
 interface ContactFormData {
-    email: string;
-    companyName: string;
-    serviceType: string;
-    turnstileToken: string;
+  email: string;
+  companyName: string;
+  serviceType: string;
+  turnstileToken: string;
+  consent: boolean;
 }
 
 const industriesWeServe = [
@@ -377,35 +378,35 @@ function page() {
     const turnstileRef = useRef<TurnstileInstance>(null);
     const { success, failure } = useFormRedirect();
 
-    const {
-        register,
-        handleSubmit,
-        reset,
-        formState: { errors },
-    } = useForm<ContactFormData>();
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
-    const submit = async (data: ContactFormData) => {
-        setLoading(true);
-        try {
-            if (!turnstileToken) {
-                toast.error("Please complete CAPTCHA verification.");
-                return;
-            }
-            const response = await irda({ ...data, turnstileToken });
-            if (response.status === 200) {
-                success();
-                reset();
-                setTurnstileToken("");
-                turnstileRef.current?.reset();
-            } else {
-                failure();
-            }
-        } catch {
-            failure();
-        } finally {
-            setLoading(false);
-        }
-    };
+  const submit = async (data: ContactFormData) => {
+    setLoading(true);
+    try {
+      if (!turnstileToken) {
+        toast.error("Please complete CAPTCHA verification.");
+        return;
+      }
+      const response = await aiMcpSecurityService({ ...data, turnstileToken });
+      if (response.status === 200) {
+        success();
+        reset();
+        setTurnstileToken("");
+        turnstileRef.current?.reset();
+      } else {
+        failure();
+      }
+    } catch {
+      failure();
+    } finally {
+      setLoading(false);
+    }
+  };
 
     return (
         <div className="bg-[#060D1B]">
@@ -482,93 +483,108 @@ function page() {
                             </p>
                         </div>
 
-                        <div className="">
-                            <form
-                                className="mt-6 space-y-4.5"
-                                onSubmit={handleSubmit(submit)}
-                            >
-                                {/* WORK EMAIL & COMPANY NAME */}
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
-                                        <label
-                                            htmlFor="email"
-                                            className="block text-[13px] text-[#FEFEFE] mb-1.5"
-                                        >
-                                            Work Email <span className="text-[#E24B4A]">*</span>
-                                        </label>
-                                        <input
-                                            type="email"
-                                            placeholder="youremail@gmail.com"
-                                            className={`w-full h-[46px] rounded-[8px] outline-none bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 ${errors.email ? "border border-red-500" : ""}`}
-                                            {...register("email", {
-                                                required: "Email is required",
-                                            })}
-                                        />
-                                        {errors.email && (
-                                            <p className="text-sm font-normal text-red-500">
-                                                {errors.email.message}
-                                            </p>
-                                        )}
-                                    </div>
+            <div className="">
+              <form
+                className="mt-6 space-y-4.5"
+                onSubmit={handleSubmit(submit)}
+              >
+                {/* WORK EMAIL & COMPANY NAME */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      htmlFor="email"
+                      className="block text-[13px] text-[#FEFEFE] mb-1.5"
+                    >
+                      Work Email <span className="text-[#E24B4A]">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      placeholder="youremail@gmail.com"
+                      className={`w-full h-[46px] rounded-[8px] outline-none bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 ${errors.email ? "border border-red-500" : ""}`}
+                      {...register("email", {
+                        required: "Email is required",
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Enter a valid email address",
+                        },
+                      })}
+                    />
+                    {errors.email && (
+                      <p className="text-xs font-normal mt-1 text-red-500">
+                        {errors.email.message}
+                      </p>
+                    )}
+                  </div>
 
-                                    <div>
-                                        <label
-                                            htmlFor="company-name"
-                                            className="block text-[13px] text-[#FEFEFE] mb-1.5"
-                                        >
-                                            Company Name
-                                        </label>
-                                        <input
-                                            id="company-name"
-                                            type="text"
-                                            placeholder="Company name"
-                                            className="w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none"
-                                            {...register("companyName")}
-                                        />
-                                    </div>
-                                </div>
+                  <div>
+                    <label
+                      htmlFor="company-name"
+                      className="block text-[13px] text-[#FEFEFE] mb-1.5"
+                    >
+                      Company Name <span className="text-[#E24B4A]">*</span>
+                    </label>
+                    <input
+                      id="company-name"
+                      type="text"
+                      placeholder="Company name"
+                      className={`w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none ${errors.companyName ? "border border-red-500" : ""}`}
+                      {...register("companyName", {
+                        required: "Company Name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
+                      })}
+                    />
+                    {errors.companyName && (
+                      <p className="text-xs font-normal mt-1 text-red-500">
+                        {errors.companyName.message}
+                      </p>
+                    )}
+                  </div>
+                </div>
 
-                                <div className="w-full flex flex-col gap-2">
-                                    <label
-                                        htmlFor=""
-                                        className="text-sm font-normal text-[#FEFEFE]"
-                                    >
-                                        Service Type <span className="text-[#E24B4A]">*</span>
-                                    </label>
-                                    <select
-                                        name=""
-                                        id=""
-                                        className="text-sm font-normal px-3 py-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
-                                        {...register("serviceType", {
-                                            required: "Service Type is required",
-                                        })}
-                                    >
-                                        <option value="">Select Service Type</option>
-                                        <option value="MCP Server Pentesting">
-                                            MCP Server Pentesting
-                                        </option>
-                                        <option value="AI Security Testing (LLM, RAG, Agents)">
-                                            AI Security Testing (LLM, RAG, Agents)
-                                        </option>
-                                        <option value="AI-Assisted Penetration Testing">
-                                            AI-Assisted Penetration Testing
-                                        </option>
-                                        <option value="DevSecOps & MLOps Security">
-                                            DevSecOps & MLOps Security
-                                        </option>
-                                        <option value="ISO 42001 Readiness">
-                                            ISO 42001 Readiness
-                                        </option>
-                                        <option value="Comprehensive AI Security Package">
-                                            Comprehensive AI Security Package
-                                        </option>
-                                    </select>
-                                    {errors.serviceType && (
-                                        <p className="text-sm font-normal text-red-500">
-                                            {errors.serviceType.message}
-                                        </p>
-                                    )}
-                                </div>
+                <div className="w-full flex flex-col gap-2">
+                  <label
+                    htmlFor=""
+                    className="text-sm font-normal text-[#FEFEFE]"
+                  >
+                    Service Type <span className="text-[#E24B4A]">*</span>
+                  </label>
+                  <select
+                    name=""
+                    id=""
+                    className={`text-sm font-normal px-3 py-3 w-full   rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.serviceType ? "border border-red-500" : ""}`}
+                    {...register("serviceType", {
+                      required: "Service Type is required",
+                    })}
+                  >
+                    <option value="">Select Service Type</option>
+                    <option value="MCP Server Pentesting">
+                      MCP Server Pentesting
+                    </option>
+                    <option value="AI Security Testing (LLM, RAG, Agents)">
+                      AI Security Testing (LLM, RAG, Agents)
+                    </option>
+                    <option value="AI-Assisted Penetration Testing">
+                      AI-Assisted Penetration Testing
+                    </option>
+                    <option value="DevSecOps & MLOps Security">
+                      DevSecOps & MLOps Security
+                    </option>
+                    <option value="ISO 42001 Readiness">
+                      ISO 42001 Readiness
+                    </option>
+                    <option value="Comprehensive AI Security Package">
+                      Comprehensive AI Security Package
+                    </option>
+                  </select>
+                  {errors.serviceType && (
+                    <p className="text-xs font-normal text-red-500">
+                      {errors.serviceType.message}
+                    </p>
+                  )}
+                </div>
 
                                 {/* Captcha */}
                                 <div className="mt-7">
@@ -583,61 +599,70 @@ function page() {
                                     </div>
                                 </div>
 
-                                {/* TERMS & PRIVACY CHECKBOX */}
-                                <div className="flex items-start gap-2.5 pt-1">
-                                    <input
-                                        id="consent"
-                                        name="consent"
-                                        type="checkbox"
-                                        required
-                                        className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
-                                    />
-                                    <label
-                                        htmlFor="terms"
-                                        className="text-[11px] leading-relaxed text-[#D1D1D1] max-w-[490px]"
-                                    >
-                                        By clicking submit below, you agree to our Terms of Use and
-                                        Privacy Policy. Additionally, you consent to allow ISECURION
-                                        Technology &amp; Consulting Pvt. Ltd. to store and process
-                                        the personal information submitted above to provide you the
-                                        content requested.
-                                    </label>
-                                </div>
-
-                                {/* SUBMIT BUTTON */}
-                                <button
-                                    type="submit"
-                                    className={`w-full h-[48px] mt-2 inline-flex items-center justify-center gap-2 rounded-[8px] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-medium text-white border-[1.5px] border-[#00000000] transition-all duration-200 shadow-md shadow-[#0F66EA]/20 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
-                                >
-                                    <span>{loading ? "Getting" : "Get Quote "}</span>
-                                    <Icon icon="lucide:arrow-right" className="h-4 w-4" />
-                                </button>
-                            </form>
-                        </div>
-                    </div>
+                {/* TERMS & PRIVACY CHECKBOX */}
+                <div className="flex items-start gap-2.5 pt-1">
+                  <input
+                    id="consent"
+                    name="consent"
+                    type="checkbox"
+                    {...register("consent", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
+                    className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
+                  />
+                  <label
+                    htmlFor="terms"
+                    className="text-[11px] leading-relaxed text-[#D1D1D1] max-w-[490px]"
+                  >
+                    By clicking submit below, you agree to our Terms of Use and
+                    Privacy Policy. Additionally, you consent to allow ISECURION
+                    Technology &amp; Consulting Pvt. Ltd. to store and process
+                    the personal information submitted above to provide you the
+                    content requested.
+                  </label>
                 </div>
-            </section>
+                {errors.consent && (
+                  <p className="text-xs font-normal text-[#EF5555]">
+                    {errors.consent.message}
+                  </p>
+                )}
 
-            <section className="w-full bg-[#060D1B] py-12 sm:py-14 lg:py-20 ">
-                <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[23px]">
-                    {/* intro */}
-                    <Animation>
-                        <h2 className="mb-5 lg:max-w-[710px] text-white text-center lg:text-left">
-                            Why MCP Servers Need a Dedicated Penetration Test
-                        </h2>
-                    </Animation>
-                    <Animation>
-                        <p className="sectionDescription text-[#D1D1D1] text-center lg:text-left">
-                            The Model Context Protocol (MCP) lets AI assistants and agents
-                            call tools, read files, query databases and reach internal
-                            systems. Every MCP server is effectively a new, high-privilege API
-                            that an AI model, and anyone who can influence that model, can
-                            drive. Traditional VAPT does not cover tool poisoning,
-                            prompt-driven tool abuse or agent trust boundaries.
-                            ISECURION&apos;s CREST accredited team tests MCP servers, clients
-                            and the AI workflows around them the way a real attacker would.
-                        </p>
-                    </Animation>
+                {/* SUBMIT BUTTON */}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className={`w-full h-[48px] mt-2 inline-flex items-center justify-center gap-2 rounded-[8px] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-medium text-white border-[1.5px] border-[#00000000] transition-all duration-200 shadow-md shadow-[#0F66EA]/20 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+                >
+                  <span>{loading ? "Getting..." : "Get Quote "}</span>
+                  <Icon icon="lucide:arrow-right" className="h-4 w-4" />
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full bg-[#060D1B] py-12 sm:py-14 lg:py-20 overflow-hidden">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-[23px]">
+          {/* intro */}
+          <Animation>
+            <h2 className="mb-5 lg:max-w-[710px] text-white text-center lg:text-left">
+              Why MCP Servers Need a Dedicated Penetration Test
+            </h2>
+          </Animation>
+          <Animation>
+            <p className="sectionDescription text-[#D1D1D1] text-center lg:text-left">
+              The Model Context Protocol (MCP) lets AI assistants and agents
+              call tools, read files, query databases and reach internal
+              systems. Every MCP server is effectively a new, high-privilege API
+              that an AI model, and anyone who can influence that model, can
+              drive. Traditional VAPT does not cover tool poisoning,
+              prompt-driven tool abuse or agent trust boundaries.
+              ISECURION&apos;s CREST accredited team tests MCP servers, clients
+              and the AI workflows around them the way a real attacker would.
+            </p>
+          </Animation>
 
                     {/* two columns */}
                     <div className="mt-12 grid grid-cols-1 gap-10 sm:mt-14 md:grid-cols-2 md:gap-12 lg:mt-[64px] lg:gap-[70px]">
