@@ -1,0 +1,142 @@
+[
+  {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ISECURION",
+  "url": "https://www.isecurion.com",
+  "logo": "https://isecurion.com/images/isecurion1.png",
+  "description": "CERT-In empanelled and ISO 27001:2022 certified cybersecurity company providing UPI Information Security Compliance Audits, VAPT, and compliance services across India",
+  "telephone": "+91-88612-01570",
+  "email": "info@isecurion.com",
+  "sameAs": [
+    "https://www.linkedin.com/company/isecurion",
+    "https://twitter.com/ISECURION",
+    "https://www.facebook.com/ISECURION/"
+  ],
+  "address": [
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560109",
+      "addressCountry": "IN"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "Arch Square, 8th Floor, Unit No 809, Tower 1, Salt Lake City, Sector-V",
+      "addressLocality": "Kolkata",
+      "addressRegion": "West Bengal",
+      "postalCode": "700091",
+      "addressCountry": "IN"
+    }
+  ]
+},
+  {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "CERT-In Audit for UPI Information Security Compliance Services",
+  "alternateName": [
+    "UPI Security Audit India",
+    "UPI Compliance Audit India",
+    "CERT-In UPI Audit India",
+    "RBI UPI Security Audit",
+    "NPCI UPI Compliance Audit",
+    "UPI VAPT India",
+    "Fintech Security Audit India"
+  ],
+  "description": "Comprehensive CERT-In audit for UPI Information Security Compliance covering application security, API security, infrastructure, data protection, IAM, transaction security, fraud prevention, and incident response. For banks, fintech, PSPs, TPAPs, payment aggregators, and wallet providers across India.",
+  "provider": {
+    "@type": "Organization",
+    "name": "ISECURION",
+    "url": "https://www.isecurion.com",
+    "telephone": "+91-88612-01570",
+    "email": "info@isecurion.com"
+  },
+  "areaServed": {"@type": "Country", "name": "India"},
+  "serviceType": [
+    "CERT-In UPI Compliance Audit",
+    "UPI Information Security Audit",
+    "UPI Application Security Testing",
+    "UPI API Security Testing",
+    "UPI VAPT India",
+    "UPI Mobile App Security Testing",
+    "UPI Fraud Detection Audit",
+    "UPI Data Protection Audit",
+    "UPI Incident Response Readiness",
+    "Payment Security Audit India",
+    "Fintech Security Audit India",
+    "RBI UPI Compliance Audit",
+    "NPCI UPI Security Audit"
+  ],
+  "audience": {
+    "@type": "Audience",
+    "audienceType": [
+      "Banks and Financial Institutions",
+      "Payment Service Providers",
+      "Fintech Startups",
+      "Third-Party Application Providers",
+      "Payment Aggregators",
+      "Wallet Providers",
+      "Neo-banks",
+      "Technology and API Providers"
+    ]
+  },
+  "url": "https://isecurion.com/services/cert-in-upi-compliance-audit"
+},
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Compliance Audit Services", "item": "https://isecurion.com/compliance-audit-services/"},
+    {"@type": "ListItem", "position": 3, "name": "CERT-In UPI Compliance Audit", "item": "https://isecurion.com/services/cert-in-upi-compliance-audit"}
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a CERT-In UPI Audit?",
+      "acceptedAnswer": {"@type": "Answer", "text": "A CERT-In UPI Audit is a comprehensive security and compliance assessment to ensure your UPI systems meet CERT-In, RBI, and NPCI requirements. It covers application security, API testing, infrastructure security, IAM, data protection, transaction security, and incident response readiness."}
+    },
+    {
+      "@type": "Question",
+      "name": "Who needs a CERT-In UPI audit?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Banks, fintech companies, Payment Service Providers (PSPs), Third-Party Application Providers (TPAPs), payment aggregators, wallet providers, and any organization involved in UPI transactions or integrations."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is CERT-In compliance mandatory for UPI platforms in India?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. CERT-In guidelines are mandatory for organizations handling critical digital infrastructure and financial transactions. Non-compliance can result in penalties, security risks, and reputational damage."}
+    },
+    {
+      "@type": "Question",
+      "name": "How often should we conduct a UPI security audit?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Typically once a year or after major system upgrades, new feature launches, or regulatory changes. CERT-In mandates periodic security assessments for organizations handling digital payment infrastructure."}
+    },
+    {
+      "@type": "Question",
+      "name": "Does the UPI audit include VAPT?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. ISECURION includes comprehensive VAPT covering UPI applications, APIs, and network infrastructure as part of the CERT-In UPI compliance audit."}
+    },
+    {
+      "@type": "Question",
+      "name": "How long does the UPI compliance audit take?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Usually 2 to 6 weeks, depending on the complexity of your UPI platform, number of integrations, and scope of infrastructure."}
+    },
+    {
+      "@type": "Question",
+      "name": "Do you test mobile UPI applications?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. ISECURION performs Android and iOS security testing for UPI apps, including reverse engineering, runtime analysis, and OWASP Mobile Top 10 validation."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can fintech startups opt for this UPI compliance audit?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Absolutely. ISECURION offers scalable audit solutions tailored for fintech startups with growing UPI platforms and compliance obligations."}
+    }
+  ]
+}
+]

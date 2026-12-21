@@ -29,7 +29,7 @@ interface ContactFormData {
 
 const links = {
   drosera: "https://drosera.ai/",
-  phishingSimulation: "/services/phisihing-simulation",
+  phishingSimulation: "/services/phishing-simulation",
   awarenessTraining: "https://drosera.ai/security-awareness-lms",
   lms: "https://lms.drosera.ai/",
 };
@@ -229,10 +229,8 @@ const preventionControls = [
         macros from the internet, restrict script execution and patch promptly,
         so that a click does not automatically become a compromise. Continuously
         monitor through a{" "}
-        <span className="text-[#0F66EA] underline underline-offset-2">
-          managed SOC / MSSP
-        </span>{" "}
-        that shortens the time to detect and contain.
+        <span className="text-[#0F66EA] ">managed SOC / MSSP</span> that
+        shortens the time to detect and contain.
       </>,
       <>
         <strong>Limit blast radius.</strong> Apply least privilege, separate
@@ -260,18 +258,15 @@ const preventionControls = [
         <strong>Prepare an incident response plan.</strong> Define exactly what
         happens when someone clicks: isolate the device, reset credentials,
         revoke sessions, hunt for the same message elsewhere. Rehearse it. Our{" "}
-        <span className="text-[#0F66EA] underline underline-offset-2">
+        <span className="text-[#0F66EA] ">
           Incident response and DFIR specialists
         </span>{" "}
         help build and test these playbooks.
       </>,
       <>
         <strong>Test your defences regularly.</strong> Periodic{" "}
-        <span className="text-[#0F66EA] underline underline-offset-2">
-          VAPT
-        </span>{" "}
-        and attack simulations reveal whether filters, MFA and monitoring behave
-        as intended.
+        <span className="text-[#0F66EA] ">VAPT</span> and attack simulations
+        reveal whether filters, MFA and monitoring behave as intended.
       </>,
     ],
   },
@@ -1318,13 +1313,15 @@ function Page() {
           {/* Heading */}
           <div className="max-w-6xl space-y-4 text-center lg:text-left">
             <h2 className="text-[#FFFFFF] lg:max-w-[700px]">
-             What Attackers Actually Do: The Phishing Playbook
+              What Attackers Actually Do: The Phishing Playbook
             </h2>
             <p
               className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] opacity-0 animate-hero-reveal max-w-6xl"
               style={{ animationDelay: "650ms" }}
             >
-              A phishing email is only the visible tip of a structured operation. Understanding the stages helps defenders decide where to place controls and where training matters most.
+              A phishing email is only the visible tip of a structured
+              operation. Understanding the stages helps defenders decide where
+              to place controls and where training matters most.
             </p>
           </div>
 

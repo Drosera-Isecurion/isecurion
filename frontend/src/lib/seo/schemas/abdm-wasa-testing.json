@@ -1,0 +1,176 @@
+[
+   {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ISECURION",
+  "url": "https://www.isecurion.com",
+  "logo": "https://isecurion.com/images/isecurion1.png",
+  "description": "CERT-In empanelled and ISO 27001:2022 certified cybersecurity company providing ABDM WASA testing across all milestones (M1, M2, M3, M4), VAPT, and compliance services across India",
+  "telephone": "+91-88612-01570",
+  "email": "info@isecurion.com",
+  "address": [
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560109",
+      "addressCountry": "IN"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "Arch Square, 8th Floor, Unit No 809, Tower 1, Salt Lake City, Sector-V",
+      "addressLocality": "Kolkata",
+      "addressRegion": "West Bengal",
+      "postalCode": "700091",
+      "addressCountry": "IN"
+    }
+  ],
+  "areaServed": [
+    {"@type": "City", "name": "Bengaluru"},
+    {"@type": "City", "name": "Mumbai"},
+    {"@type": "City", "name": "Kolkata"},
+    {"@type": "City", "name": "Delhi"},
+    {"@type": "Country", "name": "India"}
+  ]
+},
+ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "ABDM WASA Testing Services (M1, M2, M3, M4 & Other Milestones)",
+  "alternateName": [
+    "ABDM Web Application Security Assessment",
+    "ABDM WASA Testing India",
+    "NHA ABDM Security Audit",
+    "ABDM M1 WASA",
+    "ABDM M2 WASA",
+    "ABDM M3 WASA",
+    "ABDM M4 WASA"
+  ],
+  "description": "Comprehensive ABDM WASA (Web Application Security Assessment) services across all ABDM milestones - M1, M2, M3, M4 and other tracks - including API security testing, OWASP Top 10 assessment, VAPT, and NHA-ready audit reporting for HIPs, HIUs, PHR/health locker apps, and digital health application developers. Conducted by CERT-In empanelled auditors across India.",
+  "provider": {
+    "@type": "Organization",
+    "name": "ISECURION",
+    "url": "https://www.isecurion.com",
+    "telephone": "+91-88612-01570",
+    "email": "info@isecurion.com"
+  },
+  "areaServed": [
+    {"@type": "City", "name": "Bengaluru"},
+    {"@type": "City", "name": "Mumbai"},
+    {"@type": "City", "name": "Delhi"},
+    {"@type": "City", "name": "Kolkata"},
+    {"@type": "Country", "name": "India"}
+  ],
+  "serviceType": [
+    "ABDM WASA Testing",
+    "ABDM Web Application Security Assessment",
+    "ABDM M1 Security Assessment",
+    "ABDM M2 Security Assessment",
+    "ABDM M3 Security Assessment",
+    "ABDM M4 Security Assessment",
+    "ABDM API Security Testing",
+    "NHA ABDM Security Audit",
+    "ABDM VAPT",
+    "ABDM HIP HIU Security Testing",
+    "ABDM ABHA Integration Security Audit",
+    "ABDM PHR Health Locker Security Testing",
+    "CERT-In Empanelled ABDM Auditor"
+  ],
+  "audience": {
+    "@type": "Audience",
+    "audienceType": [
+      "Health Information Providers (HIPs)",
+      "Health Information Users (HIUs)",
+      "Digital Health App Developers",
+      "Hospitals and Clinics",
+      "Diagnostic Labs",
+      "PHR and Health Locker Providers",
+      "Telemedicine Platforms",
+      "Pharmacy Apps",
+      "Insurance Health Platforms",
+      "EHR/EMR Vendors"
+    ]
+  },
+  "url": "https://www.isecurion.com/services/abdm-wasa-testing"
+},
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Compliance Audit Services", "item": "https://isecurion.com/"},
+    {"@type": "ListItem", "position": 3, "name": "ABDM WASA Testing", "item": "https://isecurion.com/services/abdm-wasa-testing"}
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is ABDM WASA testing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ABDM WASA (Web Application Security Assessment) is the security audit required by the National Health Authority (NHA) for digital health applications integrating with the Ayushman Bharat Digital Mission. It is conducted by a CERT-In empanelled auditor and evaluates the security of APIs, data handling, ABHA integration, consent flows, and the overall application security posture across the ABDM milestones your application implements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which ABDM milestones does ISECURION cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ISECURION provides WASA security assessment for all applicable ABDM milestones - M1 (ABHA), M2 (Health Information Provider), M3 (Health Information User), M4 (extended integrations such as registries and claims exchange, as applicable), and other tracks such as PHR and Health Locker applications."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who needs ABDM WASA testing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any organization building digital health applications on the ABDM ecosystem - including HIPs, HIUs, PHR and health locker providers, hospitals, diagnostic labs, telemedicine platforms, pharmacy apps, EHR/EMR vendors, and insurance health platforms - needs WASA testing for NHA compliance and ABDM certification."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is ABDM WASA testing mandatory?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. NHA requires a WASA security audit from a CERT-In empanelled auditor as part of the ABDM compliance process. Applications cannot go live on the ABDM production environment without a successful WASA audit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does ISECURION provide functional testing for ABDM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Functional testing of ABDM flows against NHA test cases is outside ISECURION's scope. Our engagement is focused on the WASA security assessment - OWASP Top 10, API security, authentication, consent-flow security, data encryption, and related controls - for the milestones you are implementing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does ABDM WASA testing cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ABDM WASA testing covers OWASP Top 10 security testing, API authentication and authorization, ABHA integration security, consent-flow security, health record exchange security, data encryption, session management, input validation, business logic abuse, and NHA compliance documentation review."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does ABDM WASA testing take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ABDM WASA testing typically takes 2-4 weeks depending on application complexity, the number of milestones and ABDM APIs in scope, and any gaps found during the assessment. ISECURION provides fast-track options for time-sensitive launch timelines."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does ISECURION provide ABDM WASA testing pan-India?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ISECURION provides ABDM WASA testing across India - Bangalore, Mumbai, Delhi, Hyderabad, Chennai, Kolkata, and all cities. With offices in Bangalore and Kolkata, we serve digital health companies, hospitals, and health-tech startups through on-site and remote engagement models."
+      }
+    }
+  ]
+}
+]

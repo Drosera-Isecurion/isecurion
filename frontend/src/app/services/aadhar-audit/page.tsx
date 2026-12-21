@@ -20,6 +20,7 @@ interface ContactFormData {
   companyname: string;
   entity: string;
   turstileToken: string;
+  consent: boolean;
 }
 
 const aadharAuditServices = [
@@ -102,14 +103,12 @@ const organizationsSupported = [
   {
     Icon: "iconoven:government-building",
     heading: "Government Agencies",
-    description:
-      "Delivering citizen services using Aadhaar authentication.",
+    description: "Delivering citizen services using Aadhaar authentication.",
   },
   {
     Icon: "carbon:user-identification",
     heading: "Face Authentication Providers",
-    description:
-      "Meeting UIDAI biometric and facial recognition standards.",
+    description: "Meeting UIDAI biometric and facial recognition standards.",
   },
 ];
 
@@ -432,7 +431,7 @@ function AadharAudit() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     setLoading(true);
@@ -480,8 +479,12 @@ function AadharAudit() {
               className="text-base sm:text-lg font-medium leading-[28px] text-[#D1D1D1] animate-hero-reveal"
               style={{ animationDelay: "750ms" }}
             >
-              ISECURION delivers comprehensive Aadhaar/UIDAI audit services, helping your organization meet UIDAI security, privacy and operational standards for authentication services. From AUA and KUA audit
-              support to Face Authentication readiness, we help you safeguard citizen data and maintain regulatory trust. CERT-In empanelled and ISO 27001:2022 certified.
+              ISECURION delivers comprehensive Aadhaar/UIDAI audit services,
+              helping your organization meet UIDAI security, privacy and
+              operational standards for authentication services. From AUA and
+              KUA audit support to Face Authentication readiness, we help you
+              safeguard citizen data and maintain regulatory trust. CERT-In
+              empanelled and ISO 27001:2022 certified.
             </p>
             <div className="mx-auto lg:mx-0">
               <ul
@@ -507,7 +510,7 @@ function AadharAudit() {
                 ))}
               </ul>
             </div>
-            <Link href="/comapny/contact">
+            <Link href="/company/contact">
               <button className="mt-9 text-[15px] font-medium flex items-center px-3 py-3 mx-auto lg:mx-0 rounded-[10px] text-[#31435C] bg-[#FFFFFF] cursor-pointer">
                 Request Audit Quote{" "}
                 <span>
@@ -539,7 +542,13 @@ function AadharAudit() {
                     type="email"
                     placeholder="youremail@gmail.com"
                     className={`text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1]  bg-[#0A0303] ${errors.email ? "border border-red-500" : "border-[1.14px] border-[#262D3D]"}`}
-                    {...register("email", { required: "Email is required" })}
+                    {...register("email", {
+                      required: "Email is required",
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: "Enter a valid email address",
+                      },
+                    })}
                   />
                   {errors.email && (
                     <p className="text-sm font-normal text-red-500">
@@ -560,6 +569,10 @@ function AadharAudit() {
                     className={`text-sm font-normal px-3 py-3 rounded-[10px] outline-none text-[#D1D1D1]  bg-[#0A0303] ${errors.companyname ? "border border-red-500" : "border-[1.14px] border-[#262D3D]"}`}
                     {...register("companyname", {
                       required: "Company name is required",
+                      pattern: {
+                        value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                        message: "Please enter a valid company name",
+                      },
                     })}
                   />
                   {errors.companyname && (
@@ -621,7 +634,10 @@ function AadharAudit() {
               <div className="flex gap-5 mt-4">
                 <input
                   type="checkbox"
-                  required
+                  {...register("consent", {
+                    required:
+                      "Please accept the Terms of Use and Privacy Policy",
+                  })}
                   className="appearance-auto not-checked:appearance-none w-4 h-4 rounded-sm shrink-0 cursor-pointer  text-white border-[1.4px] border-[#D1D1D1] bg-[#202123] "
                 />{" "}
                 <p className="text-xs font-medium leading-[22px] text-[#D1D1D1]">
@@ -632,11 +648,17 @@ function AadharAudit() {
                   content requested.
                 </p>
               </div>
+              {errors.consent && (
+                <p className="text-sm font-normal text-red-500">
+                  {errors.consent.message}
+                </p>
+              )}
               <button
                 type="submit"
+                disabled={loading}
                 className={`mt-8 w-full text-sm sm:text-base font-semibold flex items-center justify-center gap-3 px-3 py-3 rounded-[10px] text-[#FFFFFF] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70]  ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
               >
-                Request UIDAI Audit{" "}
+                {loading ? "Requesting..." : "Request UIDAI Audit"}{" "}
                 <span>
                   <Icon icon="akar-icons:arrow-right" />
                 </span>
@@ -660,10 +682,13 @@ function AadharAudit() {
             ></WordReveal>
             <Animation>
               <p className="sectionDescription text-[#D1D1D1]">
-                Aadhaar has become the backbone of India's digital identity ecosystem, enabling authentication for banking, telecom,
-                government welfare and fintech services. With sensitive biometric and demographic data at stake, a UIDAI audit is
-                critical for operational and reputational security.
-                Whether your infrastructure is on-premise, cloud-based or hybrid, we cover all authentication and data handling processes.
+                Aadhaar has become the backbone of India's digital identity
+                ecosystem, enabling authentication for banking, telecom,
+                government welfare and fintech services. With sensitive
+                biometric and demographic data at stake, a UIDAI audit is
+                critical for operational and reputational security. Whether your
+                infrastructure is on-premise, cloud-based or hybrid, we cover
+                all authentication and data handling processes.
               </p>
             </Animation>
             <Animation delay={0.5}>
@@ -840,7 +865,7 @@ function AadharAudit() {
                       </p>
                     </div>
                     <div className="w-[48px] h-[48px] flex items-center justify-center rounded-xl shrink-0 text-[#FFFFFF] bg-[#182331]">
-                      <Icon icon={service.Icon} className="w-7 h-7"/>
+                      <Icon icon={service.Icon} className="w-7 h-7" />
                     </div>
                   </div>
                   <div className="mt-6 ml-3">
@@ -910,10 +935,11 @@ function AadharAudit() {
 
                     {/* Left card */}
                     <div
-                      className={`col-start-2 flex flex-col ${isLeft
+                      className={`col-start-2 flex flex-col ${
+                        isLeft
                           ? "items-start pl-0 text-left sm:col-start-1 sm:items-end sm:pr-10 sm:text-right"
                           : "hidden sm:col-start-1 sm:block sm:invisible"
-                        }`}
+                      }`}
                     >
                       {isLeft && (
                         <div className="space-y-3">
@@ -934,10 +960,11 @@ function AadharAudit() {
 
                     {/* Right card */}
                     <div
-                      className={`col-start-2 flex flex-col justify-start ${!isLeft
+                      className={`col-start-2 flex flex-col justify-start ${
+                        !isLeft
                           ? "items-start pl-0 text-left sm:col-start-2 sm:pl-10"
                           : "hidden sm:col-start-2 sm:block sm:invisible"
-                        }`}
+                      }`}
                     >
                       {!isLeft && (
                         <div className="space-y-3">

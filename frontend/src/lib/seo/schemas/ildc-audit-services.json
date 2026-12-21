@@ -1,0 +1,175 @@
+[
+  {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "ILDC Audit Services for Defence Sector",
+  "provider": {
+    "@type": "Organization",
+    "name": "ISECURION",
+    "url": "https://www.isecurion.com"
+  },
+  "areaServed": ["IN"],
+  "serviceType": "ILDC Cybersecurity Audit, MoD Compliance Audit, Defence Cybersecurity Assessment, Defence Information Security Audit",
+  "audience": {
+    "@type": "Audience",
+    "audienceType": [
+      "Defence OEMs",
+      "Defence Public Sector Undertakings (DPSUs)",
+      "Defence Contractors",
+      "Private Defence Manufacturers",
+      "Defence MSMEs",
+      "R&D Labs and Design Houses",
+      "Defence IT and Software Service Providers",
+      "Defence Supply Chain Vendors"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/InStock"
+  },
+  "url": "https://www.isecurion.com/services/ildc-audit-services",
+  "keywords": [
+    "ILDC audit services India",
+    "ILDC cybersecurity audit",
+    "MoD ILDC compliance audit",
+    "defence cybersecurity audit India",
+    "defence information security audit",
+    "ILDC Category A audit",
+    "ILDC Category B audit",
+    "ILDC Category C audit",
+    "defence contractor cybersecurity compliance",
+    "MoD cybersecurity guidelines audit",
+    "defence supply chain security audit",
+    "defence incident response compliance",
+    "ILDC readiness assessment",
+    "defence cyber risk assessment",
+    "MoD compliance consulting"
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is an ILDC audit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An ILDC audit evaluates an organization’s cybersecurity posture against Ministry of Defence (MoD) mandated ILDC requirements to protect sensitive and classified defence information."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who needs an ILDC audit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Organizations involved in defence manufacturing, engineering, software development, R&D, and those supporting defence programs and supply chains require an ILDC audit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are ILDC Categories A, B, and C?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ILDC Categories A, B, and C define the level of defence data sensitivity handled by an organization and the corresponding cybersecurity controls required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is ILDC compliance mandatory?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, ILDC compliance is mandatory for most defence vendors, contractors, and organizations handling defence-related information."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can one organization fall under multiple ILDC categories?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, organizations may fall under multiple ILDC categories depending on the type and sensitivity of defence data handled across projects."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does an ILDC audit take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An ILDC audit typically takes between 2 to 6 weeks, depending on the audit scope, organization size, and ILDC category."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you help with pre-audit readiness?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, ISECURION provides ILDC readiness and gap assessment services to help organizations prepare before formal audits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is incident response mandatory under ILDC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, incident detection, response, escalation, and reporting are mandatory requirements under the ILDC framework."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does ILDC align with ISO 27001?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ISO 27001 supports ILDC compliance by strengthening information security practices, but it does not replace ILDC requirements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will audits disrupt operations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, ILDC audits are planned carefully to minimize disruption to business and defence operations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you assess third-party vendors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, third-party and defence supply chain security assessments are included as part of ILDC audits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you assist during MoD reviews?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, ISECURION provides audit clarification and support during MoD reviews and authority inspections."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is technical testing included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Technical testing is included where applicable, depending on the ILDC category and audit scope."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you provide remediation support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we provide prioritized and practical remediation guidance to help organizations achieve and sustain ILDC compliance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why choose ISECURION for ILDC audits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ISECURION offers defence-aware expertise, compliance-driven audits, and strong technical cybersecurity capabilities aligned with MoD requirements."
+      }
+    }
+  ]
+}  
+]

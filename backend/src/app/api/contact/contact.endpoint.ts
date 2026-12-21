@@ -50,6 +50,22 @@ import {
   ahmedabadVaptServices,
   uaeVaptCyberSecurityCompliance,
   qatarVaptServices,
+  cscrfAudit,
+  fiuIndCryptoExchangeAudit,
+  uaeVaspComplianceAdvisory,
+  certinUpiComplianceAudit,
+  abdmWasaTesting,
+  ildcAuditServices,
+  iso42001Compliance,
+  aiSecurityServices,
+  devSecOpsServices,
+  incidentResponseServices,
+  CybersecurityManpowerConsulting,
+  automotiveCyberSecurityServices,
+  ddos,
+  aiMcpSecurityServices,
+  ransomwareIncidentResponse,
+  resourceAugmentation,
 } from '@/controller/contact.controller'
 
 export const contactEndpoint: Endpoint = {
@@ -328,4 +344,102 @@ export const qatarVaptServicesEndpoint: Endpoint = {
   path: '/cybersecurity-vapt-services-qatar',
   method: 'post',
   handler: qatarVaptServices,
+}
+
+// services
+
+export const cscrfAauditEndpoint: Endpoint = {
+  path: '/cscrf-audit',
+  method: 'post',
+  handler: cscrfAudit,
+}
+
+export const fiuIndCryptoExchangeAuditEndpoint: Endpoint = {
+  path: '/fiu-ind-crypto-exchange',
+  method: 'post',
+  handler: fiuIndCryptoExchangeAudit,
+}
+
+export const uaeVaspComplianceAdvisoryEndpoint: Endpoint = {
+  path: '/uae-vasp-compliance-advisory',
+  method: 'post',
+  handler: uaeVaspComplianceAdvisory,
+}
+
+export const certIUpiComplianceAuditEndpoint: Endpoint = {
+  path: '/cert-in-upi-compliance-audit',
+  method: 'post',
+  handler: certinUpiComplianceAudit,
+}
+
+export const abdmWasaTestingEndpoint: Endpoint = {
+  path: '/abdm-wasa-testing',
+  method: 'post',
+  handler: abdmWasaTesting,
+}
+
+export const ildcAuditServiceEndpoint: Endpoint = {
+  path: '/ildc-audit-services',
+  method: 'post',
+  handler: ildcAuditServices,
+}
+
+export const iso42001ComplianceEndpoint: Endpoint = {
+  path: '/iso-42001-compliance',
+  method: 'post',
+  handler: iso42001Compliance,
+}
+
+export const aiSecurityServicesEndpoint: Endpoint = {
+  path: '/ai-security-services',
+  method: 'post',
+  handler: aiSecurityServices,
+}
+
+export const devSecopsEndpoint: Endpoint = {
+  path: '/devsecops',
+  method: 'post',
+  handler: devSecOpsServices,
+}
+
+export const incidentResponseEndpoint: Endpoint = {
+  path: '/incident-response',
+  method: 'post',
+  handler: incidentResponseServices,
+}
+
+export const cybersecurityManpowerConsultingEndpoint: Endpoint = {
+  path: '/cybersecurity-manpower-consulting',
+  method: 'post',
+  handler: CybersecurityManpowerConsulting,
+}
+
+export const automotiveCyberSecurityServiceEndpoint: Endpoint = {
+  path: '/automotive-cybersecurity-services',
+  method: 'post',
+  handler: automotiveCyberSecurityServices,
+}
+
+export const ddosEndpoint: Endpoint = {
+  path: '/ddos-testing-service',
+  method: 'post',
+  handler: ddos,
+}
+
+export const aiMcpSecurityServicesEndpoint: Endpoint = {
+  path: '/ai-mcp-security-services',
+  method: 'post',
+  handler: aiMcpSecurityServices,
+}
+
+export const ransomwareIncidentResponseEndpoint: Endpoint = {
+  path: '/ransomware-negotiation-services',
+  method: 'post',
+  handler: ransomwareIncidentResponse,
+}
+
+export const resourceAugmentationEndpoint: Endpoint = {
+  path: '/resource-augmentation',
+  method: 'post',
+  handler: resourceAugmentation,
 }

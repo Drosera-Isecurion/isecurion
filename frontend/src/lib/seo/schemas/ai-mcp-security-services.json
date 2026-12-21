@@ -1,0 +1,198 @@
+[
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": "https://isecurion.com/#organization",
+        "name": "ISECURION",
+        "legalName": "ISECURION",
+        "url": "https://isecurion.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://isecurion.com/images/isecurion1.png"
+        },
+        "image": "https://isecurion.com/images/isecurion1.png",
+        "description": "ISECURION is a CREST accredited (penetration testing), CERT-In empanelled and ISO 27001:2022 aligned cybersecurity consultancy delivering MCP server pentesting, AI security testing, AI-assisted penetration testing, VAPT, red teaming, DevSecOps and compliance services.",
+        "telephone": "+91-88612-01570",
+        "email": "info@isecurion.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
+          "addressLocality": "Bengaluru",
+          "addressRegion": "Karnataka",
+          "postalCode": "560109",
+          "addressCountry": "IN"
+        },
+        "contactPoint": [{
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+91-88612-01570",
+          "email": "info@isecurion.com",
+          "areaServed": ["IN", "US", "GB", "AE", "SG"],
+          "availableLanguage": ["English", "Hindi"]
+        }],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "CREST Accredited Penetration Testing Company",
+            "credentialCategory": "Accreditation",
+            "image": [
+              "https://isecurion.com/images/certification_logo/crest-member-badge.png",
+              "https://isecurion.com/images/certification_logo/crest-penetration-testing-badge.png"
+            ],
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "CREST",
+              "url": "https://www.crest-approved.org/"
+            }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "CERT-In Empanelled Information Security Auditing Organisation",
+            "credentialCategory": "Empanelment",
+            "recognizedBy": {
+              "@type": "GovernmentOrganization",
+              "name": "CERT-In, Government of India"
+            }
+          }
+        ],
+        "areaServed": [
+          {"@type": "Country", "name": "India"},
+          {"@type": "Country", "name": "United States"},
+          {"@type": "Country", "name": "United Kingdom"},
+          {"@type": "Country", "name": "United Arab Emirates"},
+          {"@type": "Country", "name": "Singapore"},
+          {"@type": "Country", "name": "Australia"},
+          {"@type": "Country", "name": "Canada"},
+          {"@type": "Country", "name": "Saudi Arabia"},
+          {"@type": "City", "name": "Bengaluru"},
+          {"@type": "City", "name": "Mumbai"},
+          {"@type": "City", "name": "Delhi NCR"},
+          {"@type": "City", "name": "Noida"},
+          {"@type": "City", "name": "Kolkata"},
+          {"@type": "City", "name": "Ahmedabad"},
+          {"@type": "City", "name": "Chicago"}
+        ],
+        "knowsAbout": [
+          "MCP server penetration testing",
+          "Model Context Protocol security",
+          "AI agent security",
+          "Agentic AI security",
+          "AI in penetration testing",
+          "AI-assisted penetration testing",
+          "LLM security testing",
+          "Prompt injection",
+          "Tool poisoning",
+          "AI red teaming",
+          "RAG security",
+          "OWASP Top 10 for LLM Applications",
+          "NIST AI Risk Management Framework",
+          "ISO/IEC 42001",
+          "AI governance",
+          "DevSecOps",
+          "MLOps security",
+          "Vulnerability assessment and penetration testing",
+          "Red team assessment",
+          "Cloud security",
+          "Web application security",
+          "Mobile application security",
+          "Compliance auditing"
+        ],
+        "keywords": "MCP server pentesting, MCP penetration testing, MCP security testing, MCP server security assessment, MCP security audit, Model Context Protocol security, Model Context Protocol penetration testing, MCP server vulnerability assessment, MCP tool poisoning, MCP prompt injection, MCP authentication testing, MCP OAuth security, MCP server hardening, AI agent security testing, agentic AI security, CREST accredited penetration testing, CREST accredited pentest company India, CREST pentesting services, AI in penetration testing, AI-powered penetration testing, AI-assisted pentesting, AI-augmented pentest, AI security testing, LLM penetration testing, LLM security testing, prompt injection testing, AI red teaming, GenAI security assessment, RAG security testing, AI copilot security, OWASP Top 10 for LLM, OWASP AI security, NIST AI RMF, ISO 42001, ISO/IEC 42001 readiness, AI governance, AI risk management, AI compliance audit, DevSecOps security, secure CI/CD, MLOps security, secure AI deployment, CERT-In empanelled auditor, MCP pentest India, AI security company India, AI security Bangalore, MCP security USA, MCP security UAE",
+        "sameAs": [
+          "https://www.linkedin.com/company/isecurion",
+          "https://www.facebook.com/ISECURION/",
+          "https://twitter.com/ISECURION"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://isecurion.com/#website",
+        "url": "https://isecurion.com/",
+        "name": "ISECURION",
+        "publisher": {"@id": "https://isecurion.com/#organization"},
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://isecurion.com/services/ai-mcp-security-services#webpage",
+        "url": "https://isecurion.com/services/ai-mcp-security-services",
+        "name": "MCP Server Pentesting Services | CREST Accredited | ISECURION",
+        "description": "CREST-accredited MCP server penetration testing by ISECURION. Secure AI agents, tool access and LLM apps with AI-assisted pentesting aligned to OWASP, NIST AI RMF and ISO 42001.",
+        "isPartOf": {"@id": "https://isecurion.com/#website"},
+        "about": {"@id": "https://isecurion.com/services/ai-mcp-security-services#service"},
+        "breadcrumb": {"@id": "https://isecurion.com/services/ai-mcp-security-services#breadcrumb"},
+        "dateModified": "2026-11-17",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://isecurion.com/services/ai-mcp-security-services#breadcrumb",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com/"},
+          {"@type": "ListItem", "position": 2, "name": "Security Testing", "item": "https://isecurion.com/services/vulnerability-assessment-penetration-testing"},
+          {"@type": "ListItem", "position": 3, "name": "MCP Server Pentesting Services", "item": "https://isecurion.com/services/ai-mcp-security-services"}
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://isecurion.com/services/ai-mcp-security-services#service",
+        "name": "MCP Server Pentesting & AI Security Testing Services",
+        "alternateName": ["MCP Penetration Testing", "Model Context Protocol Security Assessment", "AI-Assisted Penetration Testing"],
+        "description": "CREST-accredited MCP server penetration testing covering authentication, authorization, tool abuse, prompt injection, tool poisoning and trust boundaries, plus AI security testing, AI-assisted penetration testing and DevSecOps for AI systems.",
+        "url": "https://isecurion.com/services/ai-mcp-security-services",
+        "provider": {"@id": "https://isecurion.com/#organization"},
+        "serviceType": ["MCP Server Penetration Testing", "AI Security Testing", "AI-Assisted Penetration Testing", "AI Agent Security Assessment", "DevSecOps Security", "MLOps Security", "AI Governance and ISO 42001 Readiness"],
+        "areaServed": [
+          {"@type": "Country", "name": "India"},
+          {"@type": "Country", "name": "United States"},
+          {"@type": "Country", "name": "United Kingdom"},
+          {"@type": "Country", "name": "United Arab Emirates"},
+          {"@type": "Country", "name": "Singapore"},
+          {"@type": "Country", "name": "Australia"},
+          {"@type": "Country", "name": "Canada"},
+          {"@type": "Country", "name": "Saudi Arabia"}
+        ],
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": ["AI Startups", "GenAI Companies", "SaaS Platforms", "Fintech", "BFSI", "Healthcare", "Enterprises Adopting AI", "Technology Companies", "Regulated Entities"]
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "MCP and AI Security Services",
+          "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "MCP Server Penetration Testing", "description": "Authentication, authorization, tool abuse, tool poisoning, prompt injection and trust boundary testing of MCP servers and clients."}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI-Assisted Penetration Testing", "description": "Human-led penetration testing augmented with AI for faster reconnaissance, attack path analysis and coverage."}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "LLM and GenAI Security Testing", "description": "Prompt injection, jailbreak, data leakage, RAG and model abuse testing."}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI Agent Security Assessment", "description": "Agent workflow, autonomous action and tool execution authorization testing."}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "DevSecOps and MLOps Security", "description": "Secure CI/CD, secrets management, IaC and ML pipeline security."}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ISO/IEC 42001 and NIST AI RMF Readiness", "description": "Gap assessment, control mapping and audit preparation for AI governance."}}
+          ]
+        },
+        "keywords": "MCP server pentesting, MCP penetration testing, MCP security assessment, Model Context Protocol security, CREST accredited penetration testing, AI in penetration testing, AI-powered penetration testing, AI security testing, LLM penetration testing, AI agent security, prompt injection testing, tool poisoning, AI red teaming, GenAI security assessment, RAG security, OWASP LLM Top 10, NIST AI RMF, ISO 42001, AI governance, DevSecOps, MLOps security, secure AI deployment, AI compliance audit"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://isecurion.com/services/ai-mcp-security-services#faq",
+        "mainEntity": [
+          {"@type": "Question", "name": "What is MCP server penetration testing?", "acceptedAnswer": {"@type": "Answer", "text": "MCP server penetration testing is a hands-on security assessment of Model Context Protocol servers and clients. We test authentication, authorization, tool permissions, input handling, prompt injection, tool poisoning and trust boundaries to show how an attacker could abuse the tools, data and systems an AI agent can reach."}},
+          {"@type": "Question", "name": "Why do MCP servers need a dedicated pentest?", "acceptedAnswer": {"@type": "Answer", "text": "MCP servers give AI models the ability to act on files, databases, APIs and internal systems. A weakness such as over-privileged tools, missing authorization, token misuse or injectable tool descriptions can turn a single malicious prompt into real-world data access or command execution. Standard web VAPT does not cover these AI-specific attack paths."}},
+          {"@type": "Question", "name": "Is ISECURION CREST accredited?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. ISECURION is CREST accredited for penetration testing. ISECURION is also CERT-In empanelled and ISO 27001:2022 aligned, so MCP and AI security assessments follow an independently recognised, quality-assured methodology."}},
+          {"@type": "Question", "name": "How is AI used in penetration testing at ISECURION?", "acceptedAnswer": {"@type": "Answer", "text": "ISECURION uses AI to augment experienced testers, speeding up reconnaissance, attack surface mapping, payload generation, attack path analysis and report drafting. Every finding is manually validated and exploited by a human tester, so clients get depth and speed without false positives."}},
+          {"@type": "Question", "name": "Does AI replace human penetration testers?", "acceptedAnswer": {"@type": "Answer", "text": "No. AI improves coverage and efficiency, but business logic flaws, chained exploits and risk judgement still need skilled human testers. Our approach is human-led and AI-assisted."}},
+          {"@type": "Question", "name": "What is the difference between AI security testing and AI in penetration testing?", "acceptedAnswer": {"@type": "Answer", "text": "AI security testing assesses the security of your AI systems, such as LLM apps, agents and MCP servers. AI in penetration testing means using AI as a tool to make penetration testing of any application, network or cloud environment faster and more thorough. ISECURION provides both."}},
+          {"@type": "Question", "name": "How is AI pentesting different from traditional VAPT?", "acceptedAnswer": {"@type": "Answer", "text": "AI pentesting focuses on adversarial inputs, model behaviour, AI agents, MCP servers and governance risks beyond standard application security testing. Traditional VAPT remains essential for the surrounding web, API, cloud and network layers, and ISECURION covers both in one engagement."}},
+          {"@type": "Question", "name": "Do you test GenAI, LLM applications and RAG systems?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We assess GenAI applications, large language models, AI agents, copilots and RAG (Retrieval-Augmented Generation) systems for prompt injection, data leakage, insecure tool use and model abuse."}},
+          {"@type": "Question", "name": "Which standards and frameworks do you align with?", "acceptedAnswer": {"@type": "Answer", "text": "Our testing and reporting align with the OWASP Top 10 for LLM Applications, the NIST AI Risk Management Framework (Govern, Map, Measure, Manage), ISO/IEC 42001 and secure SDLC practices. Findings are mapped to these frameworks so they can be used as audit evidence."}},
+          {"@type": "Question", "name": "Do you help with ISO/IEC 42001 and AI compliance audits?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We provide ISO/IEC 42001 gap assessments, control implementation support, audit-ready documentation, control mappings and compliance evidence, and we support regulatory and customer audits."}},
+          {"@type": "Question", "name": "Do you perform AI red teaming?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We simulate real-world AI abuse scenarios, adversarial attacks and agent exploitation to find security gaps before attackers do."}},
+          {"@type": "Question", "name": "Can you secure existing CI/CD and MLOps pipelines?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We embed DevSecOps and MLOps controls into existing pipelines, covering secrets, dependencies, infrastructure-as-code, containers and model registries, without disrupting development workflows or release velocity."}},
+          {"@type": "Question", "name": "Is MCP and AI security suitable for startups?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We scale assessments based on maturity, budget and risk profile, making the services accessible to AI startups as well as large enterprises."}},
+          {"@type": "Question", "name": "What industries and regions do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "We serve SaaS, fintech, BFSI, healthcare, e-commerce, technology companies and regulated sectors across India, the United States, the United Kingdom, the UAE, Singapore and other regions."}},
+          {"@type": "Question", "name": "How long does an MCP pentest or AI security engagement take?", "acceptedAnswer": {"@type": "Answer", "text": "Standard assessments typically take 2-4 weeks. Timelines vary with the number of MCP servers, tools, agents and integrations in scope, and with your compliance requirements."}}
+        ]
+      }
+    ]
+  } 
+]

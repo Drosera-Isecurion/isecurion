@@ -1,0 +1,173 @@
+[
+    {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Incident Response & Digital Forensics (DFIR) Services",
+  "serviceType": [
+    "Incident Response Services",
+    "Cyber Incident Response Services",
+    "Digital Forensics and Incident Response",
+    "DFIR Services",
+    "Ransomware Incident Response",
+    "Data Breach Incident Response",
+    "Business Email Compromise (BEC) Response",
+    "Cloud Incident Response Services",
+    "Managed Incident Response Services",
+    "24/7 Incident Response Services",
+    "Emergency Cyber Incident Response",
+    "NIST 800-61 Incident Response"
+  ],
+  "provider": {
+    "@type": "Organization",
+    "name": "ISECURION",
+    "url": "https://www.isecurion.com"
+  },
+  "areaServed": [
+    { "@type": "Country", "name": "India" },
+    { "@type": "Country", "name": "United States" },
+    { "@type": "Country", "name": "United Kingdom" },
+    { "@type": "Country", "name": "United Arab Emirates" },
+    { "@type": "Country", "name": "Singapore" }
+  ],
+  "audience": {
+    "@type": "Audience",
+    "audienceType": [
+      "Banks and Financial Institutions",
+      "Fintech Companies",
+      "NBFCs",
+      "Healthcare Organizations",
+      "SaaS Companies",
+      "Technology Enterprises",
+      "Manufacturing Organizations",
+      "Government Organizations",
+      "Legal Teams",
+      "Compliance and Risk Teams",
+      "CISOs and Security Leaders"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/InStock"
+  },
+  "url": "https://isecurion.com/services/incident-response",
+  "keywords": [
+    "incident response services",
+    "cyber incident response",
+    "digital forensics and incident response",
+    "DFIR services",
+    "managed incident response",
+    "24/7 incident response services",
+    "emergency incident response",
+    "ransomware incident response",
+    "data breach response services",
+    "BEC incident response",
+    "malware incident response",
+    "cloud breach response",
+    "AWS incident response",
+    "Azure incident response",
+    "Microsoft 365 incident response",
+    "EDR and XDR incident response",
+    "SIEM incident response support",
+    "NIST 800-61 incident response",
+    "incident response for ISO 27001",
+    "incident response for SOC 2",
+    "HIPAA incident response",
+    "PCI DSS incident response",
+    "GDPR and CCPA incident response",
+    "CERT-In incident response",
+    "RBI cyber incident response",
+    "regulatory breach reporting",
+    "incident response services in India",
+    "incident response services USA",
+    "global incident response services",
+    "cross-border incident response",
+    "follow-the-sun incident response"
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are Incident Response services in cybersecurity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Incident Response services are structured activities designed to identify, contain, investigate, and recover from cybersecurity incidents such as data breaches, ransomware attacks, and business email compromise. At ISECURION, Incident Response includes digital forensics, breach assessment, root cause analysis, and remediation guidance to minimize operational, financial, and regulatory impact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Incident Response different from SOC or MDR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SOC and MDR services focus on continuous monitoring, alerting, and threat detection, while Incident Response is a forensic-led, investigative engagement initiated after a suspected or confirmed breach. ISECURION's Incident Response services are SOC-independent and ad-hoc, delivering deep breach analysis, evidence preservation, and regulatory-ready reporting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you provide ad-hoc Incident Response services?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ISECURION provides ad-hoc, on-demand Incident Response services without requiring a long-term SOC or MDR contract. Organizations can engage us immediately during an active incident or when they suspect compromise and need expert forensic investigation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you handle ransomware and BEC incidents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ISECURION specializes in responding to ransomware attacks and Business Email Compromise incidents. Our services include containment, forensic investigation, impact assessment, attacker activity analysis, and recovery guidance to prevent reinfection and financial loss."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you investigate cloud and identity breaches?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ISECURION conducts Incident Response investigations across cloud platforms like AWS, Azure, and GCP, as well as SaaS environments and identity systems. We analyze access logs, authentication events, and configurations to identify compromise and attacker behavior."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are your reports suitable for regulators and auditors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All ISECURION Incident Response deliverables are audit-ready and defensible, designed for regulators, auditors, cyber insurance providers, and legal teams. Our reports clearly document breach scope, root cause, impact, and remediation actions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How quickly can ISECURION respond to an incident?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ISECURION supports rapid engagement for active or suspected incidents. Our initial response focuses on incident validation, compromise scoping, and containment guidance to limit further damage while preserving forensic evidence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will Incident Response disrupt business operations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We follow a minimally invasive, forensic-safe approach wherever possible. ISECURION balances investigation requirements with business continuity, ensuring response activities do not cause unnecessary disruption."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Incident Response a one-time engagement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Incident Response can be engaged as a one-time, ad-hoc service for a specific incident or as part of a retained Incident Response arrangement for ongoing readiness and faster response."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we engage ISECURION during a cyber incident?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Organizations can contact ISECURION immediately to initiate Incident Response services. Our team will quickly assess the situation, define scope, and begin response activities to contain and investigate the incident."
+      }
+    }
+  ]
+}
+]

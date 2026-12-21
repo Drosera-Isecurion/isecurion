@@ -1,11 +1,16 @@
-"use client"
-import React from 'react'
+"use client";
+import React from "react";
 import heroBackground from "../../../assets/services/dataLocalisationBg.png";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
 import FAQSection from "../../../components/sections/FAQSection";
 import methodologySettings from "../../../assets/services/methodologySettings.png";
-import WordReveal, { Animation, AnimatedCard, RightAnimation, LeftAnimation } from "../../../components/ui/Animation";
+import WordReveal, {
+  Animation,
+  AnimatedCard,
+  RightAnimation,
+  LeftAnimation,
+} from "../../../components/ui/Animation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -91,8 +96,21 @@ const FAQs = [
   },
   {
     question: "Why is a System Audit Report (SAR) important?",
-    answer:
-      (<>A SAR serves as documented proof that your infrastructure complies with data localization requirements. It is often mandated by regulators like the <a href='rbi-security-audit' className="text-[#3498db] hover:underline">RBI</a> or <a href='aadhar-audit' className="text-[#3498db] hover:underline">UIDAI</a>.</>),
+    answer: (
+      <>
+        A SAR serves as documented proof that your infrastructure complies with
+        data localization requirements. It is often mandated by regulators like
+        the{" "}
+        <a href="rbi-security-audit" className="text-[#3498db] hover:underline">
+          RBI
+        </a>{" "}
+        or{" "}
+        <a href="aadhar-audit" className="text-[#3498db] hover:underline">
+          UIDAI
+        </a>
+        .
+      </>
+    ),
   },
   {
     question: "Who needs to comply with data localization in India?",
@@ -101,8 +119,29 @@ const FAQs = [
   },
   {
     question: "How can ISECURION help with end-to-end compliance?",
-    answer:
-      (<>ISECURION provides an ecosystem of security services including <a href="vulnerability-assessment-penetration-testing" className='text-[#3498db] hover:underline'>Vulnerability Assessments</a>, <a href="cloud-security-assessment" className='text-[#3498db] hover:underline'>Cloud Security Testing</a>, and <a href="iso-27001" className='text-[#3498db] hover:underline'>ISO 27001 Compliance</a> to support your data security and regulatory goals.</>),
+    answer: (
+      <>
+        ISECURION provides an ecosystem of security services including{" "}
+        <a
+          href="vulnerability-assessment-penetration-testing"
+          className="text-[#3498db] hover:underline"
+        >
+          Vulnerability Assessments
+        </a>
+        ,{" "}
+        <a
+          href="cloud-security-assessment"
+          className="text-[#3498db] hover:underline"
+        >
+          Cloud Security Testing
+        </a>
+        , and{" "}
+        <a href="iso-27001" className="text-[#3498db] hover:underline">
+          ISO 27001 Compliance
+        </a>{" "}
+        to support your data security and regulatory goals.
+      </>
+    ),
   },
   {
     question: "Is Data Localization mandatory in India for all organizations?",
@@ -110,7 +149,8 @@ const FAQs = [
       "Data localization is mandatory for certain sectors such as banking, telecom, and UIDAI-integrated platforms. However, it's becoming increasingly recommended across industries that handle sensitive or personal user data.",
   },
   {
-    question: "What are the penalties for non-compliance with data localization laws?",
+    question:
+      "What are the penalties for non-compliance with data localization laws?",
     answer:
       "Non-compliance can lead to regulatory penalties, operational restrictions, legal action, and reputational damage. Regulators like RBI or UIDAI may suspend or revoke services for violators.",
   },
@@ -120,7 +160,8 @@ const FAQs = [
       "Depending on the size and complexity of the organization, an audit can take anywhere from 3 to 15 working days. This includes discovery, documentation review, interviews, technical validation, and SAR generation.",
   },
   {
-    question: "Can international companies operating in India comply with data localization rules?",
+    question:
+      "Can international companies operating in India comply with data localization rules?",
     answer:
       "Yes. Multinational companies can comply by setting up local data centers or working with Indian cloud service providers. Our Cloud Security Assessment can help evaluate your existing infrastructure for compliance readiness.",
   },
@@ -134,15 +175,14 @@ const FAQs = [
 function page() {
   return (
     <div>
-
       <section className="w-full overflow-hidden bg-[#060D1B]">
         <div
-          className="relative w-full min-h-[500px] bg-cover bg-center bg-no-repeat lg:min-h-[520px] xl:aspect-[25/10] xl:min-h-0"
+          className="relative w-full  bg-cover bg-center bg-no-repeat  xl:aspect-[25/10] "
           style={{
             backgroundImage: `url(${heroBackground.src})`,
           }}
         >
-          <div className="relative z-10 mx-auto flex min-h-[600px] max-w-7xl items-center px-6 py-16 sm:px-6 lg:min-h-[620px] lg:px-12 lg:py-0 xl:h-full">
+          <div className="relative z-10 mx-auto flex min-h-[600px] max-w-7xl items-center px-6 py-16 sm:px-6  lg:px-12 lg:py-0 xl:h-full">
             <div className="w-full text-center md:text-left lg:w-[58%]">
               <Animation>
                 <p
@@ -160,7 +200,10 @@ function page() {
                   className="mt-7 max-w-[480px] text-sm sm:text-base text-[#D9D9D9] sectionDescription animate-hero-reveal leading-7.5"
                   style={{ animationDelay: "650ms" }}
                 >
-                  Ensure your data storage and processing align with India's localization requirements. iSecurion audits data residency controls and infrastructure, delivering a System Audit Report (SAR) to support regulatory compliance.
+                  Ensure your data storage and processing align with India's
+                  localization requirements. iSecurion audits data residency
+                  controls and infrastructure, delivering a System Audit Report
+                  (SAR) to support regulatory compliance.
                 </p>
 
                 <Link href="/company/contact">
@@ -196,15 +239,17 @@ function page() {
               <div className="w-full text-center lg:text-left">
                 <Animation>
                   <p className="text-base sm:text-[17px] font-normal leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] max-w-[560px]">
-                    Data localization governs where sensitive information is stored, processed and managed. As regulatory requirements evolve across
-                    financial services, identity systems and other regulated sectors, organisations must demonstrate greater accountability over data
-                    residency, access, storage and processing.
+                    Data localization governs where sensitive information is
+                    stored, processed and managed. As regulatory requirements
+                    evolve across financial services, identity systems and other
+                    regulated sectors, organisations must demonstrate greater
+                    accountability over data residency, access, storage and
+                    processing.
                   </p>
                 </Animation>
               </div>
             </RightAnimation>
           </div>
-
         </div>
       </section>
 
@@ -215,13 +260,20 @@ function page() {
               <p className="text-sm sm:text-base font-semibold text-[#C8912A] uppercase">
                 Why Data Localization Matters
               </p>
-              <WordReveal text="Beyond Data Storage. Towards Data Sovereignty." className="text-[#FFFFFF] max-w-[600px]">
-
-              </WordReveal>
+              <WordReveal
+                text="Beyond Data Storage. Towards Data Sovereignty."
+                className="text-[#FFFFFF] max-w-[600px]"
+              ></WordReveal>
               <Animation>
-                <p className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] animate-hero-reveal" style={{ animationDelay: "900ms" }}>
-                  Data localization requirements extend beyond the physical location of servers. They influence data governance, regulatory accountability, operational oversight and
-                  how organisations manage sensitive information across their technology environments.
+                <p
+                  className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] animate-hero-reveal"
+                  style={{ animationDelay: "900ms" }}
+                >
+                  Data localization requirements extend beyond the physical
+                  location of servers. They influence data governance,
+                  regulatory accountability, operational oversight and how
+                  organisations manage sensitive information across their
+                  technology environments.
                 </p>
               </Animation>
             </div>
@@ -235,11 +287,17 @@ function page() {
                   >
                     <div className="absolute left-0 w-[2.5px] h-[23px] rounded-tr-2xl rounded-br-2xl bg-[#C8912A]"></div>
                     <div className="flex items-center justify-between gap-8">
-                      <h3 className="text-base sm:text-lg font-medium text-[#FFFFFF] animate-hero-reveal" style={{ animationDelay: "1000ms" }}>
+                      <h3
+                        className="text-base sm:text-lg font-medium text-[#FFFFFF] animate-hero-reveal"
+                        style={{ animationDelay: "1000ms" }}
+                      >
                         {item.heading}
                       </h3>
                     </div>
-                    <p className="mt-4 text-[15px] font-normal leading-[24px] text-[#D1D1D1] max-w-[338px] animate-hero-reveal h-[80px]" style={{ animationDelay: "1300ms" }}>
+                    <p
+                      className="mt-4 text-[15px] font-normal leading-[24px] text-[#D1D1D1] max-w-[338px] animate-hero-reveal h-[80px]"
+                      style={{ animationDelay: "1300ms" }}
+                    >
                       {item.description}
                     </p>
                   </AnimatedCard>
@@ -258,12 +316,17 @@ function page() {
               OUR APPROACH
             </p>
 
-            <WordReveal text="A Structured Path to Data Localization Compliance." className="mx-auto mt-3 max-w-[840px] leading-[1.3] text-[#FEFEFE]">
+            <WordReveal
+              text="A Structured Path to Data Localization Compliance."
+              className="mx-auto mt-3 max-w-[840px] leading-[1.3] text-[#FEFEFE]"
+            ></WordReveal>
 
-            </WordReveal>
-
-            <p className="mx-auto mt-3 max-w-4xl text-xs font-normal leading-[19px] text-[#D1D1D1] sm:text-[17px] sm:leading-[28px] animate-hero-reveal" style={{ animationDelay: "700ms" }}>
-              We follow a structured audit process to evaluate data residency, validate infrastructure controls and document compliance gaps.
+            <p
+              className="mx-auto mt-3 max-w-4xl text-xs font-normal leading-[19px] text-[#D1D1D1] sm:text-[17px] sm:leading-[28px] animate-hero-reveal"
+              style={{ animationDelay: "700ms" }}
+            >
+              We follow a structured audit process to evaluate data residency,
+              validate infrastructure controls and document compliance gaps.
             </p>
           </div>
 
@@ -282,10 +345,11 @@ function page() {
                   {/* Left content */}
 
                   <div
-                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${item.side === "left"
-                      ? "sm:pr-7 sm:text-right lg:pr-8"
-                      : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
-                      }`}
+                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${
+                      item.side === "left"
+                        ? "sm:pr-7 sm:text-right lg:pr-8"
+                        : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
+                    }`}
                   >
                     {item.side === "left" && (
                       <>
@@ -310,10 +374,11 @@ function page() {
                   {/* Right content */}
 
                   <div
-                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${item.side === "right"
-                      ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
-                      : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
-                      }`}
+                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${
+                      item.side === "right"
+                        ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
+                        : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
+                    }`}
                   >
                     {item.side === "right" && (
                       <>
@@ -347,9 +412,8 @@ function page() {
         description="Find answers to common questions about data localization requirements, audit procedures and regulatory compliance."
         faqs={FAQs}
       />
-
     </div>
-  )
+  );
 }
 
-export default page
+export default page;

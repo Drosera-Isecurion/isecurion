@@ -1,0 +1,286 @@
+[
+  {
+  "@context":"https://schema.org",
+  "@type":"Service",
+  "name":"Resource Augmentation Services in India | Cybersecurity Staff Augmentation - USA, UK, Europe, GCC, Singapore, Australia",
+  "description":"ISECURION provides vetted, certified cybersecurity resource augmentation - VAPT engineers, SOC analysts, GRC consultants, cloud & application security engineers - in India and globally across the USA, UK, Europe, GCC, Singapore, and Australia.",
+  "keywords":"resource augmentation services India, cybersecurity staff augmentation, VAPT resource augmentation, SOC analyst staffing, GRC consultant augmentation, cloud security engineer staffing, application security staffing, DevSecOps engineer augmentation, cybersecurity manpower consulting, contract to hire cybersecurity talent, IT security staffing agency, offshore cybersecurity team India",
+  "provider":{
+    "@type":"Organization",
+    "name":"ISECURION",
+    "url":"https://isecurion.com",
+    "logo":"https://isecurion.com/images/isecurion1.png",
+    "telephone":"+91-88612-01570",
+    "email":"info@isecurion.com"
+  },
+  "areaServed":[
+    {"@type":"Country","name":"India"},
+    {"@type":"City","name":"Bangalore"},
+    {"@type":"City","name":"Mumbai"},
+    {"@type":"City","name":"Delhi"},
+    {"@type":"City","name":"Noida"},
+    {"@type":"City","name":"Gurgaon"},
+    {"@type":"City","name":"Pune"},
+    {"@type":"City","name":"Hyderabad"},
+    {"@type":"City","name":"Chennai"},
+    {"@type":"City","name":"Kolkata"},
+    {"@type":"City","name":"Ahmedabad"},
+    {"@type":"City","name":"Jaipur"},
+    {"@type":"City","name":"Chandigarh"},
+    {"@type":"City","name":"Kochi"},
+    {"@type":"City","name":"Coimbatore"},
+    {"@type":"City","name":"Indore"},
+    {"@type":"City","name":"Surat"},
+    {"@type":"City","name":"Lucknow"},
+    {"@type":"City","name":"Nagpur"},
+    {"@type":"City","name":"Visakhapatnam"},
+    {"@type":"Country","name":"United States"},
+    {"@type":"City","name":"New York"},
+    {"@type":"City","name":"San Francisco"},
+    {"@type":"City","name":"Chicago"},
+    {"@type":"City","name":"Los Angeles"},
+    {"@type":"City","name":"Houston"},
+    {"@type":"City","name":"Seattle"},
+    {"@type":"City","name":"Boston"},
+    {"@type":"City","name":"Austin"},
+    {"@type":"City","name":"Dallas"},
+    {"@type":"City","name":"Atlanta"},
+    {"@type":"City","name":"Washington DC"},
+    {"@type":"City","name":"Schaumburg"},
+    {"@type":"Country","name":"United Kingdom"},
+    {"@type":"City","name":"London"},
+    {"@type":"City","name":"Manchester"},
+    {"@type":"City","name":"Birmingham"},
+    {"@type":"City","name":"Edinburgh"},
+    {"@type":"Place","name":"Europe"},
+    {"@type":"City","name":"Frankfurt"},
+    {"@type":"City","name":"Berlin"},
+    {"@type":"City","name":"Paris"},
+    {"@type":"City","name":"Amsterdam"},
+    {"@type":"City","name":"Dublin"},
+    {"@type":"City","name":"Madrid"},
+    {"@type":"City","name":"Milan"},
+    {"@type":"Country","name":"United Arab Emirates"},
+    {"@type":"City","name":"Dubai"},
+    {"@type":"City","name":"Abu Dhabi"},
+    {"@type":"Place","name":"GCC"},
+    {"@type":"City","name":"Riyadh"},
+    {"@type":"City","name":"Doha"},
+    {"@type":"City","name":"Kuwait City"},
+    {"@type":"City","name":"Manama"},
+    {"@type":"Country","name":"Singapore"},
+    {"@type":"Country","name":"Australia"},
+    {"@type":"City","name":"Sydney"},
+    {"@type":"City","name":"Melbourne"},
+    {"@type":"City","name":"Brisbane"},
+    {"@type":"City","name":"Perth"}
+  ],
+  "serviceType":"Cybersecurity Resource Augmentation / Staff Augmentation",
+  "url":"https://isecurion.com/services/resource-augmentation"
+},
+  {
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "@id":"https://isecurion.com/#organization",
+  "name":"ISECURION",
+  "url":"https://isecurion.com",
+  "logo":"https://isecurion.com/images/isecurion1.png",
+  "description":"ISECURION is a CERT-In Empanelled, ISO 27001:2022 certified cybersecurity consulting firm providing resource augmentation, vCISO, VAPT, compliance, and managed security services in India and globally.",
+  "keywords":"cybersecurity resource augmentation, cybersecurity staffing, VAPT services, vCISO services, ISO 27001 audit, SOC 2 compliance, managed security services, cybersecurity consulting India",
+  "foundingDate":"2014",
+  "telephone":"+91-88612-01570",
+  "email":"info@isecurion.com",
+  "sameAs":[
+    "https://www.linkedin.com/company/isecurion",
+    "https://twitter.com/ISECURION",
+    "https://www.facebook.com/ISECURION/"
+  ],
+  "address":[
+    {
+      "@type":"PostalAddress",
+      "streetAddress":"37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
+      "addressLocality":"Bengaluru",
+      "addressRegion":"Karnataka",
+      "postalCode":"560109",
+      "addressCountry":"IN"
+    }
+  ],
+  "contactPoint":[
+    {
+      "@type":"ContactPoint",
+      "telephone":"+91-88612-01570",
+      "contactType":"customer service",
+      "areaServed":"IN",
+      "availableLanguage":["English","Hindi"]
+    }
+  ]
+},
+{
+  "@context":"https://schema.org",
+  "@type":"LocalBusiness",
+  "name":"ISECURION - Resource Augmentation & Cybersecurity Services Bangalore",
+  "image":"https://isecurion.com/images/isecurion1.png",
+  "@id":"https://isecurion.com/#localbusiness-bangalore",
+  "url":"https://isecurion.com/services/resource-augmentation",
+  "telephone":"+91-88612-01570",
+  "email":"info@isecurion.com",
+  "priceRange":"$$",
+  "keywords":"cybersecurity resource augmentation, IT staff augmentation India, VAPT staffing, SOC analyst staffing, GRC consultant staffing, cloud security engineer staffing",
+  "address":{
+    "@type":"PostalAddress",
+    "streetAddress":"37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattaapura",
+    "addressLocality":"Bengaluru",
+    "addressRegion":"Karnataka",
+    "postalCode":"560109",
+    "addressCountry":"IN"
+  },
+  "geo":{
+    "@type":"GeoCoordinates",
+    "latitude":12.9034,
+    "longitude":77.5937
+  },
+  "openingHoursSpecification":{
+    "@type":"OpeningHoursSpecification",
+    "dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens":"09:00",
+    "closes":"18:00"
+  },
+  "hasMap":"https://maps.google.com/?q=ISECURION+Bangalore",
+  "areaServed":[
+    "Bangalore","Mumbai","Delhi NCR","Noida","Gurgaon","Pune","Hyderabad","Chennai","Kolkata","Ahmedabad","Jaipur","Chandigarh","Kochi","Coimbatore","Indore","Surat","Lucknow","Nagpur","Visakhapatnam",
+    "New York","San Francisco","Chicago","Los Angeles","Houston","Seattle","Boston","Austin","Dallas","Atlanta","Washington DC",
+    "London","Manchester","Birmingham","Edinburgh",
+    "Frankfurt","Berlin","Paris","Amsterdam","Dublin","Madrid","Milan",
+    "Dubai","Abu Dhabi","Riyadh","Doha","Kuwait City","Manama",
+    "Singapore",
+    "Sydney","Melbourne","Brisbane","Perth"
+  ],
+  "knowsAbout":["Resource Augmentation","Cybersecurity Staffing","VAPT Engineers","SOC Analysts","GRC Consultants","Cloud Security Engineers","Application Security Engineers","DevSecOps Engineers"]
+},
+{
+    "@context":"https://schema.org",
+    "@type":"BreadcrumbList",
+    "itemListElement":[
+      {
+        "@type":"ListItem",
+        "position":1,
+        "name":"Home",
+        "item":"https://isecurion.com/"
+      },
+      {
+        "@type":"ListItem",
+        "position":2,
+        "name":"Technical Services",
+        "item":"https://isecurion.com/"
+      },
+      {
+        "@type":"ListItem",
+        "position":3,
+        "name":"Resource Augmentation Services",
+        "item":"https://isecurion.com/services/resource-augmentation"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is cybersecurity resource augmentation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Resource augmentation is an engagement model where ISECURION deploys vetted, certified cybersecurity professionals - VAPT engineers, SOC analysts, GRC consultants, cloud and application security engineers - to work as an extension of your in-house team, on a short-term, long-term, or contract-to-hire basis, without the overhead of a full-time hiring cycle."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is resource augmentation different from outsourcing a full project?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In resource augmentation, the professional works under your management, processes, and tools, integrating directly with your team while ISECURION handles sourcing, vetting, and administration. In a fully outsourced project, ISECURION's own team owns delivery end-to-end against a defined scope and outcome, with less day-to-day client direction."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which roles can ISECURION provide through resource augmentation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISECURION provides VAPT engineers and penetration testers, SOC analysts (L1/L2/L3), GRC and compliance consultants, cloud security engineers, application security engineers, DevSecOps engineers, incident response and DFIR analysts, red team operators, ISO 27001 and SOC 2 lead auditors, data privacy and DPO consultants, and interim vCISO leadership."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How quickly can ISECURION deploy resources?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISECURION typically deploys vetted resources within 1-2 weeks of requirement finalisation, drawing from an existing bench of certified professionals. Urgent requirements tied to audit deadlines or project surges are prioritised for faster turnaround."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are ISECURION's resources background verified?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. All resources undergo background verification, technical screening, and certification validation before deployment. NDAs and confidentiality agreements are executed as standard practice for every engagement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can we hire a resource on a contract-to-hire basis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ISECURION offers contract-to-hire arrangements that let you evaluate a resource's fit within your team and environment before converting them to a permanent, direct hire, reducing hiring risk."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do augmented resources work remotely, onsite, or hybrid?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All three models are available. Resources can work fully remote, onsite at your India or global office, or in a hybrid arrangement, depending on the nature of the engagement and data sensitivity requirements."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What certifications do ISECURION's resources hold?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depending on role, resources hold certifications including OSCP, CEH, CISSP, CISA, CISM, CCSP, ISO 27001 Lead Auditor/Implementer, and cloud-specific certifications from AWS, Azure, and GCP."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which industries use ISECURION's resource augmentation services?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "BFSI, IT/ITES and SaaS companies, healthcare and health-tech, e-commerce, manufacturing and automotive technology firms, and global enterprises seeking cost-efficient, India-based cybersecurity delivery capacity."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is billing structured for resource augmentation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Billing is typically structured on a monthly retainer per resource, with flexible ramp-up and ramp-down based on project needs. Time-and-material and fixed-term contract models are also available."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which locations does ISECURION provide resource augmentation in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ISECURION provides resource augmentation across Bangalore, Mumbai, Delhi NCR, Pune, Hyderabad, Chennai, Kolkata, Ahmedabad, Noida, and Gurgaon in India, and globally supports clients in the USA, Singapore, UAE, Europe, and Australia."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can we get started with ISECURION's resource augmentation services?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Reach out via the contact page at isecurion.com/contact, call +91-88612-01570, or email info@isecurion.com. ISECURION will discuss your role requirements, timelines, and engagement model, and share shortlisted profiles within 48-72 hours."
+        }
+      }
+    ]
+  }
+]
