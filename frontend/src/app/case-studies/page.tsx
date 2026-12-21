@@ -9,7 +9,7 @@ import client1 from "../../assets/casestudies/client1.png";
 import client2 from "../../assets/casestudies/client2.png";
 import client3 from "../../assets/casestudies/client3.png";
 import { MediaImage } from "../../components/MediaImage";
-
+import aivoice from "../../assets/casestudies/ai-voice-red-team-casestudy.jpg";
 const filters = [
   "All",
   "VAPT",
@@ -146,14 +146,14 @@ function CaseStudies() {
                   className="relative flex flex-col overflow-hidden rounded-xl"
                 >
                   {/* Featured Image */}
-                  <div className="relative w-full h-[300px] aspect-[4/3] overflow-hidden">
+                  <div className="relative w-full h-[260px] aspect-[4/3] overflow-hidden">
                     {item.featuredImage?.filePath && (
                       <MediaImage
                         filePath={item.featuredImage.filePath}
                         width={500}
                         height={300}
                         alt={item.title || "Case study image"}
-                        className="w-full h-full  transition-transform duration-500 hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                         unoptimized
                       />
                     )}

@@ -10,18 +10,22 @@ interface ContactFormData {
   message: string
   service: string
   turnstileToken: string
+  consent: boolean
 }
 
 interface BreachAttackSimulation {
   email: string
   companyName: string
   simulation: string
+  consent: boolean
   turnstileToken: string
 }
 interface RedTeam {
   email: string
   companyName: string
   assessment: string
+  consent: boolean
+  turnstileToken: string
 }
 interface AiaugmentedRedTeam {
   email: string
@@ -30,12 +34,16 @@ interface AiaugmentedRedTeam {
   country: string
   aifootprint: string
   turnstileToken: string
+  consent: boolean
 }
 interface PhishingSimulation {
+  fullName: string
   email: string
   companyName: string
-  simulation: string
+  country: string
+  service: string[]
   turnstileToken: string
+  consent: boolean
 }
 
 interface DpoServices {
@@ -46,6 +54,8 @@ interface DpoServices {
   location: string
   engagement: string
   message: string
+  turnstileToken: string
+  consent: boolean
 }
 
 interface AadharAudit {
@@ -53,6 +63,7 @@ interface AadharAudit {
   companyname: string
   entity: string
   turnstileToken: string
+  consent: boolean
 }
 
 interface Dpdp {
@@ -60,6 +71,7 @@ interface Dpdp {
   companyname: string
   industry: string
   turnstileToken: string
+  consent: boolean
 }
 
 interface BseNse {
@@ -80,12 +92,14 @@ interface RbiSecurityAudit {
   companyName: string
   organizationtype: string
   turnstileToken: string
+  consent: boolean
 }
 interface IrdaAudit {
   email: string
   companyName: string
   organizationtype: string
   turnstileToken: string
+  consent: boolean
 }
 interface Vciso {
   fullname: string
@@ -96,6 +110,7 @@ interface Vciso {
   engagement: string
   message: string
   turnstileToken: string
+  consent: boolean
 }
 
 interface Iso27001 {
@@ -105,21 +120,24 @@ interface Iso27001 {
   scope: string
   industry: string
   turnstileToken: string
+  consent: boolean
 }
 
 interface Soc2 {
   email: string
   companyname: string
   phonenumber: string
-  country: string
+  region: string
   target: string
   turnstileToken: string
+  consent: boolean
 }
 
-interface doraCompliance {
+interface DoraCompliance {
   email: string
-  companyname: string
+  companyName: string
   turnstileToken: string
+  consent: boolean
 }
 
 interface Mcp {
@@ -201,16 +219,12 @@ export async function submitContactForm(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const { fullname, email, company, phonenumber, message, service, turnstileToken } =
+    const { fullname, email, company, phonenumber, message, service, turnstileToken, consent } =
       body as Record<string, unknown>
-
-    if (!fullname || !email || !phonenumber || !service || !company) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
-    }
 
     if (
       typeof fullname !== 'string' ||
@@ -219,36 +233,45 @@ export async function submitContactForm(request: PayloadRequest) {
       typeof phonenumber !== 'string' ||
       typeof message !== 'string' ||
       typeof service !== 'string' ||
-      typeof turnstileToken !== 'string'
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const fields = [fullname, email, company, phonenumber, service, message]
+    if (
+      !fullname.trim() ||
+      !email.trim() ||
+      !company.trim() ||
+      !phonenumber.trim() ||
+      !service.trim() ||
+      !turnstileToken.trim()
+    ) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
 
-    if (fields.some((field) => containsHTML(field))) {
-      return Response.json(
-        {
-          message: 'Invalid input',
-        },
-        { status: 400 },
-      )
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
 
-    if (email && !emailPattern.test(email)) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
     }
 
-    if (!turnstileToken || !turnstileToken.trim()) {
-      return Response.json(
-        { success: false, message: 'Please complete CAPTCHA verification.' },
-        { status: 400 },
-      )
+    if (!phonePattern.test(phonenumber.trim())) {
+      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
     }
 
-    const isVerified = await verifyTurnstile(turnstileToken)
+    const fields = [fullname, email, company, phonenumber, message, service]
+
+    if (fields.some((field) => containsHTML(field))) {
+      return Response.json({ message: 'HTML content is not allowed' }, { status: 400 })
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
 
     if (!isVerified) {
       return Response.json(
@@ -261,18 +284,19 @@ export async function submitContactForm(request: PayloadRequest) {
     }
 
     const validatedData: ContactFormData = {
-      fullname,
-      email,
-      phonenumber,
-      company,
-      message,
-      service,
-      turnstileToken,
+      fullname: fullname.trim(),
+      email: email.trim(),
+      phonenumber: phonenumber.trim(),
+      company: company.trim(),
+      message: message.trim(),
+      service: service.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
     }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `New service- ${validatedData.fullname}`,
+      subject: `New service - ${validatedData.fullname}`,
       fields: {
         Name: validatedData.fullname,
         Email: validatedData.email,
@@ -295,8 +319,6 @@ export async function submitContactForm(request: PayloadRequest) {
       return Response.json({ success: false, message: 'Invalid request body.' }, { status: 400 })
     }
 
-    console.error('Contact form submission failed:', error)
-
     return Response.json(
       {
         success: false,
@@ -311,39 +333,44 @@ export async function breachAttackSimulation(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const { email, companyName, simulation, turnstileToken } = body as Record<string, unknown>
-
-    if (!email || !simulation || !companyName) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
-    }
+    const { email, companyName, simulation, turnstileToken, consent } = body as Record<
+      string,
+      unknown
+    >
 
     if (
       typeof email !== 'string' ||
       typeof companyName !== 'string' ||
+      typeof simulation !== 'string' ||
       typeof turnstileToken !== 'string' ||
-      typeof simulation !== 'string'
+      typeof consent !== 'boolean'
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
+    if (!email.trim() || !companyName.trim() || !simulation.trim() || !turnstileToken.trim()) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
+
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-    if (email && !emailPattern.test(email)) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
     }
 
-    if (!turnstileToken || !turnstileToken.trim()) {
-      return Response.json(
-        { success: false, message: 'Please complete CAPTCHA verification.' },
-        { status: 400 },
-      )
+    if (containsHTML(email) || containsHTML(companyName) || containsHTML(simulation)) {
+      return Response.json({ message: 'HTML content is not allowed' }, { status: 400 })
     }
 
-    const isVerified = await verifyTurnstile(turnstileToken)
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
 
     if (!isVerified) {
       return Response.json(
@@ -355,15 +382,21 @@ export async function breachAttackSimulation(request: PayloadRequest) {
       )
     }
 
-    const validatedData: BreachAttackSimulation = { email, companyName, simulation, turnstileToken }
+    const validatedData: BreachAttackSimulation = {
+      email: email.trim(),
+      companyName: companyName.trim(),
+      simulation: simulation.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `Breach Attack Simulation`,
+      subject: 'Breach Attack Simulation',
       fields: {
         Email: validatedData.email,
-        Company: validatedData.companyName,
-        Message: validatedData.simulation,
+        CompanyName: validatedData.companyName,
+        SimulationType: validatedData.simulation,
       },
     })
 
@@ -378,8 +411,6 @@ export async function breachAttackSimulation(request: PayloadRequest) {
     if (error instanceof SyntaxError) {
       return Response.json({ success: false, message: 'Invalid request body.' }, { status: 400 })
     }
-
-    console.error('Contact form submission failed:', error)
 
     return Response.json(
       {
@@ -395,65 +426,74 @@ export async function redTeam(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const { email, companyName, assessment, turnstileToken } = body as Record<string, unknown>
-
-    if (!email || !companyName || !assessment) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
-    }
+    const { email, companyName, assessment, consent, turnstileToken } = body as Record<
+      string,
+      unknown
+    >
 
     if (
       typeof email !== 'string' ||
       typeof companyName !== 'string' ||
       typeof assessment !== 'string' ||
-      typeof turnstileToken !== 'string'
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
+    if (!email.trim() || !companyName.trim() || !assessment.trim() || !turnstileToken.trim()) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
+
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-    if (email && !emailPattern.test(email)) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
     }
 
-    if (!turnstileToken || !turnstileToken.trim()) {
-      return Response.json(
-        { success: false, message: 'Please complete CAPTCHA verification.' },
-        { status: 400 },
-      )
+    if (containsHTML(email) || containsHTML(companyName) || containsHTML(assessment)) {
+      return Response.json({ message: 'HTML content is not allowed' }, { status: 400 })
     }
 
-    const isVerified = await verifyTurnstile(turnstileToken)
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
 
     if (!isVerified) {
       return Response.json(
         {
-          success: false,
           message: 'CAPTCHA verification failed. Please try again.',
         },
         { status: 400 },
       )
     }
 
-    const validatedData: RedTeam = { email, companyName, assessment }
+    const validatedData: RedTeam = {
+      email: email.trim(),
+      companyName: companyName.trim(),
+      assessment: assessment.trim(),
+      consent,
+      turnstileToken: turnstileToken.trim(),
+    }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `Red Team`,
+      subject: 'Red Team Assessment',
       fields: {
         Email: validatedData.email,
-        Company: validatedData.companyName,
-        Assessment: validatedData.assessment,
+        CompanyName: validatedData.companyName,
+        AssessmentType: validatedData.assessment,
       },
     })
 
     return Response.json(
       {
-        success: true,
         message: 'Your message has been sent successfully.',
       },
       { status: 200 },
@@ -465,7 +505,6 @@ export async function redTeam(request: PayloadRequest) {
 
     return Response.json(
       {
-        success: false,
         message: 'Unable to send your message. Please try again later.',
       },
       { status: 500 },
@@ -477,41 +516,62 @@ export async function aiaugmentedRedTeam(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const { email, orgname, phonenumber, country, aifootprint, turnstileToken } = body as Record<
-      string,
-      unknown
-    >
-
-    if (!email || !orgname || !phonenumber || !country || !aifootprint) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
-    }
+    const { email, orgname, phonenumber, country, aifootprint, turnstileToken, consent } =
+      body as Record<string, unknown>
 
     if (
       typeof email !== 'string' ||
       typeof orgname !== 'string' ||
-      typeof turnstileToken !== 'string' ||
       typeof phonenumber !== 'string' ||
       typeof country !== 'string' ||
-      typeof aifootprint !== 'string'
+      typeof aifootprint !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
+    if (
+      !email.trim() ||
+      !orgname.trim() ||
+      !phonenumber.trim() ||
+      !country.trim() ||
+      !aifootprint.trim() ||
+      !turnstileToken.trim()
+    ) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
+
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
 
-    if (email && !emailPattern.test(email)) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
     }
 
-    if (!turnstileToken || !turnstileToken.trim()) {
-      return Response.json({ message: 'Please complete CAPTCHA verification.' }, { status: 400 })
+    if (!phonePattern.test(phonenumber.trim())) {
+      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
     }
 
-    const isVerified = await verifyTurnstile(turnstileToken)
+    if (
+      containsHTML(email) ||
+      containsHTML(orgname) ||
+      containsHTML(phonenumber) ||
+      containsHTML(country) ||
+      containsHTML(aifootprint)
+    ) {
+      return Response.json({ message: 'HTML content is not allowed' }, { status: 400 })
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
 
     if (!isVerified) {
       return Response.json(
@@ -523,23 +583,24 @@ export async function aiaugmentedRedTeam(request: PayloadRequest) {
     }
 
     const validatedData: AiaugmentedRedTeam = {
-      email,
-      orgname,
-      phonenumber,
-      country,
-      aifootprint,
-      turnstileToken,
+      email: email.trim(),
+      orgname: orgname.trim(),
+      phonenumber: phonenumber.trim(),
+      country: country.trim(),
+      aifootprint: aifootprint.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
     }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `Ai augmented Red Team`,
+      subject: 'AI Augmented Red Team',
       fields: {
         Email: validatedData.email,
-        Company: validatedData.orgname,
-        Phonenumber: phonenumber,
-        Country: country,
-        Aifootprint: aifootprint,
+        CompanyName: validatedData.orgname,
+        PhoneNumber: validatedData.phonenumber,
+        Country: validatedData.country,
+        AIFootprint: validatedData.aifootprint,
       },
     })
 
@@ -554,7 +615,7 @@ export async function aiaugmentedRedTeam(request: PayloadRequest) {
       return Response.json({ message: 'Invalid request body.' }, { status: 400 })
     }
 
-    console.error('Contact form submission failed:', error)
+    console.error('AI Augmented Red Team submission failed:', error)
 
     return Response.json(
       {
@@ -570,39 +631,56 @@ export async function phishingSimulation(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const { email, companyName, simulation, turnstileToken } = body as Record<string, unknown>
+    const { fullName, email, companyName, country, service, turnstileToken, consent } =
+      body as Record<string, unknown>
 
-    if (!email || !companyName || !simulation) {
+    if (
+      typeof fullName !== 'string' ||
+      typeof email !== 'string' ||
+      typeof companyName !== 'string' ||
+      typeof country !== 'string' ||
+      !Array.isArray(service) ||
+      !service.every((item) => typeof item === 'string') ||
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
+    ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
     if (
-      typeof email !== 'string' ||
-      typeof companyName !== 'string' ||
-      typeof turnstileToken !== 'string' ||
-      typeof simulation !== 'string'
+      !fullName.trim() ||
+      !email.trim() ||
+      !companyName.trim() ||
+      !country.trim() ||
+      service.length === 0 ||
+      service.some((item) => !item.trim()) ||
+      !turnstileToken.trim() ||
+      consent !== true
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-    if (email && !emailPattern.test(email)) {
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Invalid email address' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(fullName) ||
+      containsHTML(email) ||
+      containsHTML(companyName) ||
+      containsHTML(country) ||
+      service.some((item) => containsHTML(item))
+    ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    if (!turnstileToken || !turnstileToken.trim()) {
-      return Response.json(
-        { success: false, message: 'Please complete CAPTCHA verification.' },
-        { status: 400 },
-      )
-    }
-
-    const isVerified = await verifyTurnstile(turnstileToken)
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
 
     if (!isVerified) {
       return Response.json(
@@ -615,19 +693,24 @@ export async function phishingSimulation(request: PayloadRequest) {
     }
 
     const validatedData: PhishingSimulation = {
-      email,
-      companyName,
-      simulation,
-      turnstileToken,
+      fullName: fullName.trim(),
+      email: email.trim(),
+      companyName: companyName.trim(),
+      country: country.trim(),
+      service: service.map((item) => item.trim()),
+      turnstileToken: turnstileToken.trim(),
+      consent,
     }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `Phishing Simulation`,
+      subject: 'Phishing Simulation',
       fields: {
+        'Full Name': validatedData.fullName,
         Email: validatedData.email,
-        Company: validatedData.companyName,
-        Simulation: validatedData.simulation,
+        CompanyName: validatedData.companyName,
+        Country: validatedData.country,
+        Service: validatedData.service.join(', '),
       },
     })
 
@@ -656,13 +739,11 @@ export async function phishingSimulation(request: PayloadRequest) {
 }
 
 // managed security service
-
 export async function dpoServices(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
-    console.log(body, 'this is the body')
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
@@ -675,39 +756,64 @@ export async function dpoServices(request: PayloadRequest) {
       engagement,
       message,
       turnstileToken,
+      consent,
     } = body as Record<string, unknown>
-
-    if (!fullname || !email || !companyname || !phonenumber) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
-    }
 
     if (
       typeof fullname !== 'string' ||
       typeof email !== 'string' ||
       typeof companyname !== 'string' ||
-      typeof turnstileToken !== 'string' ||
       typeof phonenumber !== 'string' ||
       typeof location !== 'string' ||
       typeof engagement !== 'string' ||
-      typeof message !== 'string'
+      typeof message !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
+    if (
+      !fullname.trim() ||
+      !email.trim() ||
+      !companyname.trim() ||
+      !phonenumber.trim() ||
+      !location.trim() ||
+      !engagement.trim() ||
+      !message.trim() ||
+      !turnstileToken.trim()
+    ) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
+
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
 
-    if (email && !emailPattern.test(email)) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
     }
 
-    if (!turnstileToken || !turnstileToken.trim()) {
-      return Response.json(
-        { success: false, message: 'Please complete CAPTCHA verification.' },
-        { status: 400 },
-      )
+    if (!phonePattern.test(phonenumber.trim())) {
+      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
     }
 
-    const isVerified = await verifyTurnstile(turnstileToken)
+    if (
+      containsHTML(fullname) ||
+      containsHTML(email) ||
+      containsHTML(companyname) ||
+      containsHTML(phonenumber) ||
+      containsHTML(location) ||
+      containsHTML(engagement) ||
+      containsHTML(message)
+    ) {
+      return Response.json({ message: 'HTML content is not allowed' }, { status: 400 })
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
 
     if (!isVerified) {
       return Response.json(
@@ -720,22 +826,25 @@ export async function dpoServices(request: PayloadRequest) {
     }
 
     const validatedData: DpoServices = {
-      fullname,
-      companyname,
-      email,
-      phonenumber,
-      location,
-      engagement,
-      message,
+      fullname: fullname.trim(),
+      companyname: companyname.trim(),
+      email: email.trim(),
+      phonenumber: phonenumber.trim(),
+      location: location.trim(),
+      engagement: engagement.trim(),
+      message: message.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
     }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `Dpo Services`,
+      subject: 'DPO Services',
       fields: {
         Fullname: validatedData.fullname,
         Email: validatedData.email,
-        Company: validatedData.companyname,
+        CompanyName: validatedData.companyname,
+        PhoneNumber: validatedData.phonenumber,
         Location: validatedData.location,
         Engagement: validatedData.engagement,
         Message: validatedData.message,
@@ -754,7 +863,7 @@ export async function dpoServices(request: PayloadRequest) {
       return Response.json({ success: false, message: 'Invalid request body.' }, { status: 400 })
     }
 
-    console.error('Contact form submission failed:', error)
+    console.error('DPO Services submission failed:', error)
 
     return Response.json(
       {
@@ -771,39 +880,44 @@ export async function dpdp(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const { email, companyname, industry, turnstileToken } = body as Record<string, unknown>
-
-    if (!email || !industry) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
-    }
+    const { email, companyname, industry, turnstileToken, consent } = body as Record<
+      string,
+      unknown
+    >
 
     if (
       typeof email !== 'string' ||
       typeof companyname !== 'string' ||
+      typeof industry !== 'string' ||
       typeof turnstileToken !== 'string' ||
-      typeof industry !== 'string'
+      typeof consent !== 'boolean'
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
+    if (!email.trim() || !companyname.trim() || !industry.trim() || !turnstileToken.trim()) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
+
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-    if (email && !emailPattern.test(email)) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
     }
 
-    if (!turnstileToken || !turnstileToken.trim()) {
-      return Response.json(
-        { success: false, message: 'Please complete CAPTCHA verification.' },
-        { status: 400 },
-      )
+    if (containsHTML(email) || containsHTML(companyname) || containsHTML(industry)) {
+      return Response.json({ message: 'HTML content is not allowed' }, { status: 400 })
     }
 
-    const isVerified = await verifyTurnstile(turnstileToken)
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
 
     if (!isVerified) {
       return Response.json(
@@ -816,39 +930,35 @@ export async function dpdp(request: PayloadRequest) {
     }
 
     const validatedData: Dpdp = {
-      email,
-      companyname,
-      industry,
-      turnstileToken,
+      email: email.trim(),
+      companyname: companyname.trim(),
+      industry: industry.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
     }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `DPDP Service`,
+      subject: 'DPDP Service',
       fields: {
         Email: validatedData.email,
-        Company: validatedData.companyname,
-        Industry: validatedData.industry,
+        CompanyName: validatedData.companyname,
+        'Industry / Sector': validatedData.industry,
       },
     })
 
     return Response.json(
       {
-        success: true,
         message: 'Your message has been sent successfully.',
       },
       { status: 200 },
     )
   } catch (error) {
     if (error instanceof SyntaxError) {
-      return Response.json({ success: false, message: 'Invalid request body.' }, { status: 400 })
+      return Response.json({ message: 'Invalid request body.' }, { status: 400 })
     }
-
-    console.error('Contact form submission failed:', error)
-
     return Response.json(
       {
-        success: false,
         message: 'Unable to send your message. Please try again later.',
       },
       { status: 500 },
@@ -860,39 +970,43 @@ export async function aadharAudit(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const { email, companyname, entity, turnstileToken } = body as Record<string, unknown>
-
-    if (!email || !companyname || !entity) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
-    }
+    const { email, companyname, entity, turnstileToken, consent } = body as Record<string, unknown>
 
     if (
       typeof email !== 'string' ||
       typeof companyname !== 'string' ||
+      typeof entity !== 'string' ||
       typeof turnstileToken !== 'string' ||
-      typeof entity !== 'string'
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !companyname.trim() ||
+      !entity.trim() ||
+      !turnstileToken.trim() ||
+      consent !== true
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-    if (email && !emailPattern.test(email)) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Invalid email address' }, { status: 400 })
     }
 
-    if (!turnstileToken || !turnstileToken.trim()) {
-      return Response.json(
-        { success: false, message: 'Please complete CAPTCHA verification.' },
-        { status: 400 },
-      )
+    if (containsHTML(email) || containsHTML(companyname) || containsHTML(entity)) {
+      return Response.json({ message: 'HTML tags are not allowed' }, { status: 400 })
     }
 
-    const isVerified = await verifyTurnstile(turnstileToken)
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
 
     if (!isVerified) {
       return Response.json(
@@ -904,35 +1018,39 @@ export async function aadharAudit(request: PayloadRequest) {
       )
     }
 
-    const validatedData: AadharAudit = { email, companyname, entity, turnstileToken }
+    const validatedData: AadharAudit = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      entity: entity.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `Aadhar Audit`,
+      subject: 'Aadhar Audit',
       fields: {
         Email: validatedData.email,
-        Company: validatedData.companyname,
-        Entity: validatedData.entity,
+        CompanyName: validatedData.companyname,
+        EntityType: validatedData.entity,
       },
     })
 
     return Response.json(
       {
-        success: true,
         message: 'Your message has been sent successfully.',
       },
       { status: 200 },
     )
   } catch (error) {
     if (error instanceof SyntaxError) {
-      return Response.json({ success: false, message: 'Invalid request body.' }, { status: 400 })
+      return Response.json({ message: 'Invalid request body.' }, { status: 400 })
     }
 
     console.error('Contact form submission failed:', error)
 
     return Response.json(
       {
-        success: false,
         message: 'Unable to send your message. Please try again later.',
       },
       { status: 500 },
@@ -1076,7 +1194,7 @@ export async function cicraAudit(request: PayloadRequest) {
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `RBI Security Audit`,
+      subject: `Cicra Audit Services`,
       fields: {
         Email: validatedData.email,
         Company: validatedData.companyName,
@@ -1112,79 +1230,89 @@ export async function rbiSecurityAudit(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const { email, companyName, organizationtype, turnstileToken } = body as Record<string, unknown>
-
-    if (!email || !organizationtype || !turnstileToken) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
-    }
+    const { email, companyName, organizationtype, turnstileToken, consent } = body as Record<
+      string,
+      unknown
+    >
 
     if (
       typeof email !== 'string' ||
       typeof companyName !== 'string' ||
+      typeof organizationtype !== 'string' ||
       typeof turnstileToken !== 'string' ||
-      typeof organizationtype !== 'string'
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !companyName.trim() ||
+      !organizationtype.trim() ||
+      !turnstileToken.trim() ||
+      consent !== true
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-    if (email && !emailPattern.test(email)) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Invalid email address' }, { status: 400 })
     }
 
-    if (!turnstileToken || !turnstileToken.trim()) {
-      return Response.json(
-        { success: false, message: 'Please complete CAPTCHA verification.' },
-        { status: 400 },
-      )
+    if (containsHTML(email) || containsHTML(companyName) || containsHTML(organizationtype)) {
+      return Response.json({ message: 'HTML tags are not allowed' }, { status: 400 })
     }
 
-    const isVerified = await verifyTurnstile(turnstileToken)
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
 
     if (!isVerified) {
       return Response.json(
         {
-          success: false,
           message: 'CAPTCHA verification failed. Please try again.',
         },
         { status: 400 },
       )
     }
 
-    const validatedData: RbiSecurityAudit = { email, companyName, organizationtype, turnstileToken }
+    const validatedData: RbiSecurityAudit = {
+      email: email.trim(),
+      companyName: companyName.trim(),
+      organizationtype: organizationtype.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `RBI Security Audit`,
+      subject: 'RBI Security Audit',
       fields: {
         Email: validatedData.email,
         Company: validatedData.companyName,
-        Entity: validatedData.organizationtype,
+        OrganizationType: validatedData.organizationtype,
       },
     })
 
     return Response.json(
       {
-        success: true,
         message: 'Your message has been sent successfully.',
       },
       { status: 200 },
     )
   } catch (error) {
     if (error instanceof SyntaxError) {
-      return Response.json({ success: false, message: 'Invalid request body.' }, { status: 400 })
+      return Response.json({ message: 'Invalid request body.' }, { status: 400 })
     }
 
     console.error('Contact form submission failed:', error)
 
     return Response.json(
       {
-        success: false,
         message: 'Unable to send your message. Please try again later.',
       },
       { status: 500 },
@@ -1196,39 +1324,46 @@ export async function irda(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const { email, companyName, organizationtype, turnstileToken } = body as Record<string, unknown>
-
-    if (!email || !organizationtype || !turnstileToken) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
-    }
+    const { email, companyName, organizationtype, turnstileToken, consent } = body as Record<
+      string,
+      unknown
+    >
 
     if (
       typeof email !== 'string' ||
       typeof companyName !== 'string' ||
+      typeof organizationtype !== 'string' ||
       typeof turnstileToken !== 'string' ||
-      typeof organizationtype !== 'string'
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !companyName.trim() ||
+      !organizationtype.trim() ||
+      !turnstileToken.trim() ||
+      consent !== true
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-    if (email && !emailPattern.test(email)) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Invalid email address' }, { status: 400 })
     }
 
-    if (!turnstileToken || !turnstileToken.trim()) {
-      return Response.json(
-        { success: false, message: 'Please complete CAPTCHA verification.' },
-        { status: 400 },
-      )
+    if (containsHTML(email) || containsHTML(companyName) || containsHTML(organizationtype)) {
+      return Response.json({ message: 'HTML tags are not allowed' }, { status: 400 })
     }
 
-    const isVerified = await verifyTurnstile(turnstileToken)
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
 
     if (!isVerified) {
       return Response.json(
@@ -1240,15 +1375,21 @@ export async function irda(request: PayloadRequest) {
       )
     }
 
-    const validatedData: IrdaAudit = { email, companyName, organizationtype, turnstileToken }
+    const validatedData: IrdaAudit = {
+      email: email.trim(),
+      companyName: companyName.trim(),
+      organizationtype: organizationtype.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `IRDA Audit`,
+      subject: 'IRDA Audit',
       fields: {
         Email: validatedData.email,
-        Company: validatedData.companyName,
-        Entity: validatedData.organizationtype,
+        CompanyName: validatedData.companyName,
+        OrganizationType: validatedData.organizationtype,
       },
     })
 
@@ -1261,14 +1402,10 @@ export async function irda(request: PayloadRequest) {
     )
   } catch (error) {
     if (error instanceof SyntaxError) {
-      return Response.json({ success: false, message: 'Invalid request body.' }, { status: 400 })
+      return Response.json({ message: 'Invalid request body.' }, { status: 400 })
     }
-
-    console.error('Contact form submission failed:', error)
-
     return Response.json(
       {
-        success: false,
         message: 'Unable to send your message. Please try again later.',
       },
       { status: 500 },
@@ -1280,7 +1417,7 @@ export async function vciso(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
@@ -1293,40 +1430,61 @@ export async function vciso(request: PayloadRequest) {
       engagement,
       message,
       turnstileToken,
+      consent,
     } = body as Record<string, unknown>
 
-    if (!fullname || !email || !phonenumber || !engagement) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
-    }
-
     if (
+      typeof fullname !== 'string' ||
       typeof email !== 'string' ||
       typeof companyname !== 'string' ||
-      typeof turnstileToken !== 'string' ||
-      typeof fullname !== 'string' ||
+      typeof phonenumber !== 'string' ||
       typeof location !== 'string' ||
       typeof engagement !== 'string' ||
       typeof message !== 'string' ||
       typeof turnstileToken !== 'string' ||
-      typeof phonenumber !== 'string'
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !fullname.trim() ||
+      !email.trim() ||
+      !companyname.trim() ||
+      !phonenumber.trim() ||
+      !location.trim() ||
+      !engagement.trim() ||
+      !message.trim() ||
+      !turnstileToken.trim() ||
+      consent !== true
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
 
-    if (email && !emailPattern.test(email)) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Invalid email address' }, { status: 400 })
     }
 
-    if (!turnstileToken || !turnstileToken.trim()) {
-      return Response.json(
-        { success: false, message: 'Please complete CAPTCHA verification.' },
-        { status: 400 },
-      )
+    if (!phonePattern.test(phonenumber.trim())) {
+      return Response.json({ message: 'Invalid phone number' }, { status: 400 })
     }
 
-    const isVerified = await verifyTurnstile(turnstileToken)
+    if (
+      containsHTML(fullname) ||
+      containsHTML(email) ||
+      containsHTML(companyname) ||
+      containsHTML(phonenumber) ||
+      containsHTML(location) ||
+      containsHTML(engagement) ||
+      containsHTML(message)
+    ) {
+      return Response.json({ message: 'HTML tags are not allowed' }, { status: 400 })
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
 
     if (!isVerified) {
       return Response.json(
@@ -1339,25 +1497,26 @@ export async function vciso(request: PayloadRequest) {
     }
 
     const validatedData: Vciso = {
-      fullname,
-      email,
-      companyname,
-      engagement,
-      phonenumber,
-      location,
-      message,
-      turnstileToken,
+      fullname: fullname.trim(),
+      email: email.trim(),
+      companyname: companyname.trim(),
+      phonenumber: phonenumber.trim(),
+      location: location.trim(),
+      engagement: engagement.trim(),
+      message: message.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
     }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `Vciso service`,
+      subject: 'Vciso service',
       fields: {
         FullName: validatedData.fullname,
         Email: validatedData.email,
-        Company: validatedData.companyname,
+        CompanyName: validatedData.companyname,
         PhoneNumber: validatedData.phonenumber,
-        Engagement: validatedData.engagement,
+        EngagementType: validatedData.engagement,
         location: validatedData.location,
         message: validatedData.message,
       },
@@ -1391,18 +1550,12 @@ export async function iso27001(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const { email, companyname, phonenumber, scope, industry, turnstileToken } = body as Record<
-      string,
-      unknown
-    >
-
-    if (!email || !phonenumber || !scope || !industry) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
-    }
+    const { email, companyname, phonenumber, scope, industry, turnstileToken, consent } =
+      body as Record<string, unknown>
 
     if (
       typeof email !== 'string' ||
@@ -1410,25 +1563,46 @@ export async function iso27001(request: PayloadRequest) {
       typeof phonenumber !== 'string' ||
       typeof scope !== 'string' ||
       typeof industry !== 'string' ||
-      typeof turnstileToken !== 'string'
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !companyname.trim() ||
+      !phonenumber.trim() ||
+      !scope.trim() ||
+      !industry.trim() ||
+      !turnstileToken.trim() ||
+      consent !== true
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
 
-    if (email && !emailPattern.test(email)) {
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Invalid email address' }, { status: 400 })
+    }
+
+    if (!phonePattern.test(phonenumber.trim())) {
+      return Response.json({ message: 'Invalid phone number' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(email) ||
+      containsHTML(companyname) ||
+      containsHTML(phonenumber) ||
+      containsHTML(scope) ||
+      containsHTML(industry)
+    ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    if (!turnstileToken || !turnstileToken.trim()) {
-      return Response.json(
-        { success: false, message: 'Please complete CAPTCHA verification.' },
-        { status: 400 },
-      )
-    }
-
-    const isVerified = await verifyTurnstile(turnstileToken)
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
 
     if (!isVerified) {
       return Response.json(
@@ -1441,21 +1615,21 @@ export async function iso27001(request: PayloadRequest) {
     }
 
     const validatedData: Iso27001 = {
-      email,
-      companyname,
-      phonenumber,
-      scope,
-      industry,
-
-      turnstileToken,
+      email: email.trim(),
+      companyname: companyname.trim(),
+      phonenumber: phonenumber.trim(),
+      scope: scope.trim(),
+      industry: industry.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
     }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `ISO 27001 service`,
+      subject: 'ISO 27001 service',
       fields: {
         Email: validatedData.email,
-        Company: validatedData.companyname,
+        CompanyName: validatedData.companyname,
         PhoneNumber: validatedData.phonenumber,
         Industry: validatedData.industry,
         Scope: validatedData.scope,
@@ -1490,44 +1664,59 @@ export async function soc2Compliance(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
 
-    if (!body || typeof body !== 'object') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const { email, companyname, phonenumber, country, target, turnstileToken } = body as Record<
-      string,
-      unknown
-    >
-
-    if (!email || !phonenumber || !country || !target) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
-    }
+    const { email, companyname, phonenumber, region, target, turnstileToken, consent } =
+      body as Record<string, unknown>
 
     if (
       typeof email !== 'string' ||
       typeof companyname !== 'string' ||
       typeof phonenumber !== 'string' ||
-      typeof country !== 'string' ||
+      typeof region !== 'string' ||
       typeof target !== 'string' ||
-      typeof turnstileToken !== 'string'
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !companyname.trim() ||
+      !phonenumber.trim() ||
+      !region.trim() ||
+      !target.trim() ||
+      !turnstileToken.trim() ||
+      consent !== true
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
 
-    if (email && !emailPattern.test(email)) {
-      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Invalid email address' }, { status: 400 })
     }
 
-    if (!turnstileToken || !turnstileToken.trim()) {
-      return Response.json(
-        { success: false, message: 'Please complete CAPTCHA verification.' },
-        { status: 400 },
-      )
+    if (!phonePattern.test(phonenumber.trim())) {
+      return Response.json({ message: 'Invalid phone number' }, { status: 400 })
     }
 
-    const isVerified = await verifyTurnstile(turnstileToken)
+    if (
+      containsHTML(email) ||
+      containsHTML(companyname) ||
+      containsHTML(phonenumber) ||
+      containsHTML(region) ||
+      containsHTML(target)
+    ) {
+      return Response.json({ message: 'HTML tags are not allowed' }, { status: 400 })
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
 
     if (!isVerified) {
       return Response.json(
@@ -1540,22 +1729,23 @@ export async function soc2Compliance(request: PayloadRequest) {
     }
 
     const validatedData: Soc2 = {
-      email,
-      companyname,
-      phonenumber,
-      country,
-      target,
-      turnstileToken,
+      email: email.trim(),
+      companyname: companyname.trim(),
+      phonenumber: phonenumber.trim(),
+      region: region.trim(),
+      target: target.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
     }
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `Sco2 Compliance`,
+      subject: 'SOC 2 Compliance',
       fields: {
         Email: validatedData.email,
-        Company: validatedData.companyname,
+        CompanyName: validatedData.companyname,
         PhoneNumber: validatedData.phonenumber,
-        Country: validatedData.country,
+        Region: validatedData.region,
         Target: validatedData.target,
       },
     })
@@ -1589,53 +1779,38 @@ export async function doraCompliance(request: PayloadRequest) {
     const body: unknown = await request.json?.()
 
     if (!body || typeof body !== 'object' || Array.isArray(body)) {
-      return Response.json({ message: 'Request body is missing or invalid' }, { status: 400 })
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const { email, companyName, turnstileToken } = body as Record<string, unknown>
+    const { email, companyName, turnstileToken, consent } = body as Record<string, unknown>
 
-    if (!email || typeof email !== 'string') {
-      return Response.json({ message: 'Invalid email' }, { status: 400 })
+    if (
+      typeof email !== 'string' ||
+      typeof companyName !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    if (typeof companyName !== 'string') {
-      return Response.json({ message: 'Invalid company name' }, { status: 400 })
+    if (!email.trim() || !companyName.trim() || !turnstileToken.trim() || consent !== true) {
+      return Response.json({ message: 'All fields are required' }, { status: 400 })
     }
 
-    if (typeof turnstileToken !== 'string' || !turnstileToken.trim()) {
-      return Response.json({ message: 'Missing Turnstile token' }, { status: 400 })
-    }
-    // Required field validation
-    if (!email || typeof email !== 'string') {
-      return Response.json({ success: false, message: 'Email is required.' }, { status: 400 })
-    }
-
-    if (typeof companyName !== 'string') {
-      return Response.json({ success: false, message: 'Invalid company name.' }, { status: 400 })
-    }
-
-    if (typeof turnstileToken !== 'string' || !turnstileToken.trim()) {
-      return Response.json(
-        {
-          success: false,
-          message: 'Please complete CAPTCHA verification.',
-        },
-        { status: 400 },
-      )
-    }
-
-    // Email validation
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-    if (!emailPattern.test(email)) {
+    if (!emailPattern.test(email.trim())) {
       return Response.json(
         { success: false, message: 'Please enter a valid email address.' },
         { status: 400 },
       )
     }
 
-    // Verify Cloudflare Turnstile
-    const isVerified = await verifyTurnstile(turnstileToken)
+    if (containsHTML(email) || containsHTML(companyName)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const isVerified = await verifyTurnstile(turnstileToken.trim())
 
     if (!isVerified) {
       return Response.json(
@@ -1647,13 +1822,19 @@ export async function doraCompliance(request: PayloadRequest) {
       )
     }
 
-    // Send email
+    const validatedData: DoraCompliance = {
+      email: email.trim(),
+      companyName: companyName.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
+
     await sendContactEmail({
-      email,
+      email: validatedData.email,
       subject: 'DORA Compliance',
       fields: {
-        Email: email,
-        Company: companyName || 'Not provided',
+        Email: validatedData.email,
+        CompanyName: validatedData.companyName,
       },
     })
 
@@ -4902,6 +5083,7 @@ interface CsCrfAudit {
   city: string
   entitytype: string
   turnstileToken: string
+  consent: boolean
 }
 
 export async function cscrfAudit(request: PayloadRequest) {
@@ -4912,7 +5094,7 @@ export async function cscrfAudit(request: PayloadRequest) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    const { email, companyName, phone, city, entitytype, turnstileToken } = body as Record<
+    const { email, companyName, phone, city, entitytype, turnstileToken, consent } = body as Record<
       string,
       unknown
     >
@@ -4923,7 +5105,8 @@ export async function cscrfAudit(request: PayloadRequest) {
       typeof phone !== 'string' ||
       typeof city !== 'string' ||
       typeof entitytype !== 'string' ||
-      typeof turnstileToken !== 'string'
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
@@ -4933,19 +5116,22 @@ export async function cscrfAudit(request: PayloadRequest) {
       !companyName.trim() ||
       !phone.trim() ||
       !city.trim() ||
-      !entitytype.trim()
+      !entitytype.trim() ||
+      !turnstileToken.trim() ||
+      consent !== true
     ) {
       return Response.json({ message: 'All fields are required' }, { status: 400 })
     }
 
-    if (!phonePattern.test(phone.trim())) {
-      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
-    }
-
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
 
     if (!emailPattern.test(email.trim())) {
       return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (!phonePattern.test(phone.trim())) {
+      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
     }
 
     if (
@@ -4956,13 +5142,6 @@ export async function cscrfAudit(request: PayloadRequest) {
       containsHTML(entitytype)
     ) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
-    }
-
-    if (!turnstileToken.trim()) {
-      return Response.json(
-        { success: false, message: 'Please complete CAPTCHA verification.' },
-        { status: 400 },
-      )
     }
 
     const isVerified = await verifyTurnstile(turnstileToken.trim())
@@ -4981,6 +5160,7 @@ export async function cscrfAudit(request: PayloadRequest) {
       city: city.trim(),
       entitytype: entitytype.trim(),
       turnstileToken: turnstileToken.trim(),
+      consent,
     }
 
     await sendContactEmail({
@@ -4989,7 +5169,7 @@ export async function cscrfAudit(request: PayloadRequest) {
       fields: {
         Email: validatedData.email,
         'Company Name': validatedData.companyName,
-        Phone: validatedData.phone,
+        PhoneNumber: validatedData.phone,
         City: validatedData.city,
         'Entity Type': validatedData.entitytype,
       },
@@ -5003,6 +5183,8 @@ export async function cscrfAudit(request: PayloadRequest) {
     if (error instanceof SyntaxError) {
       return Response.json({ message: 'Invalid request body' }, { status: 400 })
     }
+
+    console.error('CSCRF audit submission failed:', error)
 
     return Response.json(
       { success: false, message: 'Something went wrong. Please try again later.' },

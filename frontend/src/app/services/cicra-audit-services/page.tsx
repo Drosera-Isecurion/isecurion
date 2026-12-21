@@ -442,7 +442,7 @@ function page() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     console.log(data);
@@ -482,8 +482,7 @@ function page() {
               <div className="flex w-full min-w-0 flex-col justify-center text-center md:text-left lg:py-2">
                 {/* Eyebrow */}
                 <p className="text-[13px] sm:text-base font-semibold uppercase leading-7 text-[#7D70F0] text-center lg:text-left">
-                  CRITICAL INFRASTRUCTURE • CYBER RESILIENCE • RISK
-                  ASSESSMENT
+                  CRITICAL INFRASTRUCTURE • CYBER RESILIENCE • RISK ASSESSMENT
                 </p>
 
                 {/* Heading */}
@@ -491,17 +490,22 @@ function page() {
                   className="mt-5 lg:max-w-[560px] font-semibold leading-[1.4] tracking-[-0.02em] text-white text-center lg:text-left animate-hero-reveal"
                   style={{ animationDelay: "500ms" }}
                 >
-                  CICRA Audit Services in India: Critical Information & Cyber Risk Assessment
+                  CICRA Audit Services in India: Critical Information & Cyber
+                  Risk Assessment
                 </h1>
 
                 <p
                   className="mt-4 lg:max-w-[580px] text-[15px] leading-[1.8] text-[#D9D9D9] sm:text-[16px] text-center lg:text-left animate-hero-reveal"
                   style={{ animationDelay: "750ms" }}
                 >
-                  With regulators such as CERT-In, SEBI, IRDAI, MeitY and sectoral authorities placing growing emphasis on cybersecurity governance, 
-                  risk-based assessments of critical information infrastructure are increasingly expected in regulated sectors. Unlike traditional 
-                  compliance audits, a CICRA audit focuses on risk prioritization and resilience enhancement, so critical business services stay 
-                  secure and operational even during cyber incidents.
+                  With regulators such as CERT-In, SEBI, IRDAI, MeitY and
+                  sectoral authorities placing growing emphasis on cybersecurity
+                  governance, risk-based assessments of critical information
+                  infrastructure are increasingly expected in regulated sectors.
+                  Unlike traditional compliance audits, a CICRA audit focuses on
+                  risk prioritization and resilience enhancement, so critical
+                  business services stay secure and operational even during
+                  cyber incidents.
                 </p>
 
                 {/* Description */}
@@ -553,15 +557,15 @@ function page() {
                 {/* CTA */}
                 <div className="mt-6 text-center lg:text-left">
                   <Link href="/company/contact">
-                  <button
-                    type="button"
-                    className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3]"
-                  >
-                    Request a CICRA Audit{""}
-                    <span className="ml-1.5 text-[17px] leading-none text-[#31435C]">
-                      <Icon icon="mdi:arrow-right"></Icon>
-                    </span>
-                  </button>
+                    <button
+                      type="button"
+                      className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3]"
+                    >
+                      Request a CICRA Audit{""}
+                      <span className="ml-1.5 text-[17px] leading-none text-[#31435C]">
+                        <Icon icon="mdi:arrow-right"></Icon>
+                      </span>
+                    </button>
                   </Link>
                 </div>
               </div>

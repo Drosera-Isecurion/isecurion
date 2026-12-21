@@ -29,6 +29,8 @@ interface ContactFormData {
   email: string;
   companyname: string;
   industry: string;
+  turnstileToken: string;
+  consent: boolean;
 }
 
 const whoNeedsDpdp = [
@@ -113,9 +115,7 @@ const securityControls = [
     isecurionService: (
       <>
         {" "}
-        <span className="">
-          Incident Response & DFIR
-        </span>{" "}
+        <span className="">Incident Response & DFIR</span>{" "}
       </>
     ),
   },
@@ -154,9 +154,7 @@ const securityControls = [
       <>
         {" "}
         {""}
-        <span className="">
-          CERT-In Empanelled Audit
-        </span>
+        <span className="">CERT-In Empanelled Audit</span>
       </>
     ),
   },
@@ -608,7 +606,7 @@ function DpdpCompliance() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     console.log("this is executing the subit");
@@ -713,7 +711,7 @@ function DpdpCompliance() {
             <form className="mt-4 space-y-3" onSubmit={handleSubmit(submit)}>
               {/* email+company name  */}
               <div className="flex w-full min-w-0 flex-col gap-4">
-                <div className="w-full flex flex-col gap-2">
+                <div className="w-full flex flex-col gap-1.5">
                   <label
                     htmlFor=""
                     className="text-sm font-normal  text-[#FEFEFE]"
@@ -724,7 +722,13 @@ function DpdpCompliance() {
                     type="email"
                     placeholder="youremail@gmail.com"
                     className={`text-[15px] font-normal px-3 py-2.5 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] ${errors.email ? "border border-red-500" : "border-[1.12px] border-[#262D3D] "}`}
-                    {...register("email", { required: "Email is required" })}
+                    {...register("email", {
+                      required: "Email is required",
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: "Enter a valid email address",
+                      },
+                    })}
                   />
                   {errors.email && (
                     <p className="text-sm font-normal text-red-500">
@@ -732,24 +736,35 @@ function DpdpCompliance() {
                     </p>
                   )}
                 </div>
-                <div className="w-full flex flex-col gap-2">
+                <div className="w-full flex flex-col gap-1.5">
                   <label
                     htmlFor=""
                     className="text-sm font-normal  text-[#FEFEFE]"
                   >
-                    Company Name
+                    Company Name <span className="text-[#E42F23]">*</span>
                   </label>
                   <input
                     type="text"
                     placeholder="Company name"
-                    className="text-[15px] font-normal px-3 py-2.5  rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D]"
-                    {...register("companyname")}
+                    className={`text-[15px] font-normal px-3 py-2.5  rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border-[1.12px] border-[#262D3D] ${errors.companyname ? "border border-red-500" : ""}`}
+                    {...register("companyname", {
+                      required: "Company name is required",
+                      pattern: {
+                        value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                        message: "Please enter a valid company name",
+                      },
+                    })}
                   />
+                  {errors.companyname && (
+                    <p className="text-sm font-normal text-red-500">
+                      {errors.companyname.message}
+                    </p>
+                  )}
                 </div>
               </div>
 
               {/* industry  */}
-              <div className="mt-4 w-full flex flex-col gap-2">
+              <div className="mt-4 w-full flex flex-col gap-1.5">
                 <label
                   htmlFor=""
                   className="text-sm font-normal text-[#FEFEFE]"
@@ -759,7 +774,7 @@ function DpdpCompliance() {
                 <select
                   name=""
                   id=""
-                  className="text-sm font-no py-3 w-full px-3 py-2.5 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D]"
+                  className={`text-sm font-no py-3 w-full px-3 py-2.5 rounded-[10px] outline-none text-[#D1D1D1] bg-[#0A0303] border border-[#262D3D] ${errors.industry ? "border border-red-500" : ""}`}
                   {...register("industry", {
                     required: "Industry/Sector is required",
                   })}
@@ -777,11 +792,15 @@ function DpdpCompliance() {
                   <option value="Manufacturing">Manufacturing</option>
                   <option value="Other">Other</option>
                 </select>
+                {errors.industry && (
+                  <p className="text-sm font-normal text-red-500">
+                    {errors.industry.message}
+                  </p>
+                )}
               </div>
               {/* Captcha */}
               <div className="mt-7">
                 <div className="flex items-center gap-3">
-
                   <Turnstile
                     ref={turnstileRef}
                     siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
@@ -795,6 +814,10 @@ function DpdpCompliance() {
               <div className="flex gap-3">
                 <input
                   type="checkbox"
+                  {...register("consent", {
+                    required:
+                      "Please accept the Terms of Use and Privacy Policy",
+                  })}
                   className="rounded-[23px] border-[1.4px] border-[#D1D1D1]"
                 />{" "}
                 <p className="mt-4 text-xs font-medium text-[#D1D1D1]">
@@ -805,8 +828,14 @@ function DpdpCompliance() {
                   content requested.
                 </p>
               </div>
+              {errors.consent && (
+                <p className="text-sm font-normal text-red-500">
+                  {errors.consent.message}
+                </p>
+              )}
               <button
                 type="submit"
+                disabled={loading}
                 className={`mt-8 w-full text-base font-semibold flex items-center justify-center py-2.5 gap-2 rounded-[10px] text-[#FFFFFF] border-2 border-[#00000000] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
               >
                 Get My Free Gap Assessment{" "}
@@ -1257,7 +1286,7 @@ function DpdpCompliance() {
                         </div>
 
                         {/* Arrow button inside the notch */}
-                        <a
+                        {/* <a
                           aria-label={`View ${item.heading}`}
                           className="absolute right-0 top-0 z-20 flex h-[66px] w-[66px] items-center justify-center rounded-xl bg-[#0F66EA] text-2xl text-white transition-colors group hover:bg-[#000000]"
                         >
@@ -1265,7 +1294,7 @@ function DpdpCompliance() {
                             icon="akar-icons:arrow-up-right"
                             className="group-hover:rotate-45 transition-all duration-300"
                           />
-                        </a>
+                        </a> */}
 
                         {/* Card content */}
                         <div className="relative z-10 flex flex-col p-5 sm:p-6 space-y-4">

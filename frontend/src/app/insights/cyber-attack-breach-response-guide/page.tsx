@@ -388,7 +388,9 @@ const obligations: Obligation[] = [
       "Types of incidents covered: data breaches, ransomware, unauthorised access, phishing attacks, malware infections, DDoS attacks, and more",
       <>
         Report via:{" "}
-        <strong className="font-semibold text-white">incident@cert-in.org.in</strong>{" "}
+        <strong className="font-semibold text-white">
+          incident@cert-in.org.in
+        </strong>{" "}
         or the CERT-In portal
       </>,
       "Organisations must also maintain logs for 180 days within India and provide them on demand",
@@ -556,27 +558,32 @@ const hardening = [
       "Within two weeks of breach containment, commission a comprehensive Vulnerability Assessment and Penetration Test across all in-scope assets: web applications, internal networks, cloud infrastructure, APIs, and mobile applications. The goal is to identify every exploitable vulnerability in your environment - not just the ones the attacker used. ISECURION conducts post-breach VAPT with specific focus on the attack vectors confirmed during the DFIR investigation, as well as lateral movement paths, privilege escalation opportunities, and data exfiltration routes.",
   },
   {
-    title: "Red Team Assessment - Adversarial Simulation of the Full Attack Chain (Month 2)",
+    title:
+      "Red Team Assessment - Adversarial Simulation of the Full Attack Chain (Month 2)",
     description:
       "A Red Team Assessment goes beyond vulnerability scanning to simulate a full, realistic attack by a persistent adversary - using the same tactics, techniques, and procedures (TTPs) as the threat actors who breached you. ISECURION's certified red team operates with minimal rules of engagement, testing your detection capabilities, response procedures, and security controls under real-world attack conditions. The result is a definitive understanding of your actual - not assumed - security posture.",
   },
   {
-    title: "Breach Attack Simulation (BAS) - Continuous Control Validation (Month 2-3)",
+    title:
+      "Breach Attack Simulation (BAS) - Continuous Control Validation (Month 2-3)",
     description:
       "Breach Attack Simulation uses automated tools to continuously test whether your security controls - firewalls, EDR, SIEM, email gateways - would successfully detect and block known attack techniques. Unlike a point-in-time penetration test, BAS runs continuously, alerting your security team when a control configuration change reduces your detection capability. ISECURION implements BAS as part of a post-breach programme to ensure controls remain effective as your environment changes.",
   },
   {
-    title: "Phishing Simulation Programme - Human Layer Defence (Month 1 onwards)",
+    title:
+      "Phishing Simulation Programme - Human Layer Defence (Month 1 onwards)",
     description:
       "The majority of breaches begin with a human click on a phishing email. A phishing simulation programme tests your entire workforce's susceptibility to social engineering attacks, identifies high-risk individuals and departments, and provides targeted security awareness training to those who click. ISECURION's phishing simulation programme uses realistic, industry-specific scenarios - including business email compromise (BEC), HR phishing, and IT support pretexting - to provide a genuine measure of human-layer risk.",
   },
   {
-    title: "24/7 MSSP Engagement - Continuous Monitoring & Threat Detection (Immediate)",
+    title:
+      "24/7 MSSP Engagement - Continuous Monitoring & Threat Detection (Immediate)",
     description:
       "The single most impactful post-breach improvement most organisations can make is activating a 24/7 Managed Security Service Provider. ISECURION's MSSP provides continuous monitoring, AI-driven threat detection, and SLA-backed incident response across your entire environment - ensuring the 200+ day average dwell time is compressed to under 15 minutes for any future intrusion attempts. MSSP also generates the ongoing audit evidence required for ISO 27001, SOC 2, RBI, GDPR, and other compliance frameworks.",
   },
   {
-    title: "vCISO Engagement - Strategic Security Programme Leadership (Month 1 onwards)",
+    title:
+      "vCISO Engagement - Strategic Security Programme Leadership (Month 1 onwards)",
     description:
       "A post-breach environment requires strategic leadership - someone who can translate DFIR findings, VAPT results, and MSSP recommendations into a coherent, board-approved security improvement programme. ISECURION's virtual CISO (vCISO) service provides an experienced CISO-level professional on a fractional basis, leading your security programme, engaging with your board, and managing vendor relationships - without the cost and time commitment of a full-time CISO hire. This is particularly valuable for organisations that lacked a CISO prior to the breach.",
   },
@@ -789,12 +796,14 @@ const markets: IconItem[] = [
 
 const faqs = [
   {
-    question: "What should my business do in the first hour after discovering a cyber attack?",
+    question:
+      "What should my business do in the first hour after discovering a cyber attack?",
     answer:
       "Confirm the incident, activate your incident response team or call ISECURION's emergency line, start a timestamped incident log, and isolate affected systems from the network without powering them off or wiping them. Preserving evidence in the first hour is critical for containment, regulatory reporting and any legal proceedings.",
   },
   {
-    question: "Do I need to report a data breach to CERT-In in India? What is the timeline?",
+    question:
+      "Do I need to report a data breach to CERT-In in India? What is the timeline?",
     answer:
       "Yes. Under the CERT-In Directions of April 2022, organisations operating in India must report specified cybersecurity incidents, including data breaches, to CERT-In within 6 hours of noticing them. Sector regulators such as RBI and SEBI, and the DPDP Act, can add further obligations. ISECURION, as a CERT-In empanelled firm, supports the full reporting process.",
   },
@@ -820,7 +829,8 @@ const faqs = [
       "VAPT identifies exploitable vulnerabilities across your applications, networks, cloud and APIs before attackers do, and prioritises them by risk. After a breach, it confirms that the original entry point is closed and finds other weaknesses an attacker could use to get back in.",
   },
   {
-    question: "What is a Red Team Assessment and how is it different from VAPT?",
+    question:
+      "What is a Red Team Assessment and how is it different from VAPT?",
     answer:
       "VAPT aims to find as many vulnerabilities as possible within a defined scope. A Red Team Assessment simulates a real, persistent adversary pursuing specific objectives with minimal rules of engagement, testing not only your technology but also your detection, response and people.",
   },
@@ -940,7 +950,11 @@ function PhaseCard({ phase }: { phase: Phase }) {
             className="flex items-center gap-3 text-[20px] font-semibold sm:text-[28px]"
             style={{ color: phase.accent }}
           >
-            <Icon icon="mdi:format-list-checks" width={28} className="shrink-0" />
+            <Icon
+              icon="mdi:format-list-checks"
+              width={28}
+              className="shrink-0"
+            />
             {phase.actionsTitle}
           </p>
           <ul className="mt-3 space-y-3 sm:pl-7">
@@ -963,7 +977,10 @@ function PhaseCard({ phase }: { phase: Phase }) {
             <h3 className="text-[20px] font-semibold text-white sm:text-[28px]">
               ISECURION Incident Response &amp; DFIR Services
             </h3>
-            <Link href={""} className={`mt-10 sm:mt-16 ${yellowButton}`}>
+            <Link
+              href="/services/incident-response"
+              className={`mt-10 sm:mt-16 ${yellowButton}`}
+            >
               View IR &amp; DFIR
               <Icon icon="mdi:arrow-right" width={18} />
             </Link>
@@ -980,7 +997,10 @@ function PhaseCard({ phase }: { phase: Phase }) {
               strategic guidance to minimise data loss and financial impact when
               encrypted backups are unavailable.
             </p>
-            <Link href="" className={`mt-4 ${yellowButton}`}>
+            <Link
+              href="/services/ransomware-negotiation-services"
+              className={`mt-4 ${yellowButton}`}
+            >
               View Ransomware Services
               <Icon icon="mdi:arrow-right" width={18} />
             </Link>
@@ -1080,17 +1100,17 @@ function Page() {
                 A cyberattack has just hit your organisation. Servers are
                 encrypted. Customer data has been exfiltrated. Ransomware
                 demands are flashing on every screen. Or perhaps you&apos;ve
-                just received a call from a customer saying their data is on
-                the dark web - and your IT team has no idea how. In 2026, this
-                is not a hypothetical scenario. It is a reality that thousands
-                of businesses across India, UAE, USA, UK, Singapore, and
-                Australia face every single day.
+                just received a call from a customer saying their data is on the
+                dark web - and your IT team has no idea how. In 2026, this is
+                not a hypothetical scenario. It is a reality that thousands of
+                businesses across India, UAE, USA, UK, Singapore, and Australia
+                face every single day.
               </p>
               <p>
                 What you do in the first <Strong>6 hours</Strong> after a cyber
-                incident determines whether you contain and recover - or
-                whether a manageable security event escalates into a
-                catastrophic, business-ending breach. This guide gives you the{" "}
+                incident determines whether you contain and recover - or whether
+                a manageable security event escalates into a catastrophic,
+                business-ending breach. This guide gives you the{" "}
                 <Strong>complete playbook:</Strong> immediate response steps,
                 countermeasures, regulatory obligations, long-term hardening,
                 and exactly how ISECURION&apos;s CERT-In empanelled team helps
@@ -1365,11 +1385,7 @@ function Page() {
         />
         <div className="mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {indicators.map((i) => (
-            <CenteredIconCard
-              key={i.title}
-              {...i}
-              iconClass="text-[#D92D2D]"
-            />
+            <CenteredIconCard key={i.title} {...i} iconClass="text-[#D92D2D]" />
           ))}
         </div>
         <div className="mt-14 rounded-lg border-l-4 border-[#C62828] bg-gradient-to-r from-[#FFE4E6] to-[#FFD6DA] px-6 py-6 sm:px-12">
@@ -1469,7 +1485,9 @@ function Page() {
           The moment an incident is confirmed, your internal communication
           strategy must activate. Key principles:
         </p>
-        <ul className={`mt-8 max-w-[1170px] list-disc space-y-8 pl-7 ${bodyText}`}>
+        <ul
+          className={`mt-8 max-w-[1170px] list-disc space-y-8 pl-7 ${bodyText}`}
+        >
           {internalComms.map((c) => (
             <li key={c.label}>
               <Strong>{c.label}</Strong> {c.text}
@@ -1503,9 +1521,9 @@ function Page() {
             ISECURION&apos;s incident response engagements include regulatory
             notification drafting, evidence-based briefing materials for your
             communications team, and ongoing advisory support to ensure your
-            external communications remain consistent with the evolving
-            findings of the DFIR investigation. Our vCISO service can also
-            support board-level reporting during and after the incident.
+            external communications remain consistent with the evolving findings
+            of the DFIR investigation. Our vCISO service can also support
+            board-level reporting during and after the incident.
           </p>
         </div>
       </Section>
@@ -1572,7 +1590,10 @@ function Page() {
             post-breach hardening - across India, UAE, USA, UK, GCC, Singapore,
             and Australia.
           </p>
-          <Link href="" className={`mt-4 px-12 ${yellowButton}`}>
+          <Link
+            href="/company/contact"
+            className={`mt-4 px-12 ${yellowButton}`}
+          >
             Emergency IR Support
             <Icon icon="mdi:arrow-right" width={18} />
           </Link>
@@ -1684,13 +1705,13 @@ function Page() {
           <p className="mt-6 max-w-[1200px] text-[14px] leading-[1.75] text-[#C9CED8] sm:text-[18px]">
             CERT-In empanelled. ISO 27001:2022 certified. Emergency IR
             deployment in under 4 hours. Full-lifecycle support: Incident
-            Response, DFIR, VAPT, Red Team, Phishing Simulation, BAS, MSSP
-            &amp; vCISO. Serving India, UAE, USA, UK, GCC, Singapore &amp;
-            Australia. Free consultation.
+            Response, DFIR, VAPT, Red Team, Phishing Simulation, BAS, MSSP &amp;
+            vCISO. Serving India, UAE, USA, UK, GCC, Singapore &amp; Australia.
+            Free consultation.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
-              href=""
+              href="/company/contact"
               className="inline-flex items-center gap-2 rounded-md bg-[#E5484D] px-12 py-4 text-[16px] font-semibold text-white transition hover:bg-[#D23C41] sm:text-[20px]"
             >
               Emergency IR Support

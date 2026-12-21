@@ -87,7 +87,7 @@ const serviceDetails = {
           },
           {
             label: "Automotive Cybersecurity",
-            href: "/services/automotive-cybersecurity",
+            href: "/services/automotive-cybersecurity-services",
           },
         ],
       },
@@ -229,6 +229,10 @@ const serviceDetails = {
           {
             label: "AI Compliance Package",
             href: "/services/ai-security-services",
+          },
+          {
+            label: "Cybersecurity Manpower Consulting",
+            href: "/services/cybersecurity-manpower-consulting",
           },
         ],
       },

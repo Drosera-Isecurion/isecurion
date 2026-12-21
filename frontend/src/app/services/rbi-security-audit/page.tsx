@@ -7,10 +7,10 @@ import {
   LeftAnimation,
   GradientIcon,
   RightAnimation,
-  WordReveal
+  WordReveal,
 } from "../../../components/ui/Animation";
 import FAQSection from "../../../components/sections/FAQSection";
-import RBI_CTA from '../../../components/sections/RBI_CTA';
+import RBI_CTA from "../../../components/sections/RBI_CTA";
 import Link from "next/link";
 
 const objectives = [
@@ -446,6 +446,7 @@ interface ContactFormData {
   companyName: string;
   organizationtype: string;
   turnstileToken: string;
+  consent: boolean;
 }
 
 function page() {
@@ -459,7 +460,7 @@ function page() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
   const submit = async (data: ContactFormData) => {
     console.log(data);
@@ -503,21 +504,38 @@ function page() {
                 </p>
 
                 {/* Heading */}
-                <h1 className="mt-5  font-semibold leading-[1.4] tracking-[-0.02em] text-white text-center lg:text-left animate-hero-reveal" style={{ animationDelay: "700ms" }}>
+                <h1
+                  className="mt-5  font-semibold leading-[1.4] tracking-[-0.02em] text-white text-center lg:text-left animate-hero-reveal"
+                  style={{ animationDelay: "700ms" }}
+                >
                   RBI Information Security (IS) Audit Services for Financial
                   Institutions
                 </h1>
 
                 {/* Description */}
-                <p className="mt-4 lg:max-w-[540px] text-[15px] leading-[1.8] text-[#D9D9D9] sm:text-[16px] text-center lg:text-left animate-hero-reveal" style={{ animationDelay: "1000ms" }}>
-                  ISECURION delivers comprehensive RBI Information Security Audit services, helping banks, NBFCs, payment banks, 
-                  small finance banks and fintech companies strengthen cybersecurity, protect customer data and achieve regulatory 
-                  compliance across India and South Asia. CERT-In empanelled and ISO 27001:2022 certified.
+                <p
+                  className="mt-4 lg:max-w-[540px] text-[15px] leading-[1.8] text-[#D9D9D9] sm:text-[16px] text-center lg:text-left animate-hero-reveal"
+                  style={{ animationDelay: "1000ms" }}
+                >
+                  ISECURION delivers comprehensive RBI Information Security
+                  Audit services, helping banks, NBFCs, payment banks, small
+                  finance banks and fintech companies strengthen cybersecurity,
+                  protect customer data and achieve regulatory compliance across
+                  India and South Asia. CERT-In empanelled and ISO 27001:2022
+                  certified.
                 </p>
-                <p className="mt-4 lg:max-w-[540px] text-[15px] leading-[1.8] text-[#D9D9D9] sm:text-[16px] text-center lg:text-left animate-hero-reveal" style={{ animationDelay: "1000ms" }}>
-                  The Reserve Bank of India (RBI) expects regulated entities to run Information Security audits so that financial institutions stay resilient, 
-                  secure and compliant. With online banking, payment gateways and digital wallets, cyber risk has never been higher. Our approach goes beyond 
-                  checklists: we focus on real-world security effectiveness, with actionable insights that keep you ahead of cyber risks while meeting RBI guidelines.
+                <p
+                  className="mt-4 lg:max-w-[540px] text-[15px] leading-[1.8] text-[#D9D9D9] sm:text-[16px] text-center lg:text-left animate-hero-reveal"
+                  style={{ animationDelay: "1000ms" }}
+                >
+                  The Reserve Bank of India (RBI) expects regulated entities to
+                  run Information Security audits so that financial institutions
+                  stay resilient, secure and compliant. With online banking,
+                  payment gateways and digital wallets, cyber risk has never
+                  been higher. Our approach goes beyond checklists: we focus on
+                  real-world security effectiveness, with actionable insights
+                  that keep you ahead of cyber risks while meeting RBI
+                  guidelines.
                 </p>
 
                 {/* <ul className="mt-8 grid grid-cols gap-y-4 ">
@@ -548,15 +566,15 @@ function page() {
                 {/* CTA */}
                 <div className="mt-6 text-center lg:text-left">
                   <Link href="/company/contact">
-                  <button
-                    type="button"
-                    className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3]"
-                  >
-                    Request Consultation{""}
-                    <span className="ml-1.5 text-[17px] leading-none text-[#31435C]">
-                      <Icon icon="mdi:arrow-right"></Icon>
-                    </span>
-                  </button>
+                    <button
+                      type="button"
+                      className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3]"
+                    >
+                      Request Consultation{""}
+                      <span className="ml-1.5 text-[17px] leading-none text-[#31435C]">
+                        <Icon icon="mdi:arrow-right"></Icon>
+                      </span>
+                    </button>
                   </Link>
                 </div>
               </div>
@@ -592,6 +610,10 @@ function page() {
                       className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.email ? "border border-red-500" : ""}`}
                       {...register("email", {
                         required: "Email is required",
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Enter a valid email address",
+                        },
                       })}
                     />
                     {errors.email && (
@@ -606,7 +628,7 @@ function page() {
                       htmlFor="companyName"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      Company Name
+                      Company Name <span className="text-[#E42F23]">*</span>
                     </label>
 
                     <input
@@ -614,9 +636,20 @@ function page() {
                       name="companyName"
                       type="text"
                       placeholder="Company name"
-                      className="h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] "
-                      {...register("companyName")}
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.companyName ? "border border-red-500" : ""}`}
+                      {...register("companyName", {
+                        required: "Company name is required",
+                        pattern: {
+                          value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                          message: "Please enter a valid company name",
+                        },
+                      })}
                     />
+                    {errors.companyName && (
+                      <p className="text-sm font-normal text-red-500">
+                        {errors.companyName.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -625,8 +658,7 @@ function page() {
                     htmlFor="assessmentType"
                     className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                   >
-                    Organization Type{" "}
-                    <span className="text-[#F04444]">*</span>
+                    Organization Type <span className="text-[#F04444]">*</span>
                   </label>
 
                   <div className="relative">
@@ -663,14 +695,14 @@ function page() {
                         Other Financial Institution
                       </option>
                     </select>
+                    {errors.organizationtype && (
+                      <p className="text-sm font-normal text-red-500">
+                        {errors.organizationtype.message}
+                      </p>
+                    )}
 
                     <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#777]">
-                      <svg
-                        width="14"
-                        height="8"
-                        viewBox="0 0 14 8"
-                        fill="none"
-                      >
+                      <svg width="14" height="8" viewBox="0 0 14 8" fill="none">
                         <path
                           d="M1 1L7 7L13 1"
                           stroke="currentColor"
@@ -685,7 +717,6 @@ function page() {
 
                 {/* CAPTCHA */}
                 <div className="flex min-h-[65px] items-center gap-3 mt-7">
-
                   <div className="min-h-[65px] flex items-center">
                     <Turnstile
                       siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
@@ -702,7 +733,10 @@ function page() {
                     id="consent"
                     name="consent"
                     type="checkbox"
-                    required
+                    {...register("consent", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
                     className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
                   />
 
@@ -710,17 +744,23 @@ function page() {
                     htmlFor="consent"
                     className="text-[10px] leading-[1.7] text-[#BDBDBD] sm:text-[11px]"
                   >
-                    By clicking submit below, you agree to our Terms of Use
-                    and Privacy Policy. Additionally, you consent to allow
-                    ISECURION Technology & Consulting Pvt. Ltd. to store and
-                    process the personal information submitted above to
-                    provide you the content requested.
+                    By clicking submit below, you agree to our Terms of Use and
+                    Privacy Policy. Additionally, you consent to allow ISECURION
+                    Technology & Consulting Pvt. Ltd. to store and process the
+                    personal information submitted above to provide you the
+                    content requested.
                   </label>
                 </div>
+                {errors.consent && (
+                  <p className="text-sm font-normal text-red-500">
+                    {errors.consent.message}
+                  </p>
+                )}
 
                 {/* Submit */}
                 <button
                   type="submit"
+                  disabled={loading}
                   className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                 >
                   Request RBI Audit Consultation{""}
@@ -744,28 +784,36 @@ function page() {
                   UNDERSTANDING RBI IS AUDITS
                 </p>
 
-                <WordReveal text="Secure India’s Digital Banking Landscape" className="mx-auto mt-4 max-w-[570px] text-center text-[28px] font-medium leading-[1.3] tracking-[-0.02em] text-white sm:text-[34px] lg:text-left lg:mx-0 lg:text-[36px] xl:text-[40px]">
-
-                </WordReveal>
+                <WordReveal
+                  text="Secure India’s Digital Banking Landscape"
+                  className="mx-auto mt-4 max-w-[570px] text-center text-[28px] font-medium leading-[1.3] tracking-[-0.02em] text-white sm:text-[34px] lg:text-left lg:mx-0 lg:text-[36px] xl:text-[40px]"
+                ></WordReveal>
 
                 <div className="mx-auto mt-[22px] max-w-[525px] space-y-5 text-center text-[15px] font-normal leading-[1.72] text-[#D1D1D1] sm:text-[16px] lg:text-left lg:mx-0 lg:text-[16px] xl:text-[17px]">
                   <Animation>
-                    <p className="animate-hero-reveal" style={{ animationDelay: "700ms" }}>
+                    <p
+                      className="animate-hero-reveal"
+                      style={{ animationDelay: "700ms" }}
+                    >
                       Digital banking, online payments, and financial technology
                       services rely on interconnected systems that handle
                       sensitive customer and financial information. Effective
-                      information security controls are essential to protect these
-                      systems from cyber threats and operational disruption.
+                      information security controls are essential to protect
+                      these systems from cyber threats and operational
+                      disruption.
                     </p>
                   </Animation>
 
                   <Animation>
-                    <p className="animate-hero-reveal" style={{ animationDelay: "800ms" }}>
-                      An RBI Information Security Audit assesses an organization’s
-                      information security governance, technical safeguards, and
-                      operational controls against applicable RBI requirements. It
-                      helps identify weaknesses, prioritize remediation, and
-                      strengthen audit readiness.
+                    <p
+                      className="animate-hero-reveal"
+                      style={{ animationDelay: "800ms" }}
+                    >
+                      An RBI Information Security Audit assesses an
+                      organization’s information security governance, technical
+                      safeguards, and operational controls against applicable
+                      RBI requirements. It helps identify weaknesses, prioritize
+                      remediation, and strengthen audit readiness.
                     </p>
                   </Animation>
                 </div>
@@ -818,9 +866,10 @@ function page() {
               <p className="text-sm sm:text-base font-semibold text-[#3B9E6A] ">
                 ORGANIZATIONS WE SUPPORT
               </p>
-              <WordReveal text="RBI Audit Support Across the Financial Sector" className="text-[#FFFFFF] max-w-[700px]">
-
-              </WordReveal>
+              <WordReveal
+                text="RBI Audit Support Across the Financial Sector"
+                className="text-[#FFFFFF] max-w-[700px]"
+              ></WordReveal>
               <Animation>
                 <p className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] max-w-[750px]">
                   Support information security and compliance needs across
@@ -834,8 +883,9 @@ function page() {
                   <AnimatedCard
                     delay={index * 0.13}
                     key={index}
-                    className={`relative flex flex-col justify-between p-5 space-y-4 rounded-lg bg-[#66666614] border border-[#0B15301F] py-8  ${index === 7 ? "lg:col-span-2" : ""
-                      }`}
+                    className={`relative flex flex-col justify-between p-5 space-y-4 rounded-lg bg-[#66666614] border border-[#0B15301F] py-8  ${
+                      index === 7 ? "lg:col-span-2" : ""
+                    }`}
                   >
                     <div className="absolute left-0 w-[2.5px] h-[23px] rounded-tr-2xl rounded-br-2xl bg-[#3B9E6A]"></div>
                     <div className="flex items-center justify-between gap-8">
@@ -870,11 +920,10 @@ function page() {
 
             <WordReveal text="Comprehensive RBI IS Audit Framework"></WordReveal>
 
-              <p className="mx-auto mt-4 text-[14px] leading-5 text-[#D1D1D1] sm:text-[17px] sm:leading-[26px]">
-                Complete coverage of all critical areas ensuring regulatory
-                compliance and cybersecurity excellence.
-              </p>
-   
+            <p className="mx-auto mt-4 text-[14px] leading-5 text-[#D1D1D1] sm:text-[17px] sm:leading-[26px]">
+              Complete coverage of all critical areas ensuring regulatory
+              compliance and cybersecurity excellence.
+            </p>
           </div>
 
           {/* Security Domain Cards */}
@@ -944,10 +993,11 @@ function page() {
                   {/* Left content */}
 
                   <div
-                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${item.side === "left"
-                      ? "sm:pr-7 sm:text-right lg:pr-8"
-                      : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
-                      }`}
+                    className={`col-start-2 min-w-0 w-full sm:col-start-1 sm:row-start-1 ${
+                      item.side === "left"
+                        ? "sm:pr-7 sm:text-right lg:pr-8"
+                        : "hidden sm:invisible sm:block sm:pl-7 lg:pl-8"
+                    }`}
                   >
                     {item.side === "left" && (
                       <>
@@ -972,10 +1022,11 @@ function page() {
                   {/* Right content */}
 
                   <div
-                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${item.side === "right"
-                      ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
-                      : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
-                      }`}
+                    className={`min-w-0 w-full sm:col-start-3 sm:row-start-1 ${
+                      item.side === "right"
+                        ? "col-start-2 sm:pl-5 sm:text-left lg:pl-4"
+                        : "hidden sm:invisible sm:block sm:pr-5 lg:pr-0"
+                    }`}
                   >
                     {item.side === "right" && (
                       <>

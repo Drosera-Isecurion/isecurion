@@ -141,7 +141,7 @@ const businessHelp: IconCard[] = [
   {
     icon: "mdi:tools",
     title: "Digital Forensics & Incident Response",
-    href: "/services/managed-security-services",
+    href: "/services/incident-response",
     text: "On a breach, empanelled auditors can perform forensic evidence collection with chain-of-custody, reconstruct timelines, and prepare regulator-defensible reports.",
   },
 ];

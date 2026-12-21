@@ -457,7 +457,7 @@ function page() {
               </div>
             </Animation>
 
-            <Animation>
+            {/* <Animation>
               <div
                 className="mt-8 flex flex-col items-center gap-4 lg:flex-row lg:items-start lg:justify-start animate-hero-reveal"
                 style={{ animationDelay: "1000ms" }}
@@ -469,7 +469,7 @@ function page() {
                   </button>
                 </Link>
               </div>
-            </Animation>
+            </Animation> */}
           </div>
 
           {/* right  */}

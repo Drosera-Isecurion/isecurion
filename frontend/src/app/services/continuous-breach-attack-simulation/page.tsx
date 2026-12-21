@@ -23,6 +23,7 @@ interface ContactFormData {
   companyName: string;
   simulation: string;
   turnstileToken: string;
+  consent: boolean;
 }
 
 const cbsFAQs = [
@@ -115,9 +116,9 @@ function ContinuousBreachAttackSimulation() {
     reset,
     handleSubmit,
     formState: { errors },
-  } = useForm<ContactFormData>();
+  } = useForm<ContactFormData>({ mode: "onChange" });
 
-    const submit = async (data: ContactFormData) => {
+  const submit = async (data: ContactFormData) => {
     setLoading(true);
     try {
       const response = await breachAttackSimulation({
@@ -126,6 +127,9 @@ function ContinuousBreachAttackSimulation() {
       });
       if (response.status === 200) {
         success();
+        reset();
+        setTurnstileToken("");
+        turnstileRef.current?.reset();
       } else {
         failure();
       }
@@ -156,7 +160,7 @@ function ContinuousBreachAttackSimulation() {
               {/* HEADING */}
 
               <h1
-                className="mt-4 font-semibold leading-[1.4] tracking-[-0.02em] text-white lg:max-w-[500px] opacity-0 animate-hero-reveal text-3xl"
+                className="mt-4  text-white lg:max-w-[500px] opacity-0 animate-hero-reveal "
                 style={{ animationDelay: "800ms" }}
               >
                 Continuous Breach & Attack Simulation (CBAS) to Validate Your
@@ -178,7 +182,7 @@ function ContinuousBreachAttackSimulation() {
 
               {/* CTA BUTTON */}
               <div
-                className="flex mt-8 animate-hero-reveal gap-4"
+                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start mt-8 animate-hero-reveal gap-4"
                 style={{ animationDelay: "1050ms" }}
               >
                 <Link href="/company/contact">
@@ -240,6 +244,10 @@ function ContinuousBreachAttackSimulation() {
                         className={`text-sm font-normal px-3 py-3 w-full rounded-[10px] bg-[#110404]  outline-none text-[#D1D1D1] placeholder-gray-500 ${errors.email ? "border border-red-500" : " border border-[#262D3D]"}`}
                         {...register("email", {
                           required: "Email is required",
+                          pattern: {
+                            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                            message: "Enter a valid email address",
+                          },
                         })}
                       />
                       {errors.email && (
@@ -263,6 +271,10 @@ function ContinuousBreachAttackSimulation() {
                         className={`text-sm font-normal px-3 py-3 w-full rounded-[10px] bg-[#110404]  outline-none  text-[#D1D1D1] placeholder-gray-500 ${errors.companyName ? "border border-red-500" : "border border-[#262D3D]"}`}
                         {...register("companyName", {
                           required: "Company name is required",
+                          pattern: {
+                            value: /^[a-zA-Z0-9\s&.,'-]+$/,
+                            message: "Please enter a valid company name",
+                          },
                         })}
                       />
                       {errors.companyName && (
@@ -324,6 +336,10 @@ function ContinuousBreachAttackSimulation() {
                       id="consent"
                       name="consent"
                       type="checkbox"
+                      {...register("consent", {
+                        required:
+                          "Please accept the Terms of Use and Privacy Policy",
+                      })}
                       className="mt-[2px] h-[14px] w-[14px] shrink-0 rounded-[2px] border border-[#A8A8A8] "
                     />
                     <label
@@ -337,10 +353,16 @@ function ContinuousBreachAttackSimulation() {
                       provide you the content requested.
                     </label>
                   </div>
+                  {errors.consent && (
+                    <p className="text-sm font-normal mt-1 text-red-500">
+                      {errors.consent.message}
+                    </p>
+                  )}
 
                   {/* SUBMIT BUTTON */}
                   <button
                     type="submit"
+                    disabled={loading}
                     className={`w-full h-[48px] mt-2 inline-flex items-center justify-center gap-2 rounded-[8px] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-medium text-white border-[1.5px] border-[#00000000] transition-all duration-200 shadow-md shadow-[#0F66EA]/20 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                   >
                     <span>Get Quote</span>

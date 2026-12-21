@@ -786,7 +786,7 @@ function page() {
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <Animation>
-            <div className="max-w-4xl mx-auto text-center space-y-4">
+            <div className="lg:max-w-4xl  text-center lg:text-left space-y-4">
               <p className="text-sm sm:text-base font-semibold text-[#0FEADB] sectionheading text-center lg:text-left">
                 OUR METHODOLOGY
               </p>
