@@ -4,17 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { AnimatedCard, Animation } from "../ui/Animation";
-
-type Job = {
-  title: string;
-  description: string;
-  role: string;
-  department: string;
-  location: string;
-  workMode: string;
-  employment: string;
-  applyHref: string;
-};
+import { jobs } from "../../lib/careers/jobs";
 
 const departments = [
   "All",
@@ -28,43 +18,6 @@ const departments = [
 ];
 
 const locationFilters = ["All", "Bangalore", "Mumbai", "Delhi / Kolkata / Mumbai"];
-
-// TODO: replace with real openings
-const jobs: Job[] = [
-  {
-    title: "Red Team Operator (Fresher)",
-    description:
-      "The role involves joining an offensive security team to simulate real-world cyberattacks and identify vulnerabilities in systems before malicious actors exploit them....",
-    role: "Security Consultant",
-    department: "Red Teaming",
-    location: "Pune, India",
-    workMode: "Onsite",
-    employment: "Full Time",
-    applyHref: "",
-  },
-  {
-    title: "Red Team Operator (Fresher)",
-    description:
-      "The role involves joining an offensive security team to simulate real-world cyberattacks and identify vulnerabilities in systems before malicious actors exploit them....",
-    role: "Security Consultant",
-    department: "Red Teaming",
-    location: "Pune, India",
-    workMode: "Onsite",
-    employment: "Full Time",
-    applyHref: "",
-  },
-  {
-    title: "Red Team Operator (Fresher)",
-    description:
-      "The role involves joining an offensive security team to simulate real-world cyberattacks and identify vulnerabilities in systems before malicious actors exploit them....",
-    role: "Security Consultant",
-    department: "Red Teaming",
-    location: "Pune, India",
-    workMode: "Onsite",
-    employment: "Full Time",
-    applyHref: "",
-  },
-];
 
 function FilterRow({
   label,
@@ -178,36 +131,41 @@ export default function OpenRolesSection() {
             No open roles match your filters right now.
           </div>
         ) : (
-          filteredJobs.map((job, i) => (
+          filteredJobs.map((job) => (
             <AnimatedCard
-              key={`${job.title}-${i}`}
+              key={job.slug}
               className="border-t border-white/10 last:border-b"
             >
               <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-6 py-8 sm:px-10 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-10 md:py-10 lg:items-center lg:gap-12 xl:grid-cols-[minmax(0,560px)_1fr_auto] xl:gap-16">
                 <div>
                   <h3 className="text-base font-semibold text-white sm:text-lg">
-                    {job.title}
+                    <Link
+                      href={`/careers/${job.slug}`}
+                      className="transition-colors hover:text-[#0FEADB]"
+                    >
+                      {job.title}
+                    </Link>
                   </h3>
                   <p className="mt-3 max-w-[470px] text-sm leading-[24px] text-[#C9CED6] sm:text-[15px] sm:leading-[26px]">
-                    {job.description}
+                    {job.summary}
                   </p>
                 </div>
 
                 <div className="flex items-end justify-between gap-6 md:contents">
                   <div className="lg:self-start lg:pt-0.5">
                     <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#C9CED6] sm:text-sm ">
-                      {job.role}
+                      {job.team}
                     </p>
                     <p className="mt-2.5 text-[15px] font-medium text-white sm:text-base">
                       {job.location}
                     </p>
                     <p className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#5E6675]">
-                      {job.workMode} · {job.employment}
+                      {job.workMode} · {job.employmentType}
                     </p>
                   </div>
 
                   <Link
-                    href={job.applyHref}
+                    href={`/careers/${job.slug}`}
                     className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold tracking-[0.12em] text-[#0FEADB] transition-colors hover:text-white md:self-center md:justify-self-end sm:text-[13px]"
                   >
                     APPLY
