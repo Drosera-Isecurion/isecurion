@@ -6,9 +6,10 @@ import { motion } from "framer-motion";
 interface AnimationProps {
   delay?: number;
   children: React.ReactNode;
+  className?: string;
 }
 
-function Animation({ delay = 0, children }: AnimationProps) {
+function Animation({ delay = 0, children, className }: AnimationProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 70 }}
@@ -18,6 +19,7 @@ function Animation({ delay = 0, children }: AnimationProps) {
         duration: 1.2,
       }}
       viewport={{ once: true }}
+      className={className}
     >
       {children}
     </motion.div>

@@ -88,7 +88,6 @@ const serviceDetails = {
           {
             label: "Automotive Cybersecurity",
             href: "/services/automotive-cybersecurity-services",
-            href: "/services/automotive-cybersecurity-services",
           },
         ],
       },
