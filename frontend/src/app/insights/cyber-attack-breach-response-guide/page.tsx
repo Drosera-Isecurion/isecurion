@@ -29,13 +29,14 @@ type IconItem = { icon: string; title: string; description: string };
 /* ------------------------------------------------------------------ */
 
 const situationOptions = [
-  "Ransomware / systems encrypted",
-  "Data breach or exfiltration",
-  "Account or email compromise",
-  "Malware infection",
-  "Cloud / SaaS compromise",
-  "Suspected attack - need assessment",
-  "Post-breach hardening",
+  "Active Ransomware Attack",
+  "Data Breach / Exfiltration Suspected",
+  "Phishing Attack / Credential Compromise",
+  "Malware / Backdoor Discovered",
+  "DDoS / Service Disruption",
+  "Post-Breach Investigation (DFIR)",
+  "Pre-Breach Assessment (VAPT / Red Team)",
+  "General Breach Consultation",
 ];
 
 const guideCovers = [
@@ -1286,21 +1287,43 @@ function Page() {
               </div>
 
               <div>
-                <label htmlFor="region" className={labelClassName}>
-                  Select your country / region
+                <label
+                  htmlFor="location"
+                  className="mb-1.5 block font-medium text-[12px] text-[#FEFEFE] sm:text-[13px] 2xl:text-[15px]"
+                >
+                  Your city / office location{" "}
+                  <span className="text-[#EF5555]">*</span>
                 </label>
-                <input
-                  id="region"
-                  type="text"
-                  autoComplete="country-name"
-                  {...register("region", {
-                    pattern: {
-                      value: /^[a-zA-Z\s&.,()'/-]*$/,
-                      message: "Please enter a valid country or region",
-                    },
-                  })}
-                  className={`${fieldClassName} ${errors.region ? errorBorder : ""}`}
-                />
+
+                <div className="relative">
+                  <select
+                    id="location"
+                    className={`${fieldClassName} appearance-none pr-10 ${errors.region
+                      ? "border border-[#EF5555] focus:border-[#EF5555]"
+                      : ""
+                      }`}
+                    {...register("region", {
+                      required: "Your city / office location",
+                    })}
+                  >
+                    <option>Select your country / region</option>
+                    <option>India</option>
+                    <option>UAE / GCC</option>
+                    <option>USA</option>
+                    <option>UK</option>
+                    <option>Singapore</option>
+                    <option>Australia</option>
+                    <option>Other</option>
+                  </select>
+
+                  <Icon
+                    icon="mdi:chevron-down"
+                    width={20}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#E1E4EA]"
+                  />
+                </div>
+
                 {errors.region && (
                   <p className="mt-1 text-[11px] text-[#EF5555]">
                     {errors.region.message}

@@ -1483,9 +1483,8 @@ function VaptCybersecurityComplianceUae() {
                             message: "Enter a valid email address",
                           },
                         })}
-                        className={`text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none text-white placeholder:text-[#D1D1D1] bg-[#0A0303] border ${
-                          errors.email ? "border-red-500" : "border-[#262D3D]"
-                        }`}
+                        className={`text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none text-white placeholder:text-[#D1D1D1] bg-[#0A0303] border ${errors.email ? "border-red-500" : "border-[#262D3D]"
+                          }`}
                       />
 
                       {errors.email && (
@@ -1556,25 +1555,17 @@ function VaptCybersecurityComplianceUae() {
                         className={`text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none bg-[#0A0303] border border-[#262D3D] text-[#D1D1D1] ${errors.need ? "border border-red-500" : ""}`}
                         defaultValue=""
                       >
-                        <option value="">Select your need </option>
-                        <option>VAPT (Web / Mobile / API / Network)</option>
-                        <option>Web Application Penetration Testing</option>
-                        <option>Mobile App Penetration Testing</option>
-                        <option>Network Penetration Testing</option>
-                        <option>API Security Testing</option>
-                        <option>Cloud Security Assessment</option>
-                        <option>Red Team Assessment</option>
-                        <option>IoT Security Testing</option>
-                        <option>DevSecOps Services</option>
-                        <option>SOC 2 Compliance</option>
-                        <option>ISO 27001 Audit</option>
-                        <option>DPDP Act Compliance</option>
-                        <option>RBI / SEBI / UIDAI Audit</option>
-                        <option>PCI DSS Compliance</option>
+
+                        <option value="">Primary Need </option>
+                        <option>VAPT Assessment</option>
+                        <option>Compliance Audit</option>
+                        <option>Incident Response Planning</option>
+                        <option>Critical Infrastructure Readiness</option>
                         <option>Managed SOC Services</option>
-                        <option>Incident Response Services</option>
-                        <option>vCISO Services</option>
+                        <option>Breach Response Support</option>
+                        <option>Multi-Framework Alignment</option>
                         <option>Other</option>
+
                       </select>
                     </div>
                   </div>
@@ -1583,29 +1574,31 @@ function VaptCybersecurityComplianceUae() {
                       htmlFor="location"
                       className="text-sm text-[#FEFEFE]"
                     >
-                      Your Kolkata area / office location{" "}
+                      Your area / office location{" "}
                       <span className="text-[#E42F23]">*</span>
                     </label>
 
                     <select
                       id="location"
                       {...register("area", {
-                        required: "Please select your Kolkata area",
+                        required: "Please select your location",
                       })}
                       defaultValue=""
-                      className={`text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none bg-[#0A0303] border text-[#D1D1D1] ${
-                        errors.area ? "border-red-500" : "border-[#262D3D]"
-                      }`}
+                      className={`text-[13px] font-normal px-3 py-3 rounded-[10px] outline-none bg-[#0A0303] border text-[#D1D1D1] ${errors.area ? "border-red-500" : "border-[#262D3D]"
+                        }`}
                     >
-                      <option value="">Your Uae area / office location</option>
-                      <option>Sector V / Salt Lake</option>
-                      <option>Dalhousie / BBD Bagh</option>
-                      <option>Rajarhat / New Town</option>
-                      <option>Park Street / Camac Street</option>
-                      <option>Esplanade / Chowringhee</option>
-                      <option>EM Bypass / Kasba</option>
-                      <option>Howrah</option>
-                      <option>Other Kolkata location</option>
+
+                      <option value="">Location </option>
+                      <option>Dubai</option>
+                      <option>Abu Dhabi</option>
+                      <option>Sharjah</option>
+                      <option>Ajman</option>
+                      <option>Ras Al Khaimah</option>
+                      <option>Fujairah</option>
+                      <option>DIFC</option>
+                      <option>ADGM</option>
+                      <option>Pan-UAE</option>
+
                     </select>
 
                     {errors.area && (
@@ -1633,11 +1626,10 @@ function VaptCybersecurityComplianceUae() {
                         required:
                           "Please accept the Terms of Use and Privacy Policy",
                       })}
-                      className={`mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#4D78C4] ${
-                        errors.consent
-                          ? "outline outline-1 outline-[#EF5555]"
-                          : ""
-                      }`}
+                      className={`mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#4D78C4] ${errors.consent
+                        ? "outline outline-1 outline-[#EF5555]"
+                        : ""
+                        }`}
                     />
                     <div>
                       <label

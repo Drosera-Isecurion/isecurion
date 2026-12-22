@@ -20,14 +20,14 @@ interface KuwaitFormData {
 }
 
 const needOptions = [
-  "VAPT / Penetration Testing",
-  "CITRA DPPR Compliance",
-  "CBK CORF Compliance",
-  "Cloud Computing Framework Compliance",
-  "National Cybersecurity Framework Readiness",
-  "ISO 27001 / SOC 2",
-  "Managed SOC",
-  "Incident Response / DFIR",
+  "VAPT Assessment",
+  "Compliance Audit",
+  "Incident Response Planning",
+  "CITRA DPPR Readiness",
+  "CBK CORF Readiness",
+  "Managed SOC Services",
+  "Breach Response Support",
+  "Multi-Framework Alignment",
   "Other",
 ];
 
@@ -38,7 +38,7 @@ const locationOptions = [
   "Farwaniya",
   "Jahra",
   "Mubarak Al-Kabeer",
-  "Outside Kuwait",
+  "Pan-Kuwait",
 ];
 
 const guideCovers = [

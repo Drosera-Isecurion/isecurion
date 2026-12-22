@@ -48,24 +48,6 @@ const BUILT_FOR = [
   "IT services",
 ];
 
-const ORG_TYPES = [
-  "Fintech & BFSI",
-  "SaaS",
-  "Healthtech",
-  "Global capability centre",
-  "AI startup",
-  "IT services",
-  "Other",
-];
-
-const NEEDS = [
-  "MCP server penetration test",
-  "MCP + AI agent security assessment",
-  "Pre-launch security review",
-  "Compliance-driven assessment (CERT-In / DPDP / RBI / SEBI / IRDAI)",
-  "Not sure yet",
-];
-
 const STATS = [
   {
     value: "6 Hrs",
@@ -434,7 +416,7 @@ const globalStandards = [
   },
   {
     title: "ISO/IEC 42001",
-    body: "The AI management system standard. Pentest results support risk treatment and monitoring controls. See our ISO 42001 services.",
+    body: <>The AI management system standard. Pentest results support risk treatment and monitoring controls. See our <Link href="/services/iso-42001-compliance" className="text-[#0F66EA] hover:underline cursor-pointer"> ISO 42001 services.</Link></>,
     gradient: "from-[#FBBF24] to-[#F472B6]",
     icon: "bi-patch-check-fill",
   },
@@ -455,13 +437,13 @@ const globalMarkets = [
   },
   {
     title: "Singapore",
-    body: "MAS Technology Risk Management Guidelines expect regular testing of critical systems, which covers AI integrations connected to them. See our MAS TRM guide.",
+    body: <>MAS Technology Risk Management Guidelines expect regular testing of critical systems, which covers AI integrations connected to them. See our <Link href="/insights/mas-trm-compliance-services-singapore" className="text-[#0F66EA] underline"> MAS TRM guide.</Link></>,
     gradient: "from-[#7CB342] to-[#A4C75F]",
     icon: "bi-geo-alt-fill",
   },
   {
     title: "UAE and Middle East",
-    body: "Financial and virtual asset regulators expect demonstrable security testing from technology providers. See UAE VASP compliance.",
+    body: <>Financial and virtual asset regulators expect demonstrable security testing from technology providers. See <Link href="/services/uae-vasp-compliance-advisory" className="text-[#0F66EA] underline"> UAE VASP compliance.</Link></>,
     gradient: "from-[#FBBF24] to-[#F472B6]",
     icon: "bi-sun-fill",
   },
@@ -1242,9 +1224,11 @@ export default function McpPentestHero() {
 
           <div className="mt-10 rounded-[12px] border-l-[3px] border-l-[#22D3EE] bg-[#0a1a26] px-4 py-5 text-[14px] leading-[1.6] text-white sm:px-[17px] sm:text-[15px] lg:mt-[60px]">
             Want the service view instead of the guide? See{" "}
-            
+            <Link href="/services/ai-mcp-security-services">
+              <span className="text-[#0F66EA] cursor-pointer hover:underline">
               ISECURION&apos;s MCP server pentesting and AI security services
-            
+              </span>
+              </Link>
             for scope, deliverables and FAQs.
           </div>
         </div>

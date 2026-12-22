@@ -20,26 +20,26 @@ interface SaudiFormData {
 }
 
 const needOptions = [
-  "VAPT / Penetration Testing",
-  "NCA ECC-2:2024 Compliance",
-  "NCNICC-1:2025 Baseline Readiness",
-  "SAMA CSF Compliance",
-  "PDPL Data Protection Compliance",
-  "ISO 27001 / SOC 2 / ISO 42001",
-  "Managed SOC",
-  "Incident Response / DFIR",
+  "VAPT Assessment",
+  "Compliance Audit",
+  "Incident Response Planning",
+  "NCA ECC Readiness",
+  "SAMA CSF Readiness",
+  "Managed SOC Services",
+  "Breach Response Support",
+  "Multi-Framework Alignment",
   "Other",
 ];
 
 const locationOptions = [
   "Riyadh",
   "Jeddah",
-  "Dammam / Khobar (Eastern Province)",
+  "Dammam",
+  "Khobar",
   "Mecca",
   "Medina",
-  "NEOM / Vision 2030 Giga-Projects",
-  "Other Saudi City",
-  "Outside Saudi Arabia",
+  "NEOM",
+  "Pan-Saudi Arabia",
 ];
 
 const guideCovers = [

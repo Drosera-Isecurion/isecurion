@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import dots from "../../assets/services/Dots.png";
+import dots from "../../assets/casestudies/Hero.svg";
 import heroRightImage from "../../assets/careers/heroRightImage.png";
 import mumbai from "../../assets/careers/mumbai.png";
 import bangalore from "../../assets/careers/bangalore.png";
@@ -76,7 +76,7 @@ function Careers() {
             </Animation>
             <Animation>
             <Link
-              href=""
+              href="#openRoles"
               className="mt-8 inline-flex items-center gap-2 rounded-lg border border-[#3B6FC4]/60 bg-gradient-to-b from-[#3A6CC0] to-[#244C91] px-6 py-3.5 text-base font-medium text-white shadow-[0_8px_30px_rgba(41,85,157,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_36px_rgba(41,85,157,0.6)] sm:mt-12"
             >
               View open roles <span><Icon icon="akar-icons:arrow-right"></Icon></span>
@@ -116,7 +116,7 @@ function Careers() {
 
               {/* one global team badge */}
               <Animation>
-              <div className="absolute left-3 top-3 flex items-center gap-2 rounded-full border border-white/10 bg-[#1E2533]/70 px-3 py-1.5 backdrop-blur-md sm:left-4 sm:top-4 sm:px-3.5 sm:py-2">
+              <div className="absolute left-3 top-2 flex items-center gap-2 rounded-full border border-white/10 bg-[#1E2533]/70 px-3 py-1.5 backdrop-blur-md sm:left-4 sm:top-4 sm:px-3.5 sm:py-2">
                 <span className="h-2 w-2 rounded-full bg-[#0F66EA] shadow-[0_0_8px_#0F66EA]" />
                 <span className="text-[9px] font-semibold tracking-[0.12em] text-white sm:text-[11px]">
                   ONE GLOBAL TEAM
@@ -126,7 +126,7 @@ function Careers() {
 
               {/* global reach card */}
               <Animation>
-              <div className="absolute right-3 top-3 rounded-xl border border-white/10 bg-[#2A323C]/70 px-3 py-2.5 backdrop-blur-md sm:right-5 sm:top-6 sm:px-4 sm:py-3.5">
+              <div className="absolute right-3 top-10 rounded-xl border border-white/10 bg-[#2A323C]/70 px-3 py-2.5 backdrop-blur-md sm:right-5 sm:top-6 sm:px-4 sm:py-3.5">
                 <p className="text-[8px] font-medium tracking-[0.14em] text-[#B8C0CC] sm:text-[10px]">
                   GLOBAL REACH
                 </p>
@@ -202,7 +202,7 @@ function Careers() {
                 >
                 <Link
                   key={loc.city}
-                  href=""
+                  href="#openRoles"
                   className={`group relative block overflow-hidden rounded-xl shadow-[0_12px_30px_rgba(0,0,0,0.35)] ${
                     i === locations.length - 1
                       ? "aspect-[233/236]"
@@ -245,7 +245,10 @@ function Careers() {
       <ExperienceSection />
 
       {/* open roles */}
-      <OpenRolesSection />
+      <div id="openRoles">
+        <OpenRolesSection />
+      </div>
+      
 
       {/* hiring process */}
       <HiringProcessSection />

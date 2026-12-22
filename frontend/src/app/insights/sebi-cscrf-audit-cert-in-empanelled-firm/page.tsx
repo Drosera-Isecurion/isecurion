@@ -22,24 +22,19 @@ interface QuoteFormData {
 }
 
 const entityOptions = [
-  "Stock Exchange",
-  "Clearing Corporation",
-  "Depository",
-  "Stock Broker",
+  "Stock Broker / Trading Platform",
   "Asset Management Company (AMC)",
-  "Portfolio Manager",
-  "Alternative Investment Fund (AIF)",
-  "Investment Adviser",
-  "Registrar and Transfer Agent (RTA)",
-  "KYC Registration Agency (KRA)",
+  "Portfolio Manager / AIF",
+  "Depository / Clearing Corporation",
   "Fintech / WealthTech Platform",
-  "Other",
+  "Registrar & Transfer Agent (RTA)",
+  "Other SEBI Registered Entity",
 ];
 
 const cities = [
   "Mumbai",
   "Bengaluru",
-  "Delhi NCR",
+  "Delhi / NCR / Gurugram / Noida",
   "Hyderabad",
   "Chennai",
   "Pune",

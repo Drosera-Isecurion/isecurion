@@ -31,25 +31,26 @@ const inlineLinkClass =
   "font-medium text-[#2F7BFF] underline-offset-2 hover:text-[#6EA2FF] hover:underline";
 
 const needOptions = [
-  "SOC 2 Readiness & Maintenance",
-  "HIPAA Compliance",
-  "NYDFS Part 500 / Named CISO",
-  "FTC Safeguards Qualified Individual",
-  "CMMC / NIST SP 800-171",
+  "Ongoing vCISO Advisory (Retainer)",
+  "Named CISO / Qualified Individual (NYDFS / FTC)",
+  "SOC 2 / ISO 27001 Readiness Leadership",
+  "HIPAA Security Leadership",
+  "SEC Cybersecurity Disclosure Readiness",
   "SEC Cybersecurity Governance",
-  "Board & Executive Reporting",
-  "Incident Response Leadership",
-  "Vendor & Third-Party Risk",
-  "Other",
+  "CMMC Readiness Leadership",
+  "Interim CISO (Between Hires)",
+  "Not Sure Yet",
 ];
 
 const locationOptions = [
-  "United States",
-  "Canada",
-  "United Kingdom",
-  "India",
-  "United Arab Emirates",
-  "Other",
+  "New York",
+  "California",
+  "Texas",
+  "Florida",
+  "Massachusetts",
+  "Illinois",
+  "Washington",
+  "Other US State",
 ];
 
 const engagementCovers = [
