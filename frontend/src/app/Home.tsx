@@ -29,10 +29,6 @@ import Link from "next/link";
 import React, { useState } from "react";
 import FAQSection from "../components/sections/FAQSection";
 
-import indentifyrisk from "../assets/home/indentifyrisk.jpg";
-import continuousvalidation from "../assets/home/continuousvalidattion.png";
-import defence from "../assets/home/defence.png";
-import buildtrust from "../assets/home/buildtrust.png";
 
 import vulnytics from "../assets/home/vulnyticsone.png";
 import lms from "../assets/home/lms.svg";
@@ -66,6 +62,7 @@ import healthcare from "../assets/home/health-care.png";
 import manufacturing from "../assets/home/manufacturingRight.png";
 import rightCircle from "../assets/home/rightCircle.png";
 import HomeCTA from "../components/home/HomeCTA";
+import AiStorySection from "../components/home/AiStorySection";
 import HeroSection from "../components/home/HeroSection";
 import crestbackground from "../assets/home/certificationBackground.png";
 import crestcertificate from "../assets/home/auditorcertifications/crestcertificate.png";
@@ -742,200 +739,7 @@ export default function Home() {
       </section>
 
       {/* WHY ORGANIZATIONS CHOOSE ISECURION */}
-      <div className="bg-[#070D1A]  overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 bg-[#070D1A]  py-10">
-          <LeftAnimation>
-            <p className="flex items-center justify-center lg:justify-start gap-2">
-              <span className="block h-6 w-[2px] bg-[#0F66EA]"></span>
-
-              <span className="text-sm sm:text-base font-semibold text-center uppercase sectionheading text-[#0F66EA]  tracking-[2px] lg:text-left">
-                WHY ORGANIZATIONS CHOOSE ISECURION
-              </span>
-            </p>
-          </LeftAnimation>
-          <div className="flex flex-col lg:flex-row items-center justify-between mt-6 gap-5">
-            <LeftAnimation>
-              <h2 className="text-center lg:text-left text-white">
-                Securing Every Stage of <br /> Growth <br />
-                <span className="text-[#0F66EA]">
-                  From Startups to Global Enterprises
-                </span>
-              </h2>
-            </LeftAnimation>
-            <RightAnimation>
-              <p className="sectionDescription  lg:max-w-[575px] text-center lg:text-left  text-[#D1D1D1]">
-                ISECURION is a CREST-accredited and CERT-In empanelled
-                cybersecurity firm serving startups and global enterprises
-                through AI-driven offensive security, defensive security, risk
-                advisory, strategic consulting and compliance services to reduce
-                risks, secure digital infrastructure and build lasting cyber
-                resilience.
-              </p>
-            </RightAnimation>
-          </div>
-
-          <div>
-            <Animation>
-              <div className="flex flex-col lg:flex-row gap-5 mt-10">
-                <div className="relative group bg-cover w-full lg:flex-2 min-h-[350px] flex flex-col justify-end rounded-xl p-4 cursor-pointer overflow-hidden transition-all duration-500">
-                  <div className="absolute inset-0  w-full rounded-2xl ">
-                    <Image
-                      src={indentifyrisk}
-                      alt="indentifyrisk"
-                      className="h-full w-full object-cover transition-transform duration-800 ease-in-out group-hover:scale-115 "
-                    />
-                  </div>
-                  <div className="relative z-10 flex max-w-[360px] rounded-[5px] bg-linear-to-r from-[#002A69] to-[#000000] px-4 py-10 lg:py-8">
-                    <div className="w-full">
-                      <h3 className="mb-3 text-base font-medium leading-5 text-white">
-                        Identify Risk
-                      </h3>
-
-                      <div className="relative min-h-[40px]">
-                        <Link
-                          href="/services/vulnerability-assessment-penetration-testing"
-                          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F66EA] px-3 text-white overflow-hidden transition-[width] duration-500 ease-in-out group-hover:w-full group-hover:justify-between group-focus-within:w-full group-focus-within:justify-between"
-                        >
-                          <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 text-[12px] transition-all duration-300 group-hover:max-w-[250px] group-hover:opacity-100 group-hover:delay-150 group-focus-within:max-w-[250px] group-focus-within:opacity-100">
-                            Explore VAPT & Penetration Testing
-                          </span>
-
-                          <Icon
-                            icon="akar-icons:arrow-up-right"
-                            className="shrink-0"
-                          />
-                        </Link>
-
-                        <p className="relative break-words pr-14 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0 pointer-events-none text-[11px] sm:text-sm font-medium text-[#ACACAC] lg:leading-[21px]">
-                          Uncover exploitable vulnerabilities through
-                          vulnerability assessment and penetration testing
-                          (VAPT) before they become business disruptions.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="relative bg-cover w-full lg:flex-1   min-h-[350px] flex flex-col justify-end rounded-xl p-4 cursor-pointer group overflow-hidden">
-                  <div className="absolute inset-0 rounded-2xl w-full">
-                    <Image
-                      src={continuousvalidation}
-                      alt="continuousvalidation"
-                      className="h-full w-full object-cover group-hover:scale-115 transition-all duration-500 ease-in-out"
-                    />
-                  </div>
-                  <div className="relative z-10 flex max-w-xl rounded-[5px] bg-linear-to-r from-[#002A69] to-[#000000] px-4 py-8">
-                    <div className="w-full">
-                      <h3 className="mb-3 text-base font-medium leading-5 text-white">
-                        Validate Continuously
-                      </h3>
-
-                      <div className="relative min-h-[40px]">
-                        <Link
-                          href="/services/web-application-security-assessment"
-                          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F66EA] px-3 text-white overflow-hidden transition-[width] duration-500 ease-in-out group-hover:w-full group-hover:justify-between group-focus-within:w-full group-focus-within:justify-between"
-                        >
-                          <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 text-[12px] transition-all duration-300 group-hover:max-w-[250px] group-hover:opacity-100 group-hover:delay-150 group-focus-within:max-w-[250px] group-focus-within:opacity-100">
-                            Explore Continuous Validation
-                          </span>
-
-                          <Icon
-                            icon="akar-icons:arrow-up-right"
-                            className="shrink-0"
-                          />
-                        </Link>
-
-                        <p className="relative break-words pr-14 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0 pointer-events-none text-[11px] sm:text-sm font-medium text-[#ACACAC] lg:leading-[21px]">
-                          Continuously test security across web applications,
-                          mobile apps, APIs, cloud (AWS, Azure and GCP),
-                          identities and infrastructure.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Animation>
-            <Animation>
-              <div className="flex flex-col lg:flex-row gap-5 mt-10">
-                <div className="relative flex-1 min-h-[350px] flex flex-col justify-end rounded-xl p-4 cursor-pointer group overflow-hidden">
-                  <div className="absolute inset-0">
-                    <Image
-                      src={defence}
-                      alt="defence"
-                      className="h-full w-full w-full object-cover group-hover:scale-115 transition-all duration-500 ease-in-out"
-                    />
-                  </div>
-                  <div className="relative z-10 flex max-w-md rounded-md bg-linear-to-r from-[#002A69] to-[#000000] px-4 py-8">
-                    <div className="w-full">
-                      <h3 className="mb-3 text-base font-medium leading-5 text-white">
-                        Strengthen Defenses
-                      </h3>
-
-                      <div className="relative min-h-[40px]">
-                        <Link
-                          href="/services/red-team-assessment"
-                          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F66EA] px-3 text-white overflow-hidden transition-[width] duration-500 ease-in-out group-hover:w-full group-hover:justify-between group-focus-within:w-full group-focus-within:justify-between"
-                        >
-                          <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 text-[12px] transition-all duration-300 group-hover:max-w-[250px] group-hover:opacity-100 group-hover:delay-150 group-focus-within:max-w-[250px] group-focus-within:opacity-100">
-                            Explore Offensive Security
-                          </span>
-
-                          <Icon
-                            icon="akar-icons:arrow-up-right"
-                            className="shrink-0"
-                          />
-                        </Link>
-
-                        <p className="relative break-words pr-14 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0 pointer-events-none text-[11px] sm:text-sm font-medium text-[#ACACAC] lg:leading-[21px]">
-                          Red team assessment and AI-augmented red teaming that
-                          transform findings into measurable resilience.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="relative group bg-cover bg-center flex-2 min-h-[350px] flex flex-col justify-end rounded-xl p-4  cursor-pointer group overflow-hidden">
-                  <div className="absolute inset-0">
-                    <Image
-                      src={buildtrust}
-                      alt="buildtrust"
-                      className="h-full w-full object-cover group-hover:scale-115 transition-all duration-500 ease-in-out"
-                    />
-                  </div>
-                  <div className="relative z-10 flex max-w-[370px] rounded-md bg-linear-to-l to-[#002A69] from-[#000000] px-4 py-10 lg:py-8">
-                    <div className="w-full">
-                      <h3 className="mb-3 text-base font-medium leading-5 text-white">
-                        Build Trust
-                      </h3>
-
-                      <div className="relative min-h-[40px]">
-                        <Link
-                          href="/services/soc-2-compliance"
-                          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F66EA] px-3 text-white overflow-hidden transition-[width] duration-500 ease-in-out group-hover:w-full group-hover:justify-between group-focus-within:w-full group-focus-within:justify-between"
-                        >
-                          <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 text-[12px] transition-all duration-300 group-hover:max-w-[250px] group-hover:opacity-100 group-hover:delay-150 group-focus-within:max-w-[250px] group-focus-within:opacity-100">
-                            Explore Compliance & Trust
-                          </span>
-
-                          <Icon
-                            icon="akar-icons:arrow-up-right"
-                            className="shrink-0"
-                          />
-                        </Link>
-
-                        <p className="relative break-words pr-14 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0 pointer-events-none text-[11px] sm:text-sm font-medium text-[#ACACAC] lg:leading-[21px]">
-                          SOC 2, ISO 27001 and DPDP Act compliance that protects
-                          business continuity and strengthens customer trust.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Animation>
-          </div>
-        </div>
-      </div>
+      <AiStorySection />
 
       {/* Capabilities  */}
       <div className="bg-[#070D1A] overflow-hidden" id="services">

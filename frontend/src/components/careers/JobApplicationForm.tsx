@@ -1,21 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { Icon } from "@iconify/react";
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
+import { applyForJob } from "../../services/api/careers";
 
+/** Field names match what the backend apply endpoint reads. */
 type FormValues = {
-  fullName: string;
+  fullname: string;
   email: string;
-  phone: string;
+  phonenumber: string;
   experience: string;
-  currentSalary: string;
-  expectedSalary: string;
+  currentCtc: string;
+  expectedCtc: string;
   address: string;
   noticePeriod: string;
+  consent: boolean;
   resume: FileList;
 };
+
+// keep these in sync with backend/src/controller/careers.controller.ts
+const NAME_PATTERN = /^\p{L}[\p{L} .'-]*$/u;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_PATTERN = /^\+?[0-9\s-]{10,15}$/;
+const EXPERIENCE_PATTERN = /^\d{1,2}(\.\d{1,2})?$/;
+const CTC_PATTERN = /^\d[\d,]{0,14}$/;
+const NO_HTML = (value: string) =>
+  !/<[^>]*>/.test(value ?? "") || "Invalid input";
+
+const MAX_RESUME_SIZE = 5 * 1024 * 1024;
+const RESUME_EXTENSIONS = /\.(pdf|docx?)$/i;
+const RESUME_ACCEPT =
+  ".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
 const inputClass =
   "w-full rounded-md border border-transparent bg-[#060D1B] px-3.5 py-3 text-sm text-[#D1D1D1] placeholder:text-[#9AA3B2] transition-colors focus:border-[#0F66EA] focus:outline-none";
@@ -30,28 +48,49 @@ export default function JobApplicationForm({
   jobSlug: string;
 }) {
   const [fileName, setFileName] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const turnstileRef = useRef<TurnstileInstance>(null);
+
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>();
+  } = useForm<FormValues>({ mode: "onChange" });
 
   const onSubmit = async (data: FormValues) => {
-    // TODO: send to backend, e.g. POST multipart/form-data to /api/careers/apply
-    const formData = new FormData();
-    formData.append("jobSlug", jobSlug);
-    formData.append("fullName", data.fullName);
-    formData.append("email", data.email);
-    formData.append("phone", data.phone);
-    formData.append("experience", data.experience);
-    formData.append("currentSalary", data.currentSalary);
-    formData.append("expectedSalary", data.expectedSalary);
-    formData.append("address", data.address);
-    formData.append("noticePeriod", data.noticePeriod);
-    if (data.resume?.[0]) formData.append("resume", data.resume[0]);
+    const file = data.resume?.[0];
+    if (!file) return; // already blocked by validation
 
-    toast.success("Application submitted. Our HR team will get in touch.");
+    if (!turnstileToken) {
+      toast.error("Please complete the CAPTCHA verification.");
+      return;
+    }
+
+    const result = await applyForJob(jobSlug, {
+      fullname: data.fullname,
+      email: data.email,
+      phonenumber: data.phonenumber,
+      experience: data.experience,
+      currentCtc: data.currentCtc ?? "",
+      expectedCtc: data.expectedCtc,
+      noticePeriod: data.noticePeriod,
+      address: data.address ?? "",
+      consent: data.consent,
+      turnstileToken,
+      file,
+    });
+
+    // a Turnstile token can be used only once, so always get a fresh one
+    setTurnstileToken("");
+    turnstileRef.current?.reset();
+
+    if (!result.success) {
+      toast.error(result.message);
+      return;
+    }
+
+    toast.success(result.message);
     reset();
     setFileName("");
   };
@@ -83,36 +122,48 @@ export default function JobApplicationForm({
           <div className="grid grid-cols-1 gap-x-3.5 gap-y-5 sm:grid-cols-2 sm:gap-y-6">
             {/* full name */}
             <div>
-              <label htmlFor="fullName" className={labelClass}>
+              <label htmlFor="fullname" className={labelClass}>
                 Full name *
               </label>
               <input
-                id="fullName"
+                id="fullname"
                 autoComplete="name"
+                maxLength={100}
                 placeholder="Enter your full name"
                 className={inputClass}
-                {...register("fullName", { required: "Full name is required" })}
+                {...register("fullname", {
+                  required: "Full name is required",
+                  setValueAs: (v: string) => v?.trim(),
+                  maxLength: { value: 100, message: "Max 100 characters" },
+                  pattern: {
+                    value: NAME_PATTERN,
+                    message: "Use letters, spaces, . ' and - only",
+                  },
+                })}
               />
-              {errors.fullName && (
-                <p className={errorClass}>{errors.fullName.message}</p>
+              {errors.fullname && (
+                <p className={errorClass}>{errors.fullname.message}</p>
               )}
             </div>
 
             {/* email */}
             <div>
               <label htmlFor="email" className={labelClass}>
-                Gmail address *
+                Email address *
               </label>
               <input
                 id="email"
                 type="email"
                 autoComplete="email"
-                placeholder="yourname@gmail.com"
+                maxLength={254}
+                placeholder="yourname@example.com"
                 className={inputClass}
                 {...register("email", {
                   required: "Email address is required",
+                  setValueAs: (v: string) => v?.trim(),
+                  maxLength: { value: 254, message: "Email is too long" },
                   pattern: {
-                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                    value: EMAIL_PATTERN,
                     message: "Enter a valid email address",
                   },
                 })}
@@ -124,25 +175,28 @@ export default function JobApplicationForm({
 
             {/* phone */}
             <div>
-              <label htmlFor="phone" className={labelClass}>
+              <label htmlFor="phonenumber" className={labelClass}>
                 Phone Number *
               </label>
               <input
-                id="phone"
+                id="phonenumber"
                 type="tel"
                 autoComplete="tel"
+                maxLength={15}
                 placeholder="+91"
                 className={inputClass}
-                {...register("phone", {
+                {...register("phonenumber", {
                   required: "Phone number is required",
+                  setValueAs: (v: string) => v?.trim(),
                   pattern: {
-                    value: /^\+?[\d\s-]{10,15}$/,
-                    message: "Enter a valid phone number",
+                    value: PHONE_PATTERN,
+                    message:
+                      "Enter 10–15 digits (spaces, - and a leading + allowed)",
                   },
                 })}
               />
-              {errors.phone && (
-                <p className={errorClass}>{errors.phone.message}</p>
+              {errors.phonenumber && (
+                <p className={errorClass}>{errors.phonenumber.message}</p>
               )}
             </div>
 
@@ -154,12 +208,14 @@ export default function JobApplicationForm({
               <input
                 id="experience"
                 inputMode="decimal"
+                maxLength={5}
                 placeholder="e.g. 0 for fresher, 2, or 3.5"
                 className={inputClass}
                 {...register("experience", {
                   required: "Years of experience is required",
+                  setValueAs: (v: string) => v?.trim(),
                   pattern: {
-                    value: /^\d{1,2}(\.\d{1,2})?$/,
+                    value: EXPERIENCE_PATTERN,
                     message: "Enter a number, e.g. 0, 2 or 3.5",
                   },
                 })}
@@ -171,23 +227,23 @@ export default function JobApplicationForm({
 
             {/* current salary */}
             <div>
-              <label htmlFor="currentSalary" className={labelClass}>
+              <label htmlFor="currentCtc" className={labelClass}>
                 Current salary (optional)
               </label>
               <input
-                id="currentSalary"
+                id="currentCtc"
                 inputMode="numeric"
+                maxLength={15}
                 placeholder="Enter annual CTC in ₹"
                 className={inputClass}
-                {...register("currentSalary", {
-                  pattern: {
-                    value: /^[\d,]*$/,
-                    message: "Enter numbers only",
-                  },
+                {...register("currentCtc", {
+                  setValueAs: (v: string) => v?.trim() ?? "",
+                  validate: (v) =>
+                    !v || CTC_PATTERN.test(v) || "Enter numbers only",
                 })}
               />
-              {errors.currentSalary ? (
-                <p className={errorClass}>{errors.currentSalary.message}</p>
+              {errors.currentCtc ? (
+                <p className={errorClass}>{errors.currentCtc.message}</p>
               ) : (
                 <p className="mt-2 text-[11px] text-[#9AA3B2]">
                   Leave blank if not applicable.
@@ -197,24 +253,26 @@ export default function JobApplicationForm({
 
             {/* expected salary */}
             <div>
-              <label htmlFor="expectedSalary" className={labelClass}>
+              <label htmlFor="expectedCtc" className={labelClass}>
                 Expected salary *
               </label>
               <input
-                id="expectedSalary"
+                id="expectedCtc"
                 inputMode="numeric"
+                maxLength={15}
                 placeholder="Enter annual CTC in ₹"
                 className={inputClass}
-                {...register("expectedSalary", {
+                {...register("expectedCtc", {
                   required: "Expected salary is required",
+                  setValueAs: (v: string) => v?.trim(),
                   pattern: {
-                    value: /^[\d,]+$/,
+                    value: CTC_PATTERN,
                     message: "Enter numbers only",
                   },
                 })}
               />
-              {errors.expectedSalary && (
-                <p className={errorClass}>{errors.expectedSalary.message}</p>
+              {errors.expectedCtc && (
+                <p className={errorClass}>{errors.expectedCtc.message}</p>
               )}
             </div>
 
@@ -226,10 +284,18 @@ export default function JobApplicationForm({
               <input
                 id="address"
                 autoComplete="street-address"
+                maxLength={300}
                 placeholder="Enter your current address"
                 className={inputClass}
-                {...register("address")}
+                {...register("address", {
+                  setValueAs: (v: string) => v?.trim() ?? "",
+                  maxLength: { value: 300, message: "Max 300 characters" },
+                  validate: NO_HTML,
+                })}
               />
+              {errors.address && (
+                <p className={errorClass}>{errors.address.message}</p>
+              )}
             </div>
 
             {/* notice period */}
@@ -239,10 +305,14 @@ export default function JobApplicationForm({
               </label>
               <input
                 id="noticePeriod"
+                maxLength={50}
                 placeholder="e.g. Immediate, 15 or 30 days"
                 className={inputClass}
                 {...register("noticePeriod", {
                   required: "Notice period is required",
+                  setValueAs: (v: string) => v?.trim(),
+                  maxLength: { value: 50, message: "Max 50 characters" },
+                  validate: NO_HTML,
                 })}
               />
               {errors.noticePeriod && (
@@ -252,7 +322,7 @@ export default function JobApplicationForm({
 
             {/* resume */}
             <div className="sm:col-span-2">
-              <span className={labelClass}>Resume</span>
+              <span className={labelClass}>Resume *</span>
               <div className="flex flex-wrap items-center gap-3 rounded-md border border-dashed border-white/20 bg-[#060D1B] px-3 py-3 sm:gap-4">
                 <label
                   htmlFor="resume"
@@ -262,26 +332,26 @@ export default function JobApplicationForm({
                   Choose file
                 </label>
                 <span className="min-w-0 flex-1 truncate text-xs text-[#9AA3B2]">
-                  {fileName || "PDF or DOCX"}
+                  {fileName || "PDF, DOC or DOCX, up to 5 MB"}
                 </span>
               </div>
               <input
                 id="resume"
                 type="file"
-                accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                accept={RESUME_ACCEPT}
                 className="sr-only"
                 {...register("resume", {
                   validate: (files) => {
                     const file = files?.[0];
-                    if (!file) return true;
-                    if (!/\.(pdf|docx)$/i.test(file.name))
-                      return "Only PDF or DOCX files are allowed";
-                    if (file.size > 5 * 1024 * 1024)
+                    if (!file) return "Resume is required";
+                    if (!RESUME_EXTENSIONS.test(file.name))
+                      return "Only PDF, DOC or DOCX files are allowed";
+                    if (file.size === 0) return "The selected file is empty";
+                    if (file.size > MAX_RESUME_SIZE)
                       return "File must be 5 MB or smaller";
                     return true;
                   },
-                  onChange: (e) =>
-                    setFileName(e.target.files?.[0]?.name ?? ""),
+                  onChange: (e) => setFileName(e.target.files?.[0]?.name ?? ""),
                 })}
               />
               {errors.resume && (
@@ -289,6 +359,37 @@ export default function JobApplicationForm({
               )}
             </div>
           </div>
+
+          {/* captcha */}
+          <div className="mt-6 max-w-[300px] overflow-hidden">
+            <Turnstile
+              ref={turnstileRef}
+              siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+              onSuccess={(token) => setTurnstileToken(token)}
+              onExpire={() => setTurnstileToken("")}
+              onError={() => setTurnstileToken("")}
+            />
+          </div>
+
+          {/* consent */}
+          <label className="mt-5 flex cursor-pointer gap-3">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#0F66EA]"
+              {...register("consent", {
+                required: "Please accept the Terms of Use and Privacy Policy",
+              })}
+            />
+            <span className="text-[11px] font-medium leading-[18px] text-[#D1D1D1]">
+              By submitting this application, you agree to our Terms of Use and
+              Privacy Policy, and consent to ISECURION Technology & Consulting
+              Pvt. Ltd. storing and processing the personal information and
+              resume submitted above for recruitment purposes.
+            </span>
+          </label>
+          {errors.consent && (
+            <p className={errorClass}>{errors.consent.message}</p>
+          )}
 
           <div className="mt-7 border-t border-white/10 pt-4">
             <button

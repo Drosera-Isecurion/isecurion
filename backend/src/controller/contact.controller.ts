@@ -6233,7 +6233,7 @@ export async function automotiveCyberSecurityServices(request: PayloadRequest) {
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: 'Service Consultation Request',
+      subject: 'Automotive Cybersecurity Services',
       fields: {
         Email: validatedData.email,
         'Company Name': validatedData.companyName,
