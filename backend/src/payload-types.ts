@@ -71,6 +71,9 @@ export interface Config {
     media: Media;
     'case-studies': CaseStudy;
     blog: Blog;
+    careers: Career;
+    resumes: Resume;
+    'job-applications': JobApplication;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +85,9 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
     blog: BlogSelect<false> | BlogSelect<true>;
+    careers: CareersSelect<false> | CareersSelect<true>;
+    resumes: ResumesSelect<false> | ResumesSelect<true>;
+    'job-applications': JobApplicationsSelect<false> | JobApplicationsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -400,6 +406,106 @@ export interface Blog {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "careers".
+ */
+export interface Career {
+  id: string;
+  /**
+   * Example: Red Team Operator (Fresher)
+   */
+  title: string;
+  /**
+   * URL id, e.g. red-team-operator-fresher. Leave empty to generate from the title; spaces and symbols are converted automatically.
+   */
+  slug: string;
+  /**
+   * Short summary shown on the careers listing card
+   */
+  jobdescription: string;
+  /**
+   * Example: SECURITY CONSULTANT
+   */
+  department: string;
+  /**
+   * Example: Pune, India
+   */
+  location: string;
+  workMode: 'onsite' | 'remote' | 'hybrid';
+  employmentType: 'full-time' | 'part-time' | 'contract' | 'internship';
+  /**
+   * Example: Entry level (Fresher)
+   */
+  experience?: string | null;
+  status: 'draft' | 'published' | 'closed';
+  /**
+   * Lower numbers appear first
+   */
+  order?: number | null;
+  aboutRole?: string | null;
+  responsibilities?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  requirements?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  niceToHave?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resumes".
+ */
+export interface Resume {
+  id: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-applications".
+ */
+export interface JobApplication {
+  id: string;
+  job: string | Career;
+  fullname: string;
+  email: string;
+  phonenumber: string;
+  experience: string;
+  currentCtc?: string | null;
+  expectedCtc: string;
+  noticePeriod: string;
+  address?: string | null;
+  linkedin?: string | null;
+  coverLetter?: string | null;
+  resume: string | Resume;
+  status: 'new' | 'reviewing' | 'shortlisted' | 'rejected' | 'hired';
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -437,6 +543,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'blog';
         value: string | Blog;
+      } | null)
+    | ({
+        relationTo: 'careers';
+        value: string | Career;
+      } | null)
+    | ({
+        relationTo: 'resumes';
+        value: string | Resume;
+      } | null)
+    | ({
+        relationTo: 'job-applications';
+        value: string | JobApplication;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -755,6 +873,82 @@ export interface BlogSelect<T extends boolean = true> {
   featuredImage?: T;
   description?: T;
   status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "careers_select".
+ */
+export interface CareersSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  jobdescription?: T;
+  department?: T;
+  location?: T;
+  workMode?: T;
+  employmentType?: T;
+  experience?: T;
+  status?: T;
+  order?: T;
+  aboutRole?: T;
+  responsibilities?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  requirements?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  niceToHave?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resumes_select".
+ */
+export interface ResumesSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-applications_select".
+ */
+export interface JobApplicationsSelect<T extends boolean = true> {
+  job?: T;
+  fullname?: T;
+  email?: T;
+  phonenumber?: T;
+  experience?: T;
+  currentCtc?: T;
+  expectedCtc?: T;
+  noticePeriod?: T;
+  address?: T;
+  linkedin?: T;
+  coverLetter?: T;
+  resume?: T;
+  status?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

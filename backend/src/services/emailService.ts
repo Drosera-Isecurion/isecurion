@@ -4,6 +4,7 @@ interface ContactEmailData {
   email: string
   subject: string
   fields: Record<string, string>
+  attachments?: { filename: string; content: Buffer; contentType?: string }[]
 }
 
 function createTransporter() {
@@ -42,5 +43,6 @@ export async function sendContactEmail(data: ContactEmailData): Promise<void> {
     replyTo: data.email,
     subject: data.subject,
     text: [...Object.entries(data.fields).map(([key, value]) => `${key}: ${value}`)].join('\n'),
+    attachments: data.attachments,
   })
 }

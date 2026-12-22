@@ -547,7 +547,8 @@ function page() {
                   className="mt-5 lg:max-w-[540px] font-semibold leading-[1.4] tracking-[-0.02em] text-white text-center lg:text-left animate-hero-reveal"
                   style={{ animationDelay: "800ms" }}
                 >
-                  BSE / NSE Audit Services in India: SEBI-Compliant IT & Cyber Security Audits
+                  BSE / NSE Audit Services in India: SEBI-Compliant IT & Cyber
+                  Security Audits
                 </h1>
 
                 {/* Description */}
@@ -555,8 +556,11 @@ function page() {
                   className="mt-4 lg:max-w-[540px] text-[15px] leading-[1.8] text-[#D9D9D9] sm:text-[16px] text-center lg:text-left animate-hero-reveal"
                   style={{ animationDelay: "1000ms" }}
                 >
-                  Comprehensive regulatory compliance audits for stock brokers, trading members, depository participants, mutual funds and capital market entities. 
-                  ISECURION helps your organization meet SEBI IT governance, cybersecurity and operational resilience requirements.
+                  Comprehensive regulatory compliance audits for stock brokers,
+                  trading members, depository participants, mutual funds and
+                  capital market entities. ISECURION helps your organization
+                  meet SEBI IT governance, cybersecurity and operational
+                  resilience requirements.
                 </p>
 
                 <ul className="mt-8 grid grid-cols gap-y-4">
@@ -645,7 +649,7 @@ function page() {
                       htmlFor="companyName"
                       className="mb-2 block text-[13px] font-medium leading-5 text-[#E7E7E7]"
                     >
-                      Company Name
+                      Company Name <span className="text-[#E42F23]">*</span>
                     </label>
 
                     <input
@@ -653,9 +657,16 @@ function page() {
                       name="companyName"
                       type="text"
                       placeholder="Company name"
-                      className="h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] "
-                      {...register("companyName")}
+                      className={`h-[43px] w-full rounded-[7px] border border-[#29292C] bg-[#090304] px-3 text-[13px] text-white outline-none placeholder:text-[#858585] ${errors.companyName ? "border border-red-500" : ""}`}
+                      {...register("companyName", {
+                        required: "Company name is required",
+                      })}
                     />
+                    {errors.companyName && (
+                      <p className="text-sm font-normal text-red-500">
+                        {errors.companyName.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -736,7 +747,6 @@ function page() {
 
                 {/* CAPTCHA */}
                 <div className="flex min-h-[65px] items-center gap-3 mt-4">
-
                   <div className="min-h-[65px] flex items-center">
                     <Turnstile
                       siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
@@ -772,9 +782,13 @@ function page() {
                 {/* Submit */}
                 <button
                   type="submit"
+                  disabled={loading}
                   className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                 >
-                  Request BSE / NSE Audit Consultation {""}
+                  {loading
+                    ? "Requesting..."
+                    : " Request BSE / NSE Audit Consultation"}{" "}
+                  {""}
                   <span className="ml-1.5 text-[18px] leading-none">
                     <Icon icon="mdi:arrow-right" />
                   </span>
@@ -812,11 +826,15 @@ function page() {
 
                   <Animation delay={0.5}>
                     <p>
-                      Organizations operating under BSE and NSE are subject to stringent SEBI IT and cybersecurity audit requirements. 
-                      These audits help ensure capital market systems remain secure, resilient and able to protect investor interests while 
-                      maintaining operational continuity. Our audits validate the real-world effectiveness 
-                      of security controls and help you achieve compliance, reduce cyber risk and avoid audit observations or penalties, 
-                      without disrupting business operations. 
+                      Organizations operating under BSE and NSE are subject to
+                      stringent SEBI IT and cybersecurity audit requirements.
+                      These audits help ensure capital market systems remain
+                      secure, resilient and able to protect investor interests
+                      while maintaining operational continuity. Our audits
+                      validate the real-world effectiveness of security controls
+                      and help you achieve compliance, reduce cyber risk and
+                      avoid audit observations or penalties, without disrupting
+                      business operations.
                     </p>
                   </Animation>
                 </div>
@@ -981,9 +999,11 @@ function page() {
                 From governance to operations, we assess the controls, processes
                 and systems that keep your exchange secure, resilient and
                 compliant.
-              </p >
+              </p>
               <p className="mt-3 max-w-[780px] text-base leading-[1.8] text-[#D1D1D1] sm:text-[17px]">
-                Scope is customized based on entity classification (broker, depository, AMC and so on) and the applicable BSE, NSE and SEBI requirements.
+                Scope is customized based on entity classification (broker,
+                depository, AMC and so on) and the applicable BSE, NSE and SEBI
+                requirements.
               </p>
             </Animation>
           </div>

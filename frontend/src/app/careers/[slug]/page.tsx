@@ -4,17 +4,12 @@ import { notFound } from "next/navigation";
 import { Icon } from "@iconify/react";
 import dots from "../../../assets/services/Dots.png";
 import JobApplicationForm from "../../../components/careers/JobApplicationForm";
-import { getAllJobs, getJobBySlug } from "../../../lib/careers/jobs";
+import { getJobBySlug } from "../../../services/api/careers";
 
 interface Props {
   params: Promise<{
     slug: string;
   }>;
-}
-
-export async function generateStaticParams() {
-  const jobs = await getAllJobs();
-  return jobs.map((job) => ({ slug: job.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -53,14 +48,14 @@ export default async function JobDetailPage({ params }: Props) {
     notFound();
   }
 
-  const tags = [job.location, job.workMode, job.employmentType];
+  const tags = [job.location, job.workMode, job.employmentType].filter(Boolean);
   const details = [
     { label: "Team", value: job.team },
     { label: "Location", value: job.location },
     { label: "Work setup", value: job.workMode },
     { label: "Employment type", value: job.employmentType },
     { label: "Experience level", value: job.experienceLevel },
-  ];
+  ].filter((d) => d.value);
   const sections = [
     { title: "Responsibilities", items: job.responsibilities },
     { title: "Requirements", items: job.requirements },
@@ -137,14 +132,16 @@ export default async function JobDetailPage({ params }: Props) {
                 {job.description}
               </p>
 
-              <div className="mt-6 border-t border-white/10 pt-6">
-                <h3 className="text-lg font-semibold text-white sm:text-xl">
-                  About the role
-                </h3>
-                <p className="mt-3 text-sm leading-[22px] text-[#D1D1D1] sm:text-[15px] sm:leading-[24px]">
-                  {job.about}
-                </p>
-              </div>
+              {job.about && (
+                <div className="mt-6 border-t border-white/10 pt-6">
+                  <h3 className="text-lg font-semibold text-white sm:text-xl">
+                    About the role
+                  </h3>
+                  <p className="mt-3 text-sm leading-[22px] text-[#D1D1D1] sm:text-[15px] sm:leading-[24px]">
+                    {job.about}
+                  </p>
+                </div>
+              )}
 
               {sections.map((section) => (
                 <div

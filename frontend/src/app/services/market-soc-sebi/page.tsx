@@ -276,15 +276,22 @@ function page() {
                       htmlFor="company-name"
                       className="block text-[13px] text-[#FEFEFE] mb-1.5"
                     >
-                      Company Name
+                      Company Name <span className="text-[#E24B4A]">*</span>
                     </label>
                     <input
                       id="company-name"
                       type="text"
                       placeholder="Company name"
-                      className="w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none"
-                      {...register("companyName")}
+                      className={`w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none ${errors.companyName ? "border border-red-500" : ""}`}
+                      {...register("companyName", {
+                        required: "Company name is required",
+                      })}
                     />
+                    {errors.companyName && (
+                      <p className="text-sm font-normal text-red-500">
+                        {errors.companyName.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -306,18 +313,35 @@ function page() {
 
                   <div>
                     <label
-                      htmlFor="company-name"
+                      htmlFor="complianceObjective"
                       className="block text-[13px] text-[#FEFEFE] mb-1.5"
                     >
                       Compliance Objective
                     </label>
-                    <input
-                      id="Compliance Objective"
-                      type="text"
-                      placeholder=""
-                      className="w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] placeholder-gray-500 outline-none"
-                      {...register("complianceObjective")}
-                    />
+
+                    <select
+                      id="complianceObjective"
+                      className={`w-full h-[46px] rounded-[8px] bg-[#110404] border border-[#262D3D] px-3.5 text-[14px] text-[#D1D1D1] outline-none ${errors.complianceObjective ? "border border-red-500" : ""}`}
+                      {...register("complianceObjective", {
+                        required: "Compliance Objective is required",
+                      })}
+                    >
+                      <option value="">
+                        What is your compliance objective?
+                      </option>
+                      <option value="Market SOC Audit Readiness">
+                        Market SOC Audit Readiness
+                      </option>
+                      <option value="Gap Assessment for Market SOC">
+                        Gap Assessment for Market SOC
+                      </option>
+                      <option value="Other">Other</option>
+                    </select>
+                    {errors.complianceObjective && (
+                      <p className="text-sm font-normal text-red-500">
+                        {errors.complianceObjective.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -358,6 +382,7 @@ function page() {
                 {/* SUBMIT BUTTON */}
                 <button
                   type="submit"
+                  disabled={loading}
                   className={`w-full h-[48px] mt-2 inline-flex items-center justify-center gap-2 rounded-[8px] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-medium text-white border-[1.5px] border-[#00000000] transition-all duration-200 shadow-md shadow-[#0F66EA]/20 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                 >
                   <span>{loading ? "Getting" : "Get My Snapshot"}</span>

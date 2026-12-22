@@ -1018,7 +1018,7 @@ function page() {
         paragraph="📍 Serving Bangalore & Pan-India | 🏭 Specialists in Manufacturing & OT Cybersecurity"
         buttons={[
           {
-            href: "",
+            href: "/company/contact",
             content: (
               <>
                 Contact Us Today

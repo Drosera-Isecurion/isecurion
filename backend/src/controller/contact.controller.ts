@@ -1110,11 +1110,11 @@ export async function bseNseAudit(request: PayloadRequest) {
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `Dpo Services`,
+      subject: `Bse Nse Audit Services`,
       fields: {
         Email: validatedData.email,
-        Company: validatedData.companyName,
-        Entity: validatedData.organizationtype,
+        CompanyName: validatedData.companyName,
+        OrganizationType: validatedData.organizationtype,
       },
     })
 
@@ -1198,7 +1198,7 @@ export async function cicraAudit(request: PayloadRequest) {
       fields: {
         Email: validatedData.email,
         Company: validatedData.companyName,
-        Entity: validatedData.industry,
+        'Industry Sector': validatedData.industry,
       },
     })
 
@@ -1293,7 +1293,7 @@ export async function rbiSecurityAudit(request: PayloadRequest) {
       subject: 'RBI Security Audit',
       fields: {
         Email: validatedData.email,
-        Company: validatedData.companyName,
+        CompanyName: validatedData.companyName,
         OrganizationType: validatedData.organizationtype,
       },
     })
@@ -1926,8 +1926,8 @@ export async function marketScoSebi(request: PayloadRequest) {
       subject: `SEBI MARKET SOC COMPLIANCE`,
       fields: {
         Email: validatedData.email,
-        Company: validatedData.companyName,
-        Regulator: validatedData.regulator,
+        CompanyName: validatedData.companyName,
+        'Regulator / Market Segment': validatedData.regulator,
         ComplianceObjective: validatedData.complianceObjective,
       },
     })
@@ -2022,7 +2022,7 @@ export async function mcp(request: PayloadRequest) {
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: `MCP Compliance`,
+      subject: `Mcp Server Penetration Testing India`,
       fields: {
         Email: validatedData.email,
         Company: validatedData.companyname,
@@ -2120,7 +2120,7 @@ export async function usaPenetrationTesting(request: PayloadRequest) {
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: 'Penetration Testing Scoping Call',
+      subject: 'Penetration Testing Vapt Services Usa',
       fields: {
         Email: validatedData.email,
         Company: validatedData.companyname,
@@ -3038,7 +3038,7 @@ export async function vcisoServices(request: PayloadRequest) {
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: 'VCISO Services',
+      subject: 'Vciso Cybersecurity Services Usa',
       fields: {
         Email: validatedData.email,
         Company: validatedData.companyname,
@@ -3456,7 +3456,6 @@ interface CertInEmpanelement {
   assessmenttyep: string
   turnstileToken: string
 }
-
 export async function certInEmpanelement(request: PayloadRequest) {
   try {
     const body: unknown = await request.json?.()
@@ -3801,7 +3800,7 @@ export async function marketSocServices(request: PayloadRequest) {
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: 'Managed SOC SEBI Services',
+      subject: 'Market SOC SEBI Services',
       fields: {
         Email: validatedData.email,
         Company: validatedData.companyname,
@@ -5221,13 +5220,7 @@ export async function fiuIndCryptoExchangeAudit(request: PayloadRequest) {
       return Response.json({ message: 'Invalid input' }, { status: 400 })
     }
 
-    if (
-      !email.trim() ||
-      !companyName.trim() ||
-      !phone.trim() ||
-      !message.trim() ||
-      !turnstileToken.trim()
-    ) {
+    if (!email.trim() || !companyName.trim() || !phone.trim() || !turnstileToken.trim()) {
       return Response.json({ message: 'All fields are required' }, { status: 400 })
     }
 
@@ -5475,8 +5468,8 @@ export async function certinUpiComplianceAudit(request: PayloadRequest) {
       subject: 'CERT-In UPI Compliance Audit Consultation',
       fields: {
         Email: validatedData.email,
-        Company: validatedData.companyname,
-        Phone: validatedData.phoneNumber,
+        CompanyName: validatedData.companyname,
+        PhoneNumber: validatedData.phoneNumber,
         'Organization Type': validatedData.organizationType,
       },
     })
@@ -5697,7 +5690,7 @@ export async function ildcAuditServices(request: PayloadRequest) {
       subject: 'ILDC Audit Services Consultation',
       fields: {
         Email: validatedData.email,
-        Company: validatedData.companyname,
+        CompanyName: validatedData.companyname,
         'ILDC Category': validatedData.ildccategory,
       },
     })
@@ -6233,7 +6226,7 @@ export async function automotiveCyberSecurityServices(request: PayloadRequest) {
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: 'Service Consultation Request',
+      subject: 'Automotive Cybersecurity Services',
       fields: {
         Email: validatedData.email,
         'Company Name': validatedData.companyName,

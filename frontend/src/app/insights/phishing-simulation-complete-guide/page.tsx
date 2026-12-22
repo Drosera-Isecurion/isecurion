@@ -229,8 +229,13 @@ const preventionControls = [
         macros from the internet, restrict script execution and patch promptly,
         so that a click does not automatically become a compromise. Continuously
         monitor through a{" "}
-        <span className="text-[#0F66EA] ">managed SOC / MSSP</span> that
-        shortens the time to detect and contain.
+        <Link
+          href="/services/managed-security-services"
+          className="text-[#0F66EA] "
+        >
+          managed SOC / MSSP
+        </Link>{" "}
+        that shortens the time to detect and contain.
       </>,
       <>
         <strong>Limit blast radius.</strong> Apply least privilege, separate
@@ -258,15 +263,21 @@ const preventionControls = [
         <strong>Prepare an incident response plan.</strong> Define exactly what
         happens when someone clicks: isolate the device, reset credentials,
         revoke sessions, hunt for the same message elsewhere. Rehearse it. Our{" "}
-        <span className="text-[#0F66EA] ">
+        <Link href="/services/incident-response" className="text-[#0F66EA] ">
           Incident response and DFIR specialists
-        </span>{" "}
+        </Link>{" "}
         help build and test these playbooks.
       </>,
       <>
         <strong>Test your defences regularly.</strong> Periodic{" "}
-        <span className="text-[#0F66EA] ">VAPT</span> and attack simulations
-        reveal whether filters, MFA and monitoring behave as intended.
+        <Link
+          href="/services/vulnerability-assessment-penetration-testing"
+          className="text-[#0F66EA] "
+        >
+          VAPT
+        </Link>{" "}
+        and attack simulations reveal whether filters, MFA and monitoring behave
+        as intended.
       </>,
     ],
   },

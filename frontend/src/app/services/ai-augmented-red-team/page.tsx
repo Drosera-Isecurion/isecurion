@@ -462,7 +462,7 @@ function AiaugmentedRedTeam() {
                   </span>
                 </button>
               </Link>
-              <Link href="tel:+918861201570" target="_blank">
+              <Link href="tel:+918861201570" target="_self">
                 <button
                   className=" text-[15px] font-medium px-4 py-3 flex items-center gap-3 rounded-[10px] cursor-pointer text-[#FFFFFF] border border-[#FFFFFF]/16 animate-hero-reveal"
                   style={{ animationDelay: "1200ms" }}
@@ -526,7 +526,7 @@ function AiaugmentedRedTeam() {
                     </label>
                     <input
                       type="text"
-                      placeholder="Product name"
+                      placeholder="Organization / Product name"
                       className={`text-sm font-normal px-3 py-3  rounded-[10px] outline-none text-[#D1D1D1]  bg-[#0A0303] ${errors.orgname ? "border border-red-500" : "border-[1.14px] border-[#262D3D] "}`}
                       {...register("orgname", {
                         required: "Oraganization name is required",

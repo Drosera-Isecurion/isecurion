@@ -396,7 +396,9 @@ const deliverable = [
       <>
         Complete security governance documents, ISMS policies, and procedure
         frameworks aligned with{" "}
-        <span className="text-[#0F66EA]">ISO 27001.</span>
+        <Link href="/services/iso-27001" className="text-[#0F66EA]">
+          ISO 27001.
+        </Link>
       </>
     ),
   },
@@ -410,8 +412,10 @@ const deliverable = [
     description: (
       <>
         Structured BCMS, DR plan, and{" "}
-        <span className="text-[#0F66EA]">incident response</span> playbooks with
-        CERT-In reporting workflows.
+        <Link href="/services/incident-response" className="text-[#0F66EA]">
+          incident response
+        </Link>{" "}
+        playbooks with CERT-In reporting workflows.
       </>
     ),
   },
@@ -425,8 +429,10 @@ const deliverable = [
     description: (
       <>
         Security awareness modules,{" "}
-        <span className="text-[#0F66EA]">phishing simulations</span>, and annual
-        training calendars.
+        <Link href="/services/phishing-simulation" className="text-[#0F66EA]">
+          phishing simulations
+        </Link>
+        , and annual training calendars.
       </>
     ),
   },
@@ -444,9 +450,14 @@ const deliverable = [
     heading: "Cloud Security Architecture",
     description: (
       <>
-        <span className="text-[#0F66EA]">Cloud security</span> design review and
-        multi-cloud governance for AWS, Azure, GCP with data localisation
-        guidance.
+        <Link
+          href="/services/cloud-security-assessment"
+          className="text-[#0F66EA]"
+        >
+          Cloud security
+        </Link>{" "}
+        design review and multi-cloud governance for AWS, Azure, GCP with data
+        localisation guidance.
       </>
     ),
   },
@@ -459,8 +470,11 @@ const deliverable = [
     heading: "DevSecOps Integration",
     description: (
       <>
-        <span className="text-[#0F66EA]">DevSecOps</span> maturity assessment
-        and secure SDLC implementation guidance for technology teams.
+        <Link href="/services/devsecops" className="text-[#0F66EA]">
+          DevSecOps
+        </Link>{" "}
+        maturity assessment and secure SDLC implementation guidance for
+        technology teams.
       </>
     ),
   },
@@ -679,7 +693,7 @@ function Vicso() {
                     htmlFor=""
                     className="text-[#FEFEFE] text-[15px] font-normal"
                   >
-                    Company Name
+                    Company Name <span className="text-[#E42F23]">*</span>
                   </label>
                   <input
                     type="text"

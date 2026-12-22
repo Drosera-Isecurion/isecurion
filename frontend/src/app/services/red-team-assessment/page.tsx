@@ -325,11 +325,13 @@ export default function RedTeamAssessmentPage() {
                     >
                       <option value="">Select Assessment Type</option>
 
-                      <option value="external">
+                      <option value="External Attack Simulation">
                         External Attack Simulation
                       </option>
 
-                      <option value="internal">Internal Red Team</option>
+                      <option value="Internal Red Team">
+                        Internal Red Team
+                      </option>
                     </select>
                     {errors.assessment && (
                       <p className="text-sm font-normal text-red-500 mt-1">

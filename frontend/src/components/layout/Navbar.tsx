@@ -653,8 +653,10 @@ function Navbar() {
                 </Link>
                 <span className="invisible group-hover:visible absolute left-0 top-[30px] w-[70px] h-[3px] rounded-xl transition-all duration-200 bg-[#0F66EA] "></span>
 
+                {/* left-1/2 + -translate-x-1/2 centres the panel on the nav (which is centred on the screen).
+                    Without left-1/2 it starts at the "Services" link and overflows the right edge. */}
                 <div
-                  className={`flex flex-col fixed top-full z-50 pt-5 w-[calc(100vw-2rem)] max-w-6xl -translate-x-1/2 rounded-xl  transition-all duration-200 ${
+                  className={`flex flex-col fixed left-1/2 top-full z-50 pt-5 w-[calc(100vw-2rem)] max-w-7xl -translate-x-1/2 rounded-xl  transition-all duration-200  ${
                     desktopMenu === "services"
                       ? "visible translate-y-0 opacity-100"
                       : "invisible translate-y-2 opacity-0"
@@ -662,7 +664,7 @@ function Navbar() {
                 >
                   <div className="flex gap-5 rounded-xl bg-gradient-to-b from-[#F5F9FD] to-[#FFFFFF] shadow-xl">
                     {/* LEFT */}
-                    <div className="flex-1 space-y-2 border-r border-[#E0E8F1] py-6 pr-4">
+                    <div className="w-[300px] space-y-2 border-r border-[#E0E8F1] py-6 pr-4">
                       {serviceCategories.map((service) => (
                         <button
                           key={service.id}
@@ -735,7 +737,7 @@ function Navbar() {
                                                 : ""
                                             }`}
                                           >
-                                            <span className="flex-1">
+                                            <span className="flex-1 ">
                                               {service.label}
                                             </span>
 

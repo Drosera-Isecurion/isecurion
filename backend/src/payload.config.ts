@@ -9,6 +9,9 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { CaseStudies } from './collections/CaseStudies'
 import { Blog } from './collections/Blog'
+import { Careers } from './collections/Careers'
+import { Resumes } from './collections/Resumes'
+import { JobApplications } from './collections/JobApplications'
 import {
   breachAttackEndpoint,
   contactEndpoint,
@@ -85,7 +88,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, CaseStudies, Blog],
+  collections: [Users, Media, CaseStudies, Blog, Careers, Resumes, JobApplications],
   endpoints: [
     contactEndpoint,
     breachAttackEndpoint,
