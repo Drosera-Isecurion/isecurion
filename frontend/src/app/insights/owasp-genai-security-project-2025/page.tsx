@@ -29,14 +29,11 @@ type IconItem = Item & { icon: string };
 /* ------------------------------------------------------------------ */
 
 const serviceOptions = [
-  "GenAI VAPT (LLM & Agentic Testing)",
-  "GenAI Red Teaming",
-  "OWASP-Aligned Threat Modeling",
-  "GenAI Asset Discovery & Risk Profiling",
-  "Secure DevSecOps for AI Pipelines",
-  "Runtime Monitoring & Incident Response",
-  "Compliance & Audit Readiness (ISO 42001)",
-  "GenAI Security Training",
+  "Select Service Type",
+  "GenAI VAPT",
+  "AI Red Teaming",
+  "LLM Security Assessment",
+  "Agentic AI Testing",
 ];
 
 const resources: Item[] = [

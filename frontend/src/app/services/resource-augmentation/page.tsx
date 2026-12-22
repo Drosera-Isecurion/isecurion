@@ -630,22 +630,22 @@ function page() {
               </div>
             </Animation>
 
-            <Animation>
-              <div>
-                <ul className="mt-6 grid gap-y-2">
-                  {services.map((item, index) => (
-                    <AnimatedCard
-                      delay={index * 0.15}
-                      key={index}
-                      className="text-sm sm:text-[15px] font-normal flex items-center gap-2 text-[#D1D1D1]"
-                    >
-                      <span className=" w-[6px] h-[6px] bg-[#7D70F0]"></span>
-                      {item}
-                    </AnimatedCard>
-                  ))}
-                </ul>
-              </div>
-            </Animation>
+                        <Animation>
+                            <div className="mt-6">
+                                <ul className="mx-auto grid w-fit gap-y-2 lg:mx-0">
+                                    {services.map((item, index) => (
+                                        <AnimatedCard
+                                            delay={index * 0.12}
+                                            key={index}
+                                            className="flex items-center justify-start gap-2 text-left text-sm font-normal text-[#D1D1D1] sm:text-[15px]"
+                                        >
+                                            <span className="h-[6px] w-[6px] shrink-0 bg-[#7D70F0]" />
+                                            <span>{item}</span>
+                                        </AnimatedCard>
+                                    ))}
+                                </ul>
+                            </div>
+                        </Animation>
 
             <Animation>
               <div
@@ -1528,18 +1528,18 @@ function page() {
       <section className="relative w-full overflow-hidden bg-[#060D1B] py-10 sm:py-12">
         <div className="pointer-events-none absolute bottom-0 left-1/4 h-32 w-64 rounded-full bg-[#0E1623] blur-3xl" />
 
-        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-4 xl:gap-6">
-            {/* LEFT PANEL: ENGAGEMENT MILESTONES */}
-            <Animation>
-              <div className="h-full rounded-[9px] border border-[#FFFFFF0D] bg-[#0E1623] p-4 sm:p-5 lg:p-5 xl:p-[26px]">
-                {/* Eyebrow */}
-                <div className="flex items-center gap-3">
-                  <span className="h-px w-8 shrink-0 bg-[#0F66EA]" />
-                  <p className="text-[13px] font-semibold uppercase tracking-[2px] text-[#0F66EA] sm:text-sm sm:tracking-[2.5px]">
-                    Typical Engagement Milestones
-                  </p>
-                </div>
+                <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2 md:gap-4 xl:gap-6">
+                        {/* LEFT PANEL: ENGAGEMENT MILESTONES */}
+                        <Animation>
+                            <div className="h-full rounded-[9px] border border-[#FFFFFF0D] bg-[#0E1623] p-4 sm:p-5 lg:p-5 xl:p-[26px]">
+                                {/* Eyebrow */}
+                                <div className="flex items-center gap-3">
+                                    <span className="h-px w-8 shrink-0 bg-[#0F66EA]" />
+                                    <p className="text-[13px] font-semibold uppercase tracking-[2px] text-[#0F66EA] sm:text-sm sm:tracking-[2.5px]">
+                                        Typical Engagement Milestones
+                                    </p>
+                                </div>
 
                 <h2 className="mt-5 text-[21px] font-medium leading-[1.35] tracking-[-0.4px] text-white sm:text-[23px] lg:text-[20px] xl:text-[24px]">
                   Key steps. Measurable outcomes.

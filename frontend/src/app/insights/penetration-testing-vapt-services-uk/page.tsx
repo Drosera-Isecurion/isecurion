@@ -157,7 +157,7 @@ const whatWeTest = [
   {
     heading: "People",
     description:
-      "Phishing, phone and physical scenarios that show how staff react under pressure.",
+      <><Link href="/services/phishing-simulation" className="text-[#8FB4FF] hover:underline">Phishing </Link>, phone and physical scenarios that show how staff react under pressure.</>,
     Icon: "clarity:email-line",
     bgColor: "bg-gradient-to-r from-[#2F7BFF] to-[#22D3EE]",
   },

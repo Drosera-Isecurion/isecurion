@@ -38,6 +38,8 @@ const serviceFolders = [
 
 const companyPages = ["/company/about", "/company/contact"];
 
+const redirectPages = ["/thank-you", "/failed-submission"]
+
 const caseStudyPages = [
   "/case-studies/active-directory-penetration-test-domain-admin-case-study",
   "/case-studies/cert-in-rbi-cybersecurity-framework-audit-case-study",
@@ -63,6 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...services.map((service) => service.path),
       ...servicePaths,
       ...companyPages,
+      ...redirectPages,
     ])
   );
 
@@ -84,16 +87,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.7,
     })),
-        {
+    {
       url: absoluteUrl("/insights"),
       changeFrequency: "weekly" as const,
       priority: 0.7,
     },
-    ...insightPages.map((p) => ({
-      url: absoluteUrl(p.path),
-      ...(p.lastModified ? { lastModified: p.lastModified } : {}),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
+    ...redirectPages.map((path) => ({
+      url: absoluteUrl(path),
+      changeFrequency: "yearly" as const,
+      priority: 0.1,
     })),
+
   ];
 }

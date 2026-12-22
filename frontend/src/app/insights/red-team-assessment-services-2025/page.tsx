@@ -19,14 +19,10 @@ interface QuoteFormData {
 }
 
 const assessmentOptions = [
-  "Full-Scope Red Team Assessment",
+  
   "External Attack Simulation",
-  "Internal / Assumed Breach Red Team",
-  "Cloud Red Team Assessment",
-  "Social Engineering & Phishing",
-  "Physical Red Teaming",
-  "Purple Team Exercise",
-  "Continuous Adversary Simulation",
+  "Internal Red Team "
+  
 ];
 
 const linkClass =
