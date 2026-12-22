@@ -574,11 +574,11 @@ const whyChooseIsecurion = [
         and a detailed proposal within 24 hours - structured around your RBI
         audit cycle, SEBI reporting deadline, ISO 27001 surveillance audit, or
         enterprise sales timeline. Contact us at{" "}
-        <a href="" className="text-[#0B5ED7]">
+        <a href="mailto:info@isecurion.com" className="text-[#0B5ED7]">
           info@isecurion.com
         </a>{" "}
         or{" "}
-        <a href="" className="text-[#0B5ED7]">
+        <a href="tel:+918861201570" className="text-[#0B5ED7]">
           +91-88612-01570
         </a>
         .
@@ -695,7 +695,13 @@ const faqs = [
   {
     question: "Does ISECURION offer on-site VAPT services in Mumbai and Pune?",
     answer:
-      "Yes. ISECURION has a local representative in Mumbai and Pune and deploys security engineers on-site for engagements requiring physical presence - including network penetration testing, red team operations with physical social engineering, and on-site incident response. On-site deployment is available across BKC, Nariman Point, Andheri, Powai, Lower Parel, Thane, Navi Mumbai, Hinjewadi, Kharadi, Wakad, Viman Nagar, Magarpatta, and all Maharashtra locations. Contact info@isecurion.com or +91-88612-01570 to discuss on-site requirements.",
+      <>
+        {"Yes. ISECURION has a local representative in Mumbai and Pune and deploys security engineers on-site for engagements requiring physical presence - including network penetration testing, red team operations with physical social engineering, and on-site incident response. On-site deployment is available across BKC, Nariman Point, Andheri, Powai, Lower Parel, Thane, Navi Mumbai, Hinjewadi, Kharadi, Wakad, Viman Nagar, Magarpatta, and all Maharashtra locations. Contact "}
+        <a href="mailto:info@isecurion.com" className="text-[#0F66EA] hover:underline">info@isecurion.com</a>
+        {" or "}
+        <a href="tel:+918861201570" className="text-[#0F66EA] hover:underline">+91-88612-01570</a>
+        {" to discuss on-site requirements."}
+      </>,
   },
   {
     question:
@@ -713,7 +719,13 @@ const faqs = [
     question:
       "How long does a VAPT engagement take for a Mumbai or Pune company?",
     answer:
-      "VAPT timelines depend on the scope and complexity of the engagement. A focused web application penetration test for a single application typically takes 5-10 business days including reporting. A comprehensive VAPT covering web apps, mobile apps, APIs, and network infrastructure may take 3-6 weeks. A full red team assessment for a large Mumbai enterprise can run 4-8 weeks. ISECURION provides a detailed timeline in the engagement proposal, delivered within 24 hours of the initial consultation - structured around your compliance deadline, audit cycle, or product launch timeline. Contact info@isecurion.com or +91-88612-01570 to start.",
+      <>
+        {"VAPT timelines depend on the scope and complexity of the engagement. A focused web application penetration test for a single application typically takes 5-10 business days including reporting. A comprehensive VAPT covering web apps, mobile apps, APIs, and network infrastructure may take 3-6 weeks. A full red team assessment for a large Mumbai enterprise can run 4-8 weeks. ISECURION provides a detailed timeline in the engagement proposal, delivered within 24 hours of the initial consultation - structured around your compliance deadline, audit cycle, or product launch timeline. Contact "}
+        <a href="mailto:info@isecurion.com" className="text-[#0F66EA] hover:underline">info@isecurion.com</a>
+        {" or "}
+        <a href="tel:+918861201570" className="text-[#0F66EA] hover:underline">+91-88612-01570</a>
+        {" to start."}
+      </>,
   },
   {
     question:
@@ -725,7 +737,13 @@ const faqs = [
     question:
       "Which are the best VAPT providers in Pune for SaaS and IT/ITeS companies?",
     answer:
-      "ISECURION is among the best VAPT providers in Pune for SaaS and IT/ITeS companies, particularly those in Hinjewadi, Kharadi, Wakad, and Magarpatta targeting North American and European enterprise clients. ISECURION provides web application penetration testing, API security testing, cloud security assessment, SOC 2 Type II readiness, ISO 27001 certification support, and DPDP Act compliance - all on timelines aligned to global enterprise contract requirements and investor due diligence timelines. A single engagement from ISECURION can simultaneously address SOC 2, ISO 27001, and DPDP Act compliance for Pune's multi-framework regulated IT companies. Contact info@isecurion.com or call +91-88612-01570.",
+      <>
+        {"ISECURION is among the best VAPT providers in Pune for SaaS and IT/ITeS companies, particularly those in Hinjewadi, Kharadi, Wakad, and Magarpatta targeting North American and European enterprise clients. ISECURION provides web application penetration testing, API security testing, cloud security assessment, SOC 2 Type II readiness, ISO 27001 certification support, and DPDP Act compliance - all on timelines aligned to global enterprise contract requirements and investor due diligence timelines. A single engagement from ISECURION can simultaneously address SOC 2, ISO 27001, and DPDP Act compliance for Pune's multi-framework regulated IT companies. Contact "}
+        <a href="mailto:info@isecurion.com" className="text-[#0F66EA] hover:underline">info@isecurion.com</a>
+        {" or call "}
+        <a href="tel:+918861201570" className="text-[#0F66EA] hover:underline">+91-88612-01570</a>
+        {"."}
+      </>,
   },
 ];
 
@@ -1427,11 +1445,21 @@ function CyberSecurityVaptServicesMumbai() {
                 ISECURION is a CERT-In empanelled national cybersecurity firm
                 with a local representative in Maharashtra. We combine the
                 responsiveness of a local presence with the depth of a
-                nationally proven delivery team. Contact us at
-                <span className="text-[#0F66EA]">
+                nationally proven delivery team. Contact us at{" "}
+                <a
+                  href="mailto:info@isecurion.com"
+                  className="text-[#0F66EA] hover:underline"
+                >
                   info@isecurion.com
-                </span> or{" "}
-                <span className="text-[#0F66EA]">+91-88612-01570</span> for a
+                </a>{" "}
+                or{" "}
+                <a
+                  href="tel:+918861201570"
+                  className="text-[#0F66EA] hover:underline"
+                >
+                  +91-88612-01570
+                </a>{" "}
+                for a
                 free consultation.
               </p>
             </div>

@@ -532,7 +532,7 @@ function page() {
                   <Link href="/company/contact">
                     <button
                       type="button"
-                      className="inline-flex h-[45px] items-center justify-center rounded-lg bg-white px-5 text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3]"
+                      className="px-5 py-4 inline-flex h-[45px] items-center justify-center rounded-lg bg-white  text-[13px] font-semibold text-[#31435C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f3f3f3]"
                     >
                       Request a CSCRF Audit
                       <span className="ml-1.5 text-[17px] leading-none text-[#31435C]">
@@ -802,7 +802,7 @@ function page() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className={`mt-8 flex h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+                  className={`mt-8 flex px-4 py-3 h-[51px] w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
                 >
                   {loading ? "Request sending" : "Get My CSCRF Audit Quote"}
                   <span className="ml-1.5 text-[18px] leading-none">

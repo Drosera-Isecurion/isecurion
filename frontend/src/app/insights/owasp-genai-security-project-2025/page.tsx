@@ -29,14 +29,11 @@ type IconItem = Item & { icon: string };
 /* ------------------------------------------------------------------ */
 
 const serviceOptions = [
-  "GenAI VAPT (LLM & Agentic Testing)",
-  "GenAI Red Teaming",
-  "OWASP-Aligned Threat Modeling",
-  "GenAI Asset Discovery & Risk Profiling",
-  "Secure DevSecOps for AI Pipelines",
-  "Runtime Monitoring & Incident Response",
-  "Compliance & Audit Readiness (ISO 42001)",
-  "GenAI Security Training",
+  "Select Service Type",
+  "GenAI VAPT",
+  "AI Red Teaming",
+  "LLM Security Assessment",
+  "Agentic AI Testing",
 ];
 
 const resources: Item[] = [
@@ -249,8 +246,7 @@ const services = [
     title: "GenAI VAPT (LLM & Agentic Testing)",
     description:
       "Our GenAI vulnerability assessment and penetration testing goes beyond traditional testing with prompt injection testing, jailbreak attempts, output manipulation validation, API security testing, and agent workflow abuse simulations.",
-    deliverables:
-      "Technical findings, proof-of-concepts, remediation guidance",
+    deliverables: "Technical findings, proof-of-concepts, remediation guidance",
   },
   {
     icon: "mdi:crosshairs-gps",
@@ -398,126 +394,188 @@ const timeline = [
 ];
 
 const faqs = [
-    {
-        question: "1. What is the OWASP GenAI Security Project?",
-        answer: (
-            <>
-                The OWASP GenAI Security Project is an open, community-led initiative focused on securing applications that use Large Language Models (LLMs) and autonomous AI agents. It provides resources like the Top 10 risks, red teaming guides, and security checklists specifically for GenAI systems.
-            </>
-        ),
-    },
-    {
-        question: "2. Why do GenAI systems need specialized security?",
-        answer: (
-            <>
-                GenAI systems behave differently from traditional applications - they generate probabilistic outputs, interact with multiple tools, and can act autonomously. These characteristics create unique risks like prompt injection, sensitive data leakage, agentic abuse, and model supply chain attacks that traditional security controls cannot fully address.
-            </>
-        ),
-    },
-    {
-        question: "3. What are prompt injection attacks?",
-        answer: (
-            <>
-                Prompt injection occurs when an attacker manipulates the input to a GenAI system to override its instructions, exfiltrate data, or produce malicious outputs. Without proper defenses, even trusted AI systems can be exploited through carefully crafted prompts that the model cannot distinguish from legitimate instructions.
-            </>
-        ),
-    },
-    {
-        question: "4. How does ISECURION help secure GenAI systems?",
-        answer: (
-            <>
-                ISECURION provides end-to-end GenAI security services including asset discovery and risk profiling, OWASP-aligned threat modeling, LLM and agentic VAPT, GenAI red teaming, secure AI DevSecOps integration, runtime monitoring and incident response, and compliance mapping for SOC 2, ISO 27001, and DPDP Act.
-            </>
-        ),
-    },
-    {
-        question: "5. What is agentic AI and why is it riskier?",
-        answer: (
-            <>
-                Agentic AI systems can plan and execute tasks autonomously. Unlike simple chatbots, they can call APIs, modify data, or chain actions together. This creates multi-step attack paths where a compromised agent can execute unauthorized operations while appearing legitimate, significantly increasing both impact and complexity of potential security incidents.
-            </>
-        ),
-    },
-    {
-        question: "6. How does OWASP recommend securing GenAI?",
-        answer: (
-            <>
-                OWASP recommends a lifecycle-based approach (LLMSecOps) including governance and inventory, secure design and threat modeling, secure development and data controls, runtime security controls, testing and red teaming, and monitoring and incident response.
-            </>
-        ),
-    },
-    {
-        question: "7. How long does a GenAI security assessment take?",
-        answer: (
-            <>
-                Depending on the size of the deployment, risk profile, and number of agents or models, ISECURION's GenAI VAPT and red teaming assessments typically take 2-4 weeks. This includes discovery, testing, remediation guidance, and reporting.
-            </>
-        ),
-    },
-    {
-        question: "8. Can GenAI security help with compliance?",
-        answer: (
-            <>
-                Yes. By implementing OWASP-aligned security controls, organizations can map GenAI systems to SOC 2, ISO 27001, ISO 42001, and DPDP Act requirements, ensuring secure AI adoption without introducing compliance gaps.
-            </>
-        ),
-    },
-    {
-        question: "9. What are the business benefits of securing GenAI?",
-        answer: (
-            <>
-                Securing GenAI protects sensitive data and intellectual property, reduces risk of regulatory penalties and brand damage, builds trust with customers and partners, and enables faster, safer AI innovation. Organizations that invest early gain competitive advantages through responsible AI deployment.
-            </>
-        ),
-    },
-    {
-        question: "10. What is included in GenAI red teaming?",
-        answer: (
-            <>
-                GenAI red teaming simulates real adversaries targeting your AI systems. It includes testing multi-step agent attacks, tool misuse scenarios, identity and privilege abuse, model behavior manipulation, and data exfiltration paths. The goal is to validate detection capabilities and identify business-impacting vulnerabilities before real attackers do.
-            </>
-        ),
-    },
-    {
-        question: "11. How is GenAI VAPT different from traditional penetration testing?",
-        answer: (
-            <>
-                GenAI VAPT focuses on AI-specific attack vectors like prompt injection, model behavior manipulation, training data poisoning, and agentic workflow abuse. Traditional penetration testing covers infrastructure and application vulnerabilities but doesn't address the unique behavioral risks of AI systems that operate on probabilities rather than deterministic code.
-            </>
-        ),
-    },
-    {
-        question: "12. What industries benefit most from GenAI security assessments?",
-        answer: (
-            <>
-                Banking, fintech, healthcare, government, and any industry handling sensitive data or operating under strict compliance requirements benefit significantly. However, any organization deploying customer-facing AI, internal AI copilots, or autonomous AI agents should conduct GenAI security assessments to manage risk effectively.
-            </>
-        ),
-    },
-    {
-        question: "13. What is shadow AI and why is it dangerous?",
-        answer: (
-            <>
-                Shadow AI refers to AI tools and systems deployed without IT or security oversight. Employees may use public AI services, integrate unsanctioned AI plugins, or deploy unauthorized AI agents, creating data leakage risks, compliance violations, and security blind spots that attackers can exploit.
-            </>
-        ),
-    },
-    {
-        question: "14. How often should organizations conduct GenAI security assessments?",
-        answer: (
-            <>
-                Initial assessments should be conducted before production deployment. Follow-up assessments are recommended quarterly or after major changes to AI systems, training data, or integrations. High-risk deployments benefit from continuous red teaming programs that provide ongoing validation.
-            </>
-        ),
-    },
-    {
-        question: "15. What deliverables come from a GenAI security assessment?",
-        answer: (
-            <>
-                Deliverables include an executive summary, detailed technical findings with proof-of-concepts, OWASP Top 10 risk mapping, prioritized remediation roadmap, detection recommendations for security teams, and compliance gap analysis. Some assessments also include remediation workshops to ensure findings are properly addressed.
-            </>
-        ),
-    },
+  {
+    question: "1. What is the OWASP GenAI Security Project?",
+    answer: (
+      <>
+        The OWASP GenAI Security Project is an open, community-led initiative
+        focused on securing applications that use Large Language Models (LLMs)
+        and autonomous AI agents. It provides resources like the Top 10 risks,
+        red teaming guides, and security checklists specifically for GenAI
+        systems.
+      </>
+    ),
+  },
+  {
+    question: "2. Why do GenAI systems need specialized security?",
+    answer: (
+      <>
+        GenAI systems behave differently from traditional applications - they
+        generate probabilistic outputs, interact with multiple tools, and can
+        act autonomously. These characteristics create unique risks like prompt
+        injection, sensitive data leakage, agentic abuse, and model supply chain
+        attacks that traditional security controls cannot fully address.
+      </>
+    ),
+  },
+  {
+    question: "3. What are prompt injection attacks?",
+    answer: (
+      <>
+        Prompt injection occurs when an attacker manipulates the input to a
+        GenAI system to override its instructions, exfiltrate data, or produce
+        malicious outputs. Without proper defenses, even trusted AI systems can
+        be exploited through carefully crafted prompts that the model cannot
+        distinguish from legitimate instructions.
+      </>
+    ),
+  },
+  {
+    question: "4. How does ISECURION help secure GenAI systems?",
+    answer: (
+      <>
+        ISECURION provides end-to-end GenAI security services including asset
+        discovery and risk profiling, OWASP-aligned threat modeling, LLM and
+        agentic VAPT, GenAI red teaming, secure AI DevSecOps integration,
+        runtime monitoring and incident response, and compliance mapping for SOC
+        2, ISO 27001, and DPDP Act.
+      </>
+    ),
+  },
+  {
+    question: "5. What is agentic AI and why is it riskier?",
+    answer: (
+      <>
+        Agentic AI systems can plan and execute tasks autonomously. Unlike
+        simple chatbots, they can call APIs, modify data, or chain actions
+        together. This creates multi-step attack paths where a compromised agent
+        can execute unauthorized operations while appearing legitimate,
+        significantly increasing both impact and complexity of potential
+        security incidents.
+      </>
+    ),
+  },
+  {
+    question: "6. How does OWASP recommend securing GenAI?",
+    answer: (
+      <>
+        OWASP recommends a lifecycle-based approach (LLMSecOps) including
+        governance and inventory, secure design and threat modeling, secure
+        development and data controls, runtime security controls, testing and
+        red teaming, and monitoring and incident response.
+      </>
+    ),
+  },
+  {
+    question: "7. How long does a GenAI security assessment take?",
+    answer: (
+      <>
+        Depending on the size of the deployment, risk profile, and number of
+        agents or models, ISECURION's GenAI VAPT and red teaming assessments
+        typically take 2-4 weeks. This includes discovery, testing, remediation
+        guidance, and reporting.
+      </>
+    ),
+  },
+  {
+    question: "8. Can GenAI security help with compliance?",
+    answer: (
+      <>
+        Yes. By implementing OWASP-aligned security controls, organizations can
+        map GenAI systems to SOC 2, ISO 27001, ISO 42001, and DPDP Act
+        requirements, ensuring secure AI adoption without introducing compliance
+        gaps.
+      </>
+    ),
+  },
+  {
+    question: "9. What are the business benefits of securing GenAI?",
+    answer: (
+      <>
+        Securing GenAI protects sensitive data and intellectual property,
+        reduces risk of regulatory penalties and brand damage, builds trust with
+        customers and partners, and enables faster, safer AI innovation.
+        Organizations that invest early gain competitive advantages through
+        responsible AI deployment.
+      </>
+    ),
+  },
+  {
+    question: "10. What is included in GenAI red teaming?",
+    answer: (
+      <>
+        GenAI red teaming simulates real adversaries targeting your AI systems.
+        It includes testing multi-step agent attacks, tool misuse scenarios,
+        identity and privilege abuse, model behavior manipulation, and data
+        exfiltration paths. The goal is to validate detection capabilities and
+        identify business-impacting vulnerabilities before real attackers do.
+      </>
+    ),
+  },
+  {
+    question:
+      "11. How is GenAI VAPT different from traditional penetration testing?",
+    answer: (
+      <>
+        GenAI VAPT focuses on AI-specific attack vectors like prompt injection,
+        model behavior manipulation, training data poisoning, and agentic
+        workflow abuse. Traditional penetration testing covers infrastructure
+        and application vulnerabilities but doesn't address the unique
+        behavioral risks of AI systems that operate on probabilities rather than
+        deterministic code.
+      </>
+    ),
+  },
+  {
+    question:
+      "12. What industries benefit most from GenAI security assessments?",
+    answer: (
+      <>
+        Banking, fintech, healthcare, government, and any industry handling
+        sensitive data or operating under strict compliance requirements benefit
+        significantly. However, any organization deploying customer-facing AI,
+        internal AI copilots, or autonomous AI agents should conduct GenAI
+        security assessments to manage risk effectively.
+      </>
+    ),
+  },
+  {
+    question: "13. What is shadow AI and why is it dangerous?",
+    answer: (
+      <>
+        Shadow AI refers to AI tools and systems deployed without IT or security
+        oversight. Employees may use public AI services, integrate unsanctioned
+        AI plugins, or deploy unauthorized AI agents, creating data leakage
+        risks, compliance violations, and security blind spots that attackers
+        can exploit.
+      </>
+    ),
+  },
+  {
+    question:
+      "14. How often should organizations conduct GenAI security assessments?",
+    answer: (
+      <>
+        Initial assessments should be conducted before production deployment.
+        Follow-up assessments are recommended quarterly or after major changes
+        to AI systems, training data, or integrations. High-risk deployments
+        benefit from continuous red teaming programs that provide ongoing
+        validation.
+      </>
+    ),
+  },
+  {
+    question: "15. What deliverables come from a GenAI security assessment?",
+    answer: (
+      <>
+        Deliverables include an executive summary, detailed technical findings
+        with proof-of-concepts, OWASP Top 10 risk mapping, prioritized
+        remediation roadmap, detection recommendations for security teams, and
+        compliance gap analysis. Some assessments also include remediation
+        workshops to ensure findings are properly addressed.
+      </>
+    ),
+  },
 ];
 
 /* Outlined squares scattered over the hero, as in the design. */
@@ -598,8 +656,7 @@ function Callout({ label, children }: { label: string; children: ReactNode }) {
         className="mt-0.5 shrink-0 text-[#FACC15]"
       />
       <p className="text-[13px] leading-[1.75] text-[#C9CED8] sm:text-[15px]">
-        <strong className="font-semibold text-white">{label}</strong>{" "}
-        {children}
+        <strong className="font-semibold text-white">{label}</strong> {children}
       </p>
     </div>
   );
@@ -774,7 +831,7 @@ function Page() {
 
                 <div>
                   <label htmlFor="company-name" className={labelClassName}>
-                    Company Name
+                    Company Name <span className="text-[#EF5555]">*</span>
                   </label>
                   <input
                     id="company-name"
@@ -931,8 +988,8 @@ function Page() {
           challenges of applications powered by Large Language Models and
           autonomous AI agents. Unlike traditional applications that follow
           deterministic code paths, GenAI systems interpret natural language,
-          generate dynamic content, and make context-based decisions -
-          creating entirely new attack surfaces.
+          generate dynamic content, and make context-based decisions - creating
+          entirely new attack surfaces.
         </p>
         <Callout label="Critical Insight:">
           Traditional security tools like web application firewalls and static
@@ -963,14 +1020,15 @@ function Page() {
           <div className="rounded-2xl bg-[#0B1120] px-6 py-8 shadow-[0_0_40px_rgba(30,60,140,0.08)] sm:px-7">
             <SubTitle>The Behavioral Risk Paradigm</SubTitle>
             <p className="mt-2 text-[14px] leading-[1.7] text-[#C1C7D3] sm:text-[17px]">
-              For decades, cybersecurity focused on securing predictable
-              systems with defined logic. GenAI systems operate on
-              probabilities and context, not deterministic rules. This creates
-              behavioral risks that traditional security controls cannot fully
-              address.
+              For decades, cybersecurity focused on securing predictable systems
+              with defined logic. GenAI systems operate on probabilities and
+              context, not deterministic rules. This creates behavioral risks
+              that traditional security controls cannot fully address.
             </p>
             <div className="mt-10">
-              <SubTitle>How GenAI systems differ from traditional applications</SubTitle>
+              <SubTitle>
+                How GenAI systems differ from traditional applications
+              </SubTitle>
             </div>
             <ul className="mt-8 space-y-6">
               {differences.map((d) => (
@@ -1061,7 +1119,9 @@ function Page() {
                 {r.description}
               </p>
               <p className="mt-2 text-[14px] leading-[1.7] text-[#C1C7D3] sm:text-[16px]">
-                <strong className="font-semibold text-[#E5E7EB]">Impact:</strong>{" "}
+                <strong className="font-semibold text-[#E5E7EB]">
+                  Impact:
+                </strong>{" "}
                 {r.impact}
               </p>
             </div>
@@ -1076,7 +1136,9 @@ function Page() {
           intro={
             <>
               Traditional chatbots respond to queries.{" "}
-              <Strong>Agentic AI systems actively plan and execute tasks</Strong>{" "}
+              <Strong>
+                Agentic AI systems actively plan and execute tasks
+              </Strong>{" "}
               - they decide what to do next, choose tools, chain actions
               together, and operate with minimal human oversight. This autonomy
               dramatically increases both capability and risk.
@@ -1085,8 +1147,8 @@ function Page() {
         />
         <Callout label="Key distinction:">
           A compromised agent can execute unauthorized API calls, modify data,
-          or exfiltrate information using legitimate tools - all while
-          appearing &quot;authorized&quot; to security systems.
+          or exfiltrate information using legitimate tools - all while appearing
+          &quot;authorized&quot; to security systems.
         </Callout>
         <div className="mt-14">
           <SubTitle>OWASP Top Risks for Agentic AI Systems</SubTitle>

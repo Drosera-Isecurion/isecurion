@@ -839,7 +839,7 @@ function page() {
                 disabled={loading}
                 className={`mt-6 w-full text-sm sm:text-base font-semibold flex items-center justify-center py-2.5 gap-2 rounded-[10px]  text-[#FFFFFF] border-2 border-[#00000000] bg-linear-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] ${loading ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
               >
-                Get Immediate Support{" "}
+                {loading ? "Getting..." : "Get Immediate Support"}{" "}
                 <span>
                   <Icon icon="akar-icons:arrow-right" />
                 </span>

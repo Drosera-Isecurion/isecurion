@@ -48,24 +48,6 @@ const BUILT_FOR = [
   "IT services",
 ];
 
-const ORG_TYPES = [
-  "Fintech & BFSI",
-  "SaaS",
-  "Healthtech",
-  "Global capability centre",
-  "AI startup",
-  "IT services",
-  "Other",
-];
-
-const NEEDS = [
-  "MCP server penetration test",
-  "MCP + AI agent security assessment",
-  "Pre-launch security review",
-  "Compliance-driven assessment (CERT-In / DPDP / RBI / SEBI / IRDAI)",
-  "Not sure yet",
-];
-
 const STATS = [
   {
     value: "6 Hrs",
@@ -434,7 +416,19 @@ const globalStandards = [
   },
   {
     title: "ISO/IEC 42001",
-    body: "The AI management system standard. Pentest results support risk treatment and monitoring controls. See our ISO 42001 services.",
+    body: (
+      <>
+        The AI management system standard. Pentest results support risk
+        treatment and monitoring controls. See our{" "}
+        <Link
+          href="/services/iso-42001-compliance"
+          className="text-[#0F66EA] hover:underline cursor-pointer"
+        >
+          {" "}
+          ISO 42001 services.
+        </Link>
+      </>
+    ),
     gradient: "from-[#FBBF24] to-[#F472B6]",
     icon: "bi-patch-check-fill",
   },
@@ -443,25 +437,78 @@ const globalStandards = [
 const globalMarkets = [
   {
     title: "United States",
-    body: (<>Enterprise security reviews, SOC 2 and NIST AI RMF alignment drive most requests for AI integration evidence. See <Link href="/services/soc-2-compliance" className="text-[#0F66EA] underline">SOC 2 compliance</Link>.</>),
+    body: (
+      <>
+        Enterprise security reviews, SOC 2 and NIST AI RMF alignment drive most
+        requests for AI integration evidence. See{" "}
+        <Link
+          href="/services/soc-2-compliance"
+          className="text-[#0F66EA] underline"
+        >
+          SOC 2 compliance
+        </Link>
+        .
+      </>
+    ),
     gradient: "from-[#7C5CFF] to-[#2F7BFF]",
     icon: "bi-flag-fill",
   },
   {
     title: "European Union and UK",
-    body: (<>GDPR, DORA for financial entities and the EU AI Act's risk management expectations make independent testing evidence valuable. See <Link href="/services/gdpr" className="text-[#0F66EA] underline">GDPR</Link> and <Link href="/services/dora-compliance" className="text-[#0F66EA] underline">DORA</Link>.</>),
+    body: (
+      <>
+        GDPR, DORA for financial entities and the EU AI Act's risk management
+        expectations make independent testing evidence valuable. See{" "}
+        <Link href="/services/gdpr" className="text-[#0F66EA] underline">
+          GDPR
+        </Link>{" "}
+        and{" "}
+        <Link
+          href="/services/dora-compliance"
+          className="text-[#0F66EA] underline"
+        >
+          DORA
+        </Link>
+        .
+      </>
+    ),
     gradient: "from-[#2F7BFF] to-[#22D3EE]",
     icon: "bi-globe-europe-africa",
   },
   {
     title: "Singapore",
-    body: "MAS Technology Risk Management Guidelines expect regular testing of critical systems, which covers AI integrations connected to them. See our MAS TRM guide.",
+    body: (
+      <>
+        MAS Technology Risk Management Guidelines expect regular testing of
+        critical systems, which covers AI integrations connected to them. See
+        our{" "}
+        <Link
+          href="/insights/mas-trm-compliance-services-singapore"
+          className="text-[#0F66EA] underline"
+        >
+          {" "}
+          MAS TRM guide.
+        </Link>
+      </>
+    ),
     gradient: "from-[#7CB342] to-[#A4C75F]",
     icon: "bi-geo-alt-fill",
   },
   {
     title: "UAE and Middle East",
-    body: "Financial and virtual asset regulators expect demonstrable security testing from technology providers. See UAE VASP compliance.",
+    body: (
+      <>
+        Financial and virtual asset regulators expect demonstrable security
+        testing from technology providers. See{" "}
+        <Link
+          href="/services/uae-vasp-compliance-advisory"
+          className="text-[#0F66EA] underline"
+        >
+          {" "}
+          UAE VASP compliance.
+        </Link>
+      </>
+    ),
     gradient: "from-[#FBBF24] to-[#F472B6]",
     icon: "bi-sun-fill",
   },
@@ -1088,6 +1135,7 @@ export default function McpPentestHero() {
                 {/* Submit */}
                 <button
                   type="submit"
+                  disabled={loading}
                   className={`mt-8 flex px-10 py-4 w-full items-center justify-center rounded-[7px] border border-[#4D78C4] bg-gradient-to-r from-[#3263B1] via-[#29559D] to-[#1C3D70] text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(39,84,148,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#5282D3] hover:to-[#2B5CA0] active:translate-y-0 ${loading ? "cursor-not-allowed" : "cursor-pointer"}`}
                 >
                   {loading ? "Submitting..." : "Get My Free Gap Snapshot"} {""}
@@ -1242,9 +1290,11 @@ export default function McpPentestHero() {
 
           <div className="mt-10 rounded-[12px] border-l-[3px] border-l-[#22D3EE] bg-[#0a1a26] px-4 py-5 text-[14px] leading-[1.6] text-white sm:px-[17px] sm:text-[15px] lg:mt-[60px]">
             Want the service view instead of the guide? See{" "}
-            
-              ISECURION&apos;s MCP server pentesting and AI security services
-            
+            <Link href="/services/ai-mcp-security-services">
+              <span className="text-[#0F66EA] cursor-pointer hover:underline">
+                ISECURION&apos;s MCP server pentesting and AI security services
+              </span>
+            </Link>
             for scope, deliverables and FAQs.
           </div>
         </div>

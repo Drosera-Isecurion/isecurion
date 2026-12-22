@@ -301,9 +301,13 @@ function ContinuousBreachAttackSimulation() {
                         })}
                       >
                         <option value="">Select Simulation Type</option>
-                        <option value="external">External Simulation</option>
-                        <option value="internal">Internal Simulation</option>
-                        <option value="cloud">Hybrid Approach</option>
+                        <option value="External Simulation">
+                          External Simulation
+                        </option>
+                        <option value="Internal Simulation">
+                          Internal Simulation
+                        </option>
+                        <option value="Hybrid Approach">Hybrid Approach</option>
                       </select>
                       <Icon
                         icon="lucide:chevron-down"

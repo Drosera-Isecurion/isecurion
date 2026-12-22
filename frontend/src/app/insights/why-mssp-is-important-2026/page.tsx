@@ -28,19 +28,17 @@ type IconItem = { icon: string; title: string; description: string };
 
 const needOptions = [
   "24/7 SOC Monitoring",
-  "Threat Detection & Response",
-  "Incident Response",
+  "Threat Detection & Incident Response",
   "Vulnerability Management",
-  "Compliance Reporting & Audit Support",
+  "Compliance Reporting (ISO 27001 / SOC 2 / GDPR)",
   "Cloud Security Monitoring",
-  "vCISO & Security Advisory",
-  "Not sure - need guidance",
+  "Full MSSP Engagement",
+  "Other",
 ];
 
 const regionOptions = [
   "India",
   "UAE",
-  "GCC (Saudi Arabia, Qatar, Bahrain, Kuwait, Oman)",
   "USA",
   "UK",
   "Singapore",

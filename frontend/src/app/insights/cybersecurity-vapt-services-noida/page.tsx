@@ -1098,11 +1098,10 @@ function page() {
                           message: "Enter a valid email address",
                         },
                       })}
-                      className={`${fieldClassName} ${
-                        errors.email
-                          ? "border border-[#EF5555] focus:border-[#EF5555]"
-                          : ""
-                      }`}
+                      className={`${fieldClassName} ${errors.email
+                        ? "border border-[#EF5555] focus:border-[#EF5555]"
+                        : ""
+                        }`}
                     />
                     {errors.email && (
                       <p className="mt-1 text-[11px] text-[#EF5555]">
@@ -1131,11 +1130,10 @@ function page() {
                           message: "Please enter a valid company name",
                         },
                       })}
-                      className={`${fieldClassName} ${
-                        errors.companyname
-                          ? "border border-[#EF5555] focus:border-[#EF5555]"
-                          : ""
-                      }`}
+                      className={`${fieldClassName} ${errors.companyname
+                        ? "border border-[#EF5555] focus:border-[#EF5555]"
+                        : ""
+                        }`}
                     />
 
                     {errors.companyname && (
@@ -1163,11 +1161,10 @@ function page() {
                           message: "Enter a valid phone number",
                         },
                       })}
-                      className={`${fieldClassName} ${
-                        errors.phoneNumber
-                          ? "border border-[#EF5555] focus:border-[#EF5555]"
-                          : ""
-                      }`}
+                      className={`${fieldClassName} ${errors.phoneNumber
+                        ? "border border-[#EF5555] focus:border-[#EF5555]"
+                        : ""
+                        }`}
                     />
 
                     {errors.phoneNumber && (
@@ -1189,29 +1186,28 @@ function page() {
                     <div className="relative">
                       <select
                         id="need"
-                        className={`${fieldClassName} appearance-none pr-10 ${
-                          errors.need
-                            ? "border border-[#EF5555] focus:border-[#EF5555]"
-                            : ""
-                        }`}
+                        className={`${fieldClassName} appearance-none pr-10 ${errors.need
+                          ? "border border-[#EF5555] focus:border-[#EF5555]"
+                          : ""
+                          }`}
                         {...register("need", {
                           required: "Please select your need",
                         })}
                       >
                         <option value="">Select your primary need</option>
-                        <option value="MSOC Gap Assessment">
+                        <option value="">
                           VAPT (Web / Mobile / API / Network)
                         </option>
-                        <option value="SEBI CSCRF Compliance Audit">
+                        <option value="">
                           Web Application Penetration Testing
                         </option>
-                        <option value="VAPT for SEBI Regulated Entity">
+                        <option value="">
                           Mobile App Penetration Testing
                         </option>
-                        <option value="Full MSOC Implementation Support">
+                        <option value="">
                           Network Penetration Testing
                         </option>
-                        <option value="vCISO / Ongoing Compliance Support">
+                        <option value="">
                           API Security Testing
                         </option>
                         <option value="Cloud Security Assessment">
@@ -1264,17 +1260,59 @@ function page() {
 
                 <div>
                   <label
-                    htmlFor="short-message"
+                    htmlFor="location"
                     className="mb-1.5 block font-medium text-[12px] text-[#FEFEFE] sm:text-[13px] 2xl:text-[15px]"
                   >
-                    Your city / office location
+                    Your city / office location{" "}
+                    <span className="text-[#EF5555]">*</span>
                   </label>
-                  <input
-                    id="city"
-                    type="text"
-                    {...register("area")}
-                    className={`${fieldClassName} `}
-                  />
+
+                  <div className="relative">
+                    <select
+                      id="location"
+                      className={`${fieldClassName} appearance-none pr-10 ${errors.need
+                        ? "border border-[#EF5555] focus:border-[#EF5555]"
+                        : ""
+                        }`}
+                      {...register("area", {
+                        required: "Your city / office location",
+                      })}
+                    >
+                      <option value="">Select your city</option>
+                      <optgroup label="Noida">
+                        <option>Sector 142 / Noida Expressway</option>
+                        <option>Sector 62 / Sector 63</option>
+                        <option>Sector 125 / Sector 132</option>
+                        <option>Sector 18 / Sector 16</option>
+                        <option>Sector 1 / Sector 2 (Noida Phase 1)</option>
+                        <option>Greater Noida / Knowledge Park</option>
+                        <option>Noida Extension / Greater Noida West</option>
+                        <option>Other Noida location</option>
+                      </optgroup>
+                      <optgroup label="Delhi NCR &amp; UP">
+                        <option>Gurgaon / Gurugram</option>
+                        <option>Delhi</option>
+                        <option>Faridabad</option>
+                        <option>Ghaziabad</option>
+                        <option>Lucknow</option>
+                        <option>Agra</option>
+                        <option>Other UP location</option>
+                      </optgroup>
+                    </select>
+
+                    <Icon
+                      icon="mdi:chevron-down"
+                      width={20}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#E1E4EA]"
+                    />
+                  </div>
+
+                  {errors.need && (
+                    <p className="mt-1 text-[11px] text-[#EF5555]">
+                      {errors.need.message}
+                    </p>
+                  )}
                 </div>
 
                 <div className="mt-7">
@@ -1576,13 +1614,12 @@ function page() {
             {complianceFrameworks.map((framework) => (
               <article
                 key={framework.id}
-                className={`col-span-1 flex h-full flex-col items-center rounded-lg border border-[#DADADA17] bg-[#060D1B] px-5 py-6 text-center transition-colors duration-300 sm:px-5 sm:py-7 lg:col-span-2 lg:px-6 lg:py-10 ${
-                  framework.id === 7
-                    ? "lg:col-start-2"
-                    : framework.id === 8
-                      ? "lg:col-start-4"
-                      : ""
-                }`}
+                className={`col-span-1 flex h-full flex-col items-center rounded-lg border border-[#DADADA17] bg-[#060D1B] px-5 py-6 text-center transition-colors duration-300 sm:px-5 sm:py-7 lg:col-span-2 lg:px-6 lg:py-10 ${framework.id === 7
+                  ? "lg:col-start-2"
+                  : framework.id === 8
+                    ? "lg:col-start-4"
+                    : ""
+                  }`}
               >
                 {/* Icon */}
                 <Icon
@@ -1604,11 +1641,10 @@ function page() {
 
                 {/* Compliance Badge */}
                 <span
-                  className={`mt-5 inline-flex max-w-full items-center justify-center rounded-[7px] px-3.5 py-2 text-center text-[14px] font-semibold leading-tight ${
-                    framework.badgeType === "blue"
-                      ? "bg-[#C5D5F0] text-[#003366]"
-                      : "bg-[#FFF3CD] text-[#7B4F00]"
-                  }`}
+                  className={`mt-5 inline-flex max-w-full items-center justify-center rounded-[7px] px-3.5 py-2 text-center text-[14px] font-semibold leading-tight ${framework.badgeType === "blue"
+                    ? "bg-[#C5D5F0] text-[#003366]"
+                    : "bg-[#FFF3CD] text-[#7B4F00]"
+                    }`}
                 >
                   {framework.badge}
                 </span>
@@ -1670,13 +1706,12 @@ function page() {
             {industriesWeServe.map((item) => (
               <div
                 key={item.id}
-                className={`col-span-1 flex h-full flex-col items-center rounded-lg border border-[#DADADA17] bg-[#060D1B] px-5 py-6 text-center transition-colors duration-300 sm:px-5 sm:py-7 lg:col-span-2 lg:px-6 lg:py-10 ${
-                  item.id === 7
-                    ? "lg:col-start-2"
-                    : item.id === 8
-                      ? "lg:col-start-4"
-                      : ""
-                }`}
+                className={`col-span-1 flex h-full flex-col items-center rounded-lg border border-[#DADADA17] bg-[#060D1B] px-5 py-6 text-center transition-colors duration-300 sm:px-5 sm:py-7 lg:col-span-2 lg:px-6 lg:py-10 ${item.id === 7
+                  ? "lg:col-start-2"
+                  : item.id === 8
+                    ? "lg:col-start-4"
+                    : ""
+                  }`}
               >
                 {/* Icon */}
                 <Icon

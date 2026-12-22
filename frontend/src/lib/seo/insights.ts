@@ -126,7 +126,8 @@ export const insights: Record<string, InsightEntry> = {
     ],
   },
   "healthcare-vapt-compliance-india": {
-    title: "VAPT & Compliance for Healthcare and HealthTech Companies in India | ISECURION Bangalore",
+    title:
+      "VAPT & Compliance for Healthcare and HealthTech Companies in India | ISECURION Bangalore",
     description:
       "A complete guide to healthcare VAPT and compliance in India: threat landscape, types of VAPT for hospitals and HealthTech, ISECURION's six-phase methodology, HIPAA, ISO 27001, DPDP Act, GDPR, NIST and IT Act requirements, telemedicine, cloud and DevSecOps security.",
     keywords: [
@@ -508,7 +509,8 @@ export const insights: Record<string, InsightEntry> = {
       "ISECURION",
     ],
     ogTitle: "MCP Server Penetration Testing in India | ISECURION",
-    ogDescription:"MCP server penetration testing in India: key risks, how tests work, CERT-In and DPDP context, global standards and a CREST-accredited approach from ISECURION.",
+    ogDescription:
+      "MCP server penetration testing in India: key risks, how tests work, CERT-In and DPDP context, global standards and a CREST-accredited approach from ISECURION.",
     ogLocale: "en_IN",
     ogSiteName: "ISECURION - CERT-In Empanelled Cybersecurity Firm",
     author: "ISECURION Technology & Consulting Pvt. Ltd.",
@@ -612,7 +614,128 @@ export const insights: Record<string, InsightEntry> = {
       "NYDFS",
     ],
   },
-
+  "cybersecurity-vapt-services-qatar": {
+    title:
+      "Qatar VAPT, Cybersecurity Compliance & Incident Response 2026 | Complete Guide",
+    description:
+      "Complete guide to VAPT, cybersecurity compliance audits, incident response, breach notification and critical infrastructure protection for Qatar organizations. Covers NIA Policy, NISCF, QCB Technology Risks, PDPPL, QFC Data Protection Regulations, National Cyber Security Strategy 2024-2030. Doha, Al Rayyan, Lusail, QFC.",
+    keywords: [
+      "VAPT company Qatar",
+      "cybersecurity compliance Qatar",
+      "incident response Qatar",
+      "penetration testing Doha",
+      "vulnerability assessment Qatar",
+      "breach notification Qatar",
+      "critical infrastructure protection Qatar",
+      "National Information Assurance Policy",
+      "NIA Policy Qatar",
+      "NISCF certification",
+      "National Information Security Compliance Framework",
+      "NCSA Qatar",
+      "National Cyber Security Agency",
+      "Qatar Central Bank cybersecurity",
+      "QCB Technology Risks circular",
+      "PDPPL compliance",
+      "Personal Data Privacy Protection Law Qatar",
+      "QFC Data Protection Regulations",
+      "Qatar Financial Centre cybersecurity",
+      "National Cyber Security Strategy 2024-2030",
+      "Q-CERT",
+      "DFIR forensics Qatar",
+      "ransomware response Qatar",
+      "managed SOC services Qatar",
+      "ISO 27001 certification Qatar",
+      "SOC 2 compliance Qatar",
+      "vCISO services Qatar",
+      "data protection Qatar",
+      "cybersecurity audit Qatar",
+      "web application penetration testing Qatar",
+      "network security assessment Qatar",
+      "cloud security testing Qatar",
+      "OT security Qatar",
+      "industrial control systems Qatar",
+      "red team exercise Qatar",
+      "purple team testing Qatar",
+      "threat intelligence Qatar",
+      "zero-trust architecture Qatar",
+      "vulnerability management Qatar",
+      "risk assessment Qatar",
+      "business continuity Qatar",
+      "disaster recovery planning Qatar",
+      "incident playbooks Qatar",
+      "threat modeling Qatar",
+      "attack surface analysis Qatar",
+      "VAPT company Doha",
+      "penetration testing company Qatar",
+      "cybersecurity audit firm Qatar",
+      "CERT-In empanelled security company",
+      "NIA certification Qatar",
+      "NISCF certification program",
+      "National Information Assurance Framework",
+      "NIAF Qatar",
+      "NCGAA Qatar",
+      "National Cyber Governance and Assurance Affairs",
+      "NDPO Qatar",
+      "National Data Privacy Office",
+      "72 hour breach notification Qatar",
+      "QCB one hour incident reporting",
+      "QFCRA data protection fines",
+      "digital forensics Qatar",
+      "DFIR company Qatar",
+      "ransomware recovery Qatar",
+      "ransomware negotiation services",
+      "managed detection and response Qatar",
+      "MDR services Qatar",
+      "XDR services Qatar",
+      "24/7 SOC Qatar",
+      "cyber incident response retainer",
+      "breach notification services Qatar",
+      "vulnerability assessment penetration testing Doha",
+      "network penetration testing Qatar",
+      "web application security testing Qatar",
+      "mobile application security testing Qatar",
+      "API security testing Qatar",
+      "cloud security assessment Qatar",
+      "OT ICS security testing Qatar",
+      "SCADA security assessment",
+      "red team assessment Qatar",
+      "purple team assessment Qatar",
+      "ISO 27001 certification Qatar",
+      "ISO 42001 AI governance",
+      "SOC 2 audit Qatar",
+      "vCISO services Qatar",
+      "cybersecurity risk assessment Qatar",
+      "third party risk management Qatar",
+      "data protection impact assessment Qatar",
+      "RBI IT Framework compliance",
+      "SEBI CSCRF compliance",
+      "UIDAI Aadhaar compliance",
+      "government contractor cybersecurity Qatar",
+      "fintech security testing Qatar",
+      "healthcare cybersecurity Qatar",
+      "banking cybersecurity Qatar",
+      "energy sector cybersecurity Qatar",
+      "telecom cybersecurity Qatar",
+      "oil and gas cybersecurity Qatar",
+      "LNG cybersecurity Qatar",
+      "FIFA World Cup legacy infrastructure security",
+      "Qatar Vision 2030 cybersecurity",
+    ],
+    ogTitle:
+      "Qatar VAPT, Cybersecurity Compliance & Incident Response | 2026 Complete Guide",
+    ogDescription:
+      "Comprehensive guide covering VAPT, compliance audits, incident response, breach notification and NIA Policy, QCB, PDPPL and QFC regulatory timelines for Qatar.",
+    twitterTitle: "Qatar VAPT & Cybersecurity Compliance Guide 2026",
+    twitterDescription:
+      "Complete resource for VAPT, compliance, incident response and critical infrastructure protection in Qatar.",
+    ogSiteName: "ISECURION",
+    author: "ISECURION Technology & Consulting Pvt. Ltd.",
+    geoRegion: "QA",
+    geoPlacename: "Doha, Al Rayyan, Lusail, Al Wakrah, Qatar",
+    publishedTime: "2026-07-08",
+    section: "Cybersecurity",
+    tags: ["VAPT", "Compliance", "Incident Response"],
+  },
   "penetration-testing-vapt-services-uk": {
     title: "Penetration Testing UK | CREST-Accredited Company | VAPT Services",
     description:
@@ -2715,8 +2838,9 @@ export const insights: Record<string, InsightEntry> = {
     section: "Cybersecurity",
     tags: ["VAPT", "Compliance", "Incident Response", "Cybersecurity"],
   },
-    "dfir-case-studies-india": {
-    title: "DFIR Case Studies India: Ransomware, Data Breach & BEC Incident Response",
+  "dfir-case-studies-india": {
+    title:
+      "DFIR Case Studies India: Ransomware, Data Breach & BEC Incident Response",
     description:
       "Real-world Digital Forensics & Incident Response (DFIR) case studies from Mumbai, Delhi, Bangalore, Hyderabad & across India. See how ISECURION - CERT-In empanelled - helped organisations recover from ransomware attacks, data breaches and Business Email Compromise with forensic evidence, regulatory support and zero-ransom recoveries.",
     keywords: [
@@ -2792,20 +2916,33 @@ export const insights: Record<string, InsightEntry> = {
       "cyber attack recovery India",
       "cyber breach response India",
     ],
-    ogTitle: "DFIR Case Studies India: Ransomware, Data Breach & BEC Incident Response | ISECURION",
+    ogTitle:
+      "DFIR Case Studies India: Ransomware, Data Breach & BEC Incident Response | ISECURION",
     ogDescription:
       "How Indian enterprises across Mumbai, Delhi, Bangalore, Hyderabad and other major cities responded to ransomware, data breaches and Business Email Compromise with ISECURION DFIR support. CERT-In empanelled. Real timelines. Real recoveries.",
-    twitterTitle: "DFIR Case Studies India: Ransomware, Data Breach & BEC | ISECURION",
+    twitterTitle:
+      "DFIR Case Studies India: Ransomware, Data Breach & BEC | ISECURION",
     twitterDescription:
       "Three real-world DFIR case studies - ransomware at a Mumbai logistics firm, data breach at a Bangalore FinTech, BEC at a Delhi law firm. CERT-In empanelled ISECURION.",
-    image: { url: "https://isecurion.com/assets/images/dfir-case-studies-india.jpg", alt: "ISECURION DFIR Case Studies India - Ransomware, Data Breach, BEC Incident Response", width: 1200, height: 630 },
+    image: {
+      url: "https://isecurion.com/assets/images/dfir-case-studies-india.jpg",
+      alt: "ISECURION DFIR Case Studies India - Ransomware, Data Breach, BEC Incident Response",
+      width: 1200,
+      height: 630,
+    },
     ogLocale: "en_IN",
     ogSiteName: "ISECURION",
     author: "ISECURION Technology & Consulting Pvt. Ltd.",
     publishedTime: "2026-05-01T00:00:00+05:30",
     modifiedTime: "2026-05-01T00:00:00+05:30",
     section: "Cybersecurity",
-    tags: ["DFIR", "Ransomware", "Data Breach", "Business Email Compromise", "Incident Response India"],
+    tags: [
+      "DFIR",
+      "Ransomware",
+      "Data Breach",
+      "Business Email Compromise",
+      "Incident Response India",
+    ],
   },
   "cyber-attack-breach-response-guide": {
     title: "Complete Guide: What to Do After a Cyber Attack or Data Breach",
@@ -2868,21 +3005,36 @@ export const insights: Record<string, InsightEntry> = {
       "attack surface management",
       "security posture assessment",
     ],
-    ogTitle: "Complete Guide: What to Do After a Cyber Attack or Data Breach | ISECURION",
+    ogTitle:
+      "Complete Guide: What to Do After a Cyber Attack or Data Breach | ISECURION",
     ogDescription:
       "Step-by-step guide for businesses on how to handle a cyber attack or data breach - from immediate response to full recovery, countermeasures, and long-term protection. Powered by ISECURION CERT-In empanelled experts.",
     twitterDescription:
       "Your business just suffered a cyber attack. What do you do next? ISECURION's complete breach response guide walks you through every step - from containment to full recovery.",
-    image: { url: "https://isecurion.com/assets/images/blog-breach-response-guide.jpg", alt: "ISECURION Complete Cyber Attack & Breach Response Guide 2026", width: 1200, height: 630 },
+    image: {
+      url: "https://isecurion.com/assets/images/blog-breach-response-guide.jpg",
+      alt: "ISECURION Complete Cyber Attack & Breach Response Guide 2026",
+      width: 1200,
+      height: 630,
+    },
     ogSiteName: "ISECURION - CERT-In Empanelled Cybersecurity Firm",
     author: "ISECURION Technology & Consulting Pvt. Ltd.",
     language: "en",
     publishedTime: "2026-05-29T00:00:00+05:30",
     section: "Cybersecurity Insights",
-    tags: ["Incident Response", "Data Breach", "Cyber Attack", "VAPT", "MSSP", "Ransomware", "DFIR"],
+    tags: [
+      "Incident Response",
+      "Data Breach",
+      "Cyber Attack",
+      "VAPT",
+      "MSSP",
+      "Ransomware",
+      "DFIR",
+    ],
   },
   "why-mssp-is-important-2026": {
-    title: "Why MSSP Is Critical for Businesses in 2026 | Managed Security Services Guide",
+    title:
+      "Why MSSP Is Critical for Businesses in 2026 | Managed Security Services Guide",
     description:
       "Discover why Managed Security Services (MSSP) are essential for businesses in 2026. Learn how ISECURION's CERT-In empanelled MSSP protects enterprises across India, UAE, USA, UK, Singapore & Australia with 24/7 SOC, threat detection & compliance support.",
     keywords: [
@@ -2919,10 +3071,17 @@ export const insights: Record<string, InsightEntry> = {
     language: "en",
     publishedTime: "2026-05-27T00:00:00+05:30",
     section: "Cybersecurity Insights",
-    tags: ["MSSP", "Managed Security Services", "SOC", "Threat Detection", "Cybersecurity 2026"],
+    tags: [
+      "MSSP",
+      "Managed Security Services",
+      "SOC",
+      "Threat Detection",
+      "Cybersecurity 2026",
+    ],
   },
   "owasp-genai-security-project-2025": {
-    title: "OWASP GenAI Security Project 2025 - LLM Security, AI Red Teaming & Agentic AI Assessment",
+    title:
+      "OWASP GenAI Security Project 2025 - LLM Security, AI Red Teaming & Agentic AI Assessment",
     description:
       "Complete guide to OWASP GenAI Security Project: LLM security risks, prompt injection defense, agentic AI assessment, GenAI VAPT and AI red teaming services.",
     keywords: [
@@ -2937,17 +3096,22 @@ export const insights: Record<string, InsightEntry> = {
       "GenAI penetration testing",
       "AI security consulting",
     ],
-    ogTitle: "OWASP GenAI Security Project 2025 - LLM Security & AI Red Teaming Guide | ISECURION",
+    ogTitle:
+      "OWASP GenAI Security Project 2025 - LLM Security & AI Red Teaming Guide | ISECURION",
     ogDescription:
       "Comprehensive guide to OWASP GenAI Security Project: LLM vulnerabilities, prompt injection, agentic AI risks, and how ISECURION secures GenAI systems.",
-    twitterTitle: "OWASP GenAI Security Project 2025 - LLM Security & AI Assessment | ISECURION",
+    twitterTitle:
+      "OWASP GenAI Security Project 2025 - LLM Security & AI Assessment | ISECURION",
     twitterDescription:
       "Complete OWASP GenAI security guide: LLM risks, prompt injection testing, agentic AI assessment, and GenAI red teaming services.",
-    image: { url: "https://isecurion.com/assets/images/genai-security-guide-2025.jpg" },
+    image: {
+      url: "https://isecurion.com/assets/images/genai-security-guide-2025.jpg",
+    },
     ogSiteName: "ISECURION",
   },
   "abdm-wasa-testing-complete-guide": {
-    title: "ABDM WASA Testing: Complete Guide to M1, M2, M3 & M4 Security Assessment",
+    title:
+      "ABDM WASA Testing: Complete Guide to M1, M2, M3 & M4 Security Assessment",
     description:
       "Complete guide to ABDM WASA (Web Application Security Assessment): what it is, who needs it, how M1, M2, M3 and M4 security assessment works, what auditors test, a readiness checklist, timelines and how to choose a CERT-In empanelled auditor.",
     keywords: [
@@ -2969,19 +3133,23 @@ export const insights: Record<string, InsightEntry> = {
       "ABDM PHR health locker security",
       "ABDM sandbox to production security",
     ],
-    ogTitle: "ABDM WASA Testing: Complete Guide to M1, M2, M3 & M4 Security Assessment",
+    ogTitle:
+      "ABDM WASA Testing: Complete Guide to M1, M2, M3 & M4 Security Assessment",
     ogDescription:
       "Everything digital health teams need to know about ABDM WASA security assessment - milestones, test coverage, process, checklist and timelines.",
     twitterTitle: "ABDM WASA Testing: Complete Guide (M1, M2, M3, M4)",
     twitterDescription:
       "Milestones, test coverage, process, checklist and timelines for ABDM WASA security assessment.",
-    image: { url: "https://isecurion.com/images/ComplianceAuditServices/ABDM-WASA.jpg" },
+    image: {
+      url: "https://isecurion.com/images/ComplianceAuditServices/ABDM-WASA.jpg",
+    },
     ogSiteName: "ISECURION",
     author: "ISECURION",
     geoRegion: "IN",
   },
   "crypto-exchange-cybersecurity-audit": {
-    title: "Government Makes Cybersecurity Audits Mandatory for Crypto Exchanges - How ISECURION Can Help",
+    title:
+      "Government Makes Cybersecurity Audits Mandatory for Crypto Exchanges - How ISECURION Can Help",
     absoluteTitle: true,
     description:
       "Government mandates cybersecurity audits for crypto exchanges. Learn how ISECURION helps crypto platforms with SOC 2, VAPT, ISO 27001, blockchain security audits, and regulatory compliance.",
@@ -3000,10 +3168,13 @@ export const insights: Record<string, InsightEntry> = {
       "smart contract audits",
       "crypto regulatory compliance",
     ],
-    image: { url: "https://isecurion.com/assets/images/crypto-audit-mandate.jpg" },
+    image: {
+      url: "https://isecurion.com/assets/images/crypto-audit-mandate.jpg",
+    },
   },
-    "cert-in-fiu-crypto-compliance": {
-    title: "Cyber Audit as per CERT-In Guidelines for Crypto Exchanges & VDA Providers",
+  "cert-in-fiu-crypto-compliance": {
+    title:
+      "Cyber Audit as per CERT-In Guidelines for Crypto Exchanges & VDA Providers",
     description:
       "How CERT-In, FIU-IND & PMLA compliance are transforming India’s digital asset security landscape. Insight into mandatory audits and controls for crypto exchanges, custodial wallets, NFT platforms and VDA providers.",
     keywords: [
@@ -3021,7 +3192,8 @@ export const insights: Record<string, InsightEntry> = {
     geoRegion: "IN",
   },
   "cert-in-cybersecurity-audit-msme": {
-    title: "CERT-In Cybersecurity Audit for MSMEs in India - Mandatory Compliance & ₹1 Crore Penalty Explained",
+    title:
+      "CERT-In Cybersecurity Audit for MSMEs in India - Mandatory Compliance & ₹1 Crore Penalty Explained",
     description:
       "CERT-In Cybersecurity Audit for MSMEs is mandatory in India (Section 70B IT Act). Avoid ₹1 crore penalty — ISECURION offers CERT-In empanelled auditors, VAPT, remediation and certification.",
     keywords: [
@@ -3033,13 +3205,17 @@ export const insights: Record<string, InsightEntry> = {
       "CERT-In empanelled auditor",
       "ISECURION",
     ],
-    ogTitle: "CERT-In Cybersecurity Audit for MSMEs in India - Mandatory Compliance & ₹1 Crore Penalty Explained",
+    ogTitle:
+      "CERT-In Cybersecurity Audit for MSMEs in India - Mandatory Compliance & ₹1 Crore Penalty Explained",
     ogDescription:
       "CERT-In Cybersecurity Audit for MSMEs is mandatory. Avoid ₹1 crore penalty with ISECURION’s audit, VAPT and remediation services.",
-    twitterTitle: "CERT-In Cybersecurity Audit for MSMEs - Avoid ₹1 Crore Penalty | ISECURION",
+    twitterTitle:
+      "CERT-In Cybersecurity Audit for MSMEs - Avoid ₹1 Crore Penalty | ISECURION",
     twitterDescription:
       "Get CERT-In compliance audit for MSMEs with ISECURION - empanelled auditors, remediation & certification.",
-    image: { url: "https://isecurion.com/assets/images/cert-in-msme-audit.jpg" },
+    image: {
+      url: "https://isecurion.com/assets/images/cert-in-msme-audit.jpg",
+    },
   },
   "eu-digital-resilience-dora-compliance": {
     title: "DORA Compliance - EU Digital Resilience Act",
@@ -3057,10 +3233,13 @@ export const insights: Record<string, InsightEntry> = {
       "India",
     ],
     ogTitle: "DORA Compliance - EU Digital Resilience Act | ISECURION",
-    image: { url: "https://isecurion.com/assets/images/blog-dora-compliance.jpg" },
+    image: {
+      url: "https://isecurion.com/assets/images/blog-dora-compliance.jpg",
+    },
   },
   "dpdp-compliance-india": {
-    title: "DPDP Compliance Services India | Digital Personal Data Protection Act 2023 Consulting",
+    title:
+      "DPDP Compliance Services India | Digital Personal Data Protection Act 2023 Consulting",
     description:
       "Expert DPDP compliance consulting services in India. ISECURION helps organizations achieve Digital Personal Data Protection Act 2023 compliance with readiness assessments, gap analysis, policy development, consent management, and audit support.",
     keywords: [
@@ -3076,13 +3255,16 @@ export const insights: Record<string, InsightEntry> = {
       "DPDP audit",
       "data fiduciary compliance",
     ],
-    ogTitle: "DPDP Compliance Services India | Digital Personal Data Protection Act 2023 | ISECURION",
+    ogTitle:
+      "DPDP Compliance Services India | Digital Personal Data Protection Act 2023 | ISECURION",
     ogDescription:
       "Expert DPDP compliance consulting services in India. Readiness assessments, gap analysis, policy development, and audit support for Digital Personal Data Protection Act 2023 compliance.",
     twitterTitle: "DPDP Compliance Services India | ISECURION",
     twitterDescription:
       "Expert DPDP compliance consulting for Digital Personal Data Protection Act 2023. Helping Indian organizations achieve comprehensive data protection compliance.",
-    image: { url: "https://isecurion.com/assets/images/blog-dpdp-compliance.jpg" },
+    image: {
+      url: "https://isecurion.com/assets/images/blog-dpdp-compliance.jpg",
+    },
   },
   "soc2-compliance-vapt-ai-driven-companies": {
     title: "SOC 2 Compliance & VAPT Services for AI-Driven Companies",
@@ -3099,8 +3281,10 @@ export const insights: Record<string, InsightEntry> = {
       "Vulnytics",
       "continuous security assessment",
     ],
-    ogTitle: "SOC 2 Compliance & VAPT Services for AI-Driven Companies | ISECURION",
-    twitterTitle: "SOC 2 Compliance & VAPT Services for AI Companies | ISECURION",
+    ogTitle:
+      "SOC 2 Compliance & VAPT Services for AI-Driven Companies | ISECURION",
+    twitterTitle:
+      "SOC 2 Compliance & VAPT Services for AI Companies | ISECURION",
     twitterDescription:
       "SOC 2 compliance, VAPT services, and PTaaS solutions for AI-driven startups and SaaS platforms by ISECURION.",
     image: { url: "https://isecurion.com/assets/images/blog-soc2-ai.jpg" },
@@ -3123,7 +3307,7 @@ export const insights: Record<string, InsightEntry> = {
     ],
     image: { url: "https://isecurion.com/assets/images/soc2-og-image.jpg" },
   },
-  "soc2-compliance-audit-services-india":{
+  "soc2-compliance-audit-services-india": {
     title: "SOC 2 Compliance Audit Services in India | ISECURION",
     absoluteTitle: true,
     description:
@@ -3137,12 +3321,13 @@ export const insights: Record<string, InsightEntry> = {
       "SOC 2 consulting India",
     ],
     ogTitle: "SOC 2 Compliance Audit Services in India | ISECURION",
-    ogDescription: "Get expert SOC 2 compliance audits, readiness assessments, and consulting services in India with ISECURION.",
-    twitterTitle: "SOC 2 Compliance & VAPT Services for AI Companies | ISECURION",
+    ogDescription:
+      "Get expert SOC 2 compliance audits, readiness assessments, and consulting services in India with ISECURION.",
+    twitterTitle:
+      "SOC 2 Compliance & VAPT Services for AI Companies | ISECURION",
     twitterDescription:
       "Achieve SOC 2 compliance with expert audit & readiness services from ISECURION.",
     image: { url: "https://isecurion.com/assets/images/soc2-og-image.jpg" },
-
   },
 };
 

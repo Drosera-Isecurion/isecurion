@@ -1,10 +1,8 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-/** Job shape used by the careers pages (open roles list + job detail page). */
 export interface Job {
   slug: string;
   title: string;
-  /** Short text shown in the open roles list */
   summary: string;
   team: string;
   department: string;
@@ -19,7 +17,6 @@ export interface Job {
   niceToHave: string[];
 }
 
-/** Raw career document as returned by the backend (Payload "careers" collection). */
 interface CareerDoc {
   slug: string;
   title: string;
@@ -64,7 +61,9 @@ function toJob(doc: CareerDoc): Job {
     location: doc.location ?? "",
     workMode: WORK_MODE_LABELS[doc.workMode ?? ""] ?? doc.workMode ?? "",
     employmentType:
-      EMPLOYMENT_TYPE_LABELS[doc.employmentType ?? ""] ?? doc.employmentType ?? "",
+      EMPLOYMENT_TYPE_LABELS[doc.employmentType ?? ""] ??
+      doc.employmentType ??
+      "",
     experienceLevel: doc.experience ?? "",
     description,
     about: doc.aboutRole ?? "",
@@ -74,7 +73,6 @@ function toJob(doc: CareerDoc): Job {
   };
 }
 
-/** All published job openings. */
 export const getJobs = async () => {
   try {
     const response = await fetch(`${API_URL}/api/careers/get-all`, {
@@ -100,13 +98,13 @@ export const getJobs = async () => {
   } catch (error: unknown) {
     return {
       status: 500,
-      message: error instanceof Error ? error.message : "Internal server error.",
+      message:
+        error instanceof Error ? error.message : "Internal server error.",
       data: [] as Job[],
     };
   }
 };
 
-/** Field names the backend apply endpoint reads (careers.controller.ts → applyForCareer). */
 export interface JobApplicationPayload {
   fullname: string;
   email: string;
@@ -121,7 +119,7 @@ export interface JobApplicationPayload {
   file: File;
 }
 
-/** Submit an application for one job opening (multipart/form-data). */
+// apply for job
 export const applyForJob = async (
   slug: string,
   payload: JobApplicationPayload,
@@ -140,7 +138,6 @@ export const applyForJob = async (
   formData.append("file", payload.file);
 
   try {
-    // no Content-Type header: the browser sets the multipart boundary itself
     const response = await fetch(
       `${API_URL}/api/careers/slug/${encodeURIComponent(slug)}/apply`,
       { method: "POST", body: formData },
@@ -162,12 +159,14 @@ export const applyForJob = async (
       status: 500,
       success: false,
       message:
-        error instanceof Error ? error.message : "Failed to submit application.",
+        error instanceof Error
+          ? error.message
+          : "Failed to submit application.",
     };
   }
 };
 
-/** One published job opening, or null if it doesn't exist / isn't published. */
+// this is for fetch particular job details
 export const getJobBySlug = async (slug: string): Promise<Job | null> => {
   try {
     const response = await fetch(

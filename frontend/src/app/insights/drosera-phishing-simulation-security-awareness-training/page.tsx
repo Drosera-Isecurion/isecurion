@@ -962,11 +962,11 @@ function page() {
         paragraph="CERT-In empanelled. ISO 27001:2022 certified. Drosera phishing simulation, Security Awareness Training Content & LMS - backed by ISECURION's full-lifecycle cybersecurity portfolio. Serving India, USA, UK, EU, GCC, Singapore & Australia."
         buttons={[
           {
-            href: "/company/contact",
+            href: "https://drosera.ai/book-demo",
             content: <>Book a Free Drosera Demo</>,
           },
           {
-            href: "/services/vulnerability-assessment-penetration-testing",
+            href: "https://drosera.ai/",
             content: "Explore Phishing Simulation Services",
             className:
               "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",

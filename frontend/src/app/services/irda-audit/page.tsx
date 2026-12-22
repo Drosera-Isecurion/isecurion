@@ -799,9 +799,9 @@ function page() {
               </p>
               <WordReveal
                 text="IRDAI Audit Support Across Insurance Organizations"
-                className="text-[#FFFFFF] max-w-[700px]"
+                className="text-[#FFFFFF] lg:max-w-[700px]"
               ></WordReveal>
-              <p className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] max-w-[750px] animate-hero-reveal">
+              <p className="text-base sm:text-lg leading-[26px] sm:leading-[29px] md:leading-[31px] text-[#D1D1D1] lg:max-w-[750px] animate-hero-reveal">
                 Support security and compliance needs across organizations
                 operating digital insurance services.
               </p>

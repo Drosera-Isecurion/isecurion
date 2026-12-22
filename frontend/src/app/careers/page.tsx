@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import dots from "../../assets/services/Dots.png";
+import dots from "../../assets/casestudies/Hero.svg";
 import heroRightImage from "../../assets/careers/heroRightImage.png";
 import mumbai from "../../assets/careers/mumbai.png";
 import bangalore from "../../assets/careers/bangalore.png";
@@ -250,7 +250,9 @@ function Careers() {
       {/* <ExperienceSection /> */}
 
       {/* open roles */}
-      <OpenRolesSection />
+      <div id="openRoles">
+        <OpenRolesSection />
+      </div>
 
       {/* hiring process */}
       <HiringProcessSection />

@@ -27,11 +27,10 @@ type IconItem = { icon: string; title: string; description: string };
 /* ------------------------------------------------------------------ */
 
 const requirementOptions = [
-  "CERT-In Cybersecurity Audit",
-  "FIU-IND / PMLA Compliance Audit",
-  "Combined CERT-In + FIU-IND Audit",
-  "VAPT for Crypto / VDA Platform",
-  "vCISO / Ongoing Compliance Support",
+  "CERT-In Cyber Audit",
+  "FIU-IND / PMLA Compliance",
+  "Full CERT-In + FIU-IND Package",
+  "vCISO / Remediation Support",
 ];
 
 const heroCards = [
