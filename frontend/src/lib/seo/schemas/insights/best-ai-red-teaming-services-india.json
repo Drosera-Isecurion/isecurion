@@ -40,7 +40,7 @@
  {
   "@context": "https://schema.org",
   "@type": "Article",
-  "@id": "https://isecurion.com/best-ai-red-teaming-services-india.html#article",
+  "@id": "https://isecurion.com/insights/best-ai-red-teaming-services-india.html#article",
   "headline": "Best AI Red Teaming Services in India: A Global Guide for Enterprises",
   "description": "Enterprises worldwide face a new attack surface: LLM agents, AI supply chains, and deepfake fraud that traditional VAPT and red teaming were never built to test. See how AI-Augmented Red Teaming closes that gap for organizations in India, the USA, EU, UK, GCC, Singapore, and Australia.",
   "image": "https://isecurion.com/assets/images/best-ai-red-teaming-services-india.jpg",
@@ -53,7 +53,7 @@
     "name": "ISECURION",
     "logo": { "@type": "ImageObject", "url": "https://isecurion.com/images/isecurion1.png" }
   },
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://isecurion.com/best-ai-red-teaming-services-india.html" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://isecurion.com/insights/best-ai-red-teaming-services-india.html" },
   "about": [
     { "@type": "Thing", "name": "AI Red Teaming" },
     { "@type": "Thing", "name": "LLM Security" },
@@ -69,7 +69,7 @@
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com" },
     { "@type": "ListItem", "position": 2, "name": "Insights", "item": "https://isecurion.com/insights.html" },
-    { "@type": "ListItem", "position": 3, "name": "Best AI Red Teaming Services in India", "item": "https://isecurion.com/best-ai-red-teaming-services-india.html" }
+    { "@type": "ListItem", "position": 3, "name": "Best AI Red Teaming Services in India", "item": "https://isecurion.com/insights/best-ai-red-teaming-services-india.html" }
   ]
 },
 {

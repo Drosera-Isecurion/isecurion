@@ -172,7 +172,7 @@
         "keywords": "MCP server penetration testing India, MCP pentest India, MCP server pentesting, MCP security testing India, MCP security assessment India, Model Context Protocol security, Model Context Protocol penetration testing, MCP server vulnerabilities, MCP security audit India, MCP tool poisoning, MCP prompt injection, MCP OAuth security, MCP token passthrough, MCP confused deputy, MCP server hardening, OWASP MCP Top 10, AI agent security testing India, agentic AI security India, LLM penetration testing India, AI red teaming India, AI-assisted penetration testing, CREST accredited penetration testing India, CREST accredited pentest company, CERT-In empanelled penetration testing, MCP security Bengaluru, MCP security Mumbai, MCP security Delhi NCR, MCP security Hyderabad, MCP security Pune, MCP security Chennai, AI security fintech India, AI security BFSI India, DPDP Act AI security, CERT-In 6 hour reporting AI, RBI FREE-AI framework, SEBI CSCRF AI security, IRDAI cyber security AI, global capability centre AI security, SaaS MCP server security, NIST AI RMF MCP, ISO 42001 MCP security, OWASP Top 10 for LLM, OWASP agentic applications Top 10, MCP security USA, MCP security UK, MCP security Singapore, MCP security UAE, secure MCP deployment, AI agent tool authorization, ISECURION MCP pentest, ISECURION",
         "about": [
           {
-            "@id": "https://isecurion.com/technical-services/ai-mcp-security-services.html#service"
+            "@id": "https://isecurion.com/services/ai-mcp-security-services#service"
           },
           {
             "@type": "Thing",

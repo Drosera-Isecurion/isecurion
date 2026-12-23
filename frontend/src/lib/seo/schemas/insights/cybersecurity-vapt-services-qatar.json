@@ -46,7 +46,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "@id": "https://isecurion.com/cybersecurity-vapt-services-qatar#article",
+  "@id": "https://isecurion.com/insights/cybersecurity-vapt-services-qatar#article",
   "headline": "Complete Guide to VAPT, Cybersecurity Compliance, Incident Response & Data Protection in Qatar 2026",
   "description": "Complete guide to VAPT, cybersecurity compliance audits, incident response, breach notification and critical infrastructure protection for Qatar organizations. Covers NIA Policy, NISCF, QCB Technology Risks, PDPPL, QFC Data Protection Regulations and the National Cyber Security Strategy 2024-2030.",
   "image": "https://isecurion.com/images/isecurion1.png",
@@ -68,7 +68,7 @@
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://isecurion.com/cybersecurity-vapt-services-qatar"
+    "@id": "https://isecurion.com/insights/cybersecurity-vapt-services-qatar"
   },
   "about": [
     { "@type": "Thing", "name": "Vulnerability Assessment and Penetration Testing" },

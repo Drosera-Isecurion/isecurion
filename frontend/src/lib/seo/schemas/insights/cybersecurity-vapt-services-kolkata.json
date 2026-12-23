@@ -66,7 +66,7 @@
       },
       {
         "@type": "Article",
-        "@id": "https://isecurion.com/cybersecurity-vapt-services-kolkata.html#article",
+        "@id": "https://isecurion.com/insights/cybersecurity-vapt-services-kolkata#article",
         "headline": "Best VAPT & Penetration Testing Company in Kolkata - ISECURION",
         "description": "Comprehensive guide to ISECURION's cybersecurity, VAPT and penetration testing services for Kolkata businesses - covering all major services, compliance frameworks, Kolkata locations served, and industry verticals.",
         "author": {
@@ -84,7 +84,7 @@
         },
         "mainEntityOfPage": {
           "@type": "WebPage",
-          "@id": "https://isecurion.com/cybersecurity-vapt-services-kolkata.html"
+          "@id": "https://isecurion.com/insights/cybersecurity-vapt-services-kolkata"
         },
         "datePublished": "2026-06-24",
         "dateModified": "2026-06-24",
@@ -105,13 +105,13 @@
             "@type": "ListItem",
             "position": 2,
             "name": "Insights",
-            "item": "https://isecurion.com/insights.html"
+            "item": "https://isecurion.com/insights"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "Cybersecurity & VAPT Services in Kolkata",
-            "item": "https://isecurion.com/cybersecurity-vapt-services-kolkata.html"
+            "item": "https://isecurion.com/insights/cybersecurity-vapt-services-kolkata"
           }
         ]
       }

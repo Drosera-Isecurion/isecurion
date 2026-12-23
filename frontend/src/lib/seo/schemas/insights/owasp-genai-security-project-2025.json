@@ -58,7 +58,7 @@
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://isecurion.com/owasp-genai-security-project-2025#breadcrumb",
+      "@id": "https://isecurion.com/insights/owasp-genai-security-project-2025#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -81,7 +81,7 @@
     },
     {
       "@type": "Article",
-      "@id": "https://isecurion.com/owasp-genai-security-project-2025#article",
+      "@id": "https://isecurion.com/insights/owasp-genai-security-project-2025#article",
       "headline": "OWASP GenAI Security Project 2025 - Top 10 Risks, LLM Attacks & AI Red Teaming",
       "description": "A detailed guide to the OWASP GenAI Security Project 2025 covering LLM vulnerabilities, prompt injection attacks, agentic AI risks, AI red teaming, and secure GenAI deployment.",
       "image": "https://isecurion.com/assets/images/genai-security-guide-2025.jpg",
@@ -95,7 +95,7 @@
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://isecurion.com/owasp-genai-security-project-2025"
+        "@id": "https://isecurion.com/insights/owasp-genai-security-project-2025"
       },
       "keywords": [
         "OWASP GenAI Security Guide",
@@ -120,7 +120,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "@id": "https://isecurion.com/owasp-genai-security-project-2025#faq",
+  "@id": "https://isecurion.com/insights/owasp-genai-security-project-2025#faq",
   "mainEntity": [
     {
       "@type": "Question",

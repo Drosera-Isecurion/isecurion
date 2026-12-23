@@ -4,7 +4,7 @@
     "@graph": [
       {
         "@type": "BlogPosting",
-        "mainEntityOfPage": {"@type": "WebPage","@id": "https://isecurion.com/eu-digital-resilience-dora-compliance"},
+        "mainEntityOfPage": {"@type": "WebPage","@id": "https://isecurion.com/insights/eu-digital-resilience-dora-compliance"},
         "headline": "DORA Compliance - EU Digital Resilience Act",
         "description": "Achieve DORA Compliance under the EU Digital Operational Resilience Act with ISECURION Insights. Learn ICT risk management, incident reporting, and operational resilience strategies.",
         "image": "https://isecurion.com/assets/images/blog-dora-compliance.jpg",

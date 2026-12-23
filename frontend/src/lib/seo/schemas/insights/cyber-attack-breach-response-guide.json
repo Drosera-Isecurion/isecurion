@@ -4,7 +4,7 @@
     "@graph": [
       {
         "@type": "Article",
-        "@id": "https://isecurion.com/cyber-attack-breach-response-guide#article",
+        "@id": "https://isecurion.com/insights/cyber-attack-breach-response-guide#article",
         "headline": "Complete Guide: What to Do After a Cyber Attack or Data Breach - And How ISECURION Can Help",
         "description": "A comprehensive business guide covering immediate incident response steps after a cyber attack or data breach, countermeasures, long-term precautionary measures, regulatory notification obligations, and how ISECURION's CERT-In empanelled services support full recovery.",
         "keywords": "cyber attack response, data breach response, incident response India, DFIR, CERT-In reporting, ransomware response, ransomware recovery, cybersecurity incident response, breach response plan, cyber resilience, digital forensics investigation, managed security services India, MSSP India, SOC services India, SIEM monitoring, threat detection and response, VAPT India, vulnerability assessment and penetration testing, Red Team Assessment, penetration testing services, phishing simulation, breach attack simulation, cloud security assessment, endpoint security, network security assessment, cyber risk assessment, incident containment, malware analysis, threat hunting, business continuity after cyber attack, disaster recovery planning, cybersecurity consulting India, vCISO India, virtual CISO services, cyber compliance India, security awareness training, insider threat prevention, cyber recovery services, zero trust security, email security, phishing attack prevention, cybersecurity best practices, post breach recovery, cyber attack mitigation, enterprise cybersecurity services, cyber forensic investigation, cyber defense strategy, proactive cybersecurity, cyber hygiene, ransomware protection, security operations center, SOC monitoring services, cybersecurity solutions India, enterprise risk management, cyber threat intelligence, incident remediation services, IT security consulting, cybersecurity managed services, breach management, cyber incident management, business cybersecurity guide, cyber attack preparedness, cybersecurity framework, attack surface management, security posture assessment",
@@ -25,7 +25,7 @@
         },
         "mainEntityOfPage": {
           "@type": "WebPage",
-          "@id": "https://isecurion.com/cyber-attack-breach-response-guide"
+          "@id": "https://isecurion.com/insights/cyber-attack-breach-response-guide"
         },
         "datePublished": "2026-05-29",
         "dateModified": "2026-05-29",
@@ -182,7 +182,7 @@
     "@graph": [
       {
         "@type": "Service",
-        "@id": "https://isecurion.com/technical-services/incident-response#service",
+        "@id": "https://isecurion.com/services/incident-response#service",
         "name": "Incident Response & Digital Forensics (DFIR)",
         "alternateName": ["IR", "DFIR", "Cyber Incident Response", "Breach Response"],
         "description": "Emergency 24/7 incident response and digital forensics investigation. CERT-In empanelled. Under 4-hour deployment. Full forensic evidence preservation, attacker attribution, regulatory notification support, and remediation guidance.",
@@ -206,7 +206,7 @@
       },
       {
         "@type": "Service",
-        "@id": "https://isecurion.com/technical-services/ransomware-incident-response#service",
+        "@id": "https://isecurion.com/services/ransomware-incident-response#service",
         "name": "Ransomware Negotiation & Response",
         "alternateName": ["Ransomware Recovery", "Ransomware Incident Response"],
         "description": "Professional ransomware negotiation services when encryption has rendered critical data inaccessible. Decryptor evaluation, threat actor communication management, and strategic guidance to minimise financial and operational impact.",
@@ -224,7 +224,7 @@
       },
       {
         "@type": "Service",
-        "@id": "https://isecurion.com/technical-services/vulnerability-assessment-penetration-testing#service",
+        "@id": "https://isecurion.com/services/vulnerability-assessment-penetration-testing#service",
         "name": "Vulnerability Assessment & Penetration Testing (VAPT)",
         "alternateName": ["VAPT", "Penetration Testing", "Pen Testing", "Ethical Hacking"],
         "description": "Comprehensive vulnerability assessment and penetration testing for networks, web applications, cloud infrastructure, APIs, mobile applications, and OT/ICS environments. Includes emergency post-breach assessments.",
@@ -242,7 +242,7 @@
       },
       {
         "@type": "Service",
-        "@id": "https://isecurion.com/technical-services/red-team-assessment#service",
+        "@id": "https://isecurion.com/services/red-team-assessment#service",
         "name": "Red Team Assessment",
         "alternateName": ["Red Teaming", "Adversarial Simulation", "Red Team Exercise"],
         "description": "Full adversarial simulation by ISECURION's certified red team testing detection, response, and security controls under realistic attack conditions using the same TTPs as real threat actors.",
@@ -280,7 +280,7 @@
       },
       {
         "@type": "Service",
-        "@id": "https://isecurion.com/soc-services/managed-security-services#service",
+        "@id": "https://isecurion.com/services/managed-security-services#service",
         "name": "Managed Security Services (MSSP)",
         "alternateName": ["MSSP", "Managed SOC", "24/7 SOC", "SOC as a Service"],
         "description": "24/7 SOC monitoring, AI-driven threat detection, SIEM management, vulnerability management, and compliance reporting. SLA-backed incident response and continuous expert oversight of the entire environment.",
@@ -341,35 +341,35 @@
         "position": 1,
         "name": "Detection & Triage (Hour 0 - Hour 2)",
         "text": "Confirm whether an incident has occurred. Activate your Incident Response team. Begin a timestamped incident log. Do NOT power off affected systems — disconnect from the network instead to preserve forensic evidence. Identify the initial scope of affected systems and escalate to your IR partner.",
-        "url": "https://isecurion.com/cyber-attack-breach-response-guide#phases-title"
+        "url": "https://isecurion.com/insights/cyber-attack-breach-response-guide#phases-title"
       },
       {
         "@type": "HowToStep",
         "position": 2,
         "name": "Containment (Hour 2 - Hour 12)",
         "text": "Isolate affected network segments. Immediately reset and revoke credentials for compromised accounts. Block attacker IP addresses, domains, and file hashes. Disable VPN and remote access. Verify backup integrity is unaffected. Engage your IR partner for expert-guided containment.",
-        "url": "https://isecurion.com/cyber-attack-breach-response-guide#phases-title"
+        "url": "https://isecurion.com/insights/cyber-attack-breach-response-guide#phases-title"
       },
       {
         "@type": "HowToStep",
         "position": 3,
         "name": "Digital Forensics & Investigation (Hour 6 - Hour 72)",
         "text": "Conduct full forensic imaging of affected systems. Analyse SIEM, Windows Event, firewall, and cloud audit logs. Reconstruct the attack timeline. Extract indicators of compromise (IOCs). Determine exactly which data was accessed or exfiltrated. Preserve all evidence with chain of custody.",
-        "url": "https://isecurion.com/cyber-attack-breach-response-guide#phases-title"
+        "url": "https://isecurion.com/insights/cyber-attack-breach-response-guide#phases-title"
       },
       {
         "@type": "HowToStep",
         "position": 4,
         "name": "Eradication & Recovery (Day 2 - Day 14)",
         "text": "Remove all malware, backdoors, webshells, and persistence mechanisms. Rebuild affected systems from verified clean baselines. Patch all exploited vulnerabilities. Force organisation-wide credential resets. Restore data from verified clean backups. Reconnect systems in staged, monitored batches.",
-        "url": "https://isecurion.com/cyber-attack-breach-response-guide#phases-title"
+        "url": "https://isecurion.com/insights/cyber-attack-breach-response-guide#phases-title"
       },
       {
         "@type": "HowToStep",
         "position": 5,
         "name": "Post-Incident Review & Hardening (Week 2 - Week 8)",
         "text": "Deliver a root cause analysis report. Conduct a control gap assessment. Hold a lessons learned workshop with IT, legal, compliance, and executive teams. Develop a prioritised security improvement roadmap. Submit all regulatory notifications (CERT-In, RBI, GDPR, DPDP). Commission VAPT, Red Team Assessment, and MSSP engagement.",
-        "url": "https://isecurion.com/cyber-attack-breach-response-guide#phases-title"
+        "url": "https://isecurion.com/insights/cyber-attack-breach-response-guide#phases-title"
       }
     ]
   },
