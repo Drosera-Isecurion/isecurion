@@ -26,12 +26,12 @@
       },
       {
         "@type": "Article",
-        "@id": "https://isecurion.com/cybersecurity-vapt-services-ahmedabad.html#article",
+        "@id": "https://isecurion.com/insights/cybersecurity-vapt-services-ahmedabad.html#article",
         "headline": "Best VAPT & Penetration Testing Company in Ahmedabad - ISECURION",
         "description": "Comprehensive guide to ISECURION's cybersecurity, VAPT and penetration testing services for Ahmedabad and Gujarat businesses - covering all services, compliance frameworks, locations served, and industry verticals.",
         "author": { "@type": "Organization", "name": "ISECURION Technology & Consulting Pvt. Ltd.", "url": "https://isecurion.com" },
         "publisher": { "@type": "Organization", "name": "ISECURION", "logo": { "@type": "ImageObject", "url": "https://isecurion.com/images/isecurion1.png" } },
-        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://isecurion.com/cybersecurity-vapt-services-ahmedabad.html" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://isecurion.com/insights/cybersecurity-vapt-services-ahmedabad.html" },
         "datePublished": "2026-06-25",
         "dateModified": "2026-06-25",
         "articleSection": "Cybersecurity Insights",
@@ -43,7 +43,7 @@
         "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://isecurion.com"},
           {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://isecurion.com/insights.html"},
-          {"@type": "ListItem", "position": 3, "name": "Cybersecurity & VAPT Services in Ahmedabad", "item": "https://isecurion.com/cybersecurity-vapt-services-ahmedabad.html"}
+          {"@type": "ListItem", "position": 3, "name": "Cybersecurity & VAPT Services in Ahmedabad", "item": "https://isecurion.com/insights/cybersecurity-vapt-services-ahmedabad.html"}
         ]
       }
     ]

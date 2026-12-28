@@ -4,7 +4,7 @@
     "@graph": [
       {
         "@type": "Article",
-        "@id": "https://isecurion.com/sebi-cscrf-audit-cert-in-empanelled-firm#article",
+        "@id": "https://isecurion.com/insights/sebi-cscrf-audit-cert-in-empanelled-firm#article",
         "headline": "A Complete Guideline & Checklist for Choosing a CERT-In Empanelled Firm for SEBI CSCRF Audit in India",
         "alternativeHeadline": "SEBI CSCRF Compliance Audit by CERT-In Empanelled Firm – Full Guide for Stock Brokers, AMCs, Fintech & All SEBI-Regulated Entities in India 2026",
         "description": "Comprehensive guide and checklist for SEBI-regulated entities on selecting a CERT-In empanelled cybersecurity auditor for CSCRF compliance. Covers the five CSCRF pillars, VAPT requirements, audit methodology, common mistakes, and a 10-point auditor evaluation checklist.",
@@ -61,7 +61,7 @@
         },
         "mainEntityOfPage": {
           "@type": "WebPage",
-          "@id": "https://isecurion.com/sebi-cscrf-audit-cert-in-empanelled-firm"
+          "@id": "https://isecurion.com/insights/sebi-cscrf-audit-cert-in-empanelled-firm"
         },
         "datePublished": "2026-01-15",
         "dateModified": "2026-06-01",
@@ -120,7 +120,7 @@
       },
       {
         "@type": "Service",
-        "@id": "https://isecurion.com/sebi-cscrf-audit-cert-in-empanelled-firm#service",
+        "@id": "https://isecurion.com/insights/sebi-cscrf-audit-cert-in-empanelled-firm#service",
         "name": "SEBI CSCRF Cybersecurity Audit",
         "alternateName": ["CSCRF Compliance Audit", "SEBI Cybersecurity Compliance", "CERT-In Empanelled SEBI Audit"],
         "description": "CERT-In empanelled cybersecurity audit service for SEBI-regulated entities covering all five CSCRF pillars - Identify, Protect, Detect, Respond, Recover - including VAPT, gap assessment, risk register, remediation roadmap, and SEBI-ready audit report.",
