@@ -141,7 +141,7 @@ const serviceDetails = {
         ],
       },
       {
-        heading: "Adersarial & Resilience Testing",
+        heading: "Adversarial & Resilience Testing",
         links: [
           {
             label: "DDoS Testing Services",
