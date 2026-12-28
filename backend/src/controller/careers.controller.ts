@@ -1,6 +1,8 @@
 import type { PayloadHandler } from 'payload'
 import { sendContactEmail } from '@/services/emailService'
 import { verifyTurnstile } from '@/services/verifyTurnstile'
+import { appendApplicationToSheet } from '@/services/googleSheets'
+import { createRateLimiter, getClientIp } from '@/services/rateLimit'
 
 export const getAllCareers: PayloadHandler = async (req) => {
   try {
@@ -87,6 +89,9 @@ export const getCareerBySlug: PayloadHandler = async (req) => {
 }
 
 const MAX_RESUME_SIZE = 5 * 1024 * 1024
+
+// apply attempts allowed per IP address; every attempt counts, valid or not
+const checkApplyRateLimit = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 })
 
 // keep these in sync with frontend/src/components/careers/JobApplicationForm.tsx
 const namePattern = /^\p{L}[\p{L} .'-]*$/u
@@ -195,6 +200,20 @@ export const applyForCareer: PayloadHandler = async (req) => {
 
     if (typeof slug !== 'string' || !slug) {
       return Response.json({ success: false, message: 'Slug is required' }, { status: 400 })
+    }
+
+    // checked before the body is read, so a blocked caller cannot make us parse uploads
+    const rateLimit = checkApplyRateLimit(getClientIp(req.headers))
+
+    if (!rateLimit.allowed) {
+      const minutes = Math.ceil(rateLimit.retryAfterSeconds / 60)
+      return Response.json(
+        {
+          success: false,
+          message: `Too many applications. Please try again in ${minutes} minute${minutes === 1 ? '' : 's'}.`,
+        },
+        { status: 429, headers: { 'Retry-After': String(rateLimit.retryAfterSeconds) } },
+      )
     }
 
     let formData: FormData
@@ -339,6 +358,32 @@ export const applyForCareer: PayloadHandler = async (req) => {
         .delete({ collection: 'resumes', id: resume.id, overrideAccess: true })
         .catch(() => undefined)
       throw error
+    }
+
+    // the application is already saved; a Google Sheets failure must not fail the request
+    try {
+      const adminOrigin = process.env.SERVER_URL || new URL(req.url || '').origin
+
+      const added = await appendApplicationToSheet(job.department, {
+        appliedOn: new Date(),
+        jobTitle: job.title,
+        fullname,
+        email,
+        phonenumber,
+        experience,
+        currentCtc,
+        expectedCtc,
+        noticePeriod,
+        address,
+        resumeLink: `${adminOrigin.replace(/\/$/, '')}/website/api/resumes/file/${encodeURIComponent(resume.filename || filename)}`,
+        applicationId: String(application.id),
+      })
+
+      if (!added) {
+        console.warn('Google Sheets is not configured; job application was not added to the sheet')
+      }
+    } catch (error) {
+      console.error('Failed to add job application to Google Sheet:', error)
     }
 
     try {

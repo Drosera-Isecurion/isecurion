@@ -5,7 +5,7 @@ import isecurion_logo from "../../assets/home/isecurion_logo.png";
 import { Icon } from "@iconify/react";
 import lock from "../../assets/home/lock.png";
 import Link from "next/link";
-
+import { usePathname } from "next/navigation";
 const locations = [
   {
     name: "Bangalore",
@@ -40,6 +40,14 @@ const locations = [
 ];
 
 function Footer() {
+  const pathname = usePathname();
+
+  const isCareersPage =
+    pathname === "/careers" || pathname.startsWith("/careers/");
+
+  const phoneNumber = isCareersPage ? "+919632447172" : "+918861201570";
+
+  const displayNumber = isCareersPage ? "+91 96324 47172" : "+91 88612 01570";
   const [activeLocation, setActiveLocation] = useState("Bangalore");
 
   return (
@@ -59,7 +67,9 @@ function Footer() {
             </Link>
 
             <p className="mt-5 max-w-xs text-sm leading-7 text-[#9AA4BA]">
-              Building cyber resilience through VAPT, cybersecurity services, intelligent platforms and continuous validation. CERT-In empanelled. CREST Member.
+              Building cyber resilience through VAPT, cybersecurity services,
+              intelligent platforms and continuous validation. CERT-In
+              empanelled. CREST Member.
             </p>
 
             <h4 className="mt-8 text-sm font-medium text-white">
@@ -120,13 +130,19 @@ function Footer() {
 
                 <ul className="space-y-3 text-sm text-[#BFBFBF]">
                   <li className="cursor-pointer hover:text-[#0F66EA] hover:underline">
-                    <Link href="/services/vulnerability-assessment-penetration-testing">VAPT & Penetration Testing</Link>
+                    <Link href="/services/vulnerability-assessment-penetration-testing">
+                      VAPT & Penetration Testing
+                    </Link>
                   </li>
                   <li className="cursor-pointer hover:text-[#0F66EA] hover:underline">
-                    <Link href="/services/cloud-security-assessment">Cloud Security Assessment</Link>
+                    <Link href="/services/cloud-security-assessment">
+                      Cloud Security Assessment
+                    </Link>
                   </li>
                   <li className="cursor-pointer hover:text-[#0F66EA] hover:underline">
-                    <Link href="/services/soc-2-compliance">SOC 2 Compliance</Link>
+                    <Link href="/services/soc-2-compliance">
+                      SOC 2 Compliance
+                    </Link>
                   </li>
                   <li className="cursor-pointer hover:text-[#0F66EA] hover:underline">
                     <Link href="/services/dpdp-compliance">
@@ -137,7 +153,9 @@ function Footer() {
                     <Link href="/services/vciso">VCISO Services</Link>
                   </li>
                   <li className="cursor-pointer hover:text-[#0F66EA] hover:underline">
-                    <Link href="/services/phishing-simulation">Phishing Simulation</Link>
+                    <Link href="/services/phishing-simulation">
+                      Phishing Simulation
+                    </Link>
                   </li>
                   {/* <li className="cursor-pointer hover:text-[#0F66EA] hover:underline">
                     <Link href="/services/vciso">Incident Response & DFIR</Link>
@@ -195,7 +213,11 @@ function Footer() {
                 <div className="h-px w-full bg-[#454D5F] @[30rem]:h-10 @[30rem]:w-px" />
 
                 {/* Phone */}
-                <Link href="tel:+918861201570" className="flex items-center gap-3">
+                <Link
+                  // href="tel:+918861201570"
+                  href={`tel:${phoneNumber}`}
+                  className="flex items-center gap-3"
+                >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
                     <Icon
                       icon="solar:call-medicine-bold"
@@ -204,7 +226,8 @@ function Footer() {
                     />
                   </span>
                   <span className="whitespace-nowrap text-sm font-medium text-white">
-                    +91 88612 01570
+                    {/* +91 88612 01570 */}
+                    {displayNumber}
                   </span>
                 </Link>
               </div>
@@ -234,8 +257,9 @@ function Footer() {
                       />
 
                       <span
-                        className={`transition-colors duration-300 ${isActive ? "text-white" : "text-[#BFBFBF]"
-                          }`}
+                        className={`transition-colors duration-300 ${
+                          isActive ? "text-white" : "text-[#BFBFBF]"
+                        }`}
                       >
                         {location.name}
                         {location.name === "Bangalore" && " (HQ)"}
@@ -244,10 +268,11 @@ function Footer() {
 
                     {/* Address Dropdown */}
                     <div
-                      className={`grid transition-all duration-500 ease-in-out ${isActive
+                      className={`grid transition-all duration-500 ease-in-out ${
+                        isActive
                           ? "grid-rows-[1fr] opacity-100"
                           : "grid-rows-[0fr] opacity-0"
-                        }`}
+                      }`}
                     >
                       <div className="overflow-hidden">
                         <p className="ml-5 pt-2 leading-5 text-[#BFBFBF] max-w-[250px]">
@@ -277,7 +302,10 @@ function Footer() {
           <div className="flex flex-wrap items-center gap-3">
             <p>
               Copyright ©2026{" "}
-              <Link href="/" className="hover:text-[#0F66EA] hover:underline uppercase">
+              <Link
+                href="/"
+                className="hover:text-[#0F66EA] hover:underline uppercase"
+              >
                 Isecurion
               </Link>
             </p>
