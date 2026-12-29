@@ -364,7 +364,8 @@ export const services: ServiceEntry[] = [
     title: "DPDP Compliance Services India | DPDP Rules 2025 Audit, VAPT ",
     description:
       "CERT-In empanelled DPDP compliance services in India: Rules 2025 gap assessment, security audit, VAPT, breach readiness. Bengaluru, Mumbai, Delhi NCR, Kolkata.",
-    ogTitle: "DPDP Compliance Services India | DPDP Rules 2025 Audit, VAPT | ISECURION",
+    ogTitle:
+      "DPDP Compliance Services India | DPDP Rules 2025 Audit, VAPT | ISECURION",
     ogDescription:
       "CERT-In empanelled DPDP compliance services across India: Rule 6 security safeguards, VAPT on personal data systems, 72-hour breach readiness and Significant Data Fiduciary audit support. Main obligations start 13 May 2027.",
     keywords: [
@@ -1126,7 +1127,17 @@ export const services: ServiceEntry[] = [
     title: "Data Localization Audit | Compliance & SAR Report",
     description:
       "Get your Data Localization System Audit Report (SAR) from CERT-In empanelled experts. Ensure compliance, security, and data sovereignty with ISECURION.",
-    keywords: ["Data Localization Audit", "SAR", "System Audit Report", "Data Compliance", "CERT-In Audit", "Data Sovereignty", "India Data Security", "Compliance Audit Services", "ISECURION"],
+    keywords: [
+      "Data Localization Audit",
+      "SAR",
+      "System Audit Report",
+      "Data Compliance",
+      "CERT-In Audit",
+      "Data Sovereignty",
+      "India Data Security",
+      "Compliance Audit Services",
+      "ISECURION",
+    ],
     ogTitle: "Data Localization Audit | Compliance & SAR Report",
     ogDescription:
       "Ensure security and compliance with a Data Localization System Audit Report (SAR) from ISECURION, a CERT-In empanelled cybersecurity company.",
@@ -1140,7 +1151,17 @@ export const services: ServiceEntry[] = [
     title: "Market SOC (MSOC) Compliance & Audit Services in India",
     description:
       "ISECURION provides Market SOC (MSOC) compliance and audit services in India for SEBI-regulated entities. Get gap assessment, cybersecurity audits, readiness evaluation, and expert remediation support for SEBI Market SOC compliance.",
-    keywords: ["Market SOC Audit", "SEBI Market SOC Compliance", "MSOC Services India", "SEBI Cybersecurity Framework", "Market SOC Readiness", "SEBI Audit Gap Assessment", "Market SOC Compliance Consultants India", "MSOC Audit Services", "ISECURION Market SOC Audit"],
+    keywords: [
+      "Market SOC Audit",
+      "SEBI Market SOC Compliance",
+      "MSOC Services India",
+      "SEBI Cybersecurity Framework",
+      "Market SOC Readiness",
+      "SEBI Audit Gap Assessment",
+      "Market SOC Compliance Consultants India",
+      "MSOC Audit Services",
+      "ISECURION Market SOC Audit",
+    ],
     ogTitle: "Market SOC (MSOC) Services in India | ISECURION",
     ogDescription:
       "Achieve SEBI Market SOC compliance with ISECURION’s certified experts. We deliver audits, gap analysis, readiness assessments, and compliance reports.",
@@ -1246,7 +1267,25 @@ export const services: ServiceEntry[] = [
     title: "DORA Compliance & Digital Operational Resilience Services",
     description:
       "ISECURION provides expert DORA compliance and Digital Operational Resilience services for financial institutions. Ensure ICT risk management, incident reporting, operational resilience testing & third-party risk management with our end-to-end solutions.",
-    keywords: ["dora compliance", "dora regulation", "dora act", "digital operational resilience act", "dora eu", "dora europe", "digital operational resilience", "dora cyber security", "dora legislation", "dora ict", "dora operational resilience", "dora eu regulation", "dora european commission", "digital resilience", "dora cyber", "digital operational resilience act eu", "dora banking regulation"],
+    keywords: [
+      "dora compliance",
+      "dora regulation",
+      "dora act",
+      "digital operational resilience act",
+      "dora eu",
+      "dora europe",
+      "digital operational resilience",
+      "dora cyber security",
+      "dora legislation",
+      "dora ict",
+      "dora operational resilience",
+      "dora eu regulation",
+      "dora european commission",
+      "digital resilience",
+      "dora cyber",
+      "digital operational resilience act eu",
+      "dora banking regulation",
+    ],
     ogTitle: "DORA Compliance & Digital Operational Resilience Services",
     ogDescription:
       "ISECURION provides expert DORA compliance and Digital Operational Resilience services for financial institutions. Ensure ICT risk management, incident reporting, operational resilience testing & third-party risk management with our end-to-end solutions.",
@@ -1258,16 +1297,27 @@ export const services: ServiceEntry[] = [
     isPage: true,
     name: "Case Studies",
     serviceType: "Page",
-    title: "ISECURION - Case Studies | Real-World VAPT, Red Team & DFIR Engagements",
+    title:
+      "ISECURION - Case Studies | Real-World VAPT, Red Team & DFIR Engagements",
     description:
       "Real engagement case studies from ISECURION - Active Directory penetration tests, red team assessments, DFIR investigations, and regulatory IS audits, documented end-to-end.",
-    keywords: ["ISECURION case studies", "penetration testing case study", "red team case study", "DFIR case study", "Active Directory pentest", "cloud compromise case study", "CERT-In audit case study", "RBI audit case study", "AI red teaming case study"],
+    keywords: [
+      "ISECURION case studies",
+      "penetration testing case study",
+      "red team case study",
+      "DFIR case study",
+      "Active Directory pentest",
+      "cloud compromise case study",
+      "CERT-In audit case study",
+      "RBI audit case study",
+      "AI red teaming case study",
+    ],
     ogTitle: "ISECURION - Case Studies",
     ogDescription:
       "Real-world engagement walkthroughs from ISECURION's VAPT, red team, and DFIR practices.",
     ogType: "website",
   },
-    {
+  {
     slug: "careers",
     path: "/careers",
     isPage: true,
@@ -1302,12 +1352,10 @@ export const services: ServiceEntry[] = [
     path: "/services/ai-mcp-security-services",
     name: "MCP Pentesting Services",
     serviceType: "MCP Pentesting Services",
-    title:
-      "MCP Server Pentesting Services | CREST Accredited",
+    title: "MCP Server Pentesting Services | CREST Accredited",
     description:
       "CREST-accredited MCP server penetration testing by ISECURION. Secure AI agents, tool access and LLM apps with AI-assisted pentesting aligned to OWASP, NIST AI RMF and ISO 42001.",
-    ogTitle:
-      "MCP Server Pentesting Services | CREST Accredited | ISECURION",
+    ogTitle: "MCP Server Pentesting Services | CREST Accredited | ISECURION",
     ogDescription:
       "CREST-accredited MCP server penetration testing and AI-assisted pentesting for AI agents, LLM apps and tool integrations. OWASP, NIST AI RMF and ISO 42001 aligned.",
     twitterTitle:
@@ -1355,21 +1403,25 @@ export const services: ServiceEntry[] = [
       "AI compliance audit",
     ],
   },
-    {
+  {
     slug: "abdm-wasa-testing",
     path: "/services/abdm-wasa-testing",
     name: "ABDM WASA Testing (Web Application Security Assessment)",
     serviceType: "ABDM WASA Testing",
-    title: "ABDM WASA Testing Services India (M1, M2, M3, M4) | Web Application Security Assessment ABDM",
+    title:
+      "ABDM WASA Testing Services India (M1, M2, M3, M4) | Web Application Security Assessment ABDM",
     description:
       "CERT-In empanelled ABDM WASA (Web Application Security Assessment) testing for all ABDM milestones - M1, M2, M3, M4 and more - in Bangalore, Mumbai, Delhi & pan-India. API security, VAPT, consent-flow security & NHA-ready audit report. Call +91-88612 01570.",
-    ogTitle: "ABDM WASA Testing Services India - M1, M2, M3, M4 | CERT-In Empanelled | ISECURION",
+    ogTitle:
+      "ABDM WASA Testing Services India - M1, M2, M3, M4 | CERT-In Empanelled | ISECURION",
     ogDescription:
       "CERT-In empanelled ABDM WASA security assessment for all milestones (M1, M2, M3, M4 and more) for HIPs, HIUs, PHR apps and digital health developers. NHA-ready audit report. Pan-India coverage.",
     twitterTitle: "ABDM WASA Testing India - M1, M2, M3, M4 | ISECURION",
     twitterDescription:
       "CERT-In empanelled ABDM WASA security assessment across all milestones - API security, VAPT & NHA-ready audit report. Pan-India.",
-    image: { url: "https://isecurion.com/images/ComplianceAuditServices/ABDM-WASA.jpg" },
+    image: {
+      url: "https://isecurion.com/images/ComplianceAuditServices/ABDM-WASA.jpg",
+    },
     keywords: [
       "ABDM WASA testing India",
       "ABDM WASA testing Bangalore",
@@ -1409,16 +1461,21 @@ export const services: ServiceEntry[] = [
     path: "/services/cscrf-audit",
     name: "SEBI CSCRF Audit",
     serviceType: "SEBI CSCRF Cybersecurity Audit",
-    title: "SEBI CSCRF Audit Services Bangalore Mumbai Kolkata | CERT-In Empanelled Auditor",
+    title:
+      "SEBI CSCRF Audit Services Bangalore Mumbai Kolkata | CERT-In Empanelled Auditor",
     description:
       "CERT-In empanelled SEBI CSCRF cybersecurity audit services in Bangalore, Mumbai, Kolkata, Delhi, Hyderabad & Chennai. Annual CSCRF audit for stock brokers, AMCs, depositories, RTAs & all SEBI regulated entities. Gap assessment, VAPT, SOC review & SEBI submission-ready audit report. Call +91-88612 01570.",
-    ogTitle: "SEBI CSCRF Cybersecurity Audit Bangalore Mumbai Kolkata | CERT-In Empanelled | ISECURION",
+    ogTitle:
+      "SEBI CSCRF Cybersecurity Audit Bangalore Mumbai Kolkata | CERT-In Empanelled | ISECURION",
     ogDescription:
       "CERT-In empanelled SEBI CSCRF cybersecurity audit for stock brokers, depositories, AMCs and all SEBI regulated entities in Bangalore, Mumbai & Kolkata. Gap assessment, VAPT, SOC review & SEBI submission-ready audit report.",
-    twitterTitle: "SEBI CSCRF Cybersecurity Audit Bangalore Mumbai Kolkata | ISECURION",
+    twitterTitle:
+      "SEBI CSCRF Cybersecurity Audit Bangalore Mumbai Kolkata | ISECURION",
     twitterDescription:
       "CERT-In empanelled CSCRF audit for all SEBI regulated entities. Annual SEBI cybersecurity audit with VAPT, SOC review & SEBI submission pack.",
-    image: { url: "https://isecurion.com/images/ComplianceAuditServices/CSCRFAudit.jpg" },
+    image: {
+      url: "https://isecurion.com/images/ComplianceAuditServices/CSCRFAudit.jpg",
+    },
     keywords: [
       "SEBI CSCRF audit Bangalore",
       "SEBI CSCRF audit Mumbai",
@@ -1480,7 +1537,8 @@ export const services: ServiceEntry[] = [
     path: "/services/devsecops",
     name: "DevSecOps Services",
     serviceType: "DevSecOps",
-    title: "DevSecOps Services | Secure CI/CD, Cloud & SDLC Security | ISECURION - India, US, UK, EU, GCC, Singapore, Australia",
+    title:
+      "DevSecOps Services | Secure CI/CD, Cloud & SDLC Security | ISECURION - India, US, UK, EU, GCC, Singapore, Australia",
     description:
       "ISECURION DevSecOps Services embed security into CI/CD pipelines, cloud infrastructure, containers, Kubernetes and SDLC. Expert DevSecOps for AWS, Azure, GCP. ISO 27001, SOC 2, PCI DSS, RBI, HIPAA compliant. Serving India, US, UK, EU, GCC, Singapore & Australia.",
     ogTitle: "DevSecOps Services | Secure CI/CD, Cloud & SDLC | ISECURION",
@@ -1543,7 +1601,8 @@ export const services: ServiceEntry[] = [
     path: "/services/ildc-audit-services",
     name: "ILDC Audit Services",
     serviceType: "ILDC Cybersecurity Audit",
-    title: "ILDC Audit Services for Defence Sector | MoD Cybersecurity Compliance",
+    title:
+      "ILDC Audit Services for Defence Sector | MoD Cybersecurity Compliance",
     description:
       "ISECURION provides MoD-compliant ILDC Audit Services for Category A, B & C defence contractors in India. Defence-grade cybersecurity audits covering governance, incident response, data protection and supply chain security.",
     ogTitle: "ILDC Audit Services for Defence Sector | ISECURION",
@@ -1571,7 +1630,12 @@ export const services: ServiceEntry[] = [
       "Implement ISO 42001 (AIMS) with ISECURION - AI governance, risk management, bias testing, documentation, controls and certification support. CERT-In Empanelled.",
     twitterDescription:
       "ISO 42001 (AIMS) compliance - gap assessment, AI risk assessment, controls, bias testing and certification support. CERT-In Empanelled firm.",
-    image: { url: "https://isecurion.com/assets/images/iso42001-og-image.jpg", alt: "ISECURION ISO 42001 AI Management System Compliance Services India", width: 1200, height: 630 },
+    image: {
+      url: "https://isecurion.com/assets/images/iso42001-og-image.jpg",
+      alt: "ISECURION ISO 42001 AI Management System Compliance Services India",
+      width: 1200,
+      height: 630,
+    },
     keywords: [
       "ISO 42001",
       "ISO 42001 compliance India",
@@ -1612,7 +1676,7 @@ export const services: ServiceEntry[] = [
       "ISO 42001 USA",
     ],
   },
-    {
+  {
     slug: "ai-security-services",
     path: "/services/ai-security-services",
     name: "AI Security & Compliance Package",
@@ -1645,7 +1709,8 @@ export const services: ServiceEntry[] = [
     path: "/services/cert-in-upi-compliance-audit",
     name: "CERT-In UPI Information Security Compliance Audit",
     serviceType: "UPI Information Security Compliance Audit",
-    title: "CERT-In Audit for UPI Information Security Compliance Services India",
+    title:
+      "CERT-In Audit for UPI Information Security Compliance Services India",
     description:
       "CERT-In empanelled UPI Information Security Compliance Audit services in India. Comprehensive security assessment for banks, fintech, PSPs & payment platforms covering RBI, NPCI & CERT-In guidelines. VAPT, API security, fraud prevention & incident response. Call +91-88612 01570.",
     ogTitle: "CERT-In UPI Information Security Compliance Audit | ISECURION",
@@ -1653,7 +1718,9 @@ export const services: ServiceEntry[] = [
       "CERT-In empanelled UPI security compliance audit for banks, fintech, PSPs and payment platforms. RBI, NPCI & CERT-In aligned. VAPT, API security, fraud prevention & incident response.",
     twitterDescription:
       "CERT-In empanelled UPI security audit for banks, fintech & PSPs. RBI & NPCI compliant VAPT, API security & fraud prevention.",
-    image: { url: "https://isecurion.com/images/ComplianceAuditServices/UPIComplianceAudit.jpg" },
+    image: {
+      url: "https://isecurion.com/images/ComplianceAuditServices/UPIComplianceAudit.jpg",
+    },
     keywords: [
       "CERT-In UPI audit India",
       "UPI information security compliance India",
@@ -1698,10 +1765,12 @@ export const services: ServiceEntry[] = [
     path: "/services/fiu-ind-crypto-exchange-audit",
     name: "CERT-In Cyber Audit & FIU-IND Compliance for Crypto Exchanges",
     serviceType: "Crypto Exchange Cyber Audit and FIU-IND Compliance",
-    title: "CERT-In Cyber Audit & FIU-IND Compliance for Crypto Exchanges & VDA Providers",
+    title:
+      "CERT-In Cyber Audit & FIU-IND Compliance for Crypto Exchanges & VDA Providers",
     description:
       "CERT-In cyber audit and FIU-IND / PMLA compliance services for crypto exchanges, custodial wallets and Virtual Digital Asset (VDA) providers — end-to-end security, AML/CFT, KYC/KYB, transaction monitoring and governance.",
-    ogTitle: "CERT-In Cyber Audit & FIU-IND Compliance Services for Crypto Exchanges & VDA Providers | ISECURION",
+    ogTitle:
+      "CERT-In Cyber Audit & FIU-IND Compliance Services for Crypto Exchanges & VDA Providers | ISECURION",
     ogDescription:
       "ISECURION (CERT-In empanelled) offers integrated cybersecurity + FIU-IND / PMLA compliance audits for exchanges, custodial wallets, NFT marketplaces & VDA providers in India.",
     keywords: [
@@ -1723,7 +1792,8 @@ export const services: ServiceEntry[] = [
     path: "/services/incident-response",
     name: "Incident Response & Digital Forensics (DFIR)",
     serviceType: "Incident Response and Digital Forensics",
-    title: "Incident Response & Digital Forensics (DFIR) Services | ISECURION - Ransomware, BEC & Breach Investigation",
+    title:
+      "Incident Response & Digital Forensics (DFIR) Services | ISECURION - Ransomware, BEC & Breach Investigation",
     description:
       "ISECURION provides expert-led Incident Response and DFIR services for ransomware attacks, business email compromise, data breaches, and cloud intrusions. Rapid breach assessment, forensic investigation, and regulatory-ready reporting.",
     ogTitle: "Incident Response & Digital Forensics Services | ISECURION",
@@ -1819,7 +1889,7 @@ export const services: ServiceEntry[] = [
       "VASP cybersecurity audit UAE",
     ],
   },
-    {
+  {
     slug: "ddos-testing-service",
     path: "/services/ddos-testing-service",
     name: "Traffic Engineering & DDoS Resilience Testing",
@@ -1831,7 +1901,9 @@ export const services: ServiceEntry[] = [
       "ISECURION engineers realistic traffic conditions - volumetric, connection, request, and distribution patterns - to validate resilience across every infrastructure layer. CERT-In Empanelled. ISO 27001:2022 Certified.",
     twitterDescription:
       "We engineer realistic traffic conditions to validate every layer of your resilience architecture - not just how much traffic you can survive. CERT-In Empanelled firm.",
-    image: { url: "https://isecurion.com/assets/images/ddos-testing-og-image.jpg" },
+    image: {
+      url: "https://isecurion.com/assets/images/ddos-testing-og-image.jpg",
+    },
     keywords: [
       "DDoS testing services India",
       "DDoS simulation testing",
@@ -1901,7 +1973,8 @@ export const services: ServiceEntry[] = [
     path: "/services/ransomware-negotiation-services",
     name: "Ransomware Response & Negotiation Services",
     serviceType: "Ransomware Incident Response and Negotiation",
-    title: "Ransomware Response & Negotiation Services India | CERT-In Empanelled",
+    title:
+      "Ransomware Response & Negotiation Services India | CERT-In Empanelled",
     description:
       "CERT-In empanelled ransomware response and negotiation services in India. Mandatory CERT-In 6-hour incident reporting, ransom negotiation, RBI & BFSI compliance, forensic investigation, and full recovery. 24/7 availability. ISECURION.",
     ogDescription:
@@ -1927,19 +2000,22 @@ export const services: ServiceEntry[] = [
       "ransomware attack recovery India",
     ],
   },
-    {
+  {
     slug: "resource-augmentation",
     path: "/services/resource-augmentation",
     name: "Cybersecurity Resource Augmentation Services",
     serviceType: "Cybersecurity Resource Augmentation",
-    title: "Resource Augmentation Services India | Cybersecurity Staff Augmentation",
+    title:
+      "Resource Augmentation Services India | Cybersecurity Staff Augmentation",
     description:
       "Cybersecurity Resource Augmentation Services in India - Bangalore, Mumbai, Delhi, Pune, Hyderabad, Chennai. ISECURION provides vetted VAPT, SOC, GRC, Cloud & AppSec professionals on-demand, globally across USA, Singapore, UAE, Europe & Australia.",
     ogDescription:
       "ISECURION delivers vetted, certified cybersecurity resource augmentation in India and globally - VAPT, SOC, GRC, Cloud & AppSec talent, deployed in 1-2 weeks. CERT-In Empanelled. ISO 27001:2022 Certified.",
     twitterDescription:
       "On-demand vetted cybersecurity professionals - VAPT, SOC, GRC, Cloud, AppSec & more. Deployed across India and globally in 1-2 weeks. CERT-In Empanelled firm.",
-    image: { url: "https://isecurion.com/assets/images/resource-augmentation-og-image.jpg" },
+    image: {
+      url: "https://isecurion.com/assets/images/resource-augmentation-og-image.jpg",
+    },
     keywords: [
       "resource augmentation services India",
       "cybersecurity staff augmentation",
@@ -2005,10 +2081,12 @@ export const services: ServiceEntry[] = [
     path: "/services/automotive-cybersecurity-services",
     name: "Automotive Cybersecurity Services",
     serviceType: "Automotive Cybersecurity Compliance and Testing",
-    title: "Automotive Cybersecurity Services India | ISO 21434, AIS 189, AIS 190, TISAX, R155 & R156",
+    title:
+      "Automotive Cybersecurity Services India | ISO 21434, AIS 189, AIS 190, TISAX, R155 & R156",
     description:
       "ISECURION provides expert automotive cybersecurity services in India including ISO 21434, AIS 189, AIS 190, TISAX, UNECE R155 and R156 compliance consulting, CSMS implementation, TARA, and automotive penetration testing for OEMs, Tier-1 suppliers, and EV manufacturers.",
-    ogTitle: "Automotive Cybersecurity Services India | ISO 21434, AIS 189, AIS 190, TISAX | ISECURION",
+    ogTitle:
+      "Automotive Cybersecurity Services India | ISO 21434, AIS 189, AIS 190, TISAX | ISECURION",
     ogDescription:
       "Expert automotive cybersecurity compliance consulting for ISO 21434, AIS 189, AIS 190, TISAX, UNECE R155 and R156. Supporting OEMs, Tier-1 suppliers, and EV manufacturers across India.",
     keywords: [
@@ -2048,7 +2126,8 @@ export const services: ServiceEntry[] = [
     path: "/services/cybersecurity-manpower-consulting",
     name: "Cybersecurity Manpower Consulting Services",
     serviceType: "Cybersecurity Manpower Consulting and SOC Staffing",
-    title: "Cybersecurity Manpower Consulting Services (L1, L2 & L3) | ISECURION - SOC Staffing & Security Resource Deployment",
+    title:
+      "Cybersecurity Manpower Consulting Services (L1, L2 & L3) | ISECURION - SOC Staffing & Security Resource Deployment",
     description:
       "ISECURION provides managed cybersecurity manpower consulting services with skilled L1, L2, and L3 security professionals. SOC staffing, incident response specialists, and compliance-ready resources on our payroll for flexible deployment.",
     ogTitle: "Cybersecurity Manpower Consulting Services | ISECURION",
