@@ -13,6 +13,7 @@ jobs:
     name: Deploy Production Website
     runs-on: self-hosted
 
+    #production environment
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
