@@ -3,11 +3,18 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
-import { AnimatedCard, Animation } from "../ui/Animation";
+import { Animation } from "../ui/Animation";
 import { getJobs, type Job } from "../../services/api/careers";
 
 // "All" + each distinct non-empty value, in the order jobs are listed
 const JOBS_PER_PAGE = 3;
+
+// desktop column template shared by the table heading and every row:
+// role · years of exp · location · model · type · arrow
+const ROLE_GRID_COLS =
+  "md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_auto]";
+// with the certifications column (between location and model):
+// "md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)_auto]";
 
 // page numbers to show, with "…" where a run of pages is skipped
 const pageItems = (current: number, total: number): (number | "…")[] => {
@@ -208,50 +215,85 @@ export default function OpenRolesSection() {
             {emptyMessage}
           </div>
         ) : (
-          visibleJobs.map((job) => (
-            <AnimatedCard
-              key={job.slug}
-              className="border-t border-white/10 last:border-b"
-            >
-              <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-6 py-8 sm:px-10 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-10 md:py-10 lg:items-center lg:gap-12 xl:grid-cols-[minmax(0,560px)_1fr_auto] xl:gap-16">
-                <div>
-                  <h3 className="text-base font-semibold text-white sm:text-lg">
+          <div className="mx-auto max-w-7xl px-6 sm:px-10">
+            <div className="overflow-hidden rounded-xl bg-[#EAF1FE]">
+              {/* column headings (desktop only; rows stack on mobile) */}
+              <div
+                className={`hidden items-center gap-x-6 bg-[#29559D] px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#FFFFFF] md:grid ${ROLE_GRID_COLS}`}
+              >
+                <span>Role</span>
+                <span>Years of exp</span>
+                <span>Location</span>
+                {/* <span>Certifications</span> */}
+                <span>Model</span>
+                <span>Type</span>
+                <span className="w-9" aria-hidden="true" />
+              </div>
+
+              {visibleJobs.map((job, index) => (
+                <div
+                  key={job.slug}
+                  className={index > 0 ? "border-t border-[#C5D3E8]" : ""}
+                >
+                  <div
+                    className={`group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-5 py-5 transition-colors duration-200 hover:bg-[#DFE9FB] md:gap-x-6 md:px-6 ${ROLE_GRID_COLS}`}
+                  >
+                    <div className="min-w-0">
+                      <h3 className="text-[15px] font-semibold leading-snug text-[#111827]">
+                        <Link
+                          href={`/careers/${job.slug}`}
+                          className="transition-colors hover:text-[#29559D]"
+                        >
+                          {job.title}
+                        </Link>
+                      </h3>
+                      {job.department && (
+                        <p className="mt-1 text-sm font-semibold text-[#787891]">
+                          {job.department}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="col-start-1 flex flex-wrap items-center gap-x-4 gap-y-2 md:contents">
+                      <p className="text-sm font-medium text-[#111827]">
+                        {job.experienceLevel || "-"}
+                      </p>
+                      <p className="flex items-center gap-1.5 text-sm font-medium text-[#111827]">
+                        <Icon
+                          icon="mdi:map-marker-outline"
+                          className="h-4 w-4 shrink-0"
+                        />
+                        {job.location || "-"}
+                      </p>
+                      {/* certifications column — uncomment here, the heading
+                          above and the wider ROLE_GRID_COLS once jobs carry
+                          a `certifications` field
+                      <p className="text-sm font-medium text-[#111827]">
+                        {job.certifications || "-"}
+                      </p>
+                      */}
+                      <p>
+                        <span className="inline-block rounded bg-white px-2 py-1 text-[11px] font-semibold text-[#29559D]">
+                          {job.workMode || "-"}
+                        </span>
+                      </p>
+                      <p className="text-sm text-[#6B7280] transition-colors duration-200 group-hover:text-[#16A34A]">
+                        {job.employmentType || "-"}
+                      </p>
+                    </div>
+
                     <Link
                       href={`/careers/${job.slug}`}
-                      className="transition-colors hover:text-[#0FEADB]"
+                      aria-label={`View ${job.title}`}
+                      className="col-start-2 row-span-2 row-start-1 flex h-9 w-9 items-center justify-center self-center rounded-md bg-[#16202B] text-white transition-colors duration-200 hover:bg-[#29559D] md:col-start-auto md:row-span-1 md:row-start-auto"
                     >
-                      {job.title}
+                      <Icon icon="mdi:chevron-right" className="h-4 w-4" />
                     </Link>
-                  </h3>
-                  <p className="mt-3 max-w-[470px] text-sm leading-[24px] text-[#C9CED6] sm:text-[15px] sm:leading-[26px] line-clamp-3">
-                    {job.summary}
-                  </p>
-                </div>
-
-                <div className="flex items-end justify-between gap-6 md:contents">
-                  <div className="lg:self-start lg:pt-0.5">
-                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#C9CED6] sm:text-sm ">
-                      {job.team}
-                    </p>
-                    <p className="mt-2.5 text-[15px] font-medium text-white sm:text-base">
-                      {job.location}
-                    </p>
-                    <p className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#5E6675]">
-                      {job.workMode} · {job.employmentType}
-                    </p>
                   </div>
-
-                  <Link
-                    href={`/careers/${job.slug}`}
-                    className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold tracking-[0.12em] text-[#0FEADB] transition-colors hover:text-white md:self-center md:justify-self-end sm:text-[13px]"
-                  >
-                    APPLY
-                    <Icon icon="mdi:arrow-top-right" className="h-3.5 w-3.5" />
-                  </Link>
                 </div>
-              </div>
-            </AnimatedCard>
-          ))
+              ))}
+            </div>
+          </div>
         )}
       </div>
 

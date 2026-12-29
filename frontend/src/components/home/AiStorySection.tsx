@@ -376,7 +376,7 @@ export default function AiStorySection() {
 
               <h2
                 aria-label={`${slide.line1.join(" ")} ${slide.line2.join(" ")}`}
-                className="m-0 max-w-none pin-short:text-[38px] pin-short:leading-[38px]"
+                className="m-0 max-w-none pin-short:text-[38px] leading-[45px]"
               >
                 <span className="block">{words(slide.line1, false)}</span>
                 <span className="block">{words(slide.line2, true)}</span>
@@ -384,7 +384,7 @@ export default function AiStorySection() {
 
               <p
                 className={cx(
-                  "m-0 max-w-[40em] sectionDescription text-[#D1D1D1] pin-short:text-[15px] pin-short:leading-[23px]",
+                  "m-0 max-w-[40em] sectionDescription text-[#D1D1D1] pin-short:text-[15px]",
                   reveal("desc"),
                 )}
               >
