@@ -88,6 +88,9 @@ export const getCareerBySlug: PayloadHandler = async (req) => {
   }
 }
 
+// job applications go to the hiring inbox, not the contact form inbox
+const CAREERS_RECEIVER_EMAIL = 'careers@isecurion.com'
+
 const MAX_RESUME_SIZE = 5 * 1024 * 1024
 
 // apply attempts allowed per IP address; every attempt counts, valid or not
@@ -388,6 +391,7 @@ export const applyForCareer: PayloadHandler = async (req) => {
 
     try {
       await sendContactEmail({
+        to: CAREERS_RECEIVER_EMAIL,
         email,
         subject: `New job application: ${job.title} - ${fullname}`,
         fields: {

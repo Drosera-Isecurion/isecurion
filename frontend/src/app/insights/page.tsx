@@ -60,6 +60,9 @@ import owaspgenaisecurity from "../../assets/insights/owasp-genai-security-proje
 import breachresponseguide from "../../assets/insights/blog-breach-response-guide.jpg";
 import dfirindia from "../../assets/insights/dfir-case-studies-india.jpg";
 import mssp from "../../assets/insights/blog-mssp-why-important-2026.jpg";
+import vcisosassaistartups from "../../assets/insights/vciso-saas-ai-startups-usa.jpg";
+import llmaiapplicationpenetrationtesting from "../../assets/insights/llm-ai-application-penetration-testing.jpg";
+import aipoweredcybersecurityonindianbanks from "../../assets/insights/ai-powered-cyberattacks-on-indian-banks.jpg";
 
 const insights = [
   // 1
@@ -607,6 +610,31 @@ const insights = [
       "A complete guide for CISOs, IT Heads & Business Leaders across India, UAE, USA, UK, GCC, Singapore & Australia on why Managed Security Services are no longer optional. Covers the 2026 threat landscape, MSSP vs in-house SOC, 24/7 SOC coverage, AI-powered threat detection, compliance support for ISO 27001, SOC 2, RBI, GDPR & more - and how ISECURION's CERT-In empanelled MSSP protects enterprises globally.",
     url: "/why-mssp-is-important-2026",
   },
+  {
+    img: vcisosassaistartups,
+    datePublished: "December 11, 2026",
+    title: "vCISO Services for B2B SaaS and AI Startups in US Tech Hubs",
+    description:
+      "A guide for B2B SaaS and AI startups selling to enterprise buyers: how a fractional CISO helps with security reviews and questionnaires, SOC 2, ISO 27001 and AI governance, how it compares with other options, and how engagements work across US tech hubs.",
+    url: "/vciso-saas-ai-startups-usa",
+  },
+  {
+    img: llmaiapplicationpenetrationtesting,
+    datePublished: "November 24, 2026",
+    title: "LLM and AI Application Penetration Testing",
+    description:
+      "Testing the whole AI application, not only the model: prompt injection, RAG, agents, MCP servers, identity and output handling, mapped to the OWASP Top 10 for LLM Applications and for Agentic Applications, from ISECURION, a CREST-accredited company for penetration testing.",
+    url: "/llm-ai-application-penetration-testing",
+  },
+  // {
+  //   img: aipoweredcybersecurityonindianbanks,
+  //   datePublished: "December 28, 2026",
+  //   title:
+  //     "AI-Powered Cyberattacks on Indian Banks: A Security Guide for Financial Institutions",
+  //   description:
+  //     "AI attack tools, payment API abuse, and automated credential attacks are exposing banking weaknesses faster than annual assessments can catch them. This comprehensive guide covers CERT-In advisories, banking attack surfaces, API and payment security testing, warning signs, a 30-day action plan, and how banks, NBFCs, and fintechs across India can strengthen detection and incident response.",
+  //   url: "/ai-powered-cyberattacks-on-indian-banks",
+  // },
 ].sort((a, b) => Date.parse(b.datePublished) - Date.parse(a.datePublished));
 
 function Insights() {

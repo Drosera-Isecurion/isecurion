@@ -46,6 +46,9 @@ function Footer() {
     pathname === "/careers" || pathname.startsWith("/careers/");
 
   const phoneNumber = isCareersPage ? "+919632447172" : "+918861201570";
+  const emailAddress = isCareersPage
+    ? "careers@isecurion.com"
+    : "info@isecurion.com";
 
   const displayNumber = isCareersPage ? "+91 96324 47172" : "+91 88612 01570";
   const [activeLocation, setActiveLocation] = useState("Bangalore");
@@ -194,7 +197,7 @@ function Footer() {
               <div className="flex w-full flex-col gap-4 rounded-lg bg-[#1E2433] p-5 @[30rem]:w-fit @[30rem]:flex-row @[30rem]:items-center @[30rem]:gap-6 @[30rem]:px-6 @[30rem]:py-4">
                 {/* Email */}
                 <Link
-                  href="mailto:info@isecurion.com"
+                  href={`mailto:${emailAddress}`}
                   className="flex items-center gap-3"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
@@ -205,7 +208,7 @@ function Footer() {
                     />
                   </span>
                   <span className="whitespace-nowrap text-sm font-medium text-white">
-                    info@isecurion.com
+                    {emailAddress}
                   </span>
                 </Link>
 
