@@ -10,9 +10,9 @@ import { getJobs, type Job } from "../../services/api/careers";
 const JOBS_PER_PAGE = 3;
 
 // desktop column template shared by the table heading and every row:
-// role · years of exp · location · model · type · arrow
+// role · years of exp · location · model · type · posted date · arrow
 const ROLE_GRID_COLS =
-  "md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_auto]";
+  "md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.1fr)_auto]";
 // with the certifications column (between location and model):
 // "md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)_auto]";
 
@@ -27,6 +27,17 @@ const pageItems = (current: number, total: number): (number | "…")[] => {
   if (end < total - 1) items.push("…");
   items.push(total);
   return items;
+};
+
+// "28 Dec 2026"; "-" when the date is missing or unreadable
+const formatPostedDate = (iso: string) => {
+  const date = new Date(iso);
+  if (!iso || Number.isNaN(date.getTime())) return "-";
+  return date.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
 };
 
 const sameValue = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
@@ -235,6 +246,7 @@ export default function OpenRolesSection() {
                 {/* <span>Certifications</span> */}
                 <span>Model</span>
                 <span>Type</span>
+                <span>Posted Date</span>
                 <span className="w-9" aria-hidden="true" />
               </div>
 
@@ -255,11 +267,11 @@ export default function OpenRolesSection() {
                           {job.title}
                         </Link>
                       </h3>
-                      {job.department && (
+                      {/* {job.department && (
                         <p className="mt-1 text-sm font-semibold text-[#787891]">
                           {job.department}
                         </p>
-                      )}
+                      )} */}
                     </div>
 
                     <div className="col-start-1 flex flex-wrap items-center gap-x-4 gap-y-2 md:contents">
@@ -287,6 +299,12 @@ export default function OpenRolesSection() {
                       </p>
                       <p className="text-sm text-[#6B7280] transition-colors duration-200 group-hover:text-[#16A34A]">
                         {job.employmentType || "-"}
+                      </p>
+                      <p className="text-sm font-medium text-[#111827]">
+                        <span className="md:hidden">Posted </span>
+                        <time dateTime={job.postedAt || undefined}>
+                          {formatPostedDate(job.postedAt)}
+                        </time>
                       </p>
                     </div>
 
