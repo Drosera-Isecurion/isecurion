@@ -1820,8 +1820,8 @@ export const services: ServiceEntry[] = [
     ],
   },
     {
-    slug: "ddos-testing-services",
-    path: "/services/ddos-testing-services",
+    slug: "ddos-testing-service",
+    path: "/services/ddos-testing-service",
     name: "Traffic Engineering & DDoS Resilience Testing",
     serviceType: "DDoS Resilience Testing",
     title: "Traffic Engineering & DDoS Resilience Testing India",
