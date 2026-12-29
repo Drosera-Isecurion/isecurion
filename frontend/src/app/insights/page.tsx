@@ -626,15 +626,15 @@ const insights = [
       "Testing the whole AI application, not only the model: prompt injection, RAG, agents, MCP servers, identity and output handling, mapped to the OWASP Top 10 for LLM Applications and for Agentic Applications, from ISECURION, a CREST-accredited company for penetration testing.",
     url: "/llm-ai-application-penetration-testing",
   },
-  // {
-  //   img: aipoweredcybersecurityonindianbanks,
-  //   datePublished: "December 28, 2026",
-  //   title:
-  //     "AI-Powered Cyberattacks on Indian Banks: A Security Guide for Financial Institutions",
-  //   description:
-  //     "AI attack tools, payment API abuse, and automated credential attacks are exposing banking weaknesses faster than annual assessments can catch them. This comprehensive guide covers CERT-In advisories, banking attack surfaces, API and payment security testing, warning signs, a 30-day action plan, and how banks, NBFCs, and fintechs across India can strengthen detection and incident response.",
-  //   url: "/ai-powered-cyberattacks-on-indian-banks",
-  // },
+  {
+    img: aipoweredcybersecurityonindianbanks,
+    datePublished: "December 28, 2026",
+    title:
+      "AI-Powered Cyberattacks on Indian Banks: A Security Guide for Financial Institutions",
+    description:
+      "AI attack tools, payment API abuse, and automated credential attacks are exposing banking weaknesses faster than annual assessments can catch them. This comprehensive guide covers CERT-In advisories, banking attack surfaces, API and payment security testing, warning signs, a 30-day action plan, and how banks, NBFCs, and fintechs across India can strengthen detection and incident response.",
+    url: "/ai-powered-cyberattacks-on-indian-banks",
+  },
 ].sort((a, b) => Date.parse(b.datePublished) - Date.parse(a.datePublished));
 
 function Insights() {

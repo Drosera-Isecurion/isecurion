@@ -68,6 +68,7 @@ import {
   resourceAugmentation,
   vcisoSaasAiStartupsUsa,
   llmAiApplicationPenetrationTesting,
+  aiPoweredCyberattacksOnIndianBanks,
 } from '@/controller/contact.controller'
 import { createRateLimiter, getClientIp } from '@/services/rateLimit'
 
@@ -479,4 +480,10 @@ export const llmAiApplicationPenetrationTestingEndpoint: Endpoint = {
   path: '/llm-ai-application-penetration-testing',
   method: 'post',
   handler: withRateLimit(llmAiApplicationPenetrationTesting),
+}
+
+export const aiPoweredCyberattacksOnIndianBanksEndpoint: Endpoint = {
+  path: '/ai-powered-cyberattacks-on-indian-banks',
+  method: 'post',
+  handler: withRateLimit(aiPoweredCyberattacksOnIndianBanks),
 }

@@ -78,6 +78,7 @@ import {
   resourceAugmentationEndpoint,
   vcisoSaasAiStartupsUsaEndpoint,
   llmAiApplicationPenetrationTestingEndpoint,
+  aiPoweredCyberattacksOnIndianBanksEndpoint,
 } from './app/api/contact/contact.endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -158,6 +159,7 @@ export default buildConfig({
     resourceAugmentationEndpoint,
     vcisoSaasAiStartupsUsaEndpoint,
     llmAiApplicationPenetrationTestingEndpoint,
+    aiPoweredCyberattacksOnIndianBanksEndpoint,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

@@ -6892,3 +6892,112 @@ export async function llmAiApplicationPenetrationTesting(request: PayloadRequest
     return Response.json({ message: 'Internal server error' }, { status: 500 })
   }
 }
+
+interface AiPoweredCyberattacksOnIndianBanks {
+  email: string
+  companyname: string
+  phoneNumber: string
+  organisationType: string
+  need: string
+  turnstileToken: string
+  consent: boolean
+}
+
+export async function aiPoweredCyberattacksOnIndianBanks(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, phoneNumber, organisationType, need, turnstileToken, consent } =
+      body as Record<string, unknown>
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof phoneNumber !== 'string' ||
+      typeof organisationType !== 'string' ||
+      typeof need !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !companyname.trim() ||
+      !phoneNumber.trim() ||
+      !organisationType.trim() ||
+      !need.trim() ||
+      !turnstileToken.trim()
+    ) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
+
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (!phonePattern.test(phoneNumber.trim()) || phoneNumber.replace(/\D/g, '').length < 7) {
+      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(email) ||
+      containsHTML(companyname) ||
+      containsHTML(phoneNumber) ||
+      containsHTML(organisationType) ||
+      containsHTML(need)
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const isHuman = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isHuman) {
+      return Response.json({ message: 'Captcha verification failed' }, { status: 400 })
+    }
+
+    const validatedData: AiPoweredCyberattacksOnIndianBanks = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      phoneNumber: phoneNumber.trim(),
+      organisationType: organisationType.trim(),
+      need: need.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'AI-Powered Cyberattacks on Indian Banks - BFSI Security Assessment',
+      fields: {
+        Email: validatedData.email,
+        'Company Name': validatedData.companyname,
+        Phone: validatedData.phoneNumber,
+        'Type of Organisation': validatedData.organisationType,
+        Need: validatedData.need,
+      },
+    })
+
+    return Response.json({ message: 'Request submitted successfully' }, { status: 200 })
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    console.error('AI-Powered Cyberattacks on Indian Banks Error:', error)
+
+    return Response.json({ message: 'Internal server error' }, { status: 500 })
+  }
+}
