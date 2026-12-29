@@ -76,7 +76,7 @@
     {"@type":"City","name":"Perth"}
   ],
   "serviceType":"Traffic Engineering and DDoS Resilience Testing",
-  "url":"https://isecurion.com/services/ddos-testing-services"
+  "url":"https://isecurion.com/services/ddos-testing-service"
 },
 {
   "@context":"https://schema.org",
@@ -121,7 +121,7 @@
   "name":"ISECURION - Traffic Engineering & DDoS Testing Services Bangalore",
   "image":"https://isecurion.com/images/isecurion1.png",
   "@id":"https://isecurion.com/#localbusiness-bangalore",
-  "url":"https://isecurion.com/services/ddos-testing-services",
+  "url":"https://isecurion.com/services/ddos-testing-service",
   "telephone":"+91-88612-01570",
   "email":"info@isecurion.com",
   "priceRange":"$$",
@@ -177,7 +177,7 @@
         "@type":"ListItem",
         "position":3,
         "name":"DDoS Testing Services",
-        "item":"https://isecurion.com/services/ddos-testing-services"
+        "item":"https://isecurion.com/services/ddos-testing-service"
       }
     ]
   },
