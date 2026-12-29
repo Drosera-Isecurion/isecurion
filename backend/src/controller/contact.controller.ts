@@ -6980,7 +6980,7 @@ export async function aiPoweredCyberattacksOnIndianBanks(request: PayloadRequest
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: 'AI-Powered Cyberattacks on Indian Banks - BFSI Security Assessment',
+      subject: 'AI-Powered Cyberattacks on Indian Banks',
       fields: {
         Email: validatedData.email,
         'Company Name': validatedData.companyname,
