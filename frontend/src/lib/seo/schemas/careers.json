@@ -1,0 +1,351 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": [
+          "Organization",
+          "ProfessionalService"
+        ],
+        "@id": "https://isecurion.com/#organization",
+        "name": "ISECURION",
+        "legalName": "ISECURION Technology & Consulting Pvt. Ltd.",
+        "url": "https://isecurion.com",
+        "logo": "https://isecurion.com/images/isecurion1.png",
+        "email": "careers@isecurion.com",
+        "telephone": "+91-96324-47172",
+        "address": [
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattapura",
+            "addressLocality": "Bengaluru",
+            "addressRegion": "Karnataka",
+            "postalCode": "560109",
+            "addressCountry": "IN"
+          },
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "Millennial POD, A-203, A Wing, Boomerang, Chandivali Farm Road, Andheri East",
+            "addressLocality": "Mumbai",
+            "addressRegion": "Maharashtra",
+            "postalCode": "400072",
+            "addressCountry": "IN"
+          },
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "Arch Square, 8th Floor, Unit 809, Tower 1, Salt Lake City, Sector V",
+            "addressLocality": "Kolkata",
+            "addressRegion": "West Bengal",
+            "postalCode": "700091",
+            "addressCountry": "IN"
+          },
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "GF-001 Mauryansh Elanza, Shyamal Cross Road, Near Parekh Hospital, Satellite",
+            "addressLocality": "Ahmedabad",
+            "addressRegion": "Gujarat",
+            "postalCode": "380015",
+            "addressCountry": "IN"
+          },
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "5006, 5th Floor, Nukleus Tower, Plot No. 29, Sector 142",
+            "addressLocality": "Noida",
+            "addressRegion": "Uttar Pradesh",
+            "postalCode": "201305",
+            "addressCountry": "IN"
+          },
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "1014 N Plum Grove Road",
+            "addressLocality": "Schaumburg",
+            "addressRegion": "IL",
+            "postalCode": "60173",
+            "addressCountry": "US"
+          }
+        ],
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "India"
+          },
+          {
+            "@type": "Country",
+            "name": "United States"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
+          },
+          {
+            "@type": "Country",
+            "name": "Australia"
+          },
+          {
+            "@type": "Country",
+            "name": "New Zealand"
+          },
+          {
+            "@type": "Country",
+            "name": "Germany"
+          },
+          {
+            "@type": "Country",
+            "name": "Netherlands"
+          },
+          {
+            "@type": "Country",
+            "name": "Singapore"
+          },
+          {
+            "@type": "Country",
+            "name": "Malaysia"
+          },
+          {
+            "@type": "Country",
+            "name": "United Arab Emirates"
+          },
+          {
+            "@type": "Country",
+            "name": "Saudi Arabia"
+          },
+          {
+            "@type": "Country",
+            "name": "Qatar"
+          },
+          {
+            "@type": "Country",
+            "name": "Kuwait"
+          },
+          {
+            "@type": "Country",
+            "name": "Bahrain"
+          },
+          {
+            "@type": "Country",
+            "name": "Oman"
+          },
+          {
+            "@type": "City",
+            "name": "Bengaluru"
+          },
+          {
+            "@type": "City",
+            "name": "Mumbai"
+          },
+          {
+            "@type": "City",
+            "name": "Delhi NCR"
+          },
+          {
+            "@type": "City",
+            "name": "Noida"
+          },
+          {
+            "@type": "City",
+            "name": "Gurugram"
+          },
+          {
+            "@type": "City",
+            "name": "Hyderabad"
+          },
+          {
+            "@type": "City",
+            "name": "Chennai"
+          },
+          {
+            "@type": "City",
+            "name": "Pune"
+          },
+          {
+            "@type": "City",
+            "name": "Kolkata"
+          },
+          {
+            "@type": "City",
+            "name": "Ahmedabad"
+          }
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "CERT-In Empanelled Information Security Auditing Organisation"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "CREST Accredited Penetration Testing Company"
+          }
+        ],
+        "description": "CERT-In empanelled information security auditing organisation and CREST accredited penetration testing company.",
+        "location": [
+          {
+            "@type": "Place",
+            "name": "ISECURION Bengaluru (Corporate Office)",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattapura",
+              "addressLocality": "Bengaluru",
+              "addressRegion": "Karnataka",
+              "postalCode": "560109",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "Place",
+            "name": "ISECURION Mumbai",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Millennial POD, A-203, A Wing, Boomerang, Chandivali Farm Road, Andheri East",
+              "addressLocality": "Mumbai",
+              "addressRegion": "Maharashtra",
+              "postalCode": "400072",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "Place",
+            "name": "ISECURION Kolkata",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Arch Square, 8th Floor, Unit 809, Tower 1, Salt Lake City, Sector V",
+              "addressLocality": "Kolkata",
+              "addressRegion": "West Bengal",
+              "postalCode": "700091",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "Place",
+            "name": "ISECURION Ahmedabad",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "GF-001 Mauryansh Elanza, Shyamal Cross Road, Near Parekh Hospital, Satellite",
+              "addressLocality": "Ahmedabad",
+              "addressRegion": "Gujarat",
+              "postalCode": "380015",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "Place",
+            "name": "ISECURION Noida",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "5006, 5th Floor, Nukleus Tower, Plot No. 29, Sector 142",
+              "addressLocality": "Noida",
+              "addressRegion": "Uttar Pradesh",
+              "postalCode": "201305",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "Place",
+            "name": "ISECURION United States",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "1014 N Plum Grove Road",
+              "addressLocality": "Schaumburg",
+              "addressRegion": "IL",
+              "postalCode": "60173",
+              "addressCountry": "US"
+            }
+          }
+        ],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "HR and recruitment",
+            "telephone": "+91-96324-47172",
+            "email": "careers@isecurion.com",
+            "availableLanguage": "en"
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "HR and recruitment",
+            "telephone": "+91-96324-47172",
+            "email": "hr@isecurion.com",
+            "availableLanguage": "en"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/isecurion",
+          "https://www.facebook.com/ISECURION/",
+          "https://twitter.com/ISECURION"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://isecurion.com/careers#webpage",
+        "url": "https://isecurion.com/careers",
+        "name": "Cybersecurity Careers at ISECURION | Jobs in India",
+        "description": "Cybersecurity careers at ISECURION, a CERT-In empanelled firm. See open roles, our five-step hiring process and office locations across India.",
+        "inLanguage": "en-IN",
+        "about": {
+          "@id": "https://isecurion.com/#organization"
+        },
+        "publisher": {
+          "@id": "https://isecurion.com/#organization"
+        },
+        "breadcrumb": {
+          "@id": "https://isecurion.com/careers#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://isecurion.com/careers#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://isecurion.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Careers",
+            "item": "https://isecurion.com/careers"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://isecurion.com/careers#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I apply for a job at ISECURION?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose a role in the Open roles section of this page and submit your application with your resume. You can also email careers@isecurion.com or hr@isecurion.com, or call or WhatsApp +91 96324 47172."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the steps in the ISECURION hiring process?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There are five steps: application and resume screening, initial HR discussion, technical or functional interview, final interview and evaluation, and selection and onboarding."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are the ISECURION offices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The corporate office is in Bengaluru, with offices in Mumbai, Kolkata, Ahmedabad, Noida and Schaumburg in the United States."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What kind of work does ISECURION do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ISECURION is a cybersecurity firm working in areas such as penetration testing, cloud security, SOC 2 compliance and phishing simulation."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

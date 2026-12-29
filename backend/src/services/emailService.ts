@@ -2,6 +2,8 @@ import nodemailer from 'nodemailer'
 
 interface ContactEmailData {
   email: string
+  /** Who receives the email. Defaults to CONTACT_RECEIVER_EMAIL. */
+  to?: string
   subject: string
   fields: Record<string, string>
   attachments?: { filename: string; content: Buffer; contentType?: string }[]
@@ -25,7 +27,7 @@ function createTransporter() {
 }
 
 export async function sendContactEmail(data: ContactEmailData): Promise<void> {
-  const receiver = process.env.CONTACT_RECEIVER_EMAIL
+  const receiver = data.to || process.env.CONTACT_RECEIVER_EMAIL
   const smtpUser = process.env.SMTP_USER
 
   if (!receiver || !smtpUser) {

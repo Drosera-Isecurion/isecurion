@@ -1,0 +1,285 @@
+[
+    {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://isecurion.com/#organization",
+  "name": "ISECURION",
+  "legalName": "ISECURION Technology & Consulting Pvt. Ltd.",
+  "url": "https://isecurion.com",
+  "logo": "https://isecurion.com/images/isecurion1.png",
+  "email": "info@isecurion.com",
+  "telephone": "+91-8861201570",
+  "description": "CERT-In empanelled and CREST accredited company for penetration testing, based in Bengaluru, India, offering VAPT, product security, AI and MCP security testing, vCISO and compliance services to organisations across India and worldwide.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd",
+    "addressLocality": "Thalaghattapura, Bengaluru",
+    "addressRegion": "Karnataka",
+    "postalCode": "560109",
+    "addressCountry": "IN"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "telephone": "+91-8861201570",
+    "email": "info@isecurion.com",
+    "areaServed": "Worldwide",
+    "availableLanguage": "en"
+  },
+  "areaServed": [
+    { "@type": "Country", "name": "India" },
+    { "@type": "City", "name": "Bengaluru" },
+    { "@type": "City", "name": "Mumbai" },
+    { "@type": "City", "name": "New Delhi" },
+    { "@type": "City", "name": "Gurugram" },
+    { "@type": "City", "name": "Noida" },
+    { "@type": "City", "name": "Hyderabad" },
+    { "@type": "City", "name": "Chennai" },
+    { "@type": "City", "name": "Pune" },
+    { "@type": "City", "name": "Kolkata" },
+    { "@type": "City", "name": "Ahmedabad" },
+    { "@type": "Country", "name": "United States" },
+    { "@type": "Country", "name": "United Kingdom" },
+    { "@type": "Country", "name": "Canada" },
+    { "@type": "Country", "name": "Australia" },
+    { "@type": "Country", "name": "New Zealand" },
+    { "@type": "Country", "name": "Singapore" },
+    { "@type": "Country", "name": "Malaysia" },
+    { "@type": "Country", "name": "Japan" },
+    { "@type": "Country", "name": "South Korea" },
+    { "@type": "Country", "name": "United Arab Emirates" },
+    { "@type": "Country", "name": "Saudi Arabia" },
+    { "@type": "Country", "name": "Qatar" },
+    { "@type": "AdministrativeArea", "name": "European Union" },
+    { "@type": "AdministrativeArea", "name": "GCC and MENA" },
+    { "@type": "AdministrativeArea", "name": "Asia-Pacific" },
+    { "@type": "Place", "name": "Worldwide" }
+  ],
+  "knowsAbout": [
+    "Penetration Testing",
+    "VAPT",
+    "CREST Accredited Penetration Testing",
+    "CERT-In Security Audits",
+    "Digital Personal Data Protection Act 2023",
+    "RBI Cyber Security Framework",
+    "SEBI Cybersecurity and Cyber Resilience Framework",
+    "MAS Technology Risk Management",
+    "Cybersecurity Act Singapore",
+    "PDPA",
+    "GDPR",
+    "EU AI Act",
+    "PCI DSS",
+    "API Security Testing",
+    "Cloud Security Assessment",
+    "AI Application Security",
+    "LLM Security",
+    "Prompt Injection",
+    "AI Agent Security",
+    "MCP Server Security",
+    "Product Security",
+    "ISO 27001",
+    "ISO 42001",
+    "NIST AI RMF",
+    "MITRE ATLAS",
+    "SOC 2",
+    "vCISO",
+    "OWASP Top 10",
+    "OWASP Top 10 for LLM Applications",
+    "OWASP Top 10 for Agentic Applications",
+    "NIST SP 800-115",
+    "PTES",
+    "Active Directory Security",
+    "Kubernetes Security",
+    "Secure Code Review",
+    "Red Team Assessment"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/isecurion"
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://isecurion.com/insights/llm-ai-application-penetration-testing"
+  },
+  "headline": "LLM and AI Application Penetration Testing: Attacking the Whole System, Not Just the Model",
+  "description": "LLM and AI application penetration testing by a CREST-accredited, CERT-In empanelled firm in India, serving clients worldwide. Prompt injection, RAG, agents, MCP.",
+  "datePublished": "2026-11-24",
+  "dateModified": "2026-12-23",
+  "author": {
+    "@id": "https://isecurion.com/#organization"
+  },
+  "publisher": {
+    "@id": "https://isecurion.com/#organization"
+  },
+  "image": "https://isecurion.com/images/isecurion1.png",
+  "keywords": "LLM penetration testing, AI application penetration testing, LLM security testing, LLM red teaming, prompt injection testing, RAG security testing, AI agent security testing, agentic AI penetration testing, MCP server security testing, OWASP LLM Top 10 2025, OWASP Top 10 for Agentic Applications, MITRE ATLAS testing, AI VAPT, LLM VAPT, AI penetration testing India, LLM penetration testing India, AI security testing company in India, CERT-In empanelled AI security, DPDP Act AI security, global AI penetration testing services, CREST accredited penetration testing",
+  "about": [
+    "LLM security",
+    "AI application security",
+    "Prompt injection",
+    "AI agent security",
+    "MCP server security",
+    "OWASP Top 10 for LLM Applications",
+    "OWASP Top 10 for Agentic Applications",
+    "Penetration testing"
+  ],
+  "inLanguage": "en"
+},
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://isecurion.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Insights",
+      "item": "https://isecurion.com/insights"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "LLM and AI Application Penetration Testing",
+      "item": "https://isecurion.com/insights/llm-ai-application-penetration-testing"
+    }
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "LLM and AI Application Penetration Testing",
+  "serviceType": "AI application penetration testing",
+  "provider": {
+    "@id": "https://isecurion.com/#organization"
+  },
+  "areaServed": [
+    { "@type": "Country", "name": "India" },
+    { "@type": "Country", "name": "United States" },
+    { "@type": "Country", "name": "United Kingdom" },
+    { "@type": "Country", "name": "Canada" },
+    { "@type": "Country", "name": "Australia" },
+    { "@type": "Country", "name": "New Zealand" },
+    { "@type": "Country", "name": "Singapore" },
+    { "@type": "Country", "name": "Malaysia" },
+    { "@type": "Country", "name": "Japan" },
+    { "@type": "Country", "name": "South Korea" },
+    { "@type": "Country", "name": "United Arab Emirates" },
+    { "@type": "Country", "name": "Saudi Arabia" },
+    { "@type": "Country", "name": "Qatar" },
+    { "@type": "AdministrativeArea", "name": "European Union" },
+    { "@type": "AdministrativeArea", "name": "GCC and MENA" },
+    { "@type": "AdministrativeArea", "name": "Asia-Pacific" },
+    { "@type": "Place", "name": "Worldwide" }
+  ],
+  "description": "LLM and AI application penetration testing from ISECURION, a CREST-accredited, CERT-In empanelled firm in India serving clients worldwide. We attack the whole AI application: prompts, retrieval, tools, agents, MCP servers, identity and output handling, mapped to the OWASP Top 10 for LLM Applications and the OWASP Top 10 for Agentic Applications.",
+  "url": "https://isecurion.com/insights/llm-ai-application-penetration-testing",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "AI security testing services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Prompt injection and jailbreak testing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "RAG and vector store security testing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI agent and tool-use testing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "MCP server security testing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI application identity, tenant isolation and data leakage testing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Output handling and downstream injection testing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "LLM API abuse and cost-exhaustion testing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Retesting and remediation validation" } }
+    ]
+  }
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is LLM and AI application penetration testing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is an authorised, hands-on attack on an application that uses a large language model, covering the prompts, retrieval layer, tools, agents, identity, data stores and the way outputs are used. The aim is to show what a real attacker could make your AI application do, and to give you fixes ranked by impact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from testing the model itself?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Model evaluations and jailbreak benchmarks measure how a model answers on its own. Most real incidents come from the application around it: a retrieved document carrying hidden instructions, a tool with too much permission, or output rendered unsafely. We test that wider system, and we use model-level probing only where it helps to prove an attack path."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you need access to the model weights?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Almost all engagements are black box or grey box at the application level, through your chat interface, API or agent endpoints, with test accounts and documentation. Self-hosted models add scope for the serving layer, such as exposed inference endpoints and storage of weights, but we do not need to retrain or modify your model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you test applications built on hosted models?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We test your application and your tenancy, not the model provider's infrastructure. Providers publish their own usage and testing terms, so we confirm what is permitted before we start and keep to your scope and rules of engagement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can prompt injection be fixed completely?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not with today's models. The practical goal is to limit what a successful injection can do: narrow tool permissions, separate untrusted content, confirm sensitive actions with a person and monitor behaviour. We rate each finding by what an attacker gains, and we retest the controls you put in place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Model answers vary. How are results made reliable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We repeat each attack many times and report how often it works, along with the exact conditions and the input used. A finding that succeeds one time in twenty can still matter when it leads to a data leak, so we record the rate instead of calling it fixed or not fixed on a single run."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will testing affect production or run up token costs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We prefer a staging environment with production-like data. Where production must be tested, we agree rate limits, a token or spend ceiling, testing windows and a stop contact first, because abuse of expensive calls is itself a risk we check."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you test agents and MCP servers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We examine how agents choose and chain tools, what credentials they hold, how MCP servers authenticate callers and describe their tools, and whether one compromised component can spread to others. Tell us the frameworks and connectors you use at scoping."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does CREST accreditation cover AI testing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ISECURION is CREST accredited for penetration testing. AI application work follows the same controlled process of authorisation, scoping, evidence handling and reporting, but we do not claim a separate AI-specific accreditation. Ask us for a sanitised sample report to judge the depth for yourself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take and what drives the price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A typical chat or retrieval application takes two to three weeks, and agent platforms with many tools take longer. Price follows the number of AI features, connected tools and data sources, user roles and tenants, plus depth and whether a retest is included. We quote after a short scoping call."
+      }
+    }
+  ]
+}
+]

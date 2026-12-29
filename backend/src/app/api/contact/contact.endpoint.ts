@@ -66,6 +66,9 @@ import {
   aiMcpSecurityServices,
   ransomwareIncidentResponse,
   resourceAugmentation,
+  vcisoSaasAiStartupsUsa,
+  llmAiApplicationPenetrationTesting,
+  aiPoweredCyberattacksOnIndianBanks,
 } from '@/controller/contact.controller'
 import { createRateLimiter, getClientIp } from '@/services/rateLimit'
 
@@ -465,4 +468,22 @@ export const resourceAugmentationEndpoint: Endpoint = {
   path: '/resource-augmentation',
   method: 'post',
   handler: withRateLimit(resourceAugmentation),
+}
+
+export const vcisoSaasAiStartupsUsaEndpoint: Endpoint = {
+  path: '/vciso-saas-ai-startups-usa',
+  method: 'post',
+  handler: withRateLimit(vcisoSaasAiStartupsUsa),
+}
+
+export const llmAiApplicationPenetrationTestingEndpoint: Endpoint = {
+  path: '/llm-ai-application-penetration-testing',
+  method: 'post',
+  handler: withRateLimit(llmAiApplicationPenetrationTesting),
+}
+
+export const aiPoweredCyberattacksOnIndianBanksEndpoint: Endpoint = {
+  path: '/ai-powered-cyberattacks-on-indian-banks',
+  method: 'post',
+  handler: withRateLimit(aiPoweredCyberattacksOnIndianBanks),
 }

@@ -68,7 +68,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "@id": "https://isecurion.com/vapt-cybersecurity-compliance-uae.html#article",
+    "@id": "https://isecurion.com/insights/vapt-cybersecurity-compliance-uae#article",
     "headline": "Complete Guide to VAPT, Cybersecurity Compliance, Incident Response & Critical Infrastructure Protection in the UAE 2026",
     "description": "Complete guide to VAPT, cybersecurity compliance audits, incident response, breach notification, critical infrastructure protection and 6-hour regulatory reporting for UAE organizations. Covers UAE IA, DESC ISR, ADHICS, CBUAE, PDPL, NCEMA, sector CERTs.",
     "image": "https://isecurion.com/images/isecurion1.png",
@@ -90,7 +90,7 @@
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://isecurion.com/vapt-cybersecurity-compliance-uae.html"
+      "@id": "https://isecurion.com/insights/vapt-cybersecurity-compliance-uae"
     },
     "about": [
       {
@@ -117,13 +117,13 @@
         "@type": "ListItem",
         "position": 2,
         "name": "Insights",
-        "item": "https://isecurion.com/insights.html"
+        "item": "https://isecurion.com/insights"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "UAE VAPT, Compliance & Incident Response",
-        "item": "https://isecurion.com/vapt-cybersecurity-compliance-uae.html"
+        "item": "https://isecurion.com/insights/vapt-cybersecurity-compliance-uae"
       }
     ]
   },

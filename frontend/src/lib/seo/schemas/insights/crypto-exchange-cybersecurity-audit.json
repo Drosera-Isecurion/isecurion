@@ -4,7 +4,7 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://isecurion.com/crypto-exchange-cybersecurity-audit",
+      "@id": "https://isecurion.com/insights/crypto-exchange-cybersecurity-audit",
       "url": "https://isecurion.com/insights/crypto-exchange-cybersecurity-audit",
       "name": "Government Makes Cybersecurity Audits Mandatory for Crypto Exchanges - How ISECURION Can Help",
       "description": "Government mandates cybersecurity audits for crypto exchanges. Learn how ISECURION helps crypto platforms with SOC 2, VAPT, ISO 27001, blockchain security audits, and regulatory compliance.",
@@ -19,7 +19,7 @@
       "@type": "Article",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://isecurion.com/crypto-exchange-cybersecurity-audit"
+        "@id": "https://isecurion.com/insights/crypto-exchange-cybersecurity-audit"
       },
       "headline": "Government Makes Cybersecurity Audits Mandatory for Crypto Exchanges - How ISECURION Can Help",
       "description": "Government mandates cybersecurity audits for crypto exchanges. Learn how ISECURION helps crypto platforms with SOC 2, VAPT, ISO 27001, blockchain security audits, and regulatory compliance.",
@@ -43,7 +43,7 @@
       "keywords": "crypto exchanges, cybersecurity audits, SOC 2 compliance, VAPT, ISO 27001, blockchain security, DeFi security, RBI compliance, SEBI compliance, investor trust, crypto security, smart contract audits, crypto regulatory compliance",
       "potentialAction": {
         "@type": "ReadAction",
-        "target": "https://isecurion.com/crypto-exchange-cybersecurity-audit"
+        "target": "https://isecurion.com/insights/crypto-exchange-cybersecurity-audit"
       }
     }
   ]

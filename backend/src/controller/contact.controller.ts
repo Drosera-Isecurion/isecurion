@@ -6629,3 +6629,375 @@ export async function resourceAugmentation(request: PayloadRequest) {
     return Response.json({ message: 'Internal server error' }, { status: 500 })
   }
 }
+
+interface VcisoSaasAiStartupsUsa {
+  email: string
+  companyname: string
+  phoneNumber: string
+  location: string
+  fundingStage: string
+  need: string
+  urgency: string
+  turnstileToken: string
+  consent: boolean
+}
+
+export async function vcisoSaasAiStartupsUsa(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const {
+      email,
+      phoneNumber,
+      location,
+      fundingStage,
+      need,
+      turnstileToken,
+      companyname,
+      consent,
+      ...rest
+    } = body as Record<string, unknown>
+
+    // Optional on the form, so they may be missing or empty.
+
+    const urgency = rest.urgency ?? ''
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof phoneNumber !== 'string' ||
+      typeof location !== 'string' ||
+      typeof fundingStage !== 'string' ||
+      typeof need !== 'string' ||
+      typeof urgency !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !phoneNumber.trim() ||
+      !location.trim() ||
+      !fundingStage.trim() ||
+      !need.trim() ||
+      !turnstileToken.trim() ||
+      !companyname.trim()
+    ) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
+
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (!phonePattern.test(phoneNumber.trim()) || phoneNumber.replace(/\D/g, '').length < 7) {
+      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(email) ||
+      containsHTML(companyname) ||
+      containsHTML(phoneNumber) ||
+      containsHTML(location) ||
+      containsHTML(fundingStage) ||
+      containsHTML(need) ||
+      containsHTML(urgency)
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const isHuman = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isHuman) {
+      return Response.json({ message: 'Captcha verification failed' }, { status: 400 })
+    }
+
+    const validatedData: VcisoSaasAiStartupsUsa = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      phoneNumber: phoneNumber.trim(),
+      location: location.trim(),
+      fundingStage: fundingStage.trim(),
+      need: need.trim(),
+      urgency: urgency.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'vCISO for SaaS and AI Startups USA Consultation',
+      fields: {
+        Email: validatedData.email,
+        'Company Name': validatedData.companyname || 'Not provided',
+        Phone: validatedData.phoneNumber,
+        Location: validatedData.location,
+        'Funding Stage': validatedData.fundingStage,
+        Need: validatedData.need,
+        Urgency: validatedData.urgency || 'Not provided',
+      },
+    })
+
+    return Response.json({ message: 'Request submitted successfully' }, { status: 200 })
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    console.error('vCISO SaaS AI Startups USA Error:', error)
+
+    return Response.json({ message: 'Internal server error' }, { status: 500 })
+  }
+}
+
+interface LlmAiApplicationPenetrationTesting {
+  email: string
+  companyname: string
+  phoneNumber: string
+  location: string
+  aiSystem: string
+  need: string
+  goLive: string
+  turnstileToken: string
+  consent: boolean
+}
+
+export async function llmAiApplicationPenetrationTesting(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const {
+      email,
+      companyname,
+      phoneNumber,
+      location,
+      aiSystem,
+      need,
+      goLive,
+      turnstileToken,
+      consent,
+    } = body as Record<string, unknown>
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof phoneNumber !== 'string' ||
+      typeof location !== 'string' ||
+      typeof aiSystem !== 'string' ||
+      typeof need !== 'string' ||
+      typeof goLive !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !companyname.trim() ||
+      !phoneNumber.trim() ||
+      !location.trim() ||
+      !aiSystem.trim() ||
+      !need.trim() ||
+      !goLive.trim() ||
+      !turnstileToken.trim()
+    ) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
+
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (!phonePattern.test(phoneNumber.trim()) || phoneNumber.replace(/\D/g, '').length < 7) {
+      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(email) ||
+      containsHTML(companyname) ||
+      containsHTML(phoneNumber) ||
+      containsHTML(location) ||
+      containsHTML(aiSystem) ||
+      containsHTML(need) ||
+      containsHTML(goLive)
+    ) {
+      return Response.json({ message: 'HTML content is not allowed' }, { status: 400 })
+    }
+
+    const isHuman = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isHuman) {
+      return Response.json({ message: 'Captcha verification failed' }, { status: 400 })
+    }
+
+    const validatedData: LlmAiApplicationPenetrationTesting = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      phoneNumber: phoneNumber.trim(),
+      location: location.trim(),
+      aiSystem: aiSystem.trim(),
+      need: need.trim(),
+      goLive: goLive.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'LLM and AI Application Penetration Testing',
+      fields: {
+        Email: validatedData.email,
+        'Company Name': validatedData.companyname,
+        Phone: validatedData.phoneNumber,
+        Location: validatedData.location,
+        'AI System': validatedData.aiSystem,
+        'Test Driver': validatedData.need,
+        'Go-live': validatedData.goLive,
+      },
+    })
+
+    return Response.json({ message: 'Request submitted successfully' }, { status: 200 })
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    console.error('LLM AI Application Penetration Testing Error:', error)
+
+    return Response.json({ message: 'Internal server error' }, { status: 500 })
+  }
+}
+
+interface AiPoweredCyberattacksOnIndianBanks {
+  email: string
+  companyname: string
+  phoneNumber: string
+  organisationType: string
+  need: string
+  turnstileToken: string
+  consent: boolean
+}
+
+export async function aiPoweredCyberattacksOnIndianBanks(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, phoneNumber, organisationType, need, turnstileToken, consent } =
+      body as Record<string, unknown>
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof phoneNumber !== 'string' ||
+      typeof organisationType !== 'string' ||
+      typeof need !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !companyname.trim() ||
+      !phoneNumber.trim() ||
+      !organisationType.trim() ||
+      !need.trim() ||
+      !turnstileToken.trim()
+    ) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
+
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (!phonePattern.test(phoneNumber.trim()) || phoneNumber.replace(/\D/g, '').length < 7) {
+      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(email) ||
+      containsHTML(companyname) ||
+      containsHTML(phoneNumber) ||
+      containsHTML(organisationType) ||
+      containsHTML(need)
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const isHuman = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isHuman) {
+      return Response.json({ message: 'Captcha verification failed' }, { status: 400 })
+    }
+
+    const validatedData: AiPoweredCyberattacksOnIndianBanks = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      phoneNumber: phoneNumber.trim(),
+      organisationType: organisationType.trim(),
+      need: need.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'AI-Powered Cyberattacks on Indian Banks - BFSI Security Assessment',
+      fields: {
+        Email: validatedData.email,
+        'Company Name': validatedData.companyname,
+        Phone: validatedData.phoneNumber,
+        'Type of Organisation': validatedData.organisationType,
+        Need: validatedData.need,
+      },
+    })
+
+    return Response.json({ message: 'Request submitted successfully' }, { status: 200 })
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    console.error('AI-Powered Cyberattacks on Indian Banks Error:', error)
+
+    return Response.json({ message: 'Internal server error' }, { status: 500 })
+  }
+}

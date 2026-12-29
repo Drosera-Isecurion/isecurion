@@ -48,17 +48,20 @@ const EMPLOYMENT_TYPE_LABELS: Record<string, string> = {
 const items = (list?: { item: string }[]) =>
   (list ?? []).map((entry) => entry.item).filter(Boolean);
 
+// CMS text is typed by hand: "Bengaluru " and "Bengaluru" must be the same value
+const clean = (value?: string) => (value ?? "").trim().replace(/\s+/g, " ");
+
 function toJob(doc: CareerDoc): Job {
   const description = doc.jobdescription ?? "";
-  const department = doc.department ?? "";
+  const department = clean(doc.department);
 
   return {
     slug: doc.slug,
-    title: doc.title,
+    title: clean(doc.title),
     summary: description,
     team: department,
     department,
-    location: doc.location ?? "",
+    location: clean(doc.location),
     workMode: WORK_MODE_LABELS[doc.workMode ?? ""] ?? doc.workMode ?? "",
     employmentType:
       EMPLOYMENT_TYPE_LABELS[doc.employmentType ?? ""] ??

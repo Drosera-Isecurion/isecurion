@@ -1,9 +1,27 @@
-import React from "react";
+"use client";
+import React, { useRef, useState } from "react";
 import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 import { AnimatedCard, Animation } from "../../../components/ui/Animation";
 import InsightCTA from "../../../components/ui/InsightCTA";
+import { Turnstile, TurnstileInstance } from "@marsidev/react-turnstile";
+import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
+import { useFormRedirect } from "../../../lib/formRedirect";
+import { vcisoSaasAiStartupsUsa } from "../../../services/api/contact";
+import FAQSection from "../../../components/sections/FAQSection";
+
+interface ContactFormData {
+  email: string;
+  companyname?: string;
+  phoneNumber: string;
+  location: string;
+  fundingStage: string;
+  need: string;
+  urgency?: string;
+  consent: boolean;
+}
 
 const typicalRequests = [
   "An enterprise deal stuck in security review",
@@ -199,9 +217,9 @@ const aiReviewCards = [
       {
         text: "Prompt injection, insecure output handling, data leakage and excessive agency, tested against the ",
       },
-      { text: "OWASP Top 10 for LLM Applications", href: "#" },
+      { text: "OWASP Top 10 for LLM Applications" },
       { text: ". See our " },
-      { text: "LLM and AI application penetration testing", href: "#" },
+      { text: "LLM and AI application penetration testing" },
       { text: "." },
     ],
   },
@@ -214,7 +232,10 @@ const aiReviewCards = [
       {
         text: "Permission scoping, tool-call controls and logging for agentic features. See our ",
       },
-      { text: "MCP and AI security testing", href: "#" },
+      {
+        text: "MCP and AI security testing",
+        href: "/services/ai-mcp-security-services",
+      },
       { text: "." },
     ],
   },
@@ -225,9 +246,9 @@ const aiReviewCards = [
     gradient: "from-[#F472B6] to-[#7C5CFF]",
     description: [
       { text: "The " },
-      { text: "NIST AI Risk Management Framework", href: "#" },
+      { text: "NIST AI Risk Management Framework" },
       { text: " and " },
-      { text: "ISO/IEC 42001", href: "#" },
+      { text: "ISO/IEC 42001", href: "/services/iso-42001-compliance" },
       { text: " readiness for an AI management system." },
     ],
   },
@@ -256,18 +277,18 @@ const buyerRows: {
   know: string;
 }[] = [
   {
-    framework: [{ text: "SOC 2", href: "#" }],
+    framework: [{ text: "SOC 2", href: "/services/soc-2-compliance" }],
     when: "Most US enterprise deals",
     know: "Issued by an independent CPA firm, not by your vCISO. Type I is a point in time, and Type II covers an observation period of several months or more",
   },
   {
-    framework: [{ text: "ISO 27001", href: "#" }],
+    framework: [{ text: "ISO 27001", href: "/services/iso-27001" }],
     when: "International buyers, EU and APAC customers, some large US enterprises",
     know: "A certified information security management system that overlaps heavily with SOC 2 controls",
   },
   {
     framework: [
-      { text: "ISO/IEC 42001", href: "#" },
+      { text: "ISO/IEC 42001", href: "/services/iso-42001-compliance" },
       { text: " and NIST AI RMF" },
     ],
     when: "Buyers with AI governance teams, regulated industries",
@@ -389,7 +410,7 @@ const usCities: {
       {
         text: "Fintech and financial-services buyers often pass security requirements down to vendors, shaped by rules such as NYDFS Part 500. See our ",
       },
-      { text: "USA vCISO guide for regulated buyers", href: "#" },
+      { text: "USA vCISO guide for regulated buyers" },
       { text: "." },
     ],
   },
@@ -552,7 +573,7 @@ const whyChooseCards: {
     gradient: "from-[#1E9BFF] to-[#22D3EE]",
     description: [
       { text: "Hands-on " },
-      { text: "AI application testing", href: "#" },
+      { text: "AI application testing" },
       {
         text: " and MCP security capability, so governance advice is backed by real testing.",
       },
@@ -657,8 +678,103 @@ const costDrivers = [
     text: "from a light cadence to near-embedded involvement",
   },
 ];
+const faqs = [
+  {
+    question: "What does a vCISO do for a B2B SaaS or AI startup?",
+    answer:
+      "A virtual CISO (vCISO), also called a fractional CISO, is an experienced security executive who provides CISO-level strategy, governance and compliance leadership on a retainer or project basis instead of as a full-time employee. For a SaaS or AI startup, that usually means owning enterprise security reviews and questionnaires, leading the SOC 2 or ISO 27001 path, writing the AI data-use and governance policies, overseeing penetration testing, and reporting security posture to the board and investors.",
+  },
+  {
+    question:
+      "When should a startup hire a vCISO instead of a full-time head of security?",
+    answer:
+      "A vCISO usually makes sense from the first enterprise deals through Series B, when you need executive-level security ownership but not a full-time team. A full-time hire typically costs $250,000-$400,000 or more in total US compensation and takes months to recruit. Many startups move to a full-time security leader once security headcount, regulated data or board expectations justify it, and a good vCISO engagement includes a planned handover.",
+  },
+  {
+    question:
+      "How does a vCISO help us pass enterprise security reviews and questionnaires faster?",
+    answer:
+      "A vCISO builds a reviewed answer library, trust documentation and an evidence set once, then keeps it current. Instead of engineers rewriting answers for each buyer, most questionnaires become a review of existing, consistent answers. The vCISO also joins buyer security calls, triages product gaps such as SSO, audit logs and encryption, and advises on security terms in DPAs alongside your counsel.",
+  },
+  {
+    question: "Do we need SOC 2 or ISO 27001 first?",
+    answer:
+      "For most US enterprise deals, SOC 2 is the first report buyers ask for. ISO 27001 matters more when you sell to international or EU customers. The two overlap heavily, so a vCISO maps them to one control set and usually sequences them to match your buyers. SOC 2 reports are issued by an independent CPA firm, not by the vCISO. Type I is a point-in-time report and Type II covers an observation period, typically several months or more.",
+  },
+  {
+    question: "How does a vCISO handle AI-specific security and governance?",
+    answer:
+      "A vCISO writes the AI data-use and retention policy, documents which customer data reaches models and which providers are used, and reviews model and sub-processor risk. For governance it can align your program to the NIST AI Risk Management Framework and ISO/IEC 42001 readiness. ISECURION can also test LLM features, agents and MCP integrations against risks such as prompt injection and sensitive data leakage, using the OWASP Top 10 for LLM Applications as a reference. If you sell into the EU, confirm EU AI Act applicability with your counsel.",
+  },
+  {
+    question: "Will a vCISO help with investor and M&A due diligence?",
+    answer:
+      "Yes. A vCISO prepares the security documentation investors and acquirers ask for, fixes obvious gaps before diligence starts, joins diligence calls and produces a clear security posture report. Doing this a quarter early usually avoids last-minute surprises during a funding round or acquisition.",
+  },
+  {
+    question: "How much does a vCISO cost for a startup?",
+    answer:
+      "Cost depends on your stage, number of frameworks, buyer pressure, product complexity and the hours of leadership you need each month. Most startups choose a fixed-scope sprint for a specific blocker, a monthly retainer for ongoing leadership, or an interim head-of-security model. All of these cost a fraction of a full-time security executive. Contact ISECURION for a proposal sized to your stage and pipeline.",
+  },
+  {
+    question:
+      "Where is ISECURION based, and how do you work with teams in other US cities?",
+    answer:
+      "ISECURION has a US office in Schaumburg, Illinois (Chicago area), and its corporate office in Bengaluru, India. We do not have offices in San Francisco, New York, Seattle, Austin, Boston or the other tech hubs we serve. Engagements are remote-first, with working sessions, deal calls and leadership briefings scheduled across Pacific, Mountain, Central and Eastern time, and on-site workshops arranged where needed.",
+  },
+  {
+    question:
+      "Does penetration testing come with the engagement? What does CREST accreditation mean?",
+    answer:
+      "Penetration testing is scoped as part of the program, with your vCISO deciding what to test, when, and how to present results to buyers. ISECURION is a CREST accredited company for penetration testing. CREST is an international accreditation body for cybersecurity service providers, and accreditation means the testing services have been assessed against CREST standards for methodology, data handling and staff competence. You receive a technical report for engineers and a buyer-ready executive summary.",
+  },
+  {
+    question: "How fast can we start?",
+    answer:
+      "ISECURION typically onboards a vCISO within one to two weeks. The first two weeks focus on your open deals and buyer requirements, so the work that unblocks revenue starts first. A first trust page, core policies and an AI data-use statement are usually in place within the first 30 days, depending on how quickly your team can review and act on them.",
+  },
+];
 
 function VcsisoSassAiStartupInUs() {
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const { success, failure } = useFormRedirect();
+  const [loading, setLoading] = useState(false);
+  const turnstileRef = useRef<TurnstileInstance>(null);
+
+  const {
+    handleSubmit,
+    reset,
+    register,
+    formState: { errors },
+  } = useForm<ContactFormData>({ mode: "onChange" });
+
+  // this is the api calling
+  const submit = async (data: ContactFormData) => {
+    if (!turnstileToken) {
+      toast.error("Please complete CAPTCHA verification.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await vcisoSaasAiStartupsUsa({
+        ...data,
+        turnstileToken,
+      });
+      if (response.status === 200) {
+        success();
+        reset();
+        setTurnstileToken("");
+        turnstileRef.current?.reset();
+      } else {
+        failure();
+      }
+    } catch {
+      failure();
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <div className="bg-[#060D1B]">
       {/* hero section  */}
@@ -728,13 +844,18 @@ function VcsisoSassAiStartupInUs() {
                   <Icon icon="akar-icons:arrow-right" />
                 </Link>
 
-                <Link
-                  href="/services/vciso"
+                <button
+                  onClick={() =>
+                    document.getElementById("buyers")?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "start",
+                    })
+                  }
                   className="text-[15px] font-medium flex items-center gap-4 px-4 py-3 rounded-[10px] w-fit text-[#FFFFFF] border border-[#FFFFFF29]"
                 >
                   See what buyers ask
                   <Icon icon="akar-icons:arrow-right" />
-                </Link>
+                </button>
               </div>
               <div className="flex flex-wrap items-center gap-3 mt-8">
                 <span className="text-sm font-semibold text-[#9AA7C0] sm:text-base">
@@ -760,60 +881,159 @@ function VcsisoSassAiStartupInUs() {
               <p className="text-sm sm:text-base font-medium mt-2 text-[#D9D9D9]">
                 Tell us where you are stuck. We reply within one working day.
               </p>
-              <form className="mt-7 space-y-5">
+              <form
+                className="mt-7 space-y-5"
+                onSubmit={handleSubmit(submit)}
+                noValidate
+              >
                 {/* Work Email & Company Name */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block mb-2 text-sm text-white">
+                    <label
+                      htmlFor="email"
+                      className="block mb-2 text-sm text-white"
+                    >
                       Work Email <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="email"
-                      name="email"
+                      id="email"
                       placeholder="youremail@gmail.com"
-                      required
-                      className="w-full h-[43px] rounded-lg border border-[#FFFFFF12] bg-[#090304] px-3 text-sm text-white placeholder:text-[#A7A7A7] outline-none focus:border-[#0F66EA]"
+                      aria-invalid={!!errors.email}
+                      aria-describedby={
+                        errors.email ? "email-error" : undefined
+                      }
+                      {...register("email", {
+                        required: "Work email is required",
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Enter a valid email address",
+                        },
+                      })}
+                      className={`w-full h-[43px] rounded-lg border bg-[#090304] px-3 text-sm text-white placeholder:text-[#A7A7A7] outline-none ${
+                        errors.email
+                          ? "border-[#EF5555] focus:border-[#EF5555]"
+                          : "border-[#FFFFFF12] focus:border-[#0F66EA]"
+                      }`}
                     />
+                    {errors.email && (
+                      <p
+                        id="email-error"
+                        role="alert"
+                        className="mt-1 text-[11px] text-[#EF5555]"
+                      >
+                        {errors.email.message}
+                      </p>
+                    )}
                   </div>
 
                   <div>
-                    <label className="block mb-2 text-sm text-white">
-                      Company Name
+                    <label
+                      htmlFor="companyname"
+                      className="block mb-2 text-sm text-white"
+                    >
+                      Company Name <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
-                      name="companyname"
+                      id="companyname"
                       placeholder="Company name"
-                      className="w-full h-[43px] rounded-lg border border-[#FFFFFF12] bg-[#090304] px-3 text-sm text-white placeholder:text-[#A7A7A7] outline-none focus:border-[#0F66EA]"
+                      aria-invalid={!!errors.companyname}
+                      aria-describedby={
+                        errors.companyname ? "companyname-error" : undefined
+                      }
+                      {...register("companyname", {
+                        required: "Company name is required",
+                        pattern: {
+                          value: /^[^<>]+$/,
+                          message: "Enter a valid company name",
+                        },
+                      })}
+                      className={`w-full h-[43px] rounded-lg border bg-[#090304] px-3 text-sm text-white placeholder:text-[#A7A7A7] outline-none ${
+                        errors.companyname
+                          ? "border-[#EF5555] focus:border-[#EF5555]"
+                          : "border-[#FFFFFF12] focus:border-[#0F66EA]"
+                      }`}
                     />
+                    {errors.companyname && (
+                      <p
+                        id="companyname-error"
+                        role="alert"
+                        className="mt-1 text-[11px] text-[#EF5555]"
+                      >
+                        {errors.companyname.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 {/* Phone & Location */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block mb-2 text-sm text-white">
+                    <label
+                      htmlFor="phoneNumber"
+                      className="block mb-2 text-sm text-white"
+                    >
                       Phone / WhatsApp number{" "}
                       <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="tel"
-                      name="phoneNumber"
+                      id="phoneNumber"
                       placeholder="+91....."
-                      required
-                      className="w-full h-[43px] rounded-lg border border-[#FFFFFF12] bg-[#090304] px-3 text-sm text-white placeholder:text-[#A7A7A7] outline-none focus:border-[#0F66EA]"
+                      aria-invalid={!!errors.phoneNumber}
+                      aria-describedby={
+                        errors.phoneNumber ? "phoneNumber-error" : undefined
+                      }
+                      {...register("phoneNumber", {
+                        required: "Phone number is required",
+                        pattern: {
+                          value: /^\+?[0-9\s-]{7,15}$/,
+                          message: "Enter a valid phone number",
+                        },
+                        validate: (value) =>
+                          value.replace(/\D/g, "").length >= 7 ||
+                          "Enter a valid phone number",
+                      })}
+                      className={`w-full h-[43px] rounded-lg border bg-[#090304] px-3 text-sm text-white placeholder:text-[#A7A7A7] outline-none ${
+                        errors.phoneNumber
+                          ? "border-[#EF5555] focus:border-[#EF5555]"
+                          : "border-[#FFFFFF12] focus:border-[#0F66EA]"
+                      }`}
                     />
+                    {errors.phoneNumber && (
+                      <p
+                        id="phoneNumber-error"
+                        role="alert"
+                        className="mt-1 text-[11px] text-[#EF5555]"
+                      >
+                        {errors.phoneNumber.message}
+                      </p>
+                    )}
                   </div>
 
                   <div>
-                    <label className="block mb-2 text-sm text-white">
+                    <label
+                      htmlFor="location"
+                      className="block mb-2 text-sm text-white"
+                    >
                       Location <span className="text-red-500">*</span>
                     </label>
                     <select
-                      name="location"
-                      required
+                      id="location"
                       defaultValue=""
-                      className="w-full h-[43px] rounded-lg border border-[#FFFFFF12] bg-[#090304] px-3 text-sm text-white outline-none focus:border-[#0F66EA]"
+                      aria-invalid={!!errors.location}
+                      aria-describedby={
+                        errors.location ? "location-error" : undefined
+                      }
+                      {...register("location", {
+                        required: "Please select your location",
+                      })}
+                      className={`w-full h-[43px] rounded-lg border bg-[#090304] px-3 text-sm text-white outline-none ${
+                        errors.location
+                          ? "border-[#EF5555] focus:border-[#EF5555]"
+                          : "border-[#FFFFFF12] focus:border-[#0F66EA]"
+                      }`}
                     >
                       <option value="" disabled>
                         Country / region
@@ -824,24 +1044,44 @@ function VcsisoSassAiStartupInUs() {
                       <option value="Canada">Canada</option>
                       <option value="Other">Other</option>
                     </select>
+                    {errors.location && (
+                      <p
+                        id="location-error"
+                        role="alert"
+                        className="mt-1 text-[11px] text-[#EF5555]"
+                      >
+                        {errors.location.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 {/* Funding Stage & Requirement */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block mb-2 text-sm text-white">
+                    <label
+                      htmlFor="fundingStage"
+                      className="block mb-2 text-sm text-white"
+                    >
                       Funding stage <span className="text-red-500">*</span>
                     </label>
                     <select
-                      name="fundingStage"
-                      required
+                      id="fundingStage"
                       defaultValue=""
-                      className="w-full h-[43px] rounded-lg border border-[#FFFFFF12] bg-[#090304] px-3 text-sm text-white outline-none focus:border-[#0F66EA]"
+                      aria-invalid={!!errors.fundingStage}
+                      aria-describedby={
+                        errors.fundingStage ? "fundingStage-error" : undefined
+                      }
+                      {...register("fundingStage", {
+                        required: "Please select your funding stage",
+                      })}
+                      className={`w-full h-[43px] rounded-lg border bg-[#090304] px-3 text-sm text-white outline-none ${
+                        errors.fundingStage
+                          ? "border-[#EF5555] focus:border-[#EF5555]"
+                          : "border-[#FFFFFF12] focus:border-[#0F66EA]"
+                      }`}
                     >
-                      <option value="" disabled>
-                        Funding stage *
-                      </option>
+                      <option value="">Select Funding stage</option>
                       <option value="Bootstrapped">Bootstrapped</option>
                       <option value="Pre-seed">Pre-seed</option>
                       <option value="Seed">Seed</option>
@@ -849,22 +1089,40 @@ function VcsisoSassAiStartupInUs() {
                       <option value="Series B">Series B</option>
                       <option value="Series C+">Series C+</option>
                     </select>
+                    {errors.fundingStage && (
+                      <p
+                        id="fundingStage-error"
+                        role="alert"
+                        className="mt-1 text-[11px] text-[#EF5555]"
+                      >
+                        {errors.fundingStage.message}
+                      </p>
+                    )}
                   </div>
 
                   <div>
-                    <label className="block mb-2 text-sm text-white">
+                    <label
+                      htmlFor="need"
+                      className="block mb-2 text-sm text-white"
+                    >
                       What do you need most?{" "}
                       <span className="text-red-500">*</span>
                     </label>
                     <select
-                      name="need"
-                      required
+                      id="need"
                       defaultValue=""
-                      className="w-full h-[43px] rounded-lg border border-[#FFFFFF12] bg-[#090304] px-3 text-sm text-white outline-none focus:border-[#0F66EA]"
+                      aria-invalid={!!errors.need}
+                      aria-describedby={errors.need ? "need-error" : undefined}
+                      {...register("need", {
+                        required: "Please select what you need most",
+                      })}
+                      className={`w-full h-[43px] rounded-lg border bg-[#090304] px-3 text-sm text-white outline-none ${
+                        errors.need
+                          ? "border-[#EF5555] focus:border-[#EF5555]"
+                          : "border-[#FFFFFF12] focus:border-[#0F66EA]"
+                      }`}
                     >
-                      <option value="" disabled>
-                        What do you need most? *
-                      </option>
+                      <option value="">Select your need</option>
                       <option value="SOC 2 Readiness">SOC 2 Readiness</option>
                       <option value="Penetration Testing">
                         Penetration Testing
@@ -880,16 +1138,29 @@ function VcsisoSassAiStartupInUs() {
                       </option>
                       <option value="Other">Other</option>
                     </select>
+                    {errors.need && (
+                      <p
+                        id="need-error"
+                        role="alert"
+                        className="mt-1 text-[11px] text-[#EF5555]"
+                      >
+                        {errors.need.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 {/* Urgency */}
                 <div>
-                  <label className="block mb-2 text-sm text-white">
+                  <label
+                    htmlFor="urgency"
+                    className="block mb-2 text-sm text-white"
+                  >
                     How urgent is it?
                   </label>
                   <select
-                    name="urgency"
+                    id="urgency"
+                    {...register("urgency")}
                     defaultValue=""
                     className="w-full h-[43px] rounded-lg border border-[#FFFFFF12] bg-[#090304] px-3 text-sm text-white outline-none focus:border-[#0F66EA]"
                   >
@@ -904,50 +1175,60 @@ function VcsisoSassAiStartupInUs() {
                 </div>
 
                 {/* Captcha */}
-                <div>
-                  <label className="block mb-2 text-sm text-white">
-                    Captcha
-                  </label>
-
-                  <div className="mb-3 flex items-center">
-                    <div className="rounded-md bg-[#318B69] px-10 py-2 text-sm font-semibold tracking-wider text-white">
-                      ZRLD9Y
-                    </div>
-                  </div>
-
-                  <input
-                    type="text"
-                    name="captcha"
-                    placeholder="Enter the text shown above"
-                    required
-                    className="w-full h-[43px] rounded-lg border border-[#FFFFFF12] bg-[#090304] px-3 text-sm text-white placeholder:text-[#A7A7A7] outline-none focus:border-[#0F66EA]"
-                  />
-                </div>
+                <Turnstile
+                  ref={turnstileRef}
+                  siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+                  onSuccess={(token) => setTurnstileToken(token)}
+                  onExpire={() => setTurnstileToken("")}
+                  onError={() => setTurnstileToken("")}
+                />
 
                 {/* Consent */}
                 <div className="flex items-start gap-3 pt-1">
                   <input
                     type="checkbox"
-                    name="consent"
-                    required
+                    id="consent"
+                    aria-invalid={!!errors.consent}
+                    aria-describedby={
+                      errors.consent ? "consent-error" : undefined
+                    }
+                    {...register("consent", {
+                      required:
+                        "Please accept the Terms of Use and Privacy Policy",
+                    })}
                     className="mt-1 h-4 w-4 shrink-0 accent-[#0F66EA]"
                   />
-                  <label className="text-[11px] leading-[18px] text-[#D1D1D1]">
-                    By clicking submit below, you agree to our Terms of Use and
-                    Privacy Policy. Additionally, you consent to allow ISECURION
-                    Technology & Consulting Pvt. Ltd. to store and process the
-                    personal information submitted above to provide you the
-                    content requested.
-                  </label>
+                  <div>
+                    <label
+                      htmlFor="consent"
+                      className="text-[11px] leading-[18px] text-[#D1D1D1]"
+                    >
+                      By clicking submit below, you agree to our Terms of Use
+                      and Privacy Policy. Additionally, you consent to allow
+                      ISECURION Technology & Consulting Pvt. Ltd. to store and
+                      process the personal information submitted above to
+                      provide you the content requested.
+                    </label>
+                    {errors.consent && (
+                      <p
+                        id="consent-error"
+                        role="alert"
+                        className="mt-1 text-[11px] text-[#EF5555]"
+                      >
+                        {errors.consent.message}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 {/* Submit */}
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#5B9BFF] bg-gradient-to-r from-[#2864B8] to-[#24518F] px-5 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:brightness-110"
+                  disabled={loading}
+                  className="disabled:cursor-not-allowed disabled:opacity-60 flex w-full items-center justify-center gap-2 rounded-lg border border-[#5B9BFF] bg-gradient-to-r from-[#2864B8] to-[#24518F] px-5 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:brightness-110"
                 >
-                  Get My Free Consultation
-                  <Icon icon="akar-icons:arrow-right" />
+                  {loading ? "Submitting..." : "Get My Free Consultation"}
+                  {!loading && <Icon icon="akar-icons:arrow-right" />}
                 </button>
               </form>
             </div>
@@ -1231,7 +1512,7 @@ function VcsisoSassAiStartupInUs() {
       </section>
 
       {/* SOC 2, ISO 27001, ISO 42001 and Privacy: What Buyers Ask For  */}
-      <section className="w-full py-14">
+      <section className="w-full py-14" id="buyers">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <div className="space-y-4">
             <h2 className="max-w-2xl text-[#FEFEFE]">
@@ -1530,8 +1811,10 @@ function VcsisoSassAiStartupInUs() {
             Not in a listed city? The same program works for startups anywhere
             in the US, including Miami, Raleigh-Durham, Pittsburgh, Salt Lake
             City, Minneapolis and Portland. Choose "{" "}
-            <span className="text-[#0F66EA]">Other US location</span>" in the
-            form and we will schedule around your time zone.
+            <Link href="/company/contact" className="text-[#0F66EA]">
+              Other US location
+            </Link>
+            " in the form and we will schedule around your time zone.
           </p>
         </div>
       </section>
@@ -1781,8 +2064,10 @@ function VcsisoSassAiStartupInUs() {
       </section>
       <section className="w-full py-14">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
-          <h2 className="text-[#FEFEFE]">Selling to Regulated US Buyers?</h2>
-          <div className="rounded-3xl bg-gradient-to-r from-[#4B3BFF] to-[#2F6BFF] p-6 sm:p-8 space-y-4 text-center">
+          <h2 className="text-[#FEFEFE] text-center">
+            Selling to Regulated US Buyers?
+          </h2>
+          <div className="rounded-3xl bg-gradient-to-r from-[#4B3BFF] to-[#2F6BFF] p-6 sm:p-8 space-y-4 text-center mt-10">
             <h3 className="text-lg md:text-xl font-bold text-[#FFFFFF]">
               Banks, insurers, healthcare and public companies ask more
             </h3>
@@ -1804,12 +2089,19 @@ function VcsisoSassAiStartupInUs() {
         </div>
       </section>
 
+      <FAQSection
+        variant="insight"
+        // eyebrow="FAQ'S"
+        title="Frequently Asked Questions: vCISO for SaaS and AI Startups"
+        faqs={faqs}
+      />
+
       <InsightCTA
         heading="Stop Letting Security Reviews Slow Your Pipeline"
         paragraph="Tell us which deals are waiting on security. We will propose a scope, name an accountable vCISO and start on what unblocks revenue first. ISECURION is CREST accredited, CERT-In empanelled and ISO 27001:2022 certified."
         buttons={[
           {
-            href: "/services/cscrf-audit",
+            href: "/company/contact",
             content: (
               <>
                 Talk to a vCISO
@@ -1818,7 +2110,7 @@ function VcsisoSassAiStartupInUs() {
             ),
           },
           {
-            href: "/company/contact",
+            href: "/services/vciso",
             content: "Explore vCISO services",
             className:
               "flex cursor-pointer items-center justify-center rounded-lg border border-[#FFFFFF29] px-5 py-3 text-base font-medium text-white",

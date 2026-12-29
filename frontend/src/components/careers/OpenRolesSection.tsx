@@ -29,9 +29,15 @@ const pageItems = (current: number, total: number): (number | "…")[] => {
   return items;
 };
 
+const sameValue = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+
+// one button per value, ignoring case ("Bengaluru" and "bengaluru" are one option)
 const filterOptions = (values: string[]) => [
   "All",
-  ...Array.from(new Set(values.filter(Boolean))),
+  ...values.filter(
+    (value, index) =>
+      value && values.findIndex((other) => sameValue(other, value)) === index,
+  ),
 ];
 
 function FilterRow({
@@ -123,8 +129,10 @@ export default function OpenRolesSection() {
   const filteredJobs = useMemo(() => {
     const q = query.trim().toLowerCase();
     return jobs.filter((job) => {
-      const matchesDept = department === "All" || job.department === department;
-      const matchesLoc = location === "All" || job.location === location;
+      const matchesDept =
+        department === "All" || sameValue(job.department, department);
+      const matchesLoc =
+        location === "All" || sameValue(job.location, location);
       const matchesQuery =
         !q ||
         job.title.toLowerCase().includes(q) ||
