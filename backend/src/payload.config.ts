@@ -79,6 +79,9 @@ import {
   vcisoSaasAiStartupsUsaEndpoint,
   llmAiApplicationPenetrationTestingEndpoint,
   aiPoweredCyberattacksOnIndianBanksEndpoint,
+  cyberIncidentResponseDigitalForensicsEndpoint,
+  artexAiBasedPentestCompanyIndiaEndpoint,
+  rbiDigitalBankingChannelsAmendment2026Endpoint,
 } from './app/api/contact/contact.endpoint'
 
 const filename = fileURLToPath(import.meta.url)
@@ -160,6 +163,9 @@ export default buildConfig({
     vcisoSaasAiStartupsUsaEndpoint,
     llmAiApplicationPenetrationTestingEndpoint,
     aiPoweredCyberattacksOnIndianBanksEndpoint,
+    cyberIncidentResponseDigitalForensicsEndpoint,
+    artexAiBasedPentestCompanyIndiaEndpoint,
+    rbiDigitalBankingChannelsAmendment2026Endpoint,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

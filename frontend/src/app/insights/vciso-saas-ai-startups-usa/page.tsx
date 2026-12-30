@@ -1150,9 +1150,7 @@ function VcsisoSassAiStartupInUs() {
                     defaultValue=""
                     className="w-full h-[43px] rounded-lg border border-[#FFFFFF12] bg-[#090304] px-3 text-sm text-white outline-none focus:border-[#0F66EA]"
                   >
-                    <option value="" disabled>
-                      How urgent is it?
-                    </option>
+                    <option value="">Select urgent is it?</option>
                     <option value="Immediately">Immediately</option>
                     <option value="Within 30 days">Within 30 days</option>
                     <option value="Within 3 months">Within 3 months</option>

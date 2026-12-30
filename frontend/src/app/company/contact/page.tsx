@@ -270,35 +270,73 @@ function Contact() {
                 className="gap-5 mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 opacity-0 animate-hero-reveal"
                 style={{ animationDelay: "600ms" }}
               >
-                <div className="flex items-center gap-4 p-5 rounded-lg bg-[#0F66EA29]">
-                  <div className="w-[45px] h-[45px] rounded-full flex items-center justify-center bg-[#002A69]">
+
+                {/* BUSINESS QUERIES */}
+                <div className="flex items-center gap-4 rounded-lg bg-[#0F66EA29] p-5">
+                  <div className="flex h-[45px] w-[45px] shrink-0 items-center justify-center rounded-full bg-[#002A69]">
                     <Icon
-                      icon="material-symbols:mail-shield-rounded"
-                      className="w-[21px] h-[21px] text-white"
+                      icon="solar:call-medicine-bold"
+                      className="h-[21px] w-[21px] text-white"
                     />
                   </div>
-                  <div className="">
+
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-white">
-                      For job related queries:
+                      For business related queries:
                     </p>
-                    <p className="text font-medium text-[#D1D1D1]">
-                      careers@isecurion.com
+
+                    <div className="mt-2 space-y-1">
+                      <a
+                        href="mailto:info@isecurion.com"
+                        className="block text-[15px] font-semibold text-[#4D94FF] [overflow-wrap:anywhere] hover:underline"
+                      >
+                        info@isecurion.com
+                      </a>
+                      <a
+                        href="tel:+918861201570"
+                        className="block text-[15px] font-semibold text-[#4D94FF] hover:underline"
+                      >
+                        +91 88612 01570
+                      </a>
+                    </div>
+
+                    <p className="mt-1.5 text-xs font-medium text-[#9AA4BA]">
+                      Mon-Fri, 10:00 AM - 7:00 PM
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-4 p-5 rounded-lg bg-[#0F66EA29]">
-                  <div className="w-[45px] h-[45px] rounded-full flex items-center justify-center bg-[#002A69]">
+
+                {/* JOB QUERIES */}
+                <div className="flex items-center gap-4 rounded-lg bg-[#0F66EA29] p-5">
+                  <div className="flex h-[45px] w-[45px] shrink-0 items-center justify-center rounded-full bg-[#002A69]">
                     <Icon
-                      icon="solar:call-medicine-bold"
-                      className="w-[21px] h-[21px] text-white"
+                      icon="material-symbols:mail-shield-rounded"
+                      className="h-[21px] w-[21px] text-white"
                     />
                   </div>
-                  <div className="space-y-1">
+
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-white">
-                      Call / Whatsapp
+                      For job related queries:
                     </p>
-                    <p className="text-sm font-medium text-[#D1D1D1]">
-                      +91 8861201570 (Mon-Fri, 10:00 AM - 7:00 PM)
+
+                    <div className="mt-2 space-y-1">
+                      <a
+                        href="mailto:info@isecurion.com"
+                        className="block text-[15px] font-semibold text-[#4D94FF] [overflow-wrap:anywhere] hover:underline"
+                      >
+                        careers@isecurion.com
+                      </a>
+                      <a
+                        href="tel:+919632447172"
+                        className="block text-[15px] font-semibold text-[#4D94FF] hover:underline"
+                      >
+                        +91 96324 47172
+                      </a>
+                    </div>
+
+                    <p className="mt-1.5 text-xs font-medium text-[#9AA4BA]">
+                      Mon-Fri, 10:00 AM - 7:00 PM
                     </p>
                   </div>
                 </div>
@@ -447,9 +485,8 @@ function Contact() {
 
                       <Icon
                         icon="mdi:chevron-down"
-                        className={`text-xl transition-transform ${
-                          isServiceOpen ? "rotate-180" : ""
-                        }`}
+                        className={`text-xl transition-transform ${isServiceOpen ? "rotate-180" : ""
+                          }`}
                       />
                     </button>
                     <input
@@ -475,11 +512,10 @@ function Contact() {
                               <span>{category}</span>
                               <Icon
                                 icon="mdi:chevron-down"
-                                className={`transition-transform ${
-                                  selectedCategory === category
-                                    ? "rotate-180"
-                                    : ""
-                                }`}
+                                className={`transition-transform ${selectedCategory === category
+                                  ? "rotate-180"
+                                  : ""
+                                  }`}
                               />
                             </button>
 
@@ -499,11 +535,10 @@ function Contact() {
                                       setIsServiceOpen(false);
                                       setSelectedCategory("");
                                     }}
-                                    className={`block w-full rounded px-3 py-1 text-left text-sm cursor-pointer ${
-                                      selectedService === service
-                                        ? "bg-blue-600 text-white"
-                                        : "text-gray-300 hover:bg-white/10"
-                                    }`}
+                                    className={`block w-full rounded px-3 py-1 text-left text-sm cursor-pointer ${selectedService === service
+                                      ? "bg-blue-600 text-white"
+                                      : "text-gray-300 hover:bg-white/10"
+                                      }`}
                                   >
                                     {service}
                                   </button>

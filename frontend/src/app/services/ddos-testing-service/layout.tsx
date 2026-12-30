@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import ServiceJsonLd from "../../../components/seo/ServiceJsonLd";
 import { serviceMetadata } from "../../../lib/seo/buildMetadata";
 
-const SLUG = "ddos-testing-services";
+const SLUG = "ddos-testing-service";
 
 export const metadata = serviceMetadata(SLUG);
 

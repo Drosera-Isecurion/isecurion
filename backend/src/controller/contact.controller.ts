@@ -6739,7 +6739,7 @@ export async function vcisoSaasAiStartupsUsa(request: PayloadRequest) {
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: 'vCISO for SaaS and AI Startups USA Consultation',
+      subject: 'vCISO for SaaS and AI Startups USA',
       fields: {
         Email: validatedData.email,
         'Company Name': validatedData.companyname || 'Not provided',
@@ -6997,6 +6997,333 @@ export async function aiPoweredCyberattacksOnIndianBanks(request: PayloadRequest
     }
 
     console.error('AI-Powered Cyberattacks on Indian Banks Error:', error)
+
+    return Response.json({ message: 'Internal server error' }, { status: 500 })
+  }
+}
+
+interface CyberIncidentResponseDigitalForensics {
+  email: string
+  companyname: string
+  phoneNumber: string
+  organisationType: string
+  need: string
+  turnstileToken: string
+  consent: boolean
+}
+
+export async function cyberIncidentResponseDigitalForensics(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, phoneNumber, organisationType, need, turnstileToken, consent } =
+      body as Record<string, unknown>
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof phoneNumber !== 'string' ||
+      typeof organisationType !== 'string' ||
+      typeof need !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !companyname.trim() ||
+      !phoneNumber.trim() ||
+      !organisationType.trim() ||
+      !need.trim() ||
+      !turnstileToken.trim()
+    ) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
+
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (!phonePattern.test(phoneNumber.trim()) || phoneNumber.replace(/\D/g, '').length < 7) {
+      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(email) ||
+      containsHTML(companyname) ||
+      containsHTML(phoneNumber) ||
+      containsHTML(organisationType) ||
+      containsHTML(need)
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const isHuman = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isHuman) {
+      return Response.json({ message: 'Captcha verification failed' }, { status: 400 })
+    }
+
+    const validatedData: CyberIncidentResponseDigitalForensics = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      phoneNumber: phoneNumber.trim(),
+      organisationType: organisationType.trim(),
+      need: need.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'Cyber Incident Response and Digital Forensics',
+      fields: {
+        Email: validatedData.email,
+        'Company Name': validatedData.companyname,
+        Phone: validatedData.phoneNumber,
+        'Type of Organisation': validatedData.organisationType,
+        Need: validatedData.need,
+      },
+    })
+
+    return Response.json({ message: 'Request submitted successfully' }, { status: 200 })
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    console.error('Cyber Incident Response and Digital Forensics Error:', error)
+
+    return Response.json({ message: 'Internal server error' }, { status: 500 })
+  }
+}
+
+interface ArtexAiBasedPentestCompanyIndia {
+  email: string
+  companyname: string
+  phoneNumber: string
+  organisationType: string
+  need: string
+  turnstileToken: string
+  consent: boolean
+}
+
+export async function artexAiBasedPentestCompanyIndia(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, phoneNumber, organisationType, need, turnstileToken, consent } =
+      body as Record<string, unknown>
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof phoneNumber !== 'string' ||
+      typeof organisationType !== 'string' ||
+      typeof need !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !companyname.trim() ||
+      !phoneNumber.trim() ||
+      !organisationType.trim() ||
+      !need.trim() ||
+      !turnstileToken.trim()
+    ) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
+
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (!phonePattern.test(phoneNumber.trim()) || phoneNumber.replace(/\D/g, '').length < 7) {
+      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(email) ||
+      containsHTML(companyname) ||
+      containsHTML(phoneNumber) ||
+      containsHTML(organisationType) ||
+      containsHTML(need)
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const isHuman = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isHuman) {
+      return Response.json({ message: 'Captcha verification failed' }, { status: 400 })
+    }
+
+    const validatedData: ArtexAiBasedPentestCompanyIndia = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      phoneNumber: phoneNumber.trim(),
+      organisationType: organisationType.trim(),
+      need: need.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'ARTEX AI-Based Pentest Company in India',
+      fields: {
+        Email: validatedData.email,
+        'Company Name': validatedData.companyname,
+        Phone: validatedData.phoneNumber,
+        'Type of Organisation': validatedData.organisationType,
+        Need: validatedData.need,
+      },
+    })
+
+    return Response.json({ message: 'Request submitted successfully' }, { status: 200 })
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    console.error('ARTEX AI-Based Pentest Company in India Error:', error)
+
+    return Response.json({ message: 'Internal server error' }, { status: 500 })
+  }
+}
+
+interface RbiDigitalBankingChannelsAmendment2026 {
+  email: string
+  companyname: string
+  phoneNumber: string
+  bankType: string
+  need: string
+  turnstileToken: string
+  consent: boolean
+}
+
+export async function rbiDigitalBankingChannelsAmendment2026(request: PayloadRequest) {
+  try {
+    const body: unknown = await request.json?.()
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const { email, companyname, phoneNumber, bankType, need, turnstileToken, consent } =
+      body as Record<string, unknown>
+
+    if (
+      typeof email !== 'string' ||
+      typeof companyname !== 'string' ||
+      typeof phoneNumber !== 'string' ||
+      typeof bankType !== 'string' ||
+      typeof need !== 'string' ||
+      typeof turnstileToken !== 'string' ||
+      typeof consent !== 'boolean'
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    if (
+      !email.trim() ||
+      !companyname.trim() ||
+      !phoneNumber.trim() ||
+      !bankType.trim() ||
+      !need.trim() ||
+      !turnstileToken.trim()
+    ) {
+      return Response.json({ message: 'Please fill all required fields' }, { status: 400 })
+    }
+
+    if (consent !== true) {
+      return Response.json({ message: 'Consent is required' }, { status: 400 })
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phonePattern = /^\+?[0-9\s-]{7,15}$/
+
+    if (!emailPattern.test(email.trim())) {
+      return Response.json({ message: 'Please enter a valid email address' }, { status: 400 })
+    }
+
+    if (!phonePattern.test(phoneNumber.trim()) || phoneNumber.replace(/\D/g, '').length < 7) {
+      return Response.json({ message: 'Please enter a valid phone number' }, { status: 400 })
+    }
+
+    if (
+      containsHTML(email) ||
+      containsHTML(companyname) ||
+      containsHTML(phoneNumber) ||
+      containsHTML(bankType) ||
+      containsHTML(need)
+    ) {
+      return Response.json({ message: 'Invalid input' }, { status: 400 })
+    }
+
+    const isHuman = await verifyTurnstile(turnstileToken.trim())
+
+    if (!isHuman) {
+      return Response.json({ message: 'Captcha verification failed' }, { status: 400 })
+    }
+
+    const validatedData: RbiDigitalBankingChannelsAmendment2026 = {
+      email: email.trim(),
+      companyname: companyname.trim(),
+      phoneNumber: phoneNumber.trim(),
+      bankType: bankType.trim(),
+      need: need.trim(),
+      turnstileToken: turnstileToken.trim(),
+      consent,
+    }
+
+    await sendContactEmail({
+      email: validatedData.email,
+      subject: 'RBI Digital Banking Channels Amendment 2026',
+      fields: {
+        Email: validatedData.email,
+        'Company Name': validatedData.companyname,
+        Phone: validatedData.phoneNumber,
+        'Type of Bank': validatedData.bankType,
+        Need: validatedData.need,
+      },
+    })
+
+    return Response.json({ message: 'Request submitted successfully' }, { status: 200 })
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return Response.json({ message: 'Invalid request body' }, { status: 400 })
+    }
+
+    console.error('RBI Digital Banking Channels Amendment 2026 Error:', error)
 
     return Response.json({ message: 'Internal server error' }, { status: 500 })
   }
