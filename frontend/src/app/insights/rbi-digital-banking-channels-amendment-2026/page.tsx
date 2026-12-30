@@ -10,6 +10,7 @@ import FAQSection from "../../../components/sections/FAQSection";
 import { useFormRedirect } from "../../../lib/formRedirect";
 import { aiPoweredCyberattacksOnIndianBanks } from "../../../services/api/contact";
 
+
 /* The design sets cards, tables and chips in Plus Jakarta Sans. */
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
@@ -657,9 +658,16 @@ export default function RbiDigitalBankingAmendmentPage() {
             </section>
 
             {/* FAQ: shared component, sized up here to match the design */}
-            <div className="[&_section>div]:px-4 sm:[&_section>div]:px-6 lg:[&_section>div]:px-8 [&_div:has(>h2)]:max-w-[960px] [&_h2]:mx-auto [&_h2]:max-w-none [&_h2]:text-center lg:[&_h2]:text-left [&_div:has(>h2)]:mx-auto lg:[&_div:has(>h2)]:mx-0 sm:[&_button]:min-h-[78px] sm:[&_button>span:first-child]:px-6 sm:[&_button>span:first-child]:text-[17px] sm:[&_button>span:last-child]:w-[86px] sm:[&_button>span:last-child]:text-[34px]">
-                <FAQSection variant="insight" title="Frequently Asked Questions: RBI digital banking amendment 2026." faqs={rbiFaqs} />
-            </div>
+            <FAQSection
+                variant="insight"
+                title={
+                    <>
+                        Frequently Asked Questions:
+                        <br className="hidden sm:block" /> RBI digital banking amendment 2026.
+                    </>
+                }
+                faqs={rbiFaqs}
+            />
 
             <section className={sectionClass}>
                 <SectionHeader title="Our offices and areas served" intro="RBI compliance and cybersecurity services across India." />

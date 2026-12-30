@@ -5,7 +5,7 @@ import isecurion_logo from "../../assets/home/isecurion_logo.png";
 import { Icon } from "@iconify/react";
 import lock from "../../assets/home/lock.png";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+// import { usePathname } from "next/navigation";
 const locations = [
   {
     name: "Bangalore",
@@ -39,18 +39,35 @@ const locations = [
   },
 ];
 
+const contactCards = [
+  {
+    icon: "lucide-extended:briefcase-business-filled",
+    label: "For business related queries:",
+    email: "info@isecurion.com",
+    phone: "+918861201570",
+    displayPhone: "+91 88612 01570",
+  },
+  {
+    icon: "uix-solid:business-audit",
+    label: "For job related queries:",
+    email: "careers@isecurion.com",
+    phone: "+919632447172",
+    displayPhone: "+91 96324 47172",
+  },
+];
+
 function Footer() {
-  const pathname = usePathname();
+  // const pathname = usePathname();
 
-  const isCareersPage =
-    pathname === "/careers" || pathname.startsWith("/careers/");
+  // const isCareersPage =
+  //   pathname === "/careers" || pathname.startsWith("/careers/");
 
-  const phoneNumber = isCareersPage ? "+919632447172" : "+918861201570";
-  const emailAddress = isCareersPage
-    ? "careers@isecurion.com"
-    : "info@isecurion.com";
+  // const phoneNumber = isCareersPage ? "+919632447172" : "+918861201570";
+  // const emailAddress = isCareersPage
+  //   ? "careers@isecurion.com"
+  //   : "info@isecurion.com";
 
-  const displayNumber = isCareersPage ? "+91 96324 47172" : "+91 88612 01570";
+  // const displayNumber = isCareersPage ? "+91 96324 47172" : "+91 88612 01570";
   const [activeLocation, setActiveLocation] = useState("Bangalore");
 
   return (
@@ -192,48 +209,43 @@ function Footer() {
               </div>
             </div>
 
-            {/* CONTACT CARD */}
-            <div className="@container mt-10 w-full">
-              <div className="flex w-full flex-col gap-4 rounded-lg bg-[#1E2433] p-5 @[30rem]:w-fit @[30rem]:flex-row @[30rem]:items-center @[30rem]:gap-6 @[30rem]:px-6 @[30rem]:py-4">
-                {/* Email */}
-                <Link
-                  href={`mailto:${emailAddress}`}
-                  className="flex items-center gap-3"
+            {/* CONTACT CARDS */}
+            <div className="@container mt-10 flex w-full flex-col gap-4">
+              {contactCards.map((card) => (
+                <div
+                  key={card.email}
+                  className="flex w-full items-center gap-4 rounded-lg bg-[#1E2433] p-4 @[28rem]:px-5 @[28rem]:py-4"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
-                    <Icon
-                      icon="material-symbols:mail-shield-rounded"
-                      className="text-[#0F66EA]"
-                      width={20}
-                    />
+                  {/* Icon */}
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white">
+                    <Icon icon={card.icon} className="text-[#0F66EA]" width={24} />
                   </span>
-                  <span className="whitespace-nowrap text-sm font-medium text-white">
-                    {emailAddress}
-                  </span>
-                </Link>
 
-                {/* Divider: horizontal when stacked, vertical when in a row */}
-                <div className="h-px w-full bg-[#454D5F] @[30rem]:h-10 @[30rem]:w-px" />
+                  {/* Text */}
+                  <div className="min-w-0">
+                    <p className="text-sm sm:text-[15px] text-white">{card.label}</p>
 
-                {/* Phone */}
-                <Link
-                  // href="tel:+918861201570"
-                  href={`tel:${phoneNumber}`}
-                  className="flex items-center gap-3"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
-                    <Icon
-                      icon="solar:call-medicine-bold"
-                      className="text-[#0F66EA]"
-                      width={20}
-                    />
-                  </span>
-                  <span className="whitespace-nowrap text-sm font-medium text-white">
-                    {/* +91 88612 01570 */}
-                    {displayNumber}
-                  </span>
-                </Link>
-              </div>
+                    <div className="mt-1.5 flex flex-col gap-1 @[28rem]:flex-row @[28rem]:items-center @[28rem]:gap-3">
+                      <Link
+                        href={`mailto:${card.email}`}
+                        className="text-[14px] sm:text-[15px] font-semibold text-[#0F66EA] [overflow-wrap:anywhere] hover:underline"
+                      >
+                        {card.email}
+                      </Link>
+
+                      {/* Divider: only when email and phone sit on one line */}
+                      <span className="hidden h-4.5 w-0.5 bg-[#0F66EA] @[28rem]:block" />
+
+                      <Link
+                        href={`tel:${card.phone}`}
+                        className="whitespace-nowrap text-[14px] sm:text-[15px] font-semibold text-[#0F66EA] hover:underline"
+                      >
+                        {card.displayPhone}
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -260,9 +272,8 @@ function Footer() {
                       />
 
                       <span
-                        className={`transition-colors duration-300 ${
-                          isActive ? "text-white" : "text-[#BFBFBF]"
-                        }`}
+                        className={`transition-colors duration-300 ${isActive ? "text-white" : "text-[#BFBFBF]"
+                          }`}
                       >
                         {location.name}
                         {location.name === "Bangalore" && " (HQ)"}
@@ -271,11 +282,10 @@ function Footer() {
 
                     {/* Address Dropdown */}
                     <div
-                      className={`grid transition-all duration-500 ease-in-out ${
-                        isActive
-                          ? "grid-rows-[1fr] opacity-100"
-                          : "grid-rows-[0fr] opacity-0"
-                      }`}
+                      className={`grid transition-all duration-500 ease-in-out ${isActive
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                        }`}
                     >
                       <div className="overflow-hidden">
                         <p className="ml-5 pt-2 leading-5 text-[#BFBFBF] max-w-[250px]">
