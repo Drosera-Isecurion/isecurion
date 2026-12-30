@@ -10,6 +10,7 @@ export interface Job {
   workMode: string;
   employmentType: string;
   experienceLevel: string;
+  postedAt: string;
   description: string;
   about: string;
   responsibilities: string[];
@@ -26,6 +27,7 @@ interface CareerDoc {
   workMode?: string;
   employmentType?: string;
   experience?: string;
+  createdAt?: string;
   aboutRole?: string;
   responsibilities?: { item: string }[];
   requirements?: { item: string }[];
@@ -68,6 +70,7 @@ function toJob(doc: CareerDoc): Job {
       doc.employmentType ??
       "",
     experienceLevel: doc.experience ?? "",
+    postedAt: doc.createdAt ?? "",
     description,
     about: doc.aboutRole ?? "",
     responsibilities: items(doc.responsibilities),

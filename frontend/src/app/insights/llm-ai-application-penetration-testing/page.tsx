@@ -700,20 +700,6 @@ function LlmAiApplicationPenetrationTesting() {
                   <Icon icon="akar-icons:arrow-right" />
                 </button>
               </div>
-              <div className="flex flex-wrap items-center gap-3 mt-8">
-                <span className="text-sm font-semibold text-[#9AA7C0] sm:text-base">
-                  {servingLabel}
-                </span>
-
-                {servingLocations.map((location) => (
-                  <span
-                    key={location}
-                    className="rounded-full border border-[#2E3A6B] bg-[#14183A] px-5 py-2 text-sm font-medium text-white sm:text-base"
-                  >
-                    {location}
-                  </span>
-                ))}
-              </div>
             </div>
 
             {/* Right */}
@@ -1107,6 +1093,20 @@ function LlmAiApplicationPenetrationTesting() {
                 </button>
               </form>
             </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 mt-8">
+            <span className="text-sm font-semibold text-[#9AA7C0] sm:text-base">
+              {servingLabel}
+            </span>
+
+            {servingLocations.map((location) => (
+              <span
+                key={location}
+                className="rounded-full border border-[#2E3A6B] bg-[#14183A] px-5 py-2 text-sm font-medium text-white sm:text-base"
+              >
+                {location}
+              </span>
+            ))}
           </div>
         </div>
       </section>
