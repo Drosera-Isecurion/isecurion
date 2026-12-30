@@ -93,7 +93,7 @@ const insights = [
       "Penetration Testing Services in the UK: CREST-Accredited, Human-Led and AI-Assisted",
     description:
       "CREST-accredited penetration testing for UK firms that must satisfy regulators, auditors and enterprise customers. ISECURION tests web applications, APIs, mobile apps, cloud estates and networks, with hands-on testers supported by tooling and AI, and gives engineers findings they can reproduce and fix.",
-    url: "/penetration-testing-vapt-services-uk",
+    url: "penetration-testing-vapt-services-uk",
   },
   // 4
   {
@@ -132,7 +132,7 @@ const insights = [
       "Penetration Testing Services in Singapore: CREST-Accredited VAPT for Web, API, Mobile, Cloud & Infrastructure",
     description:
       "ISECURION provides penetration testing and vulnerability assessment for fintech companies, SaaS providers, payment organisations and enterprises in Singapore. This guide covers web application, API, mobile, cloud and internal and external infrastructure testing, how manual testing is combined with automated tools, regulatory expectations including MAS TRM, PDPA and PCI DSS, and how to choose a CREST-accredited provider.",
-    url: "/penetration-testing-vapt-services-singapore",
+    url: "penetration-testing-vapt-services-singapore",
   },
   // 8
   {
@@ -142,7 +142,7 @@ const insights = [
       "ISECURION Is CREST Accredited for Penetration Testing: What It Means and Why It Matters",
     description:
       "A complete guide to CREST accreditation for penetration testing – what it is, why it matters for procurement, audits and customer security reviews, and how it is recognised globally. Covers ISECURION’s expert-led approach to web application, mobile application, API, network, cloud and red team testing, how CREST complements CERT-In empanelment, common myths about accreditation, and how to verify a CREST accredited company – supporting organisations in the US, UK, Singapore, Malaysia, Japan, South Korea, Australia, New Zealand, Canada, the GCC, MENA and APAC.",
-    url: "/crest-accreditation-penetration-testing",
+    url: "crest-accreditation-penetration-testing",
   },
   // 9
   {
@@ -152,7 +152,7 @@ const insights = [
       "Phishing Simulation: The Complete Guide to Types of Phishing, Attacker Tactics & How to Stop Them",
     description:
       "Attackers don't break in - they get invited in. This guide covers 15 types of phishing, from spear phishing and BEC to smishing, vishing, quishing and deepfake voice fraud, walks through the step-by-step playbook attackers follow after a click, and sets out 12 practical steps to stop them. See how Drosera by ISECURION combines phishing simulation, multilingual security awareness training and an integrated LMS into one measurable human risk program.",
-    url: "/phishing-simulation-complete-guide",
+    url: "phishing-simulation-complete-guide",
   },
   // 10
   {
@@ -162,7 +162,7 @@ const insights = [
       "Drosera: Building the Human Firewall Your Organization Actually Needs",
     description:
       "Firewalls and EDR stop malware, but they can't stop an employee from clicking a convincing link. Drosera is ISECURION's phishing simulation and security awareness training platform, built to turn your workforce from your weakest link into your strongest line of defense - through realistic phishing campaigns, behavior-based analytics, and continuous, role-specific training.",
-    url: "/drosera-phishing-simulation-security-awareness-training",
+    url: "drosera-phishing-simulation-security-awareness-training",
   },
   {
     img: dpdpcomplicance,
@@ -171,7 +171,7 @@ const insights = [
       "DPDP Compliance Latest Updates 2026: Scope, Deliverables & How ISECURION Helps",
     description:
       "compliance updates for 2026 – the Data Protection Board of India’s formation, the Consent Manager framework rollout, and the May 2027 enforcement deadline. Covers the full scope of DPDP compliance, required deliverables including data inventories, consent artefacts and DPIA reports, Significant Data Fiduciary obligations, and a 5-phase compliance roadmap – delivered by ISECURION’s CERT-In empanelled team, serving Bengaluru, Mumbai, Delhi NCR, Pune, Hyderabad, Chennai, Kolkata and Ahmedabad.",
-    url: "/dpdp-compliance-latest-updates-2026",
+    url: "dpdp-compliance-latest-updates-2026",
   },
   // 11
   {
@@ -181,7 +181,7 @@ const insights = [
       "Complete Guide to VAPT, Cybersecurity Compliance & Incident Response in Kuwait 2026",
     description:
       "A comprehensive guide for Kuwait organizations on VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, OT/ICS security testing, red team assessment, and multi-framework compliance across CITRA's Data Privacy Protection Regulation (DPPR), the Cloud Computing Regulatory Framework, Kuwait's National Cybersecurity Framework and the CBK's Cyber and Operational Resilience Framework (CORF) – delivered by ISECURION’s CERT-In empanelled team, serving Kuwait City, Hawalli, Ahmadi, Farwaniya, Jahra and Mubarak Al-Kabeer.",
-    url: "/cybersecurity-vapt-services-kuwait",
+    url: "cybersecurity-vapt-services-kuwait",
   },
   {
     img: saudiarabia,
@@ -190,7 +190,7 @@ const insights = [
       "Complete Guide to VAPT, Cybersecurity Compliance & Incident Response in Saudi Arabia 2026",
     description:
       "A comprehensive guide for Saudi Arabia organizations on VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, OT/ICS security testing, red team assessment, and multi-framework compliance across the NCA Essential Cybersecurity Controls (ECC-2:2024), NCNICC-1:2025, the SAMA Cyber Security Framework and PDPL – delivered by ISECURION’s CERT-In empanelled team, serving Riyadh, Jeddah, Dammam, Khobar, Mecca, Medina, NEOM and the wider Kingdom.",
-    url: "/cybersecurity-vapt-services-saudi-arabia",
+    url: "cybersecurity-vapt-services-saudi-arabia",
   },
   {
     img: vcisousa,
@@ -199,7 +199,7 @@ const insights = [
       "vCISO Services USA - Virtual CISO, VAPT & Cybersecurity Compliance Guide 2026",
     description:
       "A complete guide for US organizations on Virtual CISO (vCISO) services, VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers vCISO engagement models and deliverables, SEC cybersecurity disclosure rules, NYDFS 23 NYCRR Part 500, the FTC Safeguards Rule (GLBA), HIPAA, state privacy laws (CCPA/CPRA and beyond), CMMC 2.0, NIST CSF 2.0, SOC 2 and PCI DSS – delivered by ISECURION’s CERT-In empanelled team, serving fintech, healthcare, SaaS, defense contractors and private equity portfolio companies nationwide across New York, California, Texas, Florida, Massachusetts, Illinois and Washington.",
-    url: "/vciso-cybersecurity-services-usa",
+    url: "vciso-cybersecurity-services-usa",
   },
   {
     img: bestredteaminindia,
@@ -208,7 +208,7 @@ const insights = [
       "Best AI Red Teaming Services in India: A Global Guide for Enterprises",
     description:
       "LLM chatbots, autonomous AI agents, and deepfake fraud have created attack paths that traditional VAPT and red teaming were never built to test. This comprehensive guide covers AI-Augmented Red Teaming, supply chain attack simulation, prompt injection testing, deepfake vishing simulation, and how enterprises across India, USA, EU, UK, GCC, Singapore, and Australia can close the AI security gap.",
-    url: "/best-ai-red-teaming-services-india",
+    url: "best-ai-red-teaming-services-india",
   },
 
   {
@@ -218,7 +218,7 @@ const insights = [
       "SEBI CSCRF Framework 2025 - Complete Compliance Guide for Stock Brokers, Depositories & AMCs",
     description:
       "Everything India's capital market entities need to know about SEBI's Cybersecurity and Cyber Resilience Framework (CSCRF). This comprehensive guide covers who must comply, the five framework pillars - Identify, Protect, Detect, Respond, Recover - the annual audit process, CSCRF vs ISO 27001 vs CERT-In comparison, common compliance gaps, and how to choose a CERT-In empanelled auditor. Essential reading for stock brokers, AMCs, depositories, RTAs, KRAs, portfolio managers, and all SEBI regulated entities across India.",
-    url: "/sebi-cscrf-framework-2025-compliance-guide",
+    url: "sebi-cscrf-framework-2025-compliance-guide",
   },
   {
     img: vapservicesindia,
@@ -227,7 +227,7 @@ const insights = [
       "CERT-IN Empanelled VAPT Company India: Comprehensive Penetration Testing Services",
     description:
       "Discover how CERT-IN empanelled VAPT services protect organizations across India. This comprehensive insight covers vulnerability assessment methodologies, penetration testing best practices, regulatory compliance (RBI, SEBI, PCI DSS), industry-specific security testing, and city-wise VAPT services from Bangalore to Mumbai, Chennai, Hyderabad, and beyond.",
-    url: "/vapt-services-india",
+    url: "vapt-services-india",
   },
   {
     img: mauritiusdpo,
@@ -235,7 +235,7 @@ const insights = [
     title: "Mauritius' New DPO Regulations Change the Rules by 1 January 2027",
     description:
       "Mauritius has turned the Data Protection Act 2017's single-clause DPO requirement into a detailed, enforceable framework - one with no small-business exemption and a hard deadline. This guide covers Data Protection Office registration, the DPO Regulations 2026's in-house designation requirement, 72-hour breach notification, cross-border transfer rules, and how VAPT and compliance audits fit into a DPA 2017-aligned security program.",
-    url: "/data-protection-dpo-compliance-mauritius",
+    url: "data-protection-dpo-compliance-mauritius",
   },
   {
     img: certinempanelment,
@@ -244,7 +244,7 @@ const insights = [
       "What Is CERT-In Empanelment and Why Choosing a CERT-In Empanelled Company Like ISECURION Matters",
     description:
       "Understand what CERT-In Empanelment means, why it’s essential for compliance and incident response, and how partnering with a CERT-In Empanelled company like ISECURION gives your organization a regulatory and security edge.",
-    url: "/cert-in-empanelment",
+    url: "cert-in-empanelment",
   },
   {
     img: certingempanelled,
@@ -252,7 +252,7 @@ const insights = [
     title: "Why CERT-In Empanelled Security Providers Are Essential",
     description:
       "Learn why CERT-In empanelled cybersecurity companies are critical for regulatory compliance, VAPT, and enterprise security in India.",
-    url: "/certin-empanelled-vapt-providers",
+    url: "certin-empanelled-vapt-providers",
   },
   {
     img: vaptcompaniesindia,
@@ -260,7 +260,7 @@ const insights = [
     title: "Top 10 VAPT & Penetration Testing Companies in India [2025]",
     description:
       "A curated list of India’s leading VAPT firms offering manual and automated pentesting, audit support, and compliance expertise.",
-    url: "/top-vapt-companies-india-2025",
+    url: "top-vapt-companies-india-2025",
   },
   {
     img: vcisovirtualservice,
@@ -269,7 +269,7 @@ const insights = [
       "Virtual CISO Services: Strategic Cybersecurity Leadership for Modern Organizations",
     description:
       "As cyber threats intensify and compliance requirements grow, organizations need experienced security leadership without the cost of a full-time executive. This insight explores Virtual CISO (vCISO) services, engagement models, industry use cases, regulatory alignment, and how ISECURION delivers strategic, audit-ready cybersecurity leadership.",
-    url: "/virtual-ciso-services",
+    url: "virtual-ciso-services",
   },
   {
     img: sebicscrfaudit,
@@ -278,7 +278,7 @@ const insights = [
       "A Complete Guideline & Checklist for Choosing a CERT-In Empanelled Firm for SEBI CSCRF Audit in India",
     description:
       "A comprehensive guide for stock brokers, AMCs, depositories, portfolio managers, AIFs, RTAs, and fintech platforms on achieving SEBI Cybersecurity and Cyber Resilience Framework (CSCRF) compliance. Covers why only CERT-In empanelled auditors are accepted by SEBI, a 10-point auditor evaluation checklist, detailed compliance requirements across all five CSCRF pillars (Identify, Protect, Detect, Respond, Recover), mandatory VAPT scope, log retention requirements, SEBI breach notification obligations, and a city-by-city India context for Mumbai, Bengaluru, Delhi NCR, Hyderabad, Chennai, Pune, Ahmedabad, and Kolkata.",
-    url: "/sebi-cscrf-audit-cert-in-empanelled-firm",
+    url: "sebi-cscrf-audit-cert-in-empanelled-firm",
   },
   {
     img: redteamassessmentservices,
@@ -287,7 +287,7 @@ const insights = [
       "Red Team Assessment Services in 2025 - Adversary Simulation, Breach & Attack Playbook",
     description:
       "Learn about ISECURION’s Red Team Assessment services in 2025, covering adversary simulation, breach & attack testing, social engineering, cloud security assessments, and Purple Team follow-ups.",
-    url: "/red-team-assessment-services-2025",
+    url: "red-team-assessment-services-2025",
   },
   {
     img: redteamassessmentforcybersecurity,
@@ -296,7 +296,7 @@ const insights = [
       "Fortifying Your Cybersecurity: Why Red Team Assessments Are a Game-Changer",
     description:
       "Learn how Red Team Assessments simulate real-world attacks to uncover vulnerabilities and strengthen your security posture.",
-    url: "/red-team-assessments-for-cybersecurity",
+    url: "red-team-assessments-for-cybersecurity",
   },
   {
     img: marketsocsebi,
@@ -305,7 +305,7 @@ const insights = [
       "Market SOC (MSOC) & SEBI CSCRF Compliance: End-to-End Cybersecurity Guide for Stock Brokers, Depositories, AMCs & Market Intermediaries",
     description:
       "A comprehensive guide for SEBI-regulated entities - stock brokers, depository participants, clearing corporations, AMCs, RTAs, KRAs, portfolio managers and investment advisers - on achieving Market SOC (MSOC) compliance under SEBI's Cyber Security and Cyber Resilience Framework (CSCRF). Covers mandatory SOC setup and 24x7 monitoring, annual VAPT of trading platforms and APIs, cyber incident reporting timelines, log retention, DR/BCP testing, third-party risk management and vCISO support across Bengaluru, Mumbai, New Delhi, Hyderabad and pan-India.",
-    url: "/market-soc-sebi",
+    url: "market-soc-sebi",
   },
   {
     img: edtech,
@@ -314,7 +314,7 @@ const insights = [
       "VAPT & Compliance Services for EdTech & Academic Institutions in India: Complete Cybersecurity Guide for Digital Education",
     description:
       "Discover how specialized VAPT and compliance services protect EdTech companies and academic institutions across India. This comprehensive guide covers learning management system security, student portal testing, online examination platform security, mobile app security, ransomware protection, DPDP compliance, ISO 27001 implementation, and cybersecurity frameworks for educational organizations from Bangalore to Mumbai, Delhi, and Hyderabad.",
-    url: "/edtech-vapt-compliance-india",
+    url: "edtech-vapt-compliance-india",
   },
   {
     img: sebiaivulnarabilityadvisorymythos,
@@ -323,7 +323,7 @@ const insights = [
       "SEBI Advisory on AI Vulnerability Detection Tools (Like Mythos) - Complete Guide for All Regulated Entities",
     description:
       "SEBI has issued a landmark advisory on emerging AI-driven vulnerability detection tools such as Mythos (Claude Mythos), constituting the cyber-suraksha.ai task force and issuing 10 immediate directives for all regulated entities. Covers immediate patch deployment, AI-enhanced VAPT, API security (inventory, rate limiting, whitelist), enhanced SOC monitoring with M-SOC onboarding, SBOM requirements, Zero Trust hardening, AI-inclusive risk assessments, and long-term AI security strategy obligations. Applies to stock exchanges, clearing corporations, depositories, stock brokers, AMCs, RTAs, KRAs, portfolio managers, and all other SEBI registered entities. ISECURION is CERT-In empanelled, serving regulated entities across Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, Pune and pan-India.",
-    url: "/sebi-ai-vulnerability-advisory-mythos-2026",
+    url: "sebi-ai-vulnerability-advisory-mythos-2026",
   },
   {
     img: fintechvaptcomplianceindia,
@@ -332,7 +332,7 @@ const insights = [
       "Complete Cybersecurity Guide for Financial Technology Companies in India",
     description:
       "Discover how specialized VAPT and compliance services protect FinTech companies across India. This comprehensive guide covers digital payment security, banking app testing, API penetration testing, RBI compliance, PCI DSS requirements, cloud security audits, and regulatory frameworks for FinTech platforms from Bangalore to Mumbai, Delhi, Pune, and Hyderabad.",
-    url: "/fintech-vapt-compliance-india",
+    url: "fintech-vapt-compliance-india",
   },
   {
     img: healthcarevaptcomplianceindia,
@@ -341,7 +341,7 @@ const insights = [
       "VAPT & Compliance for Healthcare and HealthTech Companies in India: A Comprehensive Cybersecurity Insight",
     description:
       "Discover how specialized VAPT and compliance services protect healthcare organizations across India. This comprehensive guide covers patient data security, EHR system testing, telemedicine platform security, medical device testing, HIPAA compliance, ISO 27001 requirements, cloud security audits, and regulatory frameworks for hospitals, clinics, and HealthTech platforms from Bangalore to Mumbai, Delhi, and Hyderabad.",
-    url: "/healthcare-vapt-compliance-india",
+    url: "healthcare-vapt-compliance-india",
   },
 
   // 31
@@ -352,7 +352,7 @@ const insights = [
       "VAPT & Cybersecurity Compliance for Manufacturing and OT Sector in India: A Comprehensive Guide for Industrial Security",
     description:
       "Explore specialized VAPT and compliance services for manufacturing and operational technology environments across India. This comprehensive guide covers industrial control systems security, SCADA testing, PLC security audits, IIoT penetration testing, smart factory cybersecurity, ransomware protection, IT-OT convergence security, ISO 27001 compliance, NIST framework implementation, and regulatory requirements for manufacturing plants from Bangalore to Pune, Chennai, and Mumbai.",
-    url: "/manufacturing-ot-vapt-compliance-india",
+    url: "manufacturing-ot-vapt-compliance-india",
   },
   // 32
   {
@@ -362,7 +362,7 @@ const insights = [
       "Aerospace VAPT & Cybersecurity Compliance: Securing Safety-Critical Systems in a Digital Era",
     description:
       "Explore how specialized VAPT and compliance services protect aerospace organizations across India. This comprehensive guide covers avionics security testing, embedded systems assessment, OT security, IT-OT convergence risks, regulatory compliance frameworks, and aerospace-focused cybersecurity services from Bangalore to Mumbai, Delhi, Pune, and Hyderabad.",
-    url: "/aerospace-vapt-compliance-india",
+    url: "aerospace-vapt-compliance-india",
   },
   // 33
   {
@@ -372,7 +372,7 @@ const insights = [
       "How Automotive Companies in India Can Achieve Cybersecurity Compliance (ISO 21434, AIS 189, AIS 190, TISAX, R155 & R156)",
     description:
       "A comprehensive guide for automotive OEMs, Tier-1 suppliers, and EV manufacturers in India on achieving cybersecurity compliance. Covers India's AIS 189 (CSMS) and AIS 190 (SUMS) regulations, ISO/SAE 21434, UNECE R155 and R156, and TISAX assessment requirements. Learn how to implement a Cybersecurity Management System (CSMS), conduct Threat Analysis and Risk Assessment (TARA), secure OTA update infrastructure, and prepare homologation documentation for vehicle type approval across India and global markets.",
-    url: "/automotive-cybersecurity-compliance-india",
+    url: "automotive-cybersecurity-compliance-india",
   },
 
   // 34
@@ -383,7 +383,7 @@ const insights = [
       "Cybersecurity Resilience for Autonomous Maritime Systems (MASS): IMO MSC.428(98), IACS UR E26 & E27, ISM Code & SOLAS : Complete Guide for Indian Shipping",
     description:
       "A comprehensive guide for Indian shipowners, port operators, fleet managers, and MASS developers on achieving maritime cybersecurity resilience. Covers IMO Resolution MSC.428(98) SMS integration, ISM Code cyber compliance, SOLAS XI obligations, and the landmark IACS Unified Requirements E26 (ship-level cyber resilience) and E27 (onboard system and equipment security). Includes OT/IT convergence architecture, GNSS spoofing and AIS manipulation threats, VSAT security, and a city-by-city India context for Mumbai, Chennai, Kochi, Visakhapatnam, and Kolkata.",
-    url: "/maritime-cybersecurity-mass-india",
+    url: "maritime-cybersecurity-mass-india",
   },
   // 35
   {
@@ -393,7 +393,7 @@ const insights = [
       "IoT Penetration Testing Services in India : Secure Connected Devices with ISECURION",
     description:
       "A comprehensive guide to IoT penetration testing across India for startups, enterprises, manufacturers, and healthcare providers. Covers device firmware analysis, hardware interface security, communication protocol testing (MQTT, BLE, Zigbee), mobile app security, cloud and API backend assessment, and industrial IoT (IIoT) security. Includes the OWASP IoT Top 10, compliance frameworks, pan-India city coverage, and how ISECURION secures connected devices across Bangalore, Mumbai, Delhi, Hyderabad, Chennai, Pune, Kolkata, Ahmedabad, Noida, Gurugram and all major cities in India.",
-    url: "/iot-penetration-testing-india",
+    url: "iot-penetration-testing-india",
   },
   // 36
   {
@@ -412,7 +412,7 @@ const insights = [
       "Vulnytics: Simplify Vulnerability Management with a Unified Command Center",
     description:
       "With Vulnytics, organizations can track, triage, and remediate vulnerabilities seamlessly, ensuring faster resolutions and improved security posture.",
-    url: "/unified-vulnerability-management",
+    url: "unified-vulnerability-management",
   },
   // 38
   {
@@ -422,7 +422,7 @@ const insights = [
       "Best VAPT & Penetration Testing Company in Bangalore - CERT-In Empanelled Cybersecurity Services",
     description:
       "A complete guide for Bangalore businesses on VAPT, penetration testing, and cybersecurity compliance in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, managed SOC services, and compliance audits including SOC 2, ISO 27001, DPDP Act, RBI IT Framework, SEBI CSCRF, PCI DSS, and UIDAI Aadhaar - delivered by ISECURION’s CERT-In empanelled team headquartered in JP Nagar, Bengaluru, serving Koramangala, Whitefield, Electronic City, Indiranagar, Hebbal, Outer Ring Road, and Manyata Tech Park.",
-    url: "/cybersecurity-vapt-services-bangalore",
+    url: "cybersecurity-vapt-services-bangalore",
   },
   // 39
   {
@@ -432,7 +432,7 @@ const insights = [
       "Best VAPT & Penetration Testing Company in Mumbai & Pune - CERT-In Empanelled Cybersecurity Services",
     description:
       "A complete guide for Mumbai and Pune businesses on VAPT, penetration testing, and cybersecurity compliance in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, IoT security testing, DevSecOps, managed SOC, and compliance audits including SOC 2, ISO 27001, DPDP Act, RBI IT Framework, SEBI CSCRF, and UIDAI Aadhaar security audit - delivered by ISECURION's CERT-In empanelled team with a local representative serving BKC, Nariman Point, Andheri, Powai, Thane, Navi Mumbai, Hinjewadi, Kharadi, Wakad, Magarpatta, and all Maharashtra locations.",
-    url: "/cybersecurity-vapt-services-mumbai",
+    url: "cybersecurity-vapt-services-mumbai",
   },
   // 40
   {
@@ -442,7 +442,7 @@ const insights = [
       "Best VAPT & Penetration Testing Company in Noida - CERT-In Empanelled Cybersecurity & SOC 2 Compliance",
     description:
       "A complete guide for Noida and Delhi NCR businesses on VAPT, penetration testing, SOC 2 compliance, and cybersecurity in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, and compliance audits including SOC 2, ISO 27001, DPDP Act, RBI IT Framework, SEBI CSCRF, and UIDAI Aadhaar - delivered by ISECURION’s CERT-In empanelled team from their dedicated office at Nukleus Tower, Sector 142, Noida, serving Sector 62, Sector 125, Sector 18, Greater Noida, Noida Expressway, Gurgaon, Delhi, Ghaziabad, Faridabad, Lucknow and all Uttar Pradesh locations.",
-    url: "/cybersecurity-vapt-services-noida",
+    url: "cybersecurity-vapt-services-noida",
   },
   // 41
   {
@@ -452,7 +452,7 @@ const insights = [
       "Best VAPT & Penetration Testing Company in Ahmedabad - CERT-In Empanelled Cybersecurity & SOC 2 Compliance",
     description:
       "A complete guide for Ahmedabad and Gujarat businesses on VAPT, penetration testing, SOC 2 compliance, and cybersecurity in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, and compliance audits including SOC 2, ISO 27001, DPDP Act, RBI IT Framework, SEBI CSCRF, and UIDAI Aadhaar - plus specialist IFSCA-compliant security services for GIFT City - delivered by ISECURION’s CERT-In empanelled team from their dedicated office at Satellite, Ahmedabad, serving SG Highway, Prahlad Nagar, Bodakdev, GIFT City, Gandhinagar, Surat, Vadodara, Rajkot and all Gujarat locations.",
-    url: "/cybersecurity-vapt-services-ahmedabad",
+    url: "cybersecurity-vapt-services-ahmedabad",
   },
   // 42
   {
@@ -462,7 +462,7 @@ const insights = [
       "Best VAPT & Penetration Testing Company in Kolkata - CERT-In Empanelled Cybersecurity Services",
     description:
       "A complete guide for Kolkata businesses on VAPT, penetration testing, and cybersecurity compliance in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, red team assessment, and compliance audits including SOC 2, ISO 27001, DPDP Act, RBI IT Framework, SEBI CSCRF, and PCI DSS - delivered by ISECURION’s CERT-In empanelled team from their Sector V, Salt Lake City office, serving Dalhousie, BBD Bagh, Rajarhat, New Town, Park Street, Howrah, and all Kolkata locations.",
-    url: "/cybersecurity-vapt-services-kolkata",
+    url: "cybersecurity-vapt-services-kolkata",
   },
   // 43
   {
@@ -472,7 +472,7 @@ const insights = [
       "Complete Guide to VAPT, Cybersecurity Compliance & Incident Response in the UAE 2026",
     description:
       "A comprehensive guide for UAE organizations on VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, OT/ICS security testing, red team assessment, the 6-hour critical infrastructure incident reporting deadline, and multi-framework compliance across UAE IA, DESC ISR, ADHICS, CBUAE, PDPL, NCEMA, DIFC and ADGM – delivered by ISECURION’s CERT-In empanelled team, serving Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain and the wider GCC.",
-    url: "/vapt-cybersecurity-compliance-uae",
+    url: "vapt-cybersecurity-compliance-uae",
   },
   // 44
   {
@@ -482,7 +482,7 @@ const insights = [
       "Best VAPT & Cybersecurity Compliance Company in Qatar - NIA Policy, QCB & PDPPL Compliance",
     description:
       "A complete guide for Qatar organizations on VAPT, penetration testing, cybersecurity compliance, and incident response in 2026. Covers web application penetration testing, mobile app penetration testing, network penetration testing, API security testing, cloud security assessment, OT/ICS security testing, red team assessment, and compliance audits including Qatar's National Information Assurance (NIA) Policy, QCB (Qatar Central Bank) cybersecurity framework, QFC and QFMA regulations, PDPPL (Personal Data Privacy Protection Law), ISO 27001 and SOC 2 – delivered by ISECURION’s CERT-In empanelled team, serving Doha, Al Rayyan, Lusail, Al Wakrah, Al Khor, the Qatar Financial Centre and all of Qatar.",
-    url: "/cybersecurity-vapt-services-qatar",
+    url: "cybersecurity-vapt-services-qatar",
   },
   // 45
   {
@@ -491,7 +491,7 @@ const insights = [
     title: "SOC 2 Compliance Audit - Complete Guide & Checklist",
     description:
       "Learn how to achieve SOC 2 compliance effectively with ISECURION's expert guidance, audit-ready reports, and step-by-step roadmap for secure, trusted operations.",
-    url: "/soc2-compliance-audit-services-india",
+    url: "soc2-compliance-audit-services-india",
   },
   // 46
   {
@@ -500,7 +500,7 @@ const insights = [
     title: "SOC 2 Compliance & Certification | Vulnytics Continuous Security",
     description:
       "Build client trust with SOC 2 certification - guided by ISECURION and secured continuously with Vulnytics.",
-    url: "/soc2-compliance-audit",
+    url: "soc2-compliance-audit",
   },
   // 47
   {
@@ -509,7 +509,7 @@ const insights = [
     title: "SOC 2 Compliance & VAPT Services for AI-Driven Companies",
     description:
       "Learn how ISECURION helps AI startups and SaaS platforms achieve SOC 2 compliance, strengthen security, and build client trust.",
-    url: "/soc2-compliance-vapt-ai-driven-companies",
+    url: "soc2-compliance-vapt-ai-driven-companies",
   },
   // 48
   {
@@ -519,7 +519,7 @@ const insights = [
       "DPDP Compliance in India: Practical Guide to the Digital Personal Data Protection Act, 2023",
     description:
       "India’s Digital Personal Data Protection Act (DPDP Act, 2023) introduces strict compliance obligations for organizations handling personal data. This insight explains DPDP requirements, penalties, data principal rights, and how ISECURION helps organizations achieve DPDP compliance across India.",
-    url: "/dpdp-compliance-india",
+    url: "dpdp-compliance-india",
   },
   // 49
   {
@@ -529,7 +529,7 @@ const insights = [
       "EU Digital Resilience Act (DORA) Compliance - Strengthening Financial Sector Resilience",
     description:
       "Understand how the EU’s Digital Operational Resilience Act (DORA) reinforces cybersecurity and operational stability across the financial ecosystem, and how ISECURION helps institutions ensure compliance before the 2025 deadline.",
-    url: "/eu-digital-resilience-dora-compliance",
+    url: "eu-digital-resilience-dora-compliance",
   },
   // 50
   {
@@ -538,7 +538,7 @@ const insights = [
     title: "CERT-In Cybersecurity Audit for MSMEs - Avoid ₹1 Crore Penalty",
     description:
       "Discover why CERT-In cybersecurity audits are now mandatory for MSMEs in India. Learn about penalties, compliance requirements, and how ISECURION ensures you stay secure and audit-ready.",
-    url: "/cert-in-cybersecurity-audit-msme",
+    url: "cert-in-cybersecurity-audit-msme",
   },
   // 51
   {
@@ -548,7 +548,7 @@ const insights = [
       "Cyber Audit as per CERT-In Guidelines for Crypto Exchanges & VDA Providers",
     description:
       "Learn how CERT-In mandated cyber audits are transforming the security expectations for Indian crypto exchanges, VDA providers, and blockchain platforms - covering infrastructure, apps, wallets, blockchain nodes, and compliance requirements.",
-    url: "/cert-in-fiu-crypto-compliance",
+    url: "cert-in-fiu-crypto-compliance",
   },
   // 52
   {
@@ -558,7 +558,7 @@ const insights = [
       "Government Makes Cybersecurity Audits Mandatory for Crypto Exchanges - How ISECURION Can Help",
     description:
       "Discover why crypto exchanges must undergo cybersecurity audits and how ISECURION helps platforms achieve SOC 2, VAPT, ISO 27001 compliance and blockchain security assurance.",
-    url: "/crypto-exchange-cybersecurity-audit",
+    url: "crypto-exchange-cybersecurity-audit",
   },
   // 53
   {
@@ -568,7 +568,7 @@ const insights = [
       "ABDM WASA Testing: Complete Guide to Web Application Security Assessment for Digital Health Apps - HIPs, HIUs, EHR Vendors & Health Locker Providers",
     description:
       "A comprehensive guide for digital health application developers, hospitals, diagnostic labs, telemedicine platforms, EHR/EMR vendors, and all ABDM ecosystem participants on completing the mandatory ABDM M1 - M4 WASA (Web Application Security Assessment). Covers functional testing of ABHA registration, consent management, and health record fetch/push flows; OWASP Top 10 security testing; API security; data encryption; NHA submission requirements; and how to choose a CERT-In empanelled ABDM auditor across Bangalore, Mumbai, Delhi, Hyderabad, Chennai and pan-India.",
-    url: "/abdm-wasa-testing-complete-guide",
+    url: "abdm-wasa-testing-complete-guide",
   },
   // 54
   {
@@ -578,7 +578,7 @@ const insights = [
       "OWASP GenAI Security Project 2025: A Practical Security Guide for Organizations Adopting Generative AI",
     description:
       "Generative AI is rapidly entering enterprise workflows-bringing powerful capabilities and new security risks. This insight breaks down the OWASP GenAI Security Project 2025, key LLM and agentic AI threats, and how ISECURION helps organizations secure GenAI systems end-to-end without slowing",
-    url: "/owasp-genai-security-project-2025",
+    url: "owasp-genai-security-project-2025",
   },
   // 55
   {
@@ -588,7 +588,7 @@ const insights = [
       "Complete Guide: What to Do After a Cyber Attack or Data Breach - Incident Response, DFIR, Regulatory Reporting & Post-Breach Hardening",
     description:
       "A complete breach response playbook for CISOs, IT Heads & Business Leaders across India, UAE, USA, UK, GCC, Singapore & Australia. Covers the first 6-hour response window, phase-by-phase incident containment, digital forensics (DFIR), CERT-In 6-hour mandatory reporting, GDPR 72-hour notification, DPDP Act obligations, ransomware negotiation, eradication & recovery, and a 90-day post-breach hardening roadmap - including VAPT, Red Team Assessment, Breach Attack Simulation, Phishing Simulation, and 24/7 MSSP activation. Powered by ISECURION’s CERT-In empanelled emergency IR team with under 4-hour deployment across Bengaluru, Mumbai, Delhi NCR, Hyderabad, Chennai, Pune and globally.",
-    url: "/cyber-attack-breach-response-guide",
+    url: "cyber-attack-breach-response-guide",
   },
   // 56
   {
@@ -598,7 +598,7 @@ const insights = [
       "DFIR Case Studies India: Ransomware, Data Breach & Business Email Compromise - Real-World Incident Response",
     description:
       "Three in-depth Digital Forensics & Incident Response (DFIR) case studies from across India - a ransomware attack on a Mumbai logistics firm (LockBit, 23-day dwell time, USD 380,000 ransom demand), an insider-driven data breach at a Bangalore FinTech (2.4 million Aadhaar-linked records exfiltrated), and a Business Email Compromise at a Delhi NCR law firm (₹2.3 crore fraudulent wire transfer). Covers forensic timelines, CERT-In notification obligations, DPDP Act 2023 breach response, cyber insurance documentation and 12 lessons every Indian CISO must act on. ISECURION is CERT-In empanelled, serving Mumbai, Delhi NCR, Bangalore, Hyderabad, Chennai, Pune and pan-India.",
-    url: "/dfir-case-studies-india",
+    url: "dfir-case-studies-india",
   },
   // 57
   {
@@ -608,7 +608,7 @@ const insights = [
       "Why MSSP Is Critical for Businesses in 2026 - and How ISECURION Can Help",
     description:
       "A complete guide for CISOs, IT Heads & Business Leaders across India, UAE, USA, UK, GCC, Singapore & Australia on why Managed Security Services are no longer optional. Covers the 2026 threat landscape, MSSP vs in-house SOC, 24/7 SOC coverage, AI-powered threat detection, compliance support for ISO 27001, SOC 2, RBI, GDPR & more - and how ISECURION's CERT-In empanelled MSSP protects enterprises globally.",
-    url: "/why-mssp-is-important-2026",
+    url: "why-mssp-is-important-2026",
   },
   {
     img: vcisosassaistartups,
@@ -616,7 +616,7 @@ const insights = [
     title: "vCISO Services for B2B SaaS and AI Startups in US Tech Hubs",
     description:
       "A guide for B2B SaaS and AI startups selling to enterprise buyers: how a fractional CISO helps with security reviews and questionnaires, SOC 2, ISO 27001 and AI governance, how it compares with other options, and how engagements work across US tech hubs.",
-    url: "/vciso-saas-ai-startups-usa",
+    url: "vciso-saas-ai-startups-usa",
   },
   {
     img: llmaiapplicationpenetrationtesting,
@@ -624,7 +624,7 @@ const insights = [
     title: "LLM and AI Application Penetration Testing",
     description:
       "Testing the whole AI application, not only the model: prompt injection, RAG, agents, MCP servers, identity and output handling, mapped to the OWASP Top 10 for LLM Applications and for Agentic Applications, from ISECURION, a CREST-accredited company for penetration testing.",
-    url: "/llm-ai-application-penetration-testing",
+    url: "llm-ai-application-penetration-testing",
   },
   {
     img: aipoweredcybersecurityonindianbanks,
@@ -633,7 +633,7 @@ const insights = [
       "AI-Powered Cyberattacks on Indian Banks: A Security Guide for Financial Institutions",
     description:
       "AI attack tools, payment API abuse, and automated credential attacks are exposing banking weaknesses faster than annual assessments can catch them. This comprehensive guide covers CERT-In advisories, banking attack surfaces, API and payment security testing, warning signs, a 30-day action plan, and how banks, NBFCs, and fintechs across India can strengthen detection and incident response.",
-    url: "/ai-powered-cyberattacks-on-indian-banks",
+    url: "ai-powered-cyberattacks-on-indian-banks",
   },
 ].sort((a, b) => Date.parse(b.datePublished) - Date.parse(a.datePublished));
 
