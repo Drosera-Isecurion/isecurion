@@ -69,6 +69,9 @@ import {
   vcisoSaasAiStartupsUsa,
   llmAiApplicationPenetrationTesting,
   aiPoweredCyberattacksOnIndianBanks,
+  cyberIncidentResponseDigitalForensics,
+  artexAiBasedPentestCompanyIndia,
+  rbiDigitalBankingChannelsAmendment2026,
 } from '@/controller/contact.controller'
 import { createRateLimiter, getClientIp } from '@/services/rateLimit'
 
@@ -486,4 +489,22 @@ export const aiPoweredCyberattacksOnIndianBanksEndpoint: Endpoint = {
   path: '/ai-powered-cyberattacks-on-indian-banks',
   method: 'post',
   handler: withRateLimit(aiPoweredCyberattacksOnIndianBanks),
+}
+
+export const cyberIncidentResponseDigitalForensicsEndpoint: Endpoint = {
+  path: '/cyber-incident-response-digital-forensics',
+  method: 'post',
+  handler: withRateLimit(cyberIncidentResponseDigitalForensics),
+}
+
+export const artexAiBasedPentestCompanyIndiaEndpoint: Endpoint = {
+  path: '/artex-ai-based-pentest-company-india',
+  method: 'post',
+  handler: withRateLimit(artexAiBasedPentestCompanyIndia),
+}
+
+export const rbiDigitalBankingChannelsAmendment2026Endpoint: Endpoint = {
+  path: '/rbi-digital-banking-channels-amendment-2026',
+  method: 'post',
+  handler: withRateLimit(rbiDigitalBankingChannelsAmendment2026),
 }

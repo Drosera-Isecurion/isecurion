@@ -63,6 +63,9 @@ import mssp from "../../assets/insights/blog-mssp-why-important-2026.jpg";
 import vcisosassaistartups from "../../assets/insights/vciso-saas-ai-startups-usa.jpg";
 import llmaiapplicationpenetrationtesting from "../../assets/insights/llm-ai-application-penetration-testing.jpg";
 import aipoweredcybersecurityonindianbanks from "../../assets/insights/ai-powered-cyberattacks-on-indian-banks.jpg";
+import cyberincidentresponsedigitalforensics from "../../assets/insights/cyber-incident-response-digital-forensics.jpg";
+import aiattacksimulationog from "../../assets/insights/ai-attack-simulation-og-image.jpg";
+import rbidigitalbankingchannelsamendment from "../../assets/insights/rbi-digital-banking-channels-amendment-2026.jpg";
 
 const insights = [
   // 1
@@ -634,6 +637,32 @@ const insights = [
     description:
       "AI attack tools, payment API abuse, and automated credential attacks are exposing banking weaknesses faster than annual assessments can catch them. This comprehensive guide covers CERT-In advisories, banking attack surfaces, API and payment security testing, warning signs, a 30-day action plan, and how banks, NBFCs, and fintechs across India can strengthen detection and incident response.",
     url: "ai-powered-cyberattacks-on-indian-banks",
+  },
+  {
+    img: cyberincidentresponsedigitalforensics,
+    datePublished: "December 28, 2026",
+    title:
+      "Cyber Incident Response and Digital Forensics in India: How to Prepare Before an Attack",
+    description:
+      "24×7 incident response and digital forensics from CERT-In empanelled ISECURION, covering ransomware, data breaches, business email compromise, cloud incidents and annual IR retainers.",
+    url: "/cyber-incident-response-digital-forensics",
+  },
+  {
+    img: aiattacksimulationog,
+    datePublished: "December 29, 2026",
+    title: "ARTEX AI-Based Pentest Company in India",
+    description:
+      "Can your defences withstand an agentic AI attack? CERT-In empanelled ISECURION emulates ARTEX-style attacks under human control and helps you harden your defences.",
+    url: "/artex-ai-based-pentest-company-india",
+  },
+  {
+    img: rbidigitalbankingchannelsamendment,
+    datePublished: "December 30, 2026",
+    title:
+      "RBI Digital Banking Channels Amendment 2026: What Banks Must Do Now",
+    description:
+      "RBI's 29 December 2026 amendment updates digital banking cybersecurity rules. See who is covered, what it means for GAICA, and the compliance checklist banks can work through.",
+    url: "/rbi-digital-banking-channels-amendment-2026",
   },
 ].sort((a, b) => Date.parse(b.datePublished) - Date.parse(a.datePublished));
 
