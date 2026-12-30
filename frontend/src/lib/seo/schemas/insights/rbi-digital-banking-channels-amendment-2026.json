@@ -1,0 +1,510 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": [
+          "Organization",
+          "ProfessionalService"
+        ],
+        "@id": "https://isecurion.com/#organization",
+        "name": "ISECURION",
+        "legalName": "ISECURION Technology & Consulting Pvt. Ltd.",
+        "url": "https://isecurion.com",
+        "logo": "https://isecurion.com/images/isecurion1.png",
+        "image": "https://isecurion.com/images/isecurion1.png",
+        "email": "info@isecurion.com",
+        "telephone": "+91-88612-01570",
+        "address": [
+          {
+            "@type": "PostalAddress",
+            "addressLocality": "Bengaluru",
+            "streetAddress": "37, Judicial Layout 2nd Phase, Kanakapura Main Rd, Thalaghattapura",
+            "addressRegion": "Karnataka",
+            "postalCode": "560109",
+            "addressCountry": "IN"
+          },
+          {
+            "@type": "PostalAddress",
+            "addressLocality": "Mumbai",
+            "streetAddress": "Millennial POD, A-203, A Wing, Boomerang, Chandivali Farm Road, Andheri East",
+            "addressRegion": "Maharashtra",
+            "postalCode": "400072",
+            "addressCountry": "IN"
+          },
+          {
+            "@type": "PostalAddress",
+            "addressLocality": "Kolkata",
+            "streetAddress": "Arch Square, 8th Floor, Unit 809, Tower 1, Salt Lake City, Sector V",
+            "addressRegion": "West Bengal",
+            "postalCode": "700091",
+            "addressCountry": "IN"
+          },
+          {
+            "@type": "PostalAddress",
+            "addressLocality": "Ahmedabad",
+            "streetAddress": "GF-001 Mauryansh Elanza, Shyamal Cross Road, Satellite",
+            "addressRegion": "Gujarat",
+            "postalCode": "380015",
+            "addressCountry": "IN"
+          },
+          {
+            "@type": "PostalAddress",
+            "addressLocality": "Noida",
+            "streetAddress": "5006, 5th Floor, Nukleus Tower, Plot No. 29, Sector 142",
+            "addressRegion": "Uttar Pradesh",
+            "postalCode": "201305",
+            "addressCountry": "IN"
+          }
+        ],
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Bengaluru"
+          },
+          {
+            "@type": "City",
+            "name": "Mumbai"
+          },
+          {
+            "@type": "City",
+            "name": "Delhi NCR"
+          },
+          {
+            "@type": "City",
+            "name": "Noida"
+          },
+          {
+            "@type": "City",
+            "name": "Gurugram"
+          },
+          {
+            "@type": "City",
+            "name": "Hyderabad"
+          },
+          {
+            "@type": "City",
+            "name": "Chennai"
+          },
+          {
+            "@type": "City",
+            "name": "Pune"
+          },
+          {
+            "@type": "City",
+            "name": "Kolkata"
+          },
+          {
+            "@type": "City",
+            "name": "Ahmedabad"
+          },
+          {
+            "@type": "City",
+            "name": "Jaipur"
+          },
+          {
+            "@type": "City",
+            "name": "Kochi"
+          },
+          {
+            "@type": "Country",
+            "name": "India"
+          }
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "CERT-In Empanelled Information Security Auditing Organisation"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "CREST Accredited Penetration Testing Company"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/isecurion",
+          "https://www.facebook.com/ISECURION/",
+          "https://twitter.com/ISECURION"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://isecurion.com/#website",
+        "url": "https://isecurion.com",
+        "name": "ISECURION",
+        "publisher": {
+          "@id": "https://isecurion.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://isecurion.com/insights/rbi-digital-banking-channels-amendment-2026",
+        "url": "https://isecurion.com/insights/rbi-digital-banking-channels-amendment-2026",
+        "name": "RBI Digital Banking Amendment 2026: Cybersecurity Guide | ISECURION",
+        "description": "RBI's 29 December 2026 amendment updates digital banking cybersecurity rules. See who is covered, GAICA needs and a compliance checklist.",
+        "inLanguage": "en-IN",
+        "isPartOf": {
+          "@id": "https://isecurion.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://isecurion.com/insights/rbi-digital-banking-channels-amendment-2026#breadcrumb"
+        },
+        "relatedLink": [
+          "https://isecurion.com/services/rbi-security-audit",
+          "https://isecurion.com/services/vulnerability-assessment-penetration-testing",
+          "https://isecurion.com/services/web-application-security-assessment",
+          "https://isecurion.com/services/vciso"
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://isecurion.com/insights/rbi-digital-banking-channels-amendment-2026#article",
+        "mainEntityOfPage": {
+          "@id": "https://isecurion.com/insights/rbi-digital-banking-channels-amendment-2026"
+        },
+        "headline": "RBI Digital Banking Channels Amendment 2026: What Banks Must Do Now",
+        "description": "RBI's 29 December 2026 amendment updates digital banking cybersecurity rules. See who is covered, GAICA needs and a compliance checklist.",
+        "keywords": "RBI digital banking channels authorisation, RBI amendment directions 2026, RBI security audit, GAICA report, CERT-In empanelled auditor, RBI cybersecurity framework 2026, digital payment security controls, bank IT outsourcing compliance, fraud risk management directions, PRAVAAH application, mobile banking security audit, internet banking VAPT, co-operative bank cyber audit, RBI security audit Bengaluru, RBI security audit Mumbai, RBI security audit Delhi NCR, RBI security audit Noida, RBI security audit Gurugram, RBI security audit Hyderabad, RBI security audit Chennai, RBI security audit Pune, RBI security audit Kolkata, RBI security audit Ahmedabad, RBI security audit Jaipur, RBI security audit Kochi",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "author": {
+          "@id": "https://isecurion.com/#organization"
+        },
+        "publisher": {
+          "@id": "https://isecurion.com/#organization"
+        },
+        "image": "https://isecurion.com/images/isecurion1.png",
+        "inLanguage": "en-IN",
+        "articleSection": "Cybersecurity Insights"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://isecurion.com/insights/rbi-digital-banking-channels-amendment-2026#service",
+        "name": "RBI security audit",
+        "serviceType": "Cybersecurity compliance audit",
+        "url": "https://isecurion.com/services/rbi-security-audit",
+        "provider": {
+          "@id": "https://isecurion.com/#organization"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Bengaluru"
+          },
+          {
+            "@type": "City",
+            "name": "Mumbai"
+          },
+          {
+            "@type": "City",
+            "name": "Delhi NCR"
+          },
+          {
+            "@type": "City",
+            "name": "Noida"
+          },
+          {
+            "@type": "City",
+            "name": "Gurugram"
+          },
+          {
+            "@type": "City",
+            "name": "Hyderabad"
+          },
+          {
+            "@type": "City",
+            "name": "Chennai"
+          },
+          {
+            "@type": "City",
+            "name": "Pune"
+          },
+          {
+            "@type": "City",
+            "name": "Kolkata"
+          },
+          {
+            "@type": "City",
+            "name": "Ahmedabad"
+          },
+          {
+            "@type": "City",
+            "name": "Jaipur"
+          },
+          {
+            "@type": "City",
+            "name": "Kochi"
+          },
+          {
+            "@type": "Country",
+            "name": "India"
+          }
+        ]
+      },
+      {
+        "@type": "Service",
+        "name": "Vulnerability Assessment and Penetration Testing",
+        "url": "https://isecurion.com/services/vulnerability-assessment-penetration-testing",
+        "provider": {
+          "@id": "https://isecurion.com/#organization"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Bengaluru"
+          },
+          {
+            "@type": "City",
+            "name": "Mumbai"
+          },
+          {
+            "@type": "City",
+            "name": "Delhi NCR"
+          },
+          {
+            "@type": "City",
+            "name": "Noida"
+          },
+          {
+            "@type": "City",
+            "name": "Gurugram"
+          },
+          {
+            "@type": "City",
+            "name": "Hyderabad"
+          },
+          {
+            "@type": "City",
+            "name": "Chennai"
+          },
+          {
+            "@type": "City",
+            "name": "Pune"
+          },
+          {
+            "@type": "City",
+            "name": "Kolkata"
+          },
+          {
+            "@type": "City",
+            "name": "Ahmedabad"
+          },
+          {
+            "@type": "City",
+            "name": "Jaipur"
+          },
+          {
+            "@type": "City",
+            "name": "Kochi"
+          },
+          {
+            "@type": "Country",
+            "name": "India"
+          }
+        ]
+      },
+      {
+        "@type": "Service",
+        "name": "Web application and API security testing",
+        "url": "https://isecurion.com/services/web-application-security-assessment",
+        "provider": {
+          "@id": "https://isecurion.com/#organization"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Bengaluru"
+          },
+          {
+            "@type": "City",
+            "name": "Mumbai"
+          },
+          {
+            "@type": "City",
+            "name": "Delhi NCR"
+          },
+          {
+            "@type": "City",
+            "name": "Noida"
+          },
+          {
+            "@type": "City",
+            "name": "Gurugram"
+          },
+          {
+            "@type": "City",
+            "name": "Hyderabad"
+          },
+          {
+            "@type": "City",
+            "name": "Chennai"
+          },
+          {
+            "@type": "City",
+            "name": "Pune"
+          },
+          {
+            "@type": "City",
+            "name": "Kolkata"
+          },
+          {
+            "@type": "City",
+            "name": "Ahmedabad"
+          },
+          {
+            "@type": "City",
+            "name": "Jaipur"
+          },
+          {
+            "@type": "City",
+            "name": "Kochi"
+          },
+          {
+            "@type": "Country",
+            "name": "India"
+          }
+        ]
+      },
+      {
+        "@type": "Service",
+        "name": "vCISO advisory",
+        "url": "https://isecurion.com/services/vciso",
+        "provider": {
+          "@id": "https://isecurion.com/#organization"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Bengaluru"
+          },
+          {
+            "@type": "City",
+            "name": "Mumbai"
+          },
+          {
+            "@type": "City",
+            "name": "Delhi NCR"
+          },
+          {
+            "@type": "City",
+            "name": "Noida"
+          },
+          {
+            "@type": "City",
+            "name": "Gurugram"
+          },
+          {
+            "@type": "City",
+            "name": "Hyderabad"
+          },
+          {
+            "@type": "City",
+            "name": "Chennai"
+          },
+          {
+            "@type": "City",
+            "name": "Pune"
+          },
+          {
+            "@type": "City",
+            "name": "Kolkata"
+          },
+          {
+            "@type": "City",
+            "name": "Ahmedabad"
+          },
+          {
+            "@type": "City",
+            "name": "Jaipur"
+          },
+          {
+            "@type": "City",
+            "name": "Kochi"
+          },
+          {
+            "@type": "Country",
+            "name": "India"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://isecurion.com/insights/rbi-digital-banking-channels-amendment-2026#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://isecurion.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Insights",
+            "item": "https://isecurion.com/insights"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "RBI Digital Banking Amendment 2026",
+            "item": "https://isecurion.com/insights/rbi-digital-banking-channels-amendment-2026"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://isecurion.com/insights/rbi-digital-banking-channels-amendment-2026#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What did RBI change on 29 December 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RBI issued seven Amendment Directions that replace paragraph 8 of the Digital Banking Channels Authorisation Directions, 2025, so it refers to the current rules on IT outsourcing, cybersecurity, digital payment security and fraud risk management."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When do the amendments take effect?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They are effective immediately from 29 December 2026."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which banks are covered?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Commercial, small finance, payments, local area, regional rural, urban co-operative and rural co-operative banks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the GAICA report a new requirement?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It was already part of the 2025 Directions. The amendment updates the technology rules in paragraph 8 that the assessment refers to."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who can certify a GAICA report?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A third-party CERT-In empanelled auditor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should banks do first?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Identify the Direction for your bank category, update policy references, and run a gap assessment against the referenced rules."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
