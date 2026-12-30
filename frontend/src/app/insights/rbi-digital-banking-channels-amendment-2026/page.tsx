@@ -9,6 +9,7 @@ import InsightBreadcrumb from "../../../components/ui/InsightBreadcrumb";
 import FAQSection from "../../../components/sections/FAQSection";
 import { useFormRedirect } from "../../../lib/formRedirect";
 import { rbiDigitalBankingChannelsAmendment2026 } from "../../../services/api/contact";
+import { aiPoweredCyberattacksOnIndianBanks } from "../../../services/api/contact";
 
 /* The design sets cards, tables and chips in Plus Jakarta Sans. */
 const jakarta = Plus_Jakarta_Sans({
@@ -823,6 +824,18 @@ export default function RbiDigitalBankingAmendmentPage() {
           faqs={rbiFaqs}
         />
       </div>
+      {/* FAQ: shared component, sized up here to match the design */}
+      <FAQSection
+        variant="insight"
+        title={
+          <>
+            Frequently Asked Questions:
+            <br className="hidden sm:block" /> RBI digital banking amendment
+            2026.
+          </>
+        }
+        faqs={rbiFaqs}
+      />
 
       <section className={sectionClass}>
         <SectionHeader

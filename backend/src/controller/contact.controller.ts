@@ -6739,7 +6739,7 @@ export async function vcisoSaasAiStartupsUsa(request: PayloadRequest) {
 
     await sendContactEmail({
       email: validatedData.email,
-      subject: 'vCISO for SaaS and AI Startups USA Consultation',
+      subject: 'vCISO for SaaS and AI Startups USA',
       fields: {
         Email: validatedData.email,
         'Company Name': validatedData.companyname || 'Not provided',

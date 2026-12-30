@@ -1,4 +1,3 @@
-
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "../lib/seo/site.config";
 import { services } from "../lib/seo/services";
@@ -55,15 +54,18 @@ const serviceFolders = [
 
 const companyPages = ["/company/about", "/company/contact"];
 
-const redirectPages = ["/thank-you", "/failed-submission"]
+const redirectPages = ["/thank-you", "/failed-submission"];
 
 // Insight pages = every SEO entry that has a page folder, plus folders that have no SEO entry yet.
 // "vciso-sass-ai-startups-in-us" has an SEO entry but no page folder, so it is excluded.
-const insightSlugsWithoutSeo = ["ai-powered-cyberattacks-on-indian-banks", "vciso-saas-ai-startups-usa"];
+const insightSlugsWithoutSeo = [
+  "ai-powered-cyberattacks-on-indian-banks",
+  "vciso-saas-ai-startups-usa",
+];
 const insightSlugsWithoutFolder = ["vciso-sass-ai-startups-in-us"];
 
 const insightPages = Array.from(
-  new Set([...Object.keys(insights), ...insightSlugsWithoutSeo])
+  new Set([...Object.keys(insights), ...insightSlugsWithoutSeo]),
 )
   .filter((slug) => !insightSlugsWithoutFolder.includes(slug))
   .map((slug) => {
@@ -77,28 +79,34 @@ const insightPages = Array.from(
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 /** Live case studies from the same endpoint the case-study page uses. Falls back to the static list. */
-async function getLiveCaseStudies(): Promise<{ path: string; lastModified?: string }[]> {
+async function getLiveCaseStudies(): Promise<
+  { path: string; lastModified?: string }[]
+> {
   try {
     const res = await fetch(`${API_URL}/api/case-studies/get-all`, {
       next: { revalidate: 3600 },
     });
     if (!res.ok) return [];
     const json = await res.json();
-    return (json.data as { slug?: string; updatedAt?: string; createdAt?: string }[] | undefined)
-      ?.filter((cs) => cs.slug)
-      .map((cs) => ({
-        path: `/case-studies/${cs.slug}`,
-        lastModified: cs.updatedAt ?? cs.createdAt,
-      })) ?? [];
+    return (
+      (
+        json.data as
+          | { slug?: string; updatedAt?: string; createdAt?: string }[]
+          | undefined
+      )
+        ?.filter((cs) => cs.slug)
+        .map((cs) => ({
+          path: `/case-studies/${cs.slug}`,
+          lastModified: cs.updatedAt ?? cs.createdAt,
+        })) ?? []
+    );
   } catch {
     return [];
   }
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const servicePaths = serviceFolders.map(
-    (folder) => `/services/${folder}`
-  );
+  const servicePaths = serviceFolders.map((folder) => `/services/${folder}`);
 
   const caseStudyEntries = await getLiveCaseStudies();
 
@@ -108,7 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...services.map((service) => service.path),
       ...servicePaths,
       ...companyPages,
-    ])
+    ]),
   );
 
   return [
@@ -137,7 +145,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...insightPages.map((insight) => ({
       url: absoluteUrl(insight.path),
-      lastModified: insight.lastModified ? new Date(insight.lastModified) : undefined,
+      lastModified: insight.lastModified
+        ? new Date(insight.lastModified)
+        : undefined,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
@@ -146,6 +156,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly" as const,
       priority: 0.1,
     })),
-
   ];
 }
